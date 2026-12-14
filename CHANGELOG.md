@@ -3,6 +3,21 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## 1.0 — 2026-12-14
+
+The first finished version: playing, sounds (General MIDI, 80s synths, SFZ instruments and their free library),
+the loop, recordings and exports, scores, projects, nine languages, automatic updates, on Windows, Linux and
+macOS. The MiniLab 37 and the KeyLabs remain marked as being tested until they are tried on the devices. / La
+première version finie ; MiniLab 37 et KeyLab toujours marqués « en test » tant qu'ils n'ont pas été essayés.
+
+- SFZ drum kits on the pads: an SFZ instrument of the "Drum kit (pads)" family is offered in the pads' drum kits,
+  at their head (and on the keys, one drum per key, like the bank's kits). The library's kits (Colombo, Muldjord,
+  Gogodze Phu) come as kits, mapped to the General MIDI drum notes the pads play (kick, snare, hi-hats, toms,
+  cymbals), each at the level of the standard kit; those installed before become kits. A file whose name says
+  "kit" or "drums" is guessed as a kit. The kit chosen is kept between sessions and in projects; an SFZ kit
+  removed gives a kit of the bank back. / Kits de batterie SFZ sur les pads.
+- Version shown as "1.0" (no longer "beta"). / Version affichée « 1.0 ».
+
 ## beta 0.10 — 2026-12-14
 
 - Lists of sounds (above the sounds: Show "All the sounds", or a list of your own: favourites, a song...): made,

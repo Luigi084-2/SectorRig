@@ -10,6 +10,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QStandardPaths>
+#include <QSettings>
 #include <QTemporaryDir>
 #include <QThread>
 #include <cmath>
@@ -149,6 +150,51 @@ static void sfzTests(const QString& root) {
     }
 }
 
+// SFZ drum kits for the pads: a catalogue kit installed before 1.0 (family 14, no gain) becomes a kit with the
+// catalogue's gain and note map; chosen for the pads, kept between sessions; removed, a kit of the bank instead.
+static void kitTests(const QString& root, const QString& catalogue) {
+    if (catalogue.isEmpty()) return;
+    const QString folder = QDir(root).filePath(QStringLiteral("SFZ/freepats-colombo-kit"));
+    const QString file = writeSfz(folder, QStringLiteral("ColomboADK FreePats 20200530.sfz"));
+    {
+        QSettings st;   // as 0.9 wrote it
+        st.remove(QStringLiteral("sfz"));
+        st.beginWriteArray(QStringLiteral("sfz"), 1);
+        st.setArrayIndex(0);
+        st.setValue(QStringLiteral("file"), file);
+        st.setValue(QStringLiteral("name"), QStringLiteral("Colombo Drumkit"));
+        st.setValue(QStringLiteral("family"), 14);
+        st.endArray();
+    }
+    {
+        Engine e;
+        e.start();
+        CHECK(ready(e));
+        CHECK(e.sfzInstruments().size() == 1);
+        if (e.sfzInstruments().size() != 1) return;
+        const Sound kit = e.sfzInstruments()[0];
+        CHECK(kit.family == Sound::kDrumKitCategory && kit.isKit());
+        CHECK(kit.gainDb == 3.5f);
+        const int8_t* map = rt::audio::sfzNoteMap(kit.sfz);
+        CHECK(map && map[36] == 48 && map[38] == 51 && map[42] == 57);
+        CHECK(!e.drumKits().empty() && e.drumKits()[0] == kit);
+        e.selectKit(0);
+        CHECK(e.currentKit() == 0);
+        e.pad(0, 100);
+        wait(100);
+        e.pad(0, 0);
+    }
+    {
+        Engine e;   // the next launch: still the SFZ kit, still a kit (not changed back)
+        e.start();
+        CHECK(ready(e));
+        CHECK(e.currentKit() == 0 && e.currentKit() < static_cast<int>(e.drumKits().size()) && e.drumKits()[0].isSfz());
+        CHECK(!e.sfzInstruments().empty() && e.sfzInstruments()[0].family == Sound::kDrumKitCategory);
+        e.removeSfz(0);
+        CHECK(e.currentKit() >= 0 && !e.drumKits()[static_cast<size_t>(e.currentKit())].isSfz());
+    }
+}
+
 // Lists of sounds: the encoder and Previous / Next go through the active list only; kept in the settings.
 static void listTests() {
     {
@@ -225,6 +271,7 @@ int main(int argc, char** argv) {
     QFile::copy(QString::fromLocal8Bit(argv[1]), dir.filePath(QStringLiteral("GeneralUser-GS.sf2")));
     QFile::copy(QString::fromLocal8Bit(argv[2]), dir.filePath(QStringLiteral("Ritournelle-80s.sf2")));
     qputenv("RITOURNELLE_SOUNDS", QFile::encodeName(dir.path()));
+    if (argc > 3) qputenv("RITOURNELLE_SFZ_CATALOG", QFile::encodeName(QString::fromLocal8Bit(argv[3])));   // the real one
 
     QJsonObject saved;
     {
@@ -361,6 +408,7 @@ int main(int argc, char** argv) {
     }
     sfzTests(dir.path());
     listTests();
+    kitTests(dir.path(), argc > 3 ? QString::fromLocal8Bit(argv[3]) : QString());
     std::printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;
 }

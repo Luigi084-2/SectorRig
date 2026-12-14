@@ -1971,6 +1971,10 @@
         <translation>Глубина вау</translation>
     </message>
     <message>
+        <source>Drum kit (pads)</source>
+        <translation>Ударная установка (пэды)</translation>
+    </message>
+    <message>
         <source>&amp;New list...</source>
         <translation>&amp;Новый список...</translation>
     </message>

@@ -30,6 +30,8 @@ public:
     // Names in the language of the interface. With forDisplay, the English name when the translation
     // cannot be written on the MiniLab's display (ASCII only, see OledText.h).
     static QString familyName(int category, bool forDisplay = false);
+    // The family of an SFZ instrument, as chosen in the SFZ windows (a drum kit: "Drum kit (pads)").
+    static QString sfzFamilyName(int family);
     static QString drumName(int note, bool forDisplay = false);
     static QString levelName(rt::audio::Engine::Level level, bool forDisplay = false);
     static QString controlName(int control, bool forDisplay = false);   // a sound control (knobs 3 to 8)

@@ -298,6 +298,46 @@ void sfzSynthTests(const std::filesystem::path& dir) {
         synth.select(0, gm);
         CHECK(!synth.sfz().active(0));
     }
+
+    // An SFZ drum kit (family kDrumKitCategory): offered for the pads at the head of drumKits(), and played through
+    // its note map: here the kit's key 48 plays General MIDI note 36 (the kick), and 48 itself plays nothing.
+    {
+        const std::string kit = (dir / "kit48.sfz").string();
+        std::ofstream(kit) << "<region> sample=a440.wav key=48 pitch_keycenter=48 ampeg_release=0.05\n";
+        std::vector<int> map(128, -1);
+        map[36] = 48;
+        rt::audio::setSfzNoteMap(kit, map);
+        CHECK(rt::audio::sfzNoteMap(kit) && rt::audio::sfzNoteMap(kit)[36] == 48 && rt::audio::sfzNoteMap(kit)[48] == -1);
+        rt::audio::Synth synth(rate, true);
+        rt::audio::Sound k;
+        k.sfz = kit;
+        k.name = "Kit";
+        k.family = rt::audio::Sound::kDrumKitCategory;
+        CHECK(k.isKit() && !k.isDrumKit() && k.category() == rt::audio::Sound::kDrumKitCategory);
+        synth.setSfzInstruments({k});
+        CHECK(!synth.drumKits().empty() && synth.drumKits().front() == k);
+        CHECK(std::find(synth.sounds().begin(), synth.sounds().end(), k) != synth.sounds().end());   // on the keys too
+        synth.select(9, k);
+        synth.setGain(1.0f);
+        const auto play = [&](int note) {
+            synth.send(0x99, static_cast<uint8_t>(note), 100);
+            std::vector<float> out(static_cast<size_t>(4800) * 2);
+            for (int f = 0; f < 4800; f += 256) synth.render(out.data() + 2 * static_cast<size_t>(f), static_cast<unsigned>(std::min(256, 4800 - f)));
+            synth.send(0x89, static_cast<uint8_t>(note), 0);
+            std::vector<float> tail(static_cast<size_t>(9600) * 2);
+            for (int f = 0; f < 9600; f += 256) synth.render(tail.data() + 2 * static_cast<size_t>(f), static_cast<unsigned>(std::min(256, 9600 - f)));
+            return peak(out);
+        };
+        const float kick = play(36), none = play(48);
+        std::printf("SFZ kit: note 36 %.3f, note 48 %.4f\n", kick, none);
+        CHECK(kick > 0.05f);
+        CHECK(none == 0.f);
+        CHECK(rt::audio::findKit(synth.drumKits(), k) == 0);
+        rt::audio::Sound gone = k;
+        gone.sfz = "/nowhere/kit.sfz";
+        synth.setSfzInstruments({});
+        CHECK(rt::audio::findKit(synth.drumKits(), gone) == -1 || !synth.drumKits()[static_cast<size_t>(rt::audio::findKit(synth.drumKits(), gone))].isSfz());
+    }
 }
 
 // The user's SFZ instruments: family guessed from the names, files found, the list with them, the take table.
@@ -314,7 +354,9 @@ void libraryTests(const std::filesystem::path& dir) {
         {"/x/VSCO-2-CE/Woodwinds/Bassoon_Sustain.sfz", 8},      // not the bass
         {"/x/Synth_Bass_01.sfz", 4},
         {"/x/Double Bass Pizz.sfz", 5},
-        {"/x/AVL_Drumkits/Red Zeppelin Kit.sfz", 14},
+        {"/x/AVL_Drumkits/Red Zeppelin Kit.sfz", 17},
+        {"/x/Acoustic Drums.sfz", 17},
+        {"/x/Snare 14in.sfz", 14},
         {"/x/Bass Drum 22in.sfz", 14},
         {"/x/Grand Organ/B3_Hammond.sfz", 2},
         {"/x/Brass/French Horn.sfz", 7},

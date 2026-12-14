@@ -242,6 +242,7 @@ private:
     void loadSfzList();
     void saveSfzList() const;
     void sfzListChanged();  // the synthesizer's list again, the current sound kept (or one of its family)
+    void applySfzTables();  // gains and note maps of the SFZ instruments (sfzGainDb, sfzNoteMap)
     void loadSoundLists();
     void saveSoundLists() const;
 

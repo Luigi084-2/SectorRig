@@ -45,6 +45,14 @@ void insertSfz(std::vector<Sound>& sounds, std::vector<Sound> sfz) {
     sounds = std::move(out);
 }
 
+int findKit(const std::vector<Sound>& kits, const Sound& wanted) {
+    for (size_t i = 0; i < kits.size(); ++i)
+        if (kits[i] == wanted) return static_cast<int>(i);
+    for (size_t i = 0; i < kits.size(); ++i)
+        if (!kits[i].isSfz()) return static_cast<int>(i);
+    return kits.empty() ? -1 : 0;
+}
+
 int findSound(const std::vector<Sound>& list, const Sound& wanted) {
     if (list.empty()) return -1;
     for (size_t i = 0; i < list.size(); ++i)
@@ -88,6 +96,38 @@ std::map<std::string, float>& gainTable() {
 void setSfzGainDb(const std::string& path, float db) {
     std::lock_guard<std::mutex> lock(g_sfzLock);
     gainTable()[path] = db;
+}
+
+namespace {
+struct NoteMap {
+    bool set = false;
+    int8_t key[128];
+};
+std::map<std::string, NoteMap>& mapTable() {
+    static std::map<std::string, NoteMap> t;   // never shrinks: pointers handed out stay valid
+    return t;
+}
+} // namespace
+
+void setSfzNoteMap(const std::string& path, const std::vector<int>& map) {
+    std::lock_guard<std::mutex> lock(g_sfzLock);
+    NoteMap& m = mapTable()[path];
+    if (map.empty()) {
+        m.set = false;
+        return;
+    }
+    int8_t key[128];
+    for (int k = 0; k < 128; ++k) key[k] = static_cast<int8_t>(k < static_cast<int>(map.size()) && map[static_cast<size_t>(k)] >= 0 && map[static_cast<size_t>(k)] < 128 ? map[static_cast<size_t>(k)] : -1);
+    if (m.set && std::equal(key, key + 128, m.key)) return;   // the audio thread may be reading it
+    std::copy(key, key + 128, m.key);
+    m.set = true;
+}
+
+const int8_t* sfzNoteMap(const std::string& path) {
+    std::lock_guard<std::mutex> lock(g_sfzLock);
+    auto& t = mapTable();
+    const auto it = t.find(path);
+    return it != t.end() && it->second.set ? it->second.key : nullptr;
 }
 
 float sfzGainDb(const std::string& path) {

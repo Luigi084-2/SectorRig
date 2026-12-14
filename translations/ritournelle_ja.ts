@@ -1971,6 +1971,10 @@
         <translation>ワウの深さ</translation>
     </message>
     <message>
+        <source>Drum kit (pads)</source>
+        <translation>ドラムキット（パッド）</translation>
+    </message>
+    <message>
         <source>&amp;New list...</source>
         <translation>新しいリスト(&amp;N)...</translation>
     </message>

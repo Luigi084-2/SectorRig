@@ -1971,6 +1971,10 @@
         <translation>Profundidad wah</translation>
     </message>
     <message>
+        <source>Drum kit (pads)</source>
+        <translation>Kit de batería (pads)</translation>
+    </message>
+    <message>
         <source>&amp;New list...</source>
         <translation>&amp;Nueva lista...</translation>
     </message>

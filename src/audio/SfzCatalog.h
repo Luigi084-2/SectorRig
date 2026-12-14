@@ -5,6 +5,7 @@
 #include <QStringList>
 #include <atomic>
 #include <functional>
+#include <vector>
 
 // The catalogue of free SFZ instruments (data/sfz-catalog.json, made by tools/sfz-catalog) and what installs
 // them: a zip of the instrument's repository unpacked into the library folder, checked against the hash of its
@@ -17,6 +18,7 @@ struct SfzProgram {
     int family = 0;    // Sound::category()
     double levelDb = 0;   // measured against the General MIDI piano
     double gainDb = 0;    // what puts it level with the General MIDI sounds of its family (applied)
+    std::vector<int> drumMap;   // a drum kit not laid out as General MIDI: its key for each note 0..127 (-1: none)
 };
 
 struct SfzCatalogEntry {
@@ -39,6 +41,7 @@ QList<SfzCatalogEntry> parseSfzCatalog(const QByteArray& json, QString* error = 
 // The catalogue's gain for FILE (an .sfz file, local path) if it is one of its programs installed in a library
 // folder ("<id>/<program file>" ending the path): instruments installed before gains existed get theirs.
 bool sfzCatalogGain(const QString& file, double* gainDb);
+const SfzProgram* sfzCatalogProgram(const QString& file);   // the same lookup; nullptr if not one of them
 
 // The hash of a folder's content as the catalogue gives it: SHA-256 of the lines "path NUL sha256 LF" of every
 // file (paths relative, "/" between folders, sorted by their UTF-8 bytes), hex.

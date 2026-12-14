@@ -1971,6 +1971,10 @@
         <translation>Wah-Tiefe</translation>
     </message>
     <message>
+        <source>Drum kit (pads)</source>
+        <translation>Schlagzeug-Kit (Pads)</translation>
+    </message>
+    <message>
         <source>&amp;New list...</source>
         <translation>&amp;Neue Liste...</translation>
     </message>

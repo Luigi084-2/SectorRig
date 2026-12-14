@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -15,12 +16,15 @@ struct Sound {
     int family = -1;        // its family (category()), for an SFZ instrument
     float gainDb = 0;       // an SFZ instrument's own gain, to sit level with the others (not part of ==)
 
-    bool isDrumKit() const { return sfz.empty() && bank >= 128; }
+    bool isDrumKit() const { return sfz.empty() && bank >= 128; }   // a drum kit of the SoundFont bank
     bool isSfz() const { return !sfz.empty(); }
+    // A drum kit, of the bank or SFZ (family kDrumKitCategory): offered for the pads, and on the keys one drum
+    // per key. Its notes are General MIDI drum notes (an SFZ kit laid out otherwise has a note map, sfzNoteMap).
+    bool isKit() const { return isDrumKit() || (isSfz() && family == kDrumKitCategory); }
     // Family: the General MIDI ones, 0 = Pianos... 15 = Sound effects (program / 8), then 16 = 80s synths
     // (everything of the Ritournelle 80s bank).
     int category() const {
-        if (isSfz()) return family >= 0 && family < kDrumKitCategory ? family : 0;
+        if (isSfz()) return family >= 0 && family <= kDrumKitCategory ? family : 0;
         if (isDrumKit()) return kDrumKitCategory;
         return sfont == kSynth80Bank ? kSynth80Category : program / 8;
     }
@@ -52,6 +56,8 @@ void insertSfz(std::vector<Sound>& sounds, std::vector<Sound> sfz);
 // WANTED in LIST; if it is not there (an instrument removed, another bank), the first sound of its family;
 // else the first sound; -1 for an empty list.
 int findSound(const std::vector<Sound>& list, const Sound& wanted);
+// A drum kit in KITS: WANTED itself, else the first kit of the bank (an SFZ kit gone), else the first; -1 if none.
+int findKit(const std::vector<Sound>& kits, const Sound& wanted);
 
 // The SFZ files, numbered for the events of a take (PerfEvent::sfz), which hold no text: one number per path
 // for the life of the program. Any thread.
@@ -60,6 +66,11 @@ std::string sfzPath(int id);                // "" for an unknown number
 // The gain of each SFZ instrument (dB), wherever it plays (keys, loop, export): set from the list of instruments.
 void setSfzGainDb(const std::string& path, float db);
 float sfzGainDb(const std::string& path);   // 0 for one never set
+// An SFZ drum kit's note map: for each General MIDI note (0..127) the key of the kit that plays it (-1: none).
+// For kits not laid out as General MIDI (the catalogue gives their map). nullptr for none (notes as they are);
+// the pointer stays valid for the life of the program.
+void setSfzNoteMap(const std::string& path, const std::vector<int>& map);   // empty: none
+const int8_t* sfzNoteMap(const std::string& path);
 
 // Index of the next sound in the list after `from` (wrapping) whose family differs: the first sound of
 // the next family. -1 for an empty list.

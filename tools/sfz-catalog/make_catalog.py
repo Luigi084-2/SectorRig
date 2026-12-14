@@ -69,6 +69,18 @@ def damaged_by_checkout(folder):
     return sum(1 for (blob, _), h in zip(audio, hashes) if blob != h)
 
 
+def ref_note(program, note):
+    """The General MIDI note the reference is measured at: for a kit with a drum_map, the General MIDI note that
+    plays the key sfzcheck found (the kick of a kit laid out from key 48 is compared with the kick of the
+    standard kit, not with its tom 48)."""
+    if "ref_note" in program:   # chosen by hand: the key sfzcheck found has no General MIDI note of its own
+        return program["ref_note"]
+    for gm, key in sorted((int(k), v) for k, v in program.get("drum_map", {}).items()):
+        if key == note:
+            return gm
+    return note
+
+
 GAIN_MIN, GAIN_MAX = -12.0, 18.0   # dB: beyond, a level measured on one note is not trusted further
 
 
@@ -89,9 +101,11 @@ def pairs(clones, check_tsv):
         owner, repo = ins["repo"].split("/")
         for p in ins["programs"]:
             c = checks.get(os.path.normpath(os.path.join(clones, f"{owner}.{repo}", p["file"])))
-            if c and c["note"] >= 0 and (p["family"], c["note"]) not in seen:
-                seen.add((p["family"], c["note"]))
-                print(p["family"], c["note"])
+            if c and c["note"] >= 0:
+                pair = (p["family"], ref_note(p, c["note"]))
+                if pair not in seen:
+                    seen.add(pair)
+                    print(*pair)
 
 
 def main():
@@ -140,13 +154,16 @@ def main():
                 errors.append(f"{ins['id']}: {p['file']} not checked")
             elif not c["ok"] or c["note"] < 0 or c["missing"]:
                 errors.append(f"{ins['id']}: {p['file']} failed its check")
-            elif (p["family"], c["note"]) not in refs:
+            elif (p["family"], ref_note(p, c["note"])) not in refs:
                 errors.append(f"{ins['id']}: {p['file']}: no reference level in {gmref_tsv} (run gmref)")
             else:
-                gain = refs[(p["family"], c["note"])] - c["db"]
+                gain = refs[(p["family"], ref_note(p, c["note"]))] - c["db"]
                 gain = round(min(GAIN_MAX, max(GAIN_MIN, gain)) * 2) / 2   # half dB steps
-                programs.append({"file": p["file"], "name": p["name"], "family": p["family"], "level_db": c["db"],
-                                 "gain_db": gain})
+                entry_p = {"file": p["file"], "name": p["name"], "family": p["family"], "level_db": c["db"],
+                           "gain_db": gain}
+                if p.get("drum_map"):
+                    entry_p["drum_map"] = {k: v for k, v in sorted(p["drum_map"].items(), key=lambda kv: int(kv[0]))}
+                programs.append(entry_p)
         entry = {
             "id": ins["id"], "name": ins["name"], "author": ins["author"],
             "license": lic, "license_url": LICENCES[lic], "homepage": ins["homepage"],

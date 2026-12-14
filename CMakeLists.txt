@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(Ritournelle VERSION 0.10.0 LANGUAGES C CXX)
+project(Ritournelle VERSION 1.0.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(RITOURNELLE_VERSION_LABEL "beta 0.10")
+set(RITOURNELLE_VERSION_LABEL "1.0")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -297,7 +297,7 @@ if(RITOURNELLE_DUMMY_AUDIO)
     add_executable(test_project tests/test_project.cpp)
     target_link_libraries(test_project PRIVATE rt_audio Qt6::Core)
     add_dependencies(test_project synth80_bank)
-    add_test(NAME test_project COMMAND test_project ${GUGS_FILE} ${SYNTH80_FILE})
+    add_test(NAME test_project COMMAND test_project ${GUGS_FILE} ${SYNTH80_FILE} ${CMAKE_SOURCE_DIR}/data/sfz-catalog.json)
 endif()
 
 add_executable(test_scores tests/test_scores.cpp)

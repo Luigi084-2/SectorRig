@@ -108,7 +108,7 @@ void SfzDialog::fill() {
         const QString file = QFile::decodeName(s.sfz.c_str());
         m_table->setItem(i, 0, new QTableWidgetItem(QString::fromStdString(s.name)));
         auto* family = new QComboBox;
-        for (int f = 0; f <= Sound::kSynth80Category; ++f) family->addItem(SoundPanel::familyName(f), f);
+        for (int f = 0; f <= Sound::kDrumKitCategory; ++f) family->addItem(SoundPanel::sfzFamilyName(f), f);
         family->setCurrentIndex(family->findData(s.family));
         connect(family, &QComboBox::activated, this, [this, family, file] {
             // Found by its file: the rows may have moved since.

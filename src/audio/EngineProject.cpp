@@ -217,12 +217,7 @@ bool Engine::loadProject(const QJsonObject& data, QString& error) {
 }
 
 void Engine::applyProject(const QJsonObject& o) {
-    // Sound and kit, found again by bank and program.
-    const auto find = [](const std::vector<Sound>& list, const Sound& s) {
-        for (size_t i = 0; i < list.size(); ++i)
-            if (list[i] == s) return static_cast<int>(i);
-        return -1;
-    };
+    // Sound and kit, found again by bank and program (or SFZ file).
     // The SFZ instruments of the project: added to the user's list if their files are there (the project may
     // come from another computer), else replaced by a sound of their family.
     QStringList newSfz;
@@ -232,7 +227,9 @@ void Engine::applyProject(const QJsonObject& o) {
             newSfz << QFile::decodeName(s.sfz.c_str());
     };
     const Sound projectSound = soundFrom(o.value(QStringLiteral("sound")).toObject());
+    const Sound projectKit = soundFrom(o.value(QStringLiteral("kit")).toObject());
     sfzOf(projectSound);
+    sfzOf(projectKit);
     for (const QJsonValue& v : o.value(QStringLiteral("loop")).toObject().value(QStringLiteral("layers")).toArray())
         sfzOf(soundFrom(v.toObject().value(QStringLiteral("sound")).toObject()));
     if (!newSfz.isEmpty()) {
@@ -242,10 +239,11 @@ void Engine::applyProject(const QJsonObject& o) {
         for (size_t k = before; k < m_sfzList.size(); ++k) {
             const auto fam = [&](const Sound& s) {
                 if (s.sfz != m_sfzList[k].sfz) return;
-                if (s.family >= 0) m_sfzList[k].family = std::min(s.family, int(Sound::kSynth80Category));
+                if (s.family >= 0) m_sfzList[k].family = std::min(s.family, int(Sound::kDrumKitCategory));
                 m_sfzList[k].gainDb = s.gainDb;
             };
             fam(projectSound);
+            fam(projectKit);
             for (const QJsonValue& v : o.value(QStringLiteral("loop")).toObject().value(QStringLiteral("layers")).toArray())
                 fam(soundFrom(v.toObject().value(QStringLiteral("sound")).toObject()));
         }
@@ -256,7 +254,7 @@ void Engine::applyProject(const QJsonObject& o) {
         if (i >= 0) selectSound(i);
     }
     if (o.contains(QStringLiteral("kit"))) {
-        const int i = find(drumKits(), soundFrom(o.value(QStringLiteral("kit")).toObject()));
+        const int i = findKit(drumKits(), projectKit);
         if (i >= 0) selectKit(i);
     }
     const QJsonArray levels = o.value(QStringLiteral("levels")).toArray();

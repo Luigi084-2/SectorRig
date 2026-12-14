@@ -79,11 +79,14 @@ private:
         int a = 0, b = 0;
         sfz::Sfizz* instrument = nullptr;    // Install (owned by the event until applied)
         float gain = 1;                      // Install, Gain: the instrument's own gain (linear)
+        const int8_t* map = nullptr;         // Install: its note map (sfzNoteMap), or none
     };
     struct Channel {
         sfz::Sfizz* now = nullptr;           // audio thread: plays the channel's new notes
         sfz::Sfizz* leaving = nullptr;       // audio thread: the one replaced, until its notes are over
         float gainNow = 1, gainLeaving = 1;  // their own gains (linear)
+        const int8_t* mapNow = nullptr;      // their note maps (a drum kit not laid out as General MIDI)
+        const int8_t* mapLeaving = nullptr;
         std::array<bool, 128> held{};        // audio thread: keys down (for channelOff)
         int volume = 100, pan = 64;          // CC 7 and 10 (applied here)
         std::array<int16_t, 128> cc = filled(-1);   // the other controllers' last values, for a new instrument

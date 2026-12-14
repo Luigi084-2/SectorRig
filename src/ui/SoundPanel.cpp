@@ -78,6 +78,10 @@ QString SoundPanel::familyName(int category, bool forDisplay) {
     return pick(kFamilies[category], forDisplay);
 }
 
+QString SoundPanel::sfzFamilyName(int family) {
+    return family == rt::audio::Sound::kDrumKitCategory ? tr("Drum kit (pads)") : familyName(family);
+}
+
 QString SoundPanel::drumName(int note, bool forDisplay) {
     const int i = note - kFirstDrum;
     if (i < 0 || i >= kDrumCount) return QString::number(note);
@@ -538,7 +542,8 @@ void SoundPanel::showSound(int index) {
 void SoundPanel::showKits() {
     m_updating = true;
     m_kits->clear();
-    for (const auto& kit : m_engine->drumKits()) m_kits->addItem(QString::fromStdString(kit.name));
+    for (const auto& kit : m_engine->drumKits())
+        m_kits->addItem(QString::fromStdString(kit.name) + (kit.isSfz() ? QStringLiteral("  (SFZ)") : QString()));
     m_kits->setCurrentIndex(m_engine->currentKit());
     m_kits->setEnabled(m_kits->count() > 0);
     m_updating = false;

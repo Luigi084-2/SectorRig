@@ -15,7 +15,7 @@
 using namespace rt::audio;
 
 // The General MIDI program standing for each family (-1: the standard drum kit, for drum kits played on keys).
-static const int kReference[17] = {
+static const int kReference[18] = {
     0,    // pianos: Acoustic Grand Piano
     11,   // chromatic percussion: Vibraphone
     16,   // organs: Drawbar Organ
@@ -33,6 +33,7 @@ static const int kReference[17] = {
     -1,   // percussive: the standard drum kit (the catalogue's drum kits)
     -1,   // sound effects: idem
     80,   // 80s synths: Square Lead
+    -1,   // drum kits (for the pads): the standard drum kit
 };
 
 static double rms(Synth& s, int note) {
@@ -71,7 +72,7 @@ int main(int argc, char** argv) {
     };
     int family = 0, note = 0;
     while (std::scanf("%d %d", &family, &note) == 2) {
-        if (family < 0 || family > 16) continue;
+        if (family < 0 || family > 17) continue;
         s.select(0, find(0));
         const double piano = rms(s, note);
         s.select(0, find(kReference[family]));

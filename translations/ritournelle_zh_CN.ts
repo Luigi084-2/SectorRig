@@ -1971,6 +1971,10 @@
         <translation>哇音深度</translation>
     </message>
     <message>
+        <source>Drum kit (pads)</source>
+        <translation>鼓组（打击垫）</translation>
+    </message>
+    <message>
         <source>&amp;New list...</source>
         <translation>新建列表(&amp;N)...</translation>
     </message>

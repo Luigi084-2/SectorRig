@@ -132,6 +132,7 @@ void SfzSynth::install(int channel, sfz::Sfizz* s, const std::string& path) {
     e.channel = static_cast<uint8_t>(channel);
     e.instrument = s;
     e.gain = linearGain(path);
+    e.map = path.empty() ? nullptr : sfzNoteMap(path);
     post(e);
 }
 
@@ -276,13 +277,21 @@ void SfzSynth::allSoundsOff() { post({Op::AllSoundsOff, 0, 0, 0}); }
 
 // A message to both instruments of the channel (the leaving one still has notes to end).
 void SfzSynth::toBoth(Channel& c, const Event& e) {
-    for (sfz::Sfizz* s : {c.now, c.leaving}) {
+    for (int which = 0; which < 2; ++which) {
+        sfz::Sfizz* s = which == 0 ? c.now : c.leaving;
         if (!s) continue;
+        // A key through the instrument's note map (a drum kit), the notes it plays being mapped too.
+        const int8_t* map = which == 0 ? c.mapNow : c.mapLeaving;
+        const int key = (e.op == Op::Off || e.op == Op::KeyPressure) && map ? map[e.a] : e.a;
         switch (e.op) {
-        case Op::Off: s->noteOff(0, e.a, 0); break;
+        case Op::Off:
+            if (key >= 0) s->noteOff(0, key, 0);
+            break;
         case Op::Cc: s->cc(0, e.a, e.b); break;
         case Op::Bend: s->pitchWheel(0, e.a); break;
-        case Op::KeyPressure: s->polyAftertouch(0, e.a, e.b); break;
+        case Op::KeyPressure:
+            if (key >= 0) s->polyAftertouch(0, key, e.b);
+            break;
         case Op::Pressure: s->channelAftertouch(0, e.a); break;
         default: break;
         }
@@ -294,7 +303,8 @@ void SfzSynth::apply(const Event& e) {
     switch (e.op) {
     case Op::Note:
         if (c.now) {
-            c.now->noteOn(0, e.a, e.b);
+            const int key = c.mapNow ? c.mapNow[e.a] : e.a;
+            if (key >= 0) c.now->noteOn(0, key, e.b);
             c.held[static_cast<size_t>(e.a)] = true;
         }
         break;
@@ -350,8 +360,10 @@ void SfzSynth::apply(const Event& e) {
         retire(c.leaving);
         c.leaving = c.now;
         c.gainLeaving = c.gainNow;
+        c.mapLeaving = c.mapNow;
         c.now = e.instrument;
         c.gainNow = e.gain;
+        c.mapNow = e.map;
         if (c.now) {
             for (int n = 0; n < 128; ++n)
                 if (c.cc[static_cast<size_t>(n)] >= 0) c.now->cc(0, n, c.cc[static_cast<size_t>(n)]);

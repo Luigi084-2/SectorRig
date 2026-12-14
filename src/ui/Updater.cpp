@@ -68,12 +68,13 @@ QString shortNotes(QString notes) {
 Updater::Updater(QWidget* window, std::function<bool()> beforeQuit)
     : QObject(window), m_window(window), m_beforeQuit(std::move(beforeQuit)), m_net(new QNetworkAccessManager(this)) {}
 
-// As in CMakeLists.txt: v0.0.14 -> "alpha 0.14"; v0.1.0 -> "beta 0.1", v0.1.2 -> "beta 0.1.2".
+// As in CMakeLists.txt: v0.0.14 -> "alpha 0.14"; v0.1.0 -> "beta 0.1", v0.1.2 -> "beta 0.1.2"; from 1.0 on,
+// v1.0.0 -> "1.0", v1.2.3 -> "1.2.3".
 QString Updater::label(const rt::core::Version& v) const {
     if (v.major == 0 && v.minor == 0) return QStringLiteral("alpha 0.%1").arg(v.patch, 2, 10, QLatin1Char('0'));
     if (v.major == 0)
         return v.patch == 0 ? QStringLiteral("beta 0.%1").arg(v.minor) : QStringLiteral("beta 0.%1.%2").arg(v.minor).arg(v.patch);
-    return v.toString();
+    return v.patch == 0 ? QStringLiteral("%1.%2").arg(v.major).arg(v.minor) : v.toString();
 }
 
 bool Updater::autoCheckEnabled() { return QSettings().value(QStringLiteral("update/autoCheck"), true).toBool(); }

@@ -52,10 +52,11 @@ public:
     bool loaded() const { return !m_sfonts.empty(); }
     int bankCount() const { return static_cast<int>(m_sfonts.size()); }
     const std::vector<Sound>& sounds() const { return m_sounds; }      // melodic, in browsing order
-    const std::vector<Sound>& drumKits() const { return m_kits; }
+    const std::vector<Sound>& drumKits() const { return m_kits; }     // the SFZ kits first, then the bank's
 
     void select(int channel, const Sound& s);
     // The SFZ instruments to offer in sounds(), each at the head of its family (insertSfz).
+    // The SFZ drum kits (family kDrumKitCategory) are also offered in drumKits(), at its head.
     void setSfzInstruments(const std::vector<Sound>& sfz);
     SfzSynth& sfz() { return *m_sfz; }
     void noteOn(int channel, int key, int velocity);
@@ -90,6 +91,7 @@ private:
     std::vector<Sound> m_sounds;
     std::vector<Sound> m_kits;
     std::vector<Sound> m_bankSounds;   // sounds() without the SFZ instruments
+    std::vector<Sound> m_bankKits;     // drumKits() without the SFZ kits
     std::vector<Sound> m_sfzList;
     std::unique_ptr<SfzSynth> m_sfz;
 };

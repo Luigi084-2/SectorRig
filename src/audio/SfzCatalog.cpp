@@ -53,6 +53,16 @@ QList<SfzCatalogEntry> parseSfzCatalog(const QByteArray& json, QString* error) {
             pr.family = po.value(QStringLiteral("family")).toInt();
             pr.levelDb = po.value(QStringLiteral("level_db")).toDouble();
             pr.gainDb = std::clamp(po.value(QStringLiteral("gain_db")).toDouble(), -24.0, 24.0);
+            const QJsonObject map = po.value(QStringLiteral("drum_map")).toObject();
+            if (!map.isEmpty()) {
+                pr.drumMap.assign(128, -1);
+                for (auto it = map.begin(); it != map.end(); ++it) {
+                    bool ok = false;
+                    const int note = it.key().toInt(&ok);
+                    const int key = it.value().toInt(-1);
+                    if (ok && note >= 0 && note < 128 && key >= 0 && key < 128) pr.drumMap[static_cast<size_t>(note)] = key;
+                }
+            }
             e.programs << pr;
         }
         // An entry missing what installs it, or with an id that could leave the library folder, is left out.
@@ -77,16 +87,19 @@ QList<SfzCatalogEntry> loadSfzCatalog(QString* error) {
     return parseSfzCatalog(f.readAll(), error);
 }
 
-bool sfzCatalogGain(const QString& file, double* gainDb) {
+const SfzProgram* sfzCatalogProgram(const QString& file) {
     static const QList<SfzCatalogEntry> catalogue = loadSfzCatalog();
     const QString f = QDir::fromNativeSeparators(QDir::cleanPath(file));
     for (const SfzCatalogEntry& e : catalogue)
         for (const SfzProgram& p : e.programs)
-            if (f.endsWith(QLatin1Char('/') + e.id + QLatin1Char('/') + p.file)) {
-                if (gainDb) *gainDb = p.gainDb;
-                return true;
-            }
-    return false;
+            if (f.endsWith(QLatin1Char('/') + e.id + QLatin1Char('/') + p.file)) return &p;
+    return nullptr;
+}
+
+bool sfzCatalogGain(const QString& file, double* gainDb) {
+    const SfzProgram* p = sfzCatalogProgram(file);
+    if (p && gainDb) *gainDb = p->gainDb;
+    return p != nullptr;
 }
 
 QString sfzContentHash(const QList<QPair<QString, QByteArray>>& fileHashes) {

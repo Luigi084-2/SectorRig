@@ -132,6 +132,9 @@ pas empaqueté.
    s'en va garde le sien), table par fichier (`sfzGainDb`) pour que l'export l'applique aussi ; réglable dans
    SfzDialog. Listes de sons (bêta 0.10) : `Engine::soundLists` (réglages, tableau `soundLists`), `browsed()` donne
    ce que l'encodeur parcourt (la liste active, sinon tout) ; SoundPanel les montre, cherche par numéro ou nom.
+   Kits SFZ (1.0) : famille `Sound::kDrumKitCategory`, `Sound::isKit()` ; `Synth::drumKits()` les met en tête ; une
+   table des correspondances de notes par fichier (`sfzNoteMap`, `drum_map` du catalogue) que `SfzSynth` applique à
+   chaque instrument (celui qui s'en va garde la sienne) ; `findKit` garde le kit des pads, sinon un kit de la banque.
    La réverbération des sons SFZ
    pourra passer par l'effet fverb de sfizz ; il n'a pas de chorus.
    **bêta 0.1** (fait) : banque *Ritournelle 80s* calculée à la compilation (`tools/synthbank` : ondes à bande

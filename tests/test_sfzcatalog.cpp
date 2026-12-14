@@ -327,14 +327,18 @@ static void catalogueTests(const QString& realCatalogue) {
     qputenv("RITOURNELLE_SFZ_CATALOG", realCatalogue.toLocal8Bit());
     const auto real = loadSfzCatalog(&err);
     CHECK(real.size() >= 50);
-    int light = 0, programs = 0;
+    int light = 0, programs = 0, kits = 0;
     qint64 lightBytes = 0;
     for (const auto& e : real) {
         CHECK(e.url.startsWith(QStringLiteral("https://codeload.github.com/")) && e.url.endsWith(e.commit));
         CHECK(e.root.endsWith(e.commit));
         CHECK(!e.license.isEmpty() && !e.author.isEmpty());
         if (e.license.startsWith(QStringLiteral("CC-BY"))) CHECK(!e.attribution.isEmpty());
-        for (const auto& p : e.programs) CHECK(p.family >= 0 && p.family <= 16 && p.file.endsWith(QStringLiteral(".sfz"), Qt::CaseInsensitive));
+        for (const auto& p : e.programs) {
+            CHECK(p.family >= 0 && p.family <= 17 && p.file.endsWith(QStringLiteral(".sfz"), Qt::CaseInsensitive));
+            if (p.family == 17) ++kits;
+            if (!p.drumMap.empty()) CHECK(p.family == 17 && p.drumMap.size() == 128 && p.drumMap[36] >= 0 && p.drumMap[38] >= 0 && p.drumMap[42] >= 0);
+        }
         programs += int(e.programs.size());
         if (e.light) { ++light; lightBytes += e.installedBytes; }
     }
@@ -356,6 +360,7 @@ static void catalogueTests(const QString& realCatalogue) {
     std::printf("real catalogue: %d instruments, %d programs, %d light (%lld MiB)\n", int(real.size()), programs, light,
                 static_cast<long long>(lightBytes >> 20));
     CHECK(light > 20 && lightBytes < (512ll << 20));
+    CHECK(kits == 3);   // Colombo, Muldjord, Gogodze Phu
 }
 
 int main(int argc, char** argv) {

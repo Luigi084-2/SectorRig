@@ -194,7 +194,7 @@ void SfzLibraryDialog::fill() {
     for (int i = 0; i < m_catalogue.size(); ++i) m_items << nullptr;
     for (auto& [family, list] : byFamily) {
         std::sort(list.begin(), list.end(), [this](int a, int b) { return m_catalogue[a].name.localeAwareCompare(m_catalogue[b].name) < 0; });
-        auto* top = new QTreeWidgetItem(m_tree, QStringList(SoundPanel::familyName(family)));
+        auto* top = new QTreeWidgetItem(m_tree, QStringList(SoundPanel::sfzFamilyName(family)));
         top->setFlags(Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate);
         top->setCheckState(kName, Qt::Unchecked);
         top->setFirstColumnSpanned(false);
@@ -212,7 +212,7 @@ void SfzLibraryDialog::fill() {
             it->setTextAlignment(kSize, Qt::AlignRight | Qt::AlignVCenter);
             it->setText(kLicense, e.license);
             QStringList sounds;
-            for (const auto& p : e.programs) sounds << p.name + QStringLiteral(" (") + SoundPanel::familyName(p.family) + QLatin1Char(')');
+            for (const auto& p : e.programs) sounds << p.name + QStringLiteral(" (") + SoundPanel::sfzFamilyName(p.family) + QLatin1Char(')');
             it->setToolTip(kName, tr("By %1").arg(e.author) + QStringLiteral("\n") + sounds.join(QLatin1Char('\n')));
             m_items[i] = it;
             bytes += e.installedBytes;

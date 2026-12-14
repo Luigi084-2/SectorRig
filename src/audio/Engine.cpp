@@ -282,11 +282,6 @@ bool Engine::loadBank(unsigned rate) {
     // The choices of the last session, found again by bank and program (the list may change with the bank).
     QSettings st;
     st.beginGroup(QStringLiteral("sound"));
-    const auto find = [](const std::vector<Sound>& list, const Sound& s) {
-        for (size_t i = 0; i < list.size(); ++i)
-            if (list[i] == s) return static_cast<int>(i);
-        return list.empty() ? -1 : 0;
-    };
     const int keep = m_sound >= 0 && m_synth ? m_sound : -1;
     Sound wanted, wantedKit;
     if (keep >= 0 && m_synth && keep < static_cast<int>(m_synth->sounds().size())) wanted = m_synth->sounds()[keep];
@@ -302,10 +297,12 @@ bool Engine::loadBank(unsigned rate) {
     else {
         wantedKit.bank = st.value(QStringLiteral("kitBank"), 128).toInt();
         wantedKit.program = st.value(QStringLiteral("kitProgram"), 0).toInt();
+        wantedKit.sfz = QFile::encodeName(st.value(QStringLiteral("kitSfz")).toString()).toStdString();
+        if (wantedKit.isSfz()) wantedKit.family = Sound::kDrumKitCategory;
     }
     m_synth = std::move(synth);
     m_sound = findSound(m_synth->sounds(), wanted);
-    m_kit = find(m_synth->drumKits(), wantedKit);
+    m_kit = findKit(m_synth->drumKits(), wantedKit);
     emit soundsLoaded();
     emit soundChanged(m_sound);
     emit kitChanged(m_kit);
@@ -673,6 +670,7 @@ void Engine::save() const {
     if (m_synth && m_kit >= 0) {
         s.setValue(QStringLiteral("kitBank"), m_synth->drumKits()[m_kit].bank);
         s.setValue(QStringLiteral("kitProgram"), m_synth->drumKits()[m_kit].program);
+        s.setValue(QStringLiteral("kitSfz"), QFile::decodeName(m_synth->drumKits()[m_kit].sfz.c_str()));
     }
 }
 
@@ -687,16 +685,28 @@ void Engine::loadSfzList() {
         Sound s;
         s.sfz = QFile::encodeName(st.value(QStringLiteral("file")).toString()).toStdString();
         s.name = st.value(QStringLiteral("name")).toString().toStdString();
-        s.family = std::clamp(st.value(QStringLiteral("family"), 0).toInt(), 0, Sound::kSynth80Category);
-        // Before beta 0.10 there was no gain: a catalogue instrument gets the catalogue's.
+        s.family = std::clamp(st.value(QStringLiteral("family"), 0).toInt(), 0, Sound::kDrumKitCategory);
+        // Before 1.0 there was no gain: a catalogue instrument gets the catalogue's.
         double gain = 0;
         if (st.contains(QStringLiteral("gain"))) gain = st.value(QStringLiteral("gain")).toDouble();
         else sfzCatalogGain(st.value(QStringLiteral("file")).toString(), &gain);
         s.gainDb = static_cast<float>(std::clamp(gain, -24.0, 24.0));
+        // 1.0: the catalogue's drum kits are kits for the pads (they were percussion of the keys before).
+        const SfzProgram* p = sfzCatalogProgram(st.value(QStringLiteral("file")).toString());
+        if (p && p->family == Sound::kDrumKitCategory && s.family == 14 && !st.contains(QStringLiteral("kits1"))) s.family = p->family;
         if (!s.sfz.empty()) m_sfzList.push_back(s);
     }
     st.endArray();
-    for (const Sound& s : m_sfzList) setSfzGainDb(s.sfz, s.gainDb);
+    applySfzTables();
+}
+
+// Each instrument's gain and note map, read wherever it plays (SfzSynth: keys, loop, exports).
+void Engine::applySfzTables() {
+    for (const Sound& s : m_sfzList) {
+        setSfzGainDb(s.sfz, s.gainDb);
+        const SfzProgram* p = sfzCatalogProgram(QFile::decodeName(s.sfz.c_str()));
+        setSfzNoteMap(s.sfz, p ? p->drumMap : std::vector<int>());
+    }
 }
 
 void Engine::saveSfzList() const {
@@ -710,6 +720,7 @@ void Engine::saveSfzList() const {
         st.setValue(QStringLiteral("name"), QString::fromStdString(s.name));
         st.setValue(QStringLiteral("family"), s.family);
         st.setValue(QStringLiteral("gain"), static_cast<double>(s.gainDb));
+        st.setValue(QStringLiteral("kits1"), true);   // the families of 1.0 (drum kits for the pads)
     }
     st.endArray();
 }
@@ -740,7 +751,7 @@ int Engine::addSfzSounds(const std::vector<Sound>& sounds) {
     bool changed = false;
     for (Sound s : sounds) {
         if (s.sfz.empty()) continue;
-        s.family = std::clamp(s.family, 0, Sound::kSynth80Category);
+        s.family = std::clamp(s.family, 0, Sound::kDrumKitCategory);
         const auto it = std::find_if(m_sfzList.begin(), m_sfzList.end(), [&s](const Sound& o) { return o.sfz == s.sfz; });
         if (it != m_sfzList.end()) {
             if (it->name != s.name) {
@@ -791,7 +802,7 @@ void Engine::setSfzGain(int index, double db) {
 
 void Engine::setSfzFamily(int index, int family) {
     if (index < 0 || index >= static_cast<int>(m_sfzList.size())) return;
-    family = std::clamp(family, 0, Sound::kSynth80Category);
+    family = std::clamp(family, 0, Sound::kDrumKitCategory);
     if (m_sfzList[static_cast<size_t>(index)].family == family) return;
     m_sfzList[static_cast<size_t>(index)].family = family;
     sfzListChanged();
@@ -799,7 +810,7 @@ void Engine::setSfzFamily(int index, int family) {
 
 void Engine::sfzListChanged() {
     saveSfzList();
-    for (const Sound& s : m_sfzList) setSfzGainDb(s.sfz, s.gainDb);
+    applySfzTables();
     if (m_synth) m_synth->sfz().updateGains();
     if (m_synth) {
         const auto& list = m_synth->sounds();
@@ -809,7 +820,16 @@ void Engine::sfzListChanged() {
         // The current sound moved with its family: it is found again in the new list.
         for (const Sound& s : m_sfzList)
             if (had && s.sfz == current.sfz && current.isSfz()) current.family = s.family;
+        // The kit of the pads, found again too (an SFZ kit removed: the first kit of the bank).
+        Sound kit;
+        const bool hadKit = m_kit >= 0 && m_kit < static_cast<int>(m_synth->drumKits().size());
+        if (hadKit) kit = m_synth->drumKits()[static_cast<size_t>(m_kit)];
         m_synth->setSfzInstruments(m_sfzList);
+        if (hadKit) {
+            m_kit = findKit(m_synth->drumKits(), kit);
+            if (m_kit >= 0 && !(m_synth->drumKits()[static_cast<size_t>(m_kit)] == kit)) doSelect(kDrums, m_synth->drumKits()[static_cast<size_t>(m_kit)]);
+            emit kitChanged(m_kit);
+        }
         const auto& now = m_synth->sounds();
         m_sound = findSound(now, current);
         if (had && m_sound >= 0 && !(now[static_cast<size_t>(m_sound)] == current)) doSelect(kKeys, now[static_cast<size_t>(m_sound)]);
@@ -946,7 +966,7 @@ void Engine::keyNote(int note, int velocity) {
     // key started, even if the sound changed meanwhile.
     const int key = note;
     if (velocity > 0) {
-        if (m_sound >= 0 && m_sound < static_cast<int>(m_synth->sounds().size()) && m_synth->sounds()[m_sound].isDrumKit())
+        if (m_sound >= 0 && m_sound < static_cast<int>(m_synth->sounds().size()) && m_synth->sounds()[m_sound].isKit())
             note -= kKitKeyOffset;
         if (note < 0) return;
         m_keySent[key] = note;

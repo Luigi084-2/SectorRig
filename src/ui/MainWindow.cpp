@@ -384,7 +384,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
         // A drum kit on the keys: each key shows its drum.
         QHash<int, QString> labels;
         const auto& list = m_engine->sounds();
-        if (index >= 0 && index < static_cast<int>(list.size()) && list[index].isDrumKit())
+        if (index >= 0 && index < static_cast<int>(list.size()) && list[index].isKit())
             for (int key = 0; key < 128; ++key)
                 if (rt::audio::drumNoteName(key - rt::audio::kKitKeyOffset)) labels.insert(key, SoundPanel::drumName(key - rt::audio::kKitKeyOffset));
         m_surface->setKeyLabels(labels);

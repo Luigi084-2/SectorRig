@@ -707,11 +707,11 @@ MidiFileData Looper::toMidi() const {
         MidiTrack t;
         t.name = l.sound.name;
         // A drum kit on the keys goes to the drum channel, where every program plays drums.
-        const uint8_t ch = l.sound.isDrumKit() ? static_cast<uint8_t>(kDrumChannel) : static_cast<uint8_t>(l.channel & 0x0F);
+        const uint8_t ch = l.sound.isKit() ? static_cast<uint8_t>(kDrumChannel) : static_cast<uint8_t>(l.channel & 0x0F);
         const auto add = [&t](uint64_t at, uint8_t status, uint8_t d1, uint8_t d2) { t.messages.push_back({at, status, d1, d2}); };
         if (l.hasKeys) {
-            if (!l.sound.isDrumKit()) add(0, static_cast<uint8_t>(0xB0 | ch), 0, static_cast<uint8_t>(l.sound.sfont == 0 ? std::clamp(l.sound.bank, 0, 127) : 0));
-            add(0, static_cast<uint8_t>(0xC0 | ch), static_cast<uint8_t>(l.sound.isDrumKit() ? l.sound.program : gmProgramFor(l.sound)), 0);
+            if (!l.sound.isKit()) add(0, static_cast<uint8_t>(0xB0 | ch), 0, static_cast<uint8_t>(l.sound.sfont == 0 ? std::clamp(l.sound.bank, 0, 127) : 0));
+            add(0, static_cast<uint8_t>(0xC0 | ch), static_cast<uint8_t>(l.sound.isKit() ? (l.sound.isSfz() ? 0 : l.sound.program) : gmProgramFor(l.sound)), 0);
             add(0, static_cast<uint8_t>(0xB0 | ch), 7, static_cast<uint8_t>(l.volume));
             add(0, static_cast<uint8_t>(0xB0 | ch), 10, static_cast<uint8_t>(l.pan));
         }

@@ -55,7 +55,9 @@ struct Rule {
 const std::vector<Rule>& rules() {
     static const std::vector<Rule> r = {
         {0, {"harpsichord", "cembalo", "clavinet", "clavichord"}},
-        {14, {"bass drum", "bassdrum", "kick", "drum", "drumkit", "kit", "snare", "tom", "toms", "cymbal", "hihat",
+        // A whole kit (for the pads, Sound::kDrumKitCategory) before a single drum.
+        {17, {"drumkit", "drum kit", "drumkits", "drum kits", "kit", "kits", "drums"}},
+        {14, {"bass drum", "bassdrum", "kick", "drum", "snare", "tom", "toms", "cymbal", "hihat",
               "hi hat", "conga", "bongo", "taiko", "cajon", "tabla", "timbale", "cowbell", "tambourine", "shaker",
               "woodblock", "wood block", "djembe", "perc", "percussion", "steelpan", "steel pan"}},
         {8, {"sax", "saxophone", "alto sax", "tenor sax", "oboe", "clarinet", "bassoon", "contrabassoon",
