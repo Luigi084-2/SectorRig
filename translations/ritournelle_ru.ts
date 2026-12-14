@@ -1272,12 +1272,20 @@
         <translation>Эту пьесу нельзя прочитать: %1</translation>
     </message>
     <message>
-        <source>Stop</source>
-        <translation>Стоп</translation>
+        <source>Pause</source>
+        <translation>Пауза</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Продолжить</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>Играть</translation>
+    </message>
+    <message>
+        <source>Space bar</source>
+        <translation>Пробел</translation>
     </message>
     <message>
         <source>Choose a piece in the list, or import one.</source>
@@ -1312,6 +1320,10 @@
     <message>
         <source>Looking for pieces in %1...</source>
         <translation>Поиск пьес в %1...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Стоп</translation>
     </message>
     <message>
         <source>No piece found in %1 (MIDI .mid, .midi, .kar or MusicXML files).</source>
@@ -1373,8 +1385,16 @@
         <translation>Семейство</translation>
     </message>
     <message>
+        <source>Level</source>
+        <translation>Уровень</translation>
+    </message>
+    <message>
         <source>File</source>
         <translation>Файл</translation>
+    </message>
+    <message>
+        <source>Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at once on the keys.</source>
+        <translation>Громче или тише, чтобы звучать наравне с другими звуками. Инструменты библиотеки уже настроены; слышно сразу на клавишах.</translation>
     </message>
     <message>
         <source>Add &amp;files...</source>
@@ -1399,6 +1419,10 @@
     <message>
         <source>The library of free instruments: installed in one click, sorted by family.</source>
         <translation>Библиотека свободных инструментов: установка в один щелчок, по семействам.</translation>
+    </message>
+    <message>
+        <source> dB</source>
+        <translation> дБ</translation>
     </message>
     <message>
         <source>Add SFZ instruments</source>
@@ -1947,6 +1971,18 @@
         <translation>Глубина вау</translation>
     </message>
     <message>
+        <source>&amp;New list...</source>
+        <translation>&amp;Новый список...</translation>
+    </message>
+    <message>
+        <source>&amp;Rename this list...</source>
+        <translation>&amp;Переименовать список...</translation>
+    </message>
+    <message>
+        <source>Re&amp;move this list</source>
+        <translation>&amp;Удалить список</translation>
+    </message>
+    <message>
         <source>Sound of the keys</source>
         <translation>Звук клавиш</translation>
     </message>
@@ -1983,6 +2019,30 @@
         <translation>Звуки</translation>
     </message>
     <message>
+        <source>&amp;Show:</source>
+        <translation>&amp;Показать:</translation>
+    </message>
+    <message>
+        <source>New list, rename, remove</source>
+        <translation>Новый список, переименовать, удалить</translation>
+    </message>
+    <message>
+        <source>Add to a list</source>
+        <translation>Добавить в список</translation>
+    </message>
+    <message>
+        <source>Puts this sound in one of your lists (favourites, a song...). When a list is shown, the encoder of the keyboard and Previous / Next go through its sounds only.</source>
+        <translation>Помещает этот звук в один из ваших списков (избранное, песня...). Когда показан список, энкодер клавиатуры и «Назад» / «Вперёд» перебирают только его звуки.</translation>
+    </message>
+    <message>
+        <source>Number or name of a sound</source>
+        <translation>Номер или название звука</translation>
+    </message>
+    <message>
+        <source>Type a number (274) and the sound is chosen; or part of a name, then Enter.</source>
+        <translation>Введите номер (274) — и звук выбран; или часть названия, затем Enter.</translation>
+    </message>
+    <message>
         <source>Drum kit of the &amp;pads:</source>
         <translation>Набор ударных для &amp;пэдов:</translation>
     </message>
@@ -2005,6 +2065,78 @@
     <message>
         <source>Every sound control back to the sound as it is</source>
         <translation>Все настройки звука вернуть к исходному звуку</translation>
+    </message>
+    <message>
+        <source>All the sounds</source>
+        <translation>Все звуки</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>No sound found</source>
+        <translation>Звуки не найдены</translation>
+    </message>
+    <message>
+        <source>%1 (not available)</source>
+        <translation>%1 (недоступен)</translation>
+    </message>
+    <message>
+        <source>This list is empty: right-click a sound of "All the sounds", or use "Add to a list".</source>
+        <translation>Список пуст: щёлкните правой кнопкой по звуку во «Все звуки» или нажмите «Добавить в список».</translation>
+    </message>
+    <message>
+        <source>New list...</source>
+        <translation>Новый список...</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Вниз</translation>
+    </message>
+    <message>
+        <source>Remove from this list</source>
+        <translation>Убрать из этого списка</translation>
+    </message>
+    <message>
+        <source>New list</source>
+        <translation>Новый список</translation>
+    </message>
+    <message>
+        <source>Name of the list (favourites, a song...):</source>
+        <translation>Название списка (избранное, песня...):</translation>
+    </message>
+    <message>
+        <source>Favourites</source>
+        <translation>Избранное</translation>
+    </message>
+    <message>
+        <source>My sounds %1</source>
+        <translation>Мои звуки %1</translation>
+    </message>
+    <message>
+        <source>Rename the list</source>
+        <translation>Переименовать список</translation>
+    </message>
+    <message>
+        <source>Name of the list:</source>
+        <translation>Название списка:</translation>
+    </message>
+    <message>
+        <source>Remove the list</source>
+        <translation>Удалить список</translation>
+    </message>
+    <message>
+        <source>Remove the list "%1"? Its sounds stay in the bank.</source>
+        <translation>Удалить список «%1»? Его звуки останутся в банке.</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
     </message>
     <message>
         <source>No sound</source>

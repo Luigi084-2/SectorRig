@@ -52,6 +52,7 @@ QList<SfzCatalogEntry> parseSfzCatalog(const QByteArray& json, QString* error) {
             pr.name = po.value(QStringLiteral("name")).toString();
             pr.family = po.value(QStringLiteral("family")).toInt();
             pr.levelDb = po.value(QStringLiteral("level_db")).toDouble();
+            pr.gainDb = std::clamp(po.value(QStringLiteral("gain_db")).toDouble(), -24.0, 24.0);
             e.programs << pr;
         }
         // An entry missing what installs it, or with an id that could leave the library folder, is left out.
@@ -74,6 +75,18 @@ QList<SfzCatalogEntry> loadSfzCatalog(QString* error) {
         return {};
     }
     return parseSfzCatalog(f.readAll(), error);
+}
+
+bool sfzCatalogGain(const QString& file, double* gainDb) {
+    static const QList<SfzCatalogEntry> catalogue = loadSfzCatalog();
+    const QString f = QDir::fromNativeSeparators(QDir::cleanPath(file));
+    for (const SfzCatalogEntry& e : catalogue)
+        for (const SfzProgram& p : e.programs)
+            if (f.endsWith(QLatin1Char('/') + e.id + QLatin1Char('/') + p.file)) {
+                if (gainDb) *gainDb = p.gainDb;
+                return true;
+            }
+    return false;
 }
 
 QString sfzContentHash(const QList<QPair<QString, QByteArray>>& fileHashes) {

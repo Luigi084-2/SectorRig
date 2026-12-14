@@ -2,6 +2,7 @@
 #include "SfzDialog.h"
 
 #include <QComboBox>
+#include <QDoubleSpinBox>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
@@ -53,11 +54,15 @@ SfzDialog::SfzDialog(Engine* engine, QWidget* parent) : QDialog(parent), m_engin
     intro->setTextFormat(Qt::RichText);
     lay->addWidget(intro);
 
-    m_table = new QTableWidget(0, 3);
-    m_table->setHorizontalHeaderLabels({tr("Instrument"), tr("Family"), tr("File")});
+    m_table = new QTableWidget(0, 4);
+    m_table->setHorizontalHeaderLabels({tr("Instrument"), tr("Family"), tr("Level"), tr("File")});
     m_table->horizontalHeader()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
     m_table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
-    m_table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::Stretch);
+    m_table->horizontalHeader()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
+    m_table->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
+    m_table->horizontalHeaderItem(2)->setToolTip(
+        tr("Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at "
+           "once on the keys."));
     m_table->verticalHeader()->hide();
     m_table->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -112,10 +117,25 @@ void SfzDialog::fill() {
                 if (QFile::decodeName(now[static_cast<size_t>(k)].sfz.c_str()) == file) m_engine->setSfzFamily(k, family->currentData().toInt());
         });
         m_table->setCellWidget(i, 1, family);
+        auto* level = new QDoubleSpinBox;
+        level->setRange(-24.0, 24.0);
+        level->setSingleStep(1.0);
+        level->setDecimals(1);
+        level->setSuffix(tr(" dB"));
+        level->setValue(static_cast<double>(s.gainDb));
+        level->setKeyboardTracking(false);
+        connect(level, &QDoubleSpinBox::valueChanged, this, [this, file](double db) {
+            const auto& now = m_engine->sfzInstruments();
+            m_filling = true;   // the table stays as it is (this box is being used)
+            for (int k = 0; k < static_cast<int>(now.size()); ++k)
+                if (QFile::decodeName(now[static_cast<size_t>(k)].sfz.c_str()) == file) m_engine->setSfzGain(k, db);
+            m_filling = false;
+        });
+        m_table->setCellWidget(i, 2, level);
         auto* path = new QTableWidgetItem(QDir::toNativeSeparators(file));
         path->setToolTip(QDir::toNativeSeparators(file));
         if (!QFile::exists(file)) path->setForeground(Qt::red);
-        m_table->setItem(i, 2, path);
+        m_table->setItem(i, 3, path);
     }
     m_remove->setEnabled(!m_table->selectionModel()->selectedRows().isEmpty());
     m_filling = false;

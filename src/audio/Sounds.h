@@ -13,6 +13,7 @@ struct Sound {
     int sfont = 0;          // which bank file: 0 = the main one (General MIDI), 1 = Ritournelle 80s
     std::string sfz;        // an SFZ instrument (its .sfz file) instead of a SoundFont preset, played by sfizz
     int family = -1;        // its family (category()), for an SFZ instrument
+    float gainDb = 0;       // an SFZ instrument's own gain, to sit level with the others (not part of ==)
 
     bool isDrumKit() const { return sfz.empty() && bank >= 128; }
     bool isSfz() const { return !sfz.empty(); }
@@ -56,6 +57,9 @@ int findSound(const std::vector<Sound>& list, const Sound& wanted);
 // for the life of the program. Any thread.
 int sfzId(const std::string& path);         // -1 for ""
 std::string sfzPath(int id);                // "" for an unknown number
+// The gain of each SFZ instrument (dB), wherever it plays (keys, loop, export): set from the list of instruments.
+void setSfzGainDb(const std::string& path, float db);
+float sfzGainDb(const std::string& path);   // 0 for one never set
 
 // Index of the next sound in the list after `from` (wrapping) whose family differs: the first sound of
 // the next family. -1 for an empty list.

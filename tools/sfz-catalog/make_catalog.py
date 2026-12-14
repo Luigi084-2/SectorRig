@@ -10,7 +10,10 @@ From tools/sfz-catalog/source.json (the choices, written by hand) and clones of 
   "path NUL sha256-of-the-file LF", .git left out): Ritournelle checks it after unpacking, so a zip GitHub would
   rebuild with other bytes still matches, and a changed file never does;
 - for each program, its level against the General MIDI piano (tools/sfz-catalog/check.tsv, written by the
-  sfzcheck program: Synth off line, the same note at velocity 100), in dB.
+  sfzcheck program: Synth off line, the same note at velocity 100), in dB, and the gain that brings it to the
+  level of the General MIDI sounds of its family (gmref.tsv beside check.tsv, written by the gmref program:
+  the General MIDI sound standing for the family, against the piano, at the same note). Ritournelle applies the
+  gain; the person can change it.
 
 It refuses an instrument whose licence is not one that allows sharing and commercial use, whose program file is
 missing, whose check did not load, did not sound or lacked samples, or whose sound files git changes when it
@@ -18,6 +21,7 @@ checks them out (a .gitattributes "text" rule on binary files: GitHub's zip is m
 would reach users damaged).
 
 Usage: make_catalog.py CLONES_DIR CHECK_TSV [OUTPUT]
+       make_catalog.py --pairs CLONES_DIR CHECK_TSV   (the "family note" lines gmref reads)
   CLONES_DIR holds one clone per repository, named "<owner>.<repo>" (freepats.ocarina1, sfzinstruments.SplendidGrandPiano).
 """
 import datetime
@@ -65,18 +69,48 @@ def damaged_by_checkout(folder):
     return sum(1 for (blob, _), h in zip(audio, hashes) if blob != h)
 
 
-def main():
-    if len(sys.argv) < 3:
-        sys.exit(__doc__)
-    clones, check_tsv = sys.argv[1], sys.argv[2]
-    here = os.path.dirname(os.path.abspath(__file__))
-    out_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, "..", "..", "data", "sfz-catalog.json")
-    source = json.load(open(os.path.join(here, "source.json"), encoding="utf-8"))
+GAIN_MIN, GAIN_MAX = -12.0, 18.0   # dB: beyond, a level measured on one note is not trusted further
+
+
+def read_checks(check_tsv):
     checks = {}
     for line in open(check_tsv, encoding="utf-8"):
         f = line.rstrip("\n").split("\t")
         if len(f) >= 9:
             checks[os.path.normpath(f[0])] = {"ok": f[1] == "1", "note": int(f[4]), "db": float(f[7]), "missing": int(f[8])}
+    return checks
+
+
+def pairs(clones, check_tsv):
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = json.load(open(os.path.join(here, "source.json"), encoding="utf-8"))
+    checks, seen = read_checks(check_tsv), set()
+    for ins in source["instruments"]:
+        owner, repo = ins["repo"].split("/")
+        for p in ins["programs"]:
+            c = checks.get(os.path.normpath(os.path.join(clones, f"{owner}.{repo}", p["file"])))
+            if c and c["note"] >= 0 and (p["family"], c["note"]) not in seen:
+                seen.add((p["family"], c["note"]))
+                print(p["family"], c["note"])
+
+
+def main():
+    if len(sys.argv) == 4 and sys.argv[1] == "--pairs":
+        pairs(sys.argv[2], sys.argv[3])
+        return
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    clones, check_tsv = sys.argv[1], sys.argv[2]
+    gmref_tsv = os.path.join(os.path.dirname(os.path.abspath(check_tsv)), "gmref.tsv")
+    refs = {}
+    for line in open(gmref_tsv, encoding="utf-8"):
+        f = line.split()
+        if len(f) == 3:
+            refs[(int(f[0]), int(f[1]))] = float(f[2])
+    here = os.path.dirname(os.path.abspath(__file__))
+    out_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join(here, "..", "..", "data", "sfz-catalog.json")
+    source = json.load(open(os.path.join(here, "source.json"), encoding="utf-8"))
+    checks = read_checks(check_tsv)
     errors, instruments = [], []
     for ins in source["instruments"]:
         owner, repo = ins["repo"].split("/")
@@ -106,8 +140,13 @@ def main():
                 errors.append(f"{ins['id']}: {p['file']} not checked")
             elif not c["ok"] or c["note"] < 0 or c["missing"]:
                 errors.append(f"{ins['id']}: {p['file']} failed its check")
+            elif (p["family"], c["note"]) not in refs:
+                errors.append(f"{ins['id']}: {p['file']}: no reference level in {gmref_tsv} (run gmref)")
             else:
-                programs.append({"file": p["file"], "name": p["name"], "family": p["family"], "level_db": c["db"]})
+                gain = refs[(p["family"], c["note"])] - c["db"]
+                gain = round(min(GAIN_MAX, max(GAIN_MIN, gain)) * 2) / 2   # half dB steps
+                programs.append({"file": p["file"], "name": p["name"], "family": p["family"], "level_db": c["db"],
+                                 "gain_db": gain})
         entry = {
             "id": ins["id"], "name": ins["name"], "author": ins["author"],
             "license": lic, "license_url": LICENCES[lic], "homepage": ins["homepage"],

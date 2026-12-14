@@ -26,6 +26,8 @@ class ScorePanel : public QWidget {
     Q_OBJECT
 public:
     explicit ScorePanel(rt::audio::Engine* engine, QWidget* parent = nullptr);
+    void playOrStop();       // pause and play again from there (the space bar, on this tab)
+    bool hasScore() const { return m_score != nullptr; }
     void importFiles(const QStringList& paths);   // checked, copied, then the last one is shown
     void askImport();                            // the file dialog
     void importFolder(const QString& folder);    // every piece in it and its sub-folders, with a progress
@@ -49,7 +51,6 @@ private:
     void refreshList(const QString& select = QString());  // m_entries read again from the disk, then the list
     void showMine(const QString& select);                 // after an import: the user's pieces shown
     void choose(const QString& path);
-    void playOrStop();
     void seek(double beat);
     void tick();
     void removeCurrent();

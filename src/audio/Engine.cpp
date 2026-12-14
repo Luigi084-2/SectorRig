@@ -14,6 +14,7 @@
 #include <cstring>
 
 #include "audio/AudioOutput.h"
+#include "audio/SfzCatalog.h"
 #include "audio/SfzLibrary.h"
 #include "audio/Synth.h"
 
@@ -55,6 +56,7 @@ Engine::Engine(QObject* parent) : QObject(parent) {
     connect(&m_retry, &QTimer::timeout, this, &Engine::openOutput);
     m_tap.recorder = &m_recorder;
     loadSfzList();
+    loadSoundLists();
     m_sfzWatch.setInterval(100);
     connect(&m_sfzWatch, &QTimer::timeout, this, [this] {
         const int s = keysSfzStatus();
@@ -686,9 +688,15 @@ void Engine::loadSfzList() {
         s.sfz = QFile::encodeName(st.value(QStringLiteral("file")).toString()).toStdString();
         s.name = st.value(QStringLiteral("name")).toString().toStdString();
         s.family = std::clamp(st.value(QStringLiteral("family"), 0).toInt(), 0, Sound::kSynth80Category);
+        // Before beta 0.10 there was no gain: a catalogue instrument gets the catalogue's.
+        double gain = 0;
+        if (st.contains(QStringLiteral("gain"))) gain = st.value(QStringLiteral("gain")).toDouble();
+        else sfzCatalogGain(st.value(QStringLiteral("file")).toString(), &gain);
+        s.gainDb = static_cast<float>(std::clamp(gain, -24.0, 24.0));
         if (!s.sfz.empty()) m_sfzList.push_back(s);
     }
     st.endArray();
+    for (const Sound& s : m_sfzList) setSfzGainDb(s.sfz, s.gainDb);
 }
 
 void Engine::saveSfzList() const {
@@ -701,6 +709,7 @@ void Engine::saveSfzList() const {
         st.setValue(QStringLiteral("file"), QFile::decodeName(s.sfz.c_str()));
         st.setValue(QStringLiteral("name"), QString::fromStdString(s.name));
         st.setValue(QStringLiteral("family"), s.family);
+        st.setValue(QStringLiteral("gain"), static_cast<double>(s.gainDb));
     }
     st.endArray();
 }
@@ -717,6 +726,8 @@ int Engine::addSfz(const QStringList& files) {
         s.name = sfzDisplayName(utf8);
         const int f2 = guessSfzFamily(utf8);
         s.family = f2 >= 0 ? f2 : 0;
+        double gain = 0;
+        if (sfzCatalogGain(info.absoluteFilePath(), &gain)) s.gainDb = static_cast<float>(gain);   // one of the library's
         m_sfzList.push_back(s);
         ++added;
     }
@@ -766,6 +777,18 @@ void Engine::removeSfz(int index) {
     sfzListChanged();
 }
 
+void Engine::setSfzGain(int index, double db) {
+    if (index < 0 || index >= static_cast<int>(m_sfzList.size())) return;
+    Sound& s = m_sfzList[static_cast<size_t>(index)];
+    const float g = static_cast<float>(std::clamp(db, -24.0, 24.0));
+    if (s.gainDb == g) return;
+    s.gainDb = g;
+    saveSfzList();
+    setSfzGainDb(s.sfz, g);
+    if (m_synth) m_synth->sfz().updateGains();
+    emit sfzChanged();
+}
+
 void Engine::setSfzFamily(int index, int family) {
     if (index < 0 || index >= static_cast<int>(m_sfzList.size())) return;
     family = std::clamp(family, 0, Sound::kSynth80Category);
@@ -776,6 +799,8 @@ void Engine::setSfzFamily(int index, int family) {
 
 void Engine::sfzListChanged() {
     saveSfzList();
+    for (const Sound& s : m_sfzList) setSfzGainDb(s.sfz, s.gainDb);
+    if (m_synth) m_synth->sfz().updateGains();
     if (m_synth) {
         const auto& list = m_synth->sounds();
         Sound current;
@@ -812,19 +837,41 @@ void Engine::selectSound(int index) {
     emit soundChanged(index);
 }
 
+// Through what is browsed (every sound, or the active list's): from the current sound, or from outside it.
 void Engine::step(int delta) {
-    const int n = static_cast<int>(sounds().size());
+    const std::vector<int> order = browsed();
+    const int n = static_cast<int>(order.size());
     if (n == 0 || delta == 0) return;
-    selectSound(((std::max(m_sound, 0) + delta) % n + n) % n);
+    const auto at = std::find(order.begin(), order.end(), m_sound);
+    if (at == order.end()) {   // the current sound is not in the list: its first (or last) one
+        selectSound(delta > 0 ? order.front() : order.back());
+        return;
+    }
+    const int pos = static_cast<int>(at - order.begin());
+    selectSound(order[static_cast<size_t>(((pos + delta) % n + n) % n)]);
 }
 
+namespace {
+// The family before or after, within ORDER (indices in ALL), from CURRENT: the index in ALL, or -1.
+int familyStep(const std::vector<Sound>& all, const std::vector<int>& order, int current, bool forward) {
+    if (order.empty()) return -1;
+    std::vector<Sound> sub;
+    for (int i : order) sub.push_back(all[static_cast<size_t>(i)]);
+    const auto at = std::find(order.begin(), order.end(), current);
+    if (at == order.end()) return order.front();
+    const int pos = static_cast<int>(at - order.begin());
+    const int k = forward ? nextCategoryStart(sub, pos) : previousCategoryStart(sub, pos);
+    return k >= 0 ? order[static_cast<size_t>(k)] : -1;
+}
+} // namespace
+
 void Engine::nextCategory() {
-    const int i = nextCategoryStart(sounds(), m_sound);
+    const int i = familyStep(sounds(), browsed(), m_sound, true);
     if (i >= 0) selectSound(i);
 }
 
 void Engine::previousCategory() {
-    const int i = previousCategoryStart(sounds(), m_sound);
+    const int i = familyStep(sounds(), browsed(), m_sound, false);
     if (i >= 0) selectSound(i);
 }
 

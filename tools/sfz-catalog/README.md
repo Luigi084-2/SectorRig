@@ -8,6 +8,7 @@ for the choices and by script for what can be measured, and checked before it is
 - `source.json`: the choices. Which repositories, which of their programs (.sfz files), the name and family of
   each, the author, the licence as read in the repository's LICENSE, the credit for CC-BY. Also what was left out
   and why (`excluded`).
+- `gmref.cpp`: the level of the General MIDI sound standing for each family, at the notes sfzcheck found.
 - `sfzcheck.cpp`: loads each .sfz as Ritournelle plays it (Synth: FluidSynth and sfizz, off line), counts its
   regions, finds a note that sounds and measures its level against the General MIDI piano (same note, velocity
   100). One line per file in `check.tsv`.
@@ -37,13 +38,19 @@ cd ..
 find clones -mindepth 2 -maxdepth 3 -iname '*.sfz' | sort | while IFS= read -r f; do
   ./sfzcheck GeneralUser-GS.sf2 "$f" 2>err.txt | tr -d '\n'; printf '\t%s\n' "$(grep -ciE 'could not resolve|not found|Removing the region|cannot open|error' err.txt)"
 done > check.tsv
-# 3. The catalogue
+# 3. The level of the General MIDI sound of each family, at the notes found (gmref: built like sfzcheck)
+python3 make_catalog.py --pairs clones check.tsv | ./gmref GeneralUser-GS.sf2 > gmref.tsv
+# 4. The catalogue
 python3 make_catalog.py clones check.tsv
 ```
 
-Last made: 2026-12-09, 52 instruments, 86 programs (38 under 50 MiB: 354 MiB; 14 larger: 5.7 GiB, VSCO 2 CE alone 3 GiB).
+Last made: 2026-12-14 (gains added; same instruments and hashes as 2026-12-09), 52 instruments, 86 programs (38 under 50 MiB: 354 MiB; 14 larger: 5.7 GiB, VSCO 2 CE alone 3 GiB).
 
 ## Levels
 
-`level_db` is measured, not applied: how loud each program sounds against the General MIDI piano. Whether
-Ritournelle evens them out (a gain per program) is still to decide.
+`level_db`: how loud each program sounds against the General MIDI piano, at the note sfzcheck found, velocity 100,
+measured on the loudest 50 ms (so a plucked or struck sound and a held one compare by how loud they are heard, not
+by how long they last). `gain_db`: what brings it to the level of the General MIDI sound standing for its family
+(gmref.cpp: Vibraphone for chromatic percussion, Violin for strings, the standard kit for drum kits...) at the
+same note, kept between -12 and +18 dB, in half dB. Ritournelle applies it (Sound::gainDb, per instrument, in
+sfizz's output); the SFZ instruments window shows it and lets the person change it.

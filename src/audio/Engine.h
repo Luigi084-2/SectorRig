@@ -22,6 +22,17 @@ namespace rt::audio {
 class AudioOutput;
 class Synth;
 
+// A sound as JSON (projects, lists of sounds): bank and program, or an SFZ instrument's file, family and gain.
+QJsonObject soundJson(const Sound& s);
+Sound soundFrom(const QJsonObject& o);
+
+// A list of sounds the person made ("Favourites", "Song A"...): the sounds, in their order. When one is chosen,
+// the keyboard's encoder and the Previous / Next buttons go through its sounds only.
+struct SoundList {
+    QString name;
+    std::vector<Sound> sounds;   // found in sounds() by Sound::operator== (bank, program, file)
+};
+
 // The instrument: the synthesizer on the default sound output, with the sound chosen for the keys
 // (channel 1) and the drum kit of the pads (channel 10). The interface and the MiniLab drive it; it
 // remembers the choices and levels between sessions (QSettings, group "sound").
@@ -84,7 +95,22 @@ public:
     void nextCategory();                                   // first sound of the next family
     void previousCategory();                               // first sound of the family before
     void selectKit(int index);
-    void stepKit(int delta);                               // next / previous drum kit of the pads (wraps)
+    void stepKit(int delta);
+
+    // Lists of sounds (kept in the settings). activeList() is -1 for every sound of the bank.
+    const std::vector<SoundList>& soundLists() const { return m_lists; }
+    int activeList() const { return m_activeList; }
+    void setActiveList(int list);
+    int addSoundList(const QString& name);                 // its index; becomes the active list
+    void renameSoundList(int list, const QString& name);
+    void removeSoundList(int list);
+    bool addToList(int list, int sound);                   // SOUND: index in sounds(); false if already there
+    void removeFromList(int list, int position);
+    void moveInList(int list, int position, int delta);
+    bool inList(int list, int sound) const;
+    // What the encoder and Previous / Next go through: the active list's sounds that are in sounds() (in the
+    // list's order), or every sound when no list is chosen or the list has none.
+    std::vector<int> browsed() const;                               // next / previous drum kit of the pads (wraps)
 
     // SFZ instruments added by the user (kept in the settings): each one a sound of sounds(), at the head of its
     // family. Sound::sfz is the file, name its file name, family guessed (guessSfzFamily) or chosen.
@@ -98,6 +124,7 @@ public:
     // Takes out every instrument whose file is in FOLDER (an instrument of the library being removed).
     int removeSfzIn(const QString& folder);
     void setSfzFamily(int index, int family);
+    void setSfzGain(int index, double db);   // its own gain, heard at once
     // The SFZ instrument of the keys: loading, ready or failed (SfzSynth::Status); its error, in English.
     int keysSfzStatus() const;
     QString keysSfzError() const;
@@ -191,6 +218,7 @@ signals:
     void scoreFinished();
     void soundsLoaded();
     void sfzChanged();                                     // instruments added, removed or moved
+    void soundListsChanged();                              // lists made, renamed, removed, chosen, or their sounds
     void keysSfzStatusChanged(int status);                 // the keys' SFZ instrument: loading, ready, failed
     void loopChanged();                                    // state or layers of the loop
 
@@ -214,12 +242,16 @@ private:
     void loadSfzList();
     void saveSfzList() const;
     void sfzListChanged();  // the synthesizer's list again, the current sound kept (or one of its family)
+    void loadSoundLists();
+    void saveSoundLists() const;
 
     std::unique_ptr<AudioOutput> m_output;
     AudioOutput::Choice m_choice;
     QString m_outputNotes;
     std::unique_ptr<Synth> m_synth;
     std::vector<Sound> m_sfzList;
+    std::vector<SoundList> m_lists;
+    int m_activeList = -1;
     QTimer m_sfzWatch;                        // follows the loading of the keys' SFZ instrument
     int m_sfzStatus = 0;
     std::atomic<Synth*> m_live{nullptr};      // read by the audio thread

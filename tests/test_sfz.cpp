@@ -188,6 +188,31 @@ void sfzSynthTests(const std::filesystem::path& dir) {
         CHECK(s.dropped() == 0);
     }
 
+    // Each instrument's own gain (sfzGainDb): +6 dB doubles it, changed while it plays; an instrument loaded
+    // after takes its own; the one leaving keeps its gain while it finishes.
+    {
+        SfzSynth s(rate, true);
+        s.select(0, a440);
+        s.noteOn(0, 69, 100);
+        renderSfz(s, 2048);
+        const float plain = peak(side(renderSfz(s, 4800), 0));
+        rt::audio::setSfzGainDb(a440, 6.0206f);
+        s.updateGains();
+        renderSfz(s, 512);   // the ramp
+        const float louder = peak(side(renderSfz(s, 4800), 0));
+        std::printf("gain: 0 dB %.3f, +6 dB %.3f\n", plain, louder);
+        CHECK(std::fabs(louder / plain - 2.0f) < 0.02f);
+        rt::audio::setSfzGainDb(a660, -6.0206f);
+        s.allSoundsOff();
+        s.select(0, a660);
+        s.noteOn(0, 69, 100);
+        renderSfz(s, 2048);
+        const float softer = peak(side(renderSfz(s, 4800), 0));
+        CHECK(std::fabs(softer / plain - 0.5f) < 0.02f);
+        rt::audio::setSfzGainDb(a440, 0);
+        rt::audio::setSfzGainDb(a660, 0);
+    }
+
     // Live: loaded by its thread, messages from another thread, an instrument replaced while a note sounds.
     {
         SfzSynth s(rate, false);

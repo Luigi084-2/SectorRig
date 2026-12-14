@@ -3,6 +3,22 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.10 — 2026-12-14
+
+- Lists of sounds (above the sounds: Show "All the sounds", or a list of your own: favourites, a song...): made,
+  renamed and removed from the "..." button; a sound added with "Add to a list" or a right click, moved up or
+  down, taken out. While a list is shown, the encoder of the keyboard (and Previous / Next, the family buttons)
+  go through its sounds only, in its order. Kept between sessions. / Listes de sons (favoris, un morceau...) :
+  l'encodeur du clavier ne passe plus que par les sons de la liste affichée.
+- Find a sound by its number (274) or its name, in a box above the sounds: the list narrows as you type; a number
+  is chosen after a short pause (or Enter). / Trouver un son par son numéro ou son nom.
+- Scores: the space bar pauses the piece and plays it again from there (Pause / Resume button); on the Loop tab it
+  still plays or stops the loop. / Partitions : la barre d'espace met en pause et relance.
+- SFZ instruments at the level of the other sounds: each catalogue instrument has its gain, measured against the
+  General MIDI sound of its family (the loudest 50 ms of a note), applied wherever it plays (keys, loop, exports)
+  and given to those already installed; a Level column in the SFZ instruments window to change it, heard at once.
+  / Instruments SFZ au niveau des autres sons ; niveau réglable dans la fenêtre des instruments SFZ.
+
 ## beta 0.9 — 2026-12-09
 
 - Free SFZ instruments (File > Free SFZ instruments, also from the SFZ instruments window): a library of 52

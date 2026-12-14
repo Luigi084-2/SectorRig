@@ -338,6 +338,21 @@ static void catalogueTests(const QString& realCatalogue) {
         programs += int(e.programs.size());
         if (e.light) { ++light; lightBytes += e.installedBytes; }
     }
+    // Instruments installed before gains existed get the catalogue's, found by "<id>/<program file>".
+    {
+        const SfzCatalogEntry& e = real.front();
+        double g = 99;
+        CHECK(sfzCatalogGain(QStringLiteral("/somewhere/SFZ/") + e.id + QLatin1Char('/') + e.programs.front().file, &g));
+        CHECK(g == e.programs.front().gainDb);
+        CHECK(!sfzCatalogGain(QStringLiteral("/somewhere/SFZ/other/") + e.programs.front().file, &g));
+        int gains = 0;
+        for (const auto& x : real)
+            for (const auto& p : x.programs) {
+                CHECK(p.gainDb >= -12 && p.gainDb <= 18);
+                if (p.gainDb != 0) ++gains;
+            }
+        CHECK(gains > 60);
+    }
     std::printf("real catalogue: %d instruments, %d programs, %d light (%lld MiB)\n", int(real.size()), programs, light,
                 static_cast<long long>(lightBytes >> 20));
     CHECK(light > 20 && lightBytes < (512ll << 20));

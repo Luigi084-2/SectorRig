@@ -1,6 +1,6 @@
 {
  "format": 1,
- "generated": "2026-12-09",
+ "generated": "2026-12-14",
  "about": "Free SFZ instruments Ritournelle offers to download (tools/sfz-catalog). Each one pinned to a commit and checked by its content hash after unpacking.",
  "instruments": [
   {
@@ -24,7 +24,8 @@
      "file": "Splendid Grand Piano.sfz",
      "name": "Splendid Grand Piano",
      "family": 0,
-     "level_db": -3.5
+     "level_db": 0.1,
+     "gain_db": 0.0
     }
    ]
   },
@@ -49,7 +50,8 @@
      "file": "Salamander Grand Piano V3.sfz",
      "name": "Salamander Grand Piano",
      "family": 0,
-     "level_db": -5.4
+     "level_db": -3.0,
+     "gain_db": 3.0
     }
    ],
    "attribution": "Salamander Grand Piano by Alexander Holm, CC BY 3.0"
@@ -75,13 +77,15 @@
      "file": "Headroom Piano.sfz",
      "name": "Headroom Piano",
      "family": 0,
-     "level_db": -13.8
+     "level_db": -10.7,
+     "gain_db": 11.0
     },
     {
      "file": "Intimate Piano.sfz",
      "name": "Intimate Piano",
      "family": 0,
-     "level_db": -17.6
+     "level_db": -15.4,
+     "gain_db": 15.5
     }
    ],
    "attribution": "Headroom Piano by Bengt Nilsson, CC BY 4.0"
@@ -107,19 +111,22 @@
      "file": "Wurlitzer EP200/Wurlitzer EP200.sfz",
      "name": "Wurlitzer EP200",
      "family": 0,
-     "level_db": -4.7
+     "level_db": -6.6,
+     "gain_db": 7.0
     },
     {
      "file": "CP80/CP80.sfz",
      "name": "Yamaha CP80",
      "family": 0,
-     "level_db": -5.0
+     "level_db": -3.8,
+     "gain_db": 4.0
     },
     {
      "file": "Pianet T/Pianet T.sfz",
      "name": "Hohner Pianet T",
      "family": 0,
-     "level_db": -1.6
+     "level_db": -2.5,
+     "gain_db": 2.5
     }
    ],
    "attribution": "E-Pianos by Greg Sullivan, CC BY 3.0"
@@ -145,7 +152,8 @@
      "file": "UprightPianoKW-20220221.sfz",
      "name": "Upright Piano KW",
      "family": 0,
-     "level_db": -4.3
+     "level_db": -0.8,
+     "gain_db": 1.0
     }
    ]
   },
@@ -170,7 +178,8 @@
      "file": "PianoFB 20200401.sfz",
      "name": "Old Piano FB",
      "family": 0,
-     "level_db": -4.2
+     "level_db": 0.6,
+     "gain_db": -0.5
     }
    ]
   },
@@ -195,7 +204,8 @@
      "file": "FM-Piano1 20190916.sfz",
      "name": "FM Piano 1",
      "family": 0,
-     "level_db": 2.7
+     "level_db": 2.2,
+     "gain_db": -2.0
     }
    ]
   },
@@ -220,7 +230,8 @@
      "file": "FM-Piano2 20161112.sfz",
      "name": "FM Piano 2",
      "family": 0,
-     "level_db": -3.3
+     "level_db": -0.1,
+     "gain_db": 0.5
     }
    ]
   },
@@ -245,7 +256,8 @@
      "file": "TubularBells 20241130.sfz",
      "name": "Tubular Bells",
      "family": 1,
-     "level_db": -2.8
+     "level_db": -0.9,
+     "gain_db": 6.0
     }
    ]
   },
@@ -270,7 +282,8 @@
      "file": "Glass-20191227.sfz",
      "name": "Glass (glasses of water)",
      "family": 1,
-     "level_db": -6.4
+     "level_db": -8.1,
+     "gain_db": 10.5
     }
    ]
   },
@@ -295,7 +308,8 @@
      "file": "Hang-D-minor 20220330.sfz",
      "name": "Hang (D minor)",
      "family": 1,
-     "level_db": -1.5
+     "level_db": -2.1,
+     "gain_db": 4.5
     }
    ]
   },
@@ -320,7 +334,8 @@
      "file": "PRESET Button Accordion HN tuned.sfz",
      "name": "Button Accordion",
      "family": 2,
-     "level_db": -1.2
+     "level_db": -1.6,
+     "gain_db": 2.5
     }
    ]
   },
@@ -345,7 +360,8 @@
      "file": "SpanishClassicalGuitar-20190618.sfz",
      "name": "Spanish Classical Guitar",
      "family": 3,
-     "level_db": -5.6
+     "level_db": -1.3,
+     "gain_db": 3.0
     }
    ]
   },
@@ -370,7 +386,8 @@
      "file": "Ukulele 20260811.sfz",
      "name": "Ukulele",
      "family": 3,
-     "level_db": -9.5
+     "level_db": -8.6,
+     "gain_db": 10.5
     }
    ]
   },
@@ -395,7 +412,8 @@
      "file": "EGuitarFSBS-jazz bridge 20260807.sfz",
      "name": "Electric Guitar Jazz",
      "family": 3,
-     "level_db": -5.0
+     "level_db": -2.0,
+     "gain_db": 4.0
     }
    ]
   },
@@ -420,7 +438,8 @@
      "file": "EGuitarFSBS-clean bridge 20260807.sfz",
      "name": "Electric Guitar Clean",
      "family": 3,
-     "level_db": -7.2
+     "level_db": -4.6,
+     "gain_db": 6.5
     }
    ]
   },
@@ -445,7 +464,8 @@
      "file": "EGuitarFSBS-dist2 bridge 20220911.sfz",
      "name": "Electric Guitar Overdrive",
      "family": 3,
-     "level_db": 0.9
+     "level_db": -1.3,
+     "gain_db": 3.0
     }
    ]
   },
@@ -470,7 +490,8 @@
      "file": "EGuitarFSBS-dist1 bridge 20220911.sfz",
      "name": "Electric Guitar Distortion",
      "family": 3,
-     "level_db": -0.2
+     "level_db": -1.3,
+     "gain_db": 3.0
     }
    ]
   },
@@ -495,13 +516,15 @@
      "file": "FingerBassYR 20190930.sfz",
      "name": "Finger Bass YR",
      "family": 4,
-     "level_db": 1.2
+     "level_db": 1.4,
+     "gain_db": 5.0
     },
     {
      "file": "PickedBassYR 20190930.sfz",
      "name": "Picked Bass YR",
      "family": 4,
-     "level_db": 0.3
+     "level_db": 0.5,
+     "gain_db": 6.0
     }
    ]
   },
@@ -526,7 +549,8 @@
      "file": "LatelyBass 20240409.sfz",
      "name": "Lately Bass",
      "family": 4,
-     "level_db": 0.8
+     "level_db": 2.5,
+     "gain_db": 1.5
     }
    ]
   },
@@ -551,7 +575,8 @@
      "file": "SynthBass1 20190723.sfz",
      "name": "Synth Bass 1",
      "family": 4,
-     "level_db": -0.2
+     "level_db": 0.5,
+     "gain_db": 3.5
     }
    ]
   },
@@ -576,7 +601,8 @@
      "file": "SynthBass2 20210405.sfz",
      "name": "Synth Bass 2",
      "family": 4,
-     "level_db": 0.2
+     "level_db": 1.7,
+     "gain_db": 2.5
     }
    ]
   },
@@ -601,13 +627,15 @@
      "file": "swagbass.sfz",
      "name": "Swagbass",
      "family": 4,
-     "level_db": -10.6
+     "level_db": -7.9,
+     "gain_db": 12.0
     },
     {
      "file": "swagbass_shiny.sfz",
      "name": "Swagbass Shiny",
      "family": 4,
-     "level_db": -10.6
+     "level_db": -7.9,
+     "gain_db": 12.0
     }
    ]
   },
@@ -632,13 +660,15 @@
      "file": "growlybass_clean.sfz",
      "name": "Growlybass Clean",
      "family": 4,
-     "level_db": -7.5
+     "level_db": -4.5,
+     "gain_db": 8.5
     },
     {
      "file": "growlybass_dirty.sfz",
      "name": "Growlybass Dirty",
      "family": 4,
-     "level_db": -7.5
+     "level_db": -4.5,
+     "gain_db": 8.5
     }
    ]
   },
@@ -663,151 +693,176 @@
      "file": "SViolinVib.sfz",
      "name": "Solo Violin",
      "family": 5,
-     "level_db": -3.4
+     "level_db": -4.3,
+     "gain_db": 11.0
     },
     {
      "file": "ViolinEnsTrem.sfz",
      "name": "Violins Tremolo",
      "family": 5,
-     "level_db": -11.8
+     "level_db": -11.0,
+     "gain_db": 18.0
     },
     {
      "file": "ViolinEnsPizz.sfz",
      "name": "Violins Pizzicato",
      "family": 5,
-     "level_db": -16.5
+     "level_db": -9.3,
+     "gain_db": 16.0
     },
     {
      "file": "CelloEnsPizz.sfz",
      "name": "Cellos Pizzicato",
      "family": 5,
-     "level_db": -11.5
+     "level_db": -5.8,
+     "gain_db": 12.5
     },
     {
      "file": "Harp.sfz",
      "name": "Harp",
      "family": 5,
-     "level_db": -15.2
+     "level_db": -13.4,
+     "gain_db": 18.0
     },
     {
      "file": "Timpani.sfz",
      "name": "Orchestral Timpani",
      "family": 5,
-     "level_db": -21.7
+     "level_db": -15.3,
+     "gain_db": 18.0
     },
     {
      "file": "ViolinEnsSusVib.sfz",
      "name": "Violins",
      "family": 6,
-     "level_db": -12.9
+     "level_db": -11.5,
+     "gain_db": 12.5
     },
     {
      "file": "ViolaEnsSusVib.sfz",
      "name": "Violas",
      "family": 6,
-     "level_db": -1.6
+     "level_db": -2.6,
+     "gain_db": 4.0
     },
     {
      "file": "CelloEnsSusVib.sfz",
      "name": "Cellos",
      "family": 6,
-     "level_db": -3.1
+     "level_db": -2.7,
+     "gain_db": 4.0
     },
     {
      "file": "ContrabassSusVB.sfz",
      "name": "Contrabasses",
      "family": 6,
-     "level_db": -4.4
+     "level_db": -5.9,
+     "gain_db": 7.0
     },
     {
      "file": "TrumpetSus.sfz",
      "name": "Trumpet",
      "family": 7,
-     "level_db": -5.5
+     "level_db": -8.0,
+     "gain_db": 7.0
     },
     {
      "file": "TromboneSus.sfz",
      "name": "Trombone",
      "family": 7,
-     "level_db": -11.2
+     "level_db": -13.3,
+     "gain_db": 12.5
     },
     {
      "file": "FHornSus.sfz",
      "name": "French Horn",
      "family": 7,
-     "level_db": -4.8
+     "level_db": -6.9,
+     "gain_db": 6.0
     },
     {
      "file": "TubaSus.sfz",
      "name": "Tuba",
      "family": 7,
-     "level_db": -14.3
+     "level_db": -15.0,
+     "gain_db": 14.0
     },
     {
      "file": "OboeSusVib.sfz",
      "name": "Oboe",
      "family": 8,
-     "level_db": -15.2
+     "level_db": -17.3,
+     "gain_db": 18.0
     },
     {
      "file": "ClarinetSus.sfz",
      "name": "Clarinet",
      "family": 8,
-     "level_db": -9.5
+     "level_db": -11.1,
+     "gain_db": 12.0
     },
     {
      "file": "BassoonSus.sfz",
      "name": "Bassoon",
      "family": 8,
-     "level_db": -0.6
+     "level_db": -3.2,
+     "gain_db": 4.0
     },
     {
      "file": "FluteSusVib.sfz",
      "name": "Flute",
      "family": 9,
-     "level_db": -17.5
+     "level_db": -17.0,
+     "gain_db": 18.0
     },
     {
      "file": "PiccoloSus.sfz",
      "name": "Piccolo",
      "family": 9,
-     "level_db": -6.8
+     "level_db": -12.5,
+     "gain_db": 15.5
     },
     {
      "file": "OrganLoud.sfz",
      "name": "Church Organ",
      "family": 2,
-     "level_db": -7.5
+     "level_db": -9.1,
+     "gain_db": 10.0
     },
     {
      "file": "OrganQuiet.sfz",
      "name": "Church Organ (soft)",
      "family": 2,
-     "level_db": -15.3
+     "level_db": -17.2,
+     "gain_db": 18.0
     },
     {
      "file": "Glockenspiel.sfz",
      "name": "Glockenspiel",
      "family": 1,
-     "level_db": -24.7
+     "level_db": -25.9,
+     "gain_db": 18.0
     },
     {
      "file": "Marimba.sfz",
      "name": "Marimba",
      "family": 1,
-     "level_db": -22.3
+     "level_db": -19.6,
+     "gain_db": 18.0
     },
     {
      "file": "Xylophone.sfz",
      "name": "Xylophone",
      "family": 1,
-     "level_db": -6.4
+     "level_db": -0.9,
+     "gain_db": 6.0
     },
     {
      "file": "VSUpright1.sfz",
      "name": "VS Upright Piano",
      "family": 0,
-     "level_db": -0.8
+     "level_db": 1.0,
+     "gain_db": -1.0
     }
    ]
   },
@@ -832,7 +887,8 @@
      "file": "Timpani 20240809.sfz",
      "name": "Timpani",
      "family": 5,
-     "level_db": -13.6
+     "level_db": -5.2,
+     "gain_db": 12.0
     }
    ]
   },
@@ -857,7 +913,8 @@
      "file": "SynthStrings1 20200528.sfz",
      "name": "Synth Strings 1",
      "family": 6,
-     "level_db": 0.7
+     "level_db": -0.9,
+     "gain_db": 2.0
     }
    ]
   },
@@ -882,7 +939,8 @@
      "file": "SynthStrings2 20200528.sfz",
      "name": "Synth Strings 2",
      "family": 6,
-     "level_db": -1.4
+     "level_db": -2.0,
+     "gain_db": 3.0
     }
    ]
   },
@@ -907,13 +965,15 @@
      "file": "Programs/2-solo-poly.sfz",
      "name": "War Tuba",
      "family": 7,
-     "level_db": -1.4
+     "level_db": -2.0,
+     "gain_db": 1.0
     },
     {
      "file": "Programs/6-trio-poly.sfz",
      "name": "War Tuba Trio",
      "family": 7,
-     "level_db": -2.4
+     "level_db": -2.9,
+     "gain_db": 2.0
     }
    ]
   },
@@ -938,7 +998,8 @@
      "file": "SynthBrass1 20210426.sfz",
      "name": "Synth Brass 1",
      "family": 7,
-     "level_db": 3.2
+     "level_db": 3.1,
+     "gain_db": -4.0
     }
    ]
   },
@@ -963,7 +1024,8 @@
      "file": "SynthBrass2 20240610.sfz",
      "name": "Synth Brass 2",
      "family": 7,
-     "level_db": 2.5
+     "level_db": 3.0,
+     "gain_db": -4.0
     }
    ]
   },
@@ -988,25 +1050,29 @@
      "file": "MTG Solo Saxophones/MTG Alto Sax.sfz",
      "name": "Alto Sax",
      "family": 8,
-     "level_db": -7.7
+     "level_db": -10.4,
+     "gain_db": 11.5
     },
     {
      "file": "MTG Solo Saxophones/MTG Tenor Sax.sfz",
      "name": "Tenor Sax",
      "family": 8,
-     "level_db": -10.5
+     "level_db": -13.3,
+     "gain_db": 14.5
     },
     {
      "file": "MTG Solo Saxophones/MTG Soprano Sax.sfz",
      "name": "Soprano Sax",
      "family": 8,
-     "level_db": -5.0
+     "level_db": -7.8,
+     "gain_db": 9.0
     },
     {
      "file": "MTG Solo Saxophones/MTG Baritone Sax.sfz",
      "name": "Baritone Sax",
      "family": 8,
-     "level_db": -13.0
+     "level_db": -15.9,
+     "gain_db": 17.0
     }
    ],
    "attribution": "MTG Solo Saxophones by the Music Technology Group, Universitat Pompeu Fabra, CC BY 4.0"
@@ -1032,7 +1098,8 @@
      "file": "Ixox Flute.sfz",
      "name": "Ixox Flute",
      "family": 9,
-     "level_db": -5.2
+     "level_db": -6.8,
+     "gain_db": 9.5
     }
    ],
    "attribution": "Ixox Flute by Xavier Hosxe, CC BY 4.0"
@@ -1058,7 +1125,8 @@
      "file": "Ocarina 20241002.sfz",
      "name": "Ocarina",
      "family": 9,
-     "level_db": 6.9
+     "level_db": 4.4,
+     "gain_db": -1.5
     }
    ]
   },
@@ -1083,7 +1151,8 @@
      "file": "SynthSquare 20200512.sfz",
      "name": "Synth Square",
      "family": 10,
-     "level_db": -2.2
+     "level_db": 2.4,
+     "gain_db": 3.0
     }
    ]
   },
@@ -1108,7 +1177,8 @@
      "file": "SynthCalliope 20200512.sfz",
      "name": "Synth Calliope",
      "family": 10,
-     "level_db": 6.1
+     "level_db": 5.0,
+     "gain_db": 0.5
     }
    ]
   },
@@ -1133,7 +1203,8 @@
      "file": "SynthFifths 20200519.sfz",
      "name": "Synth Fifths",
      "family": 10,
-     "level_db": 0.0
+     "level_db": -1.7,
+     "gain_db": 7.0
     }
    ]
   },
@@ -1158,7 +1229,8 @@
      "file": "SynthBassLead 20200522.sfz",
      "name": "Synth Bass + Lead",
      "family": 10,
-     "level_db": 1.5
+     "level_db": 0.5,
+     "gain_db": 5.0
     }
    ]
   },
@@ -1183,7 +1255,8 @@
      "file": "NewAge 20190730.sfz",
      "name": "New Age Pad",
      "family": 11,
-     "level_db": 0.9
+     "level_db": 1.3,
+     "gain_db": -2.5
     }
    ]
   },
@@ -1208,7 +1281,8 @@
      "file": "SweepPad 20190813.sfz",
      "name": "Sweep Pad",
      "family": 11,
-     "level_db": 2.4
+     "level_db": 2.4,
+     "gain_db": -3.5
     }
    ]
   },
@@ -1233,7 +1307,8 @@
      "file": "SynthPadChoir 20200516.sfz",
      "name": "Synth Pad Choir",
      "family": 11,
-     "level_db": 1.6
+     "level_db": 0.3,
+     "gain_db": -1.5
     }
    ]
   },
@@ -1258,7 +1333,8 @@
      "file": "SynthPadBowed 20190719.sfz",
      "name": "Synth Pad Bowed",
      "family": 11,
-     "level_db": -1.5
+     "level_db": -0.9,
+     "gain_db": 0.0
     }
    ]
   },
@@ -1283,7 +1359,8 @@
      "file": "SynthSoundtrack 20200521.sfz",
      "name": "Synth Soundtrack",
      "family": 12,
-     "level_db": -1.1
+     "level_db": -1.4,
+     "gain_db": 4.5
     }
    ]
   },
@@ -1308,7 +1385,8 @@
      "file": "SynthCrystal 20190812.sfz",
      "name": "Synth Crystal",
      "family": 12,
-     "level_db": -0.6
+     "level_db": 3.6,
+     "gain_db": -0.5
     }
    ]
   },
@@ -1333,7 +1411,8 @@
      "file": "SynthGoblins 20200612.sfz",
      "name": "Synth Goblins",
      "family": 12,
-     "level_db": 0.2
+     "level_db": -1.0,
+     "gain_db": 4.0
     }
    ]
   },
@@ -1358,7 +1437,8 @@
      "file": "SynthSciFi 20200517.sfz",
      "name": "Synth Sci-Fi",
      "family": 12,
-     "level_db": 0.5
+     "level_db": 0.3,
+     "gain_db": 3.0
     }
    ]
   },
@@ -1383,7 +1463,8 @@
      "file": "Bagpipe 20260806.sfz",
      "name": "Bagpipe (G)",
      "family": 13,
-     "level_db": -2.8
+     "level_db": -4.8,
+     "gain_db": 6.5
     }
    ]
   },
@@ -1408,7 +1489,8 @@
      "file": "WorldPercussion 20200905.sfz",
      "name": "World Percussion",
      "family": 14,
-     "level_db": -16.3
+     "level_db": -6.8,
+     "gain_db": 6.0
     }
    ]
   },
@@ -1433,7 +1515,8 @@
      "file": "SynthesizerPercussion-20220718.sfz",
      "name": "Synthesizer Percussion",
      "family": 14,
-     "level_db": -6.4
+     "level_db": 1.9,
+     "gain_db": -3.0
     }
    ]
   },
@@ -1458,7 +1541,8 @@
      "file": "ColomboADK FreePats 20200530.sfz",
      "name": "Colombo Drumkit",
      "family": 14,
-     "level_db": -12.7
+     "level_db": -9.4,
+     "gain_db": 8.5
     }
    ]
   },
@@ -1483,7 +1567,8 @@
      "file": "MuldjordKit 20201018.sfz",
      "name": "MuldjordKit",
      "family": 14,
-     "level_db": -9.4
+     "level_db": -4.4,
+     "gain_db": 3.5
     }
    ],
    "attribution": "MuldjordKit by the DrumGizmo team, CC BY 4.0"
@@ -1509,7 +1594,8 @@
      "file": "Programs/Kit.sfz",
      "name": "Gogodze Phu Kit",
      "family": 14,
-     "level_db": -7.1
+     "level_db": 2.1,
+     "gain_db": 9.5
     }
    ]
   }

@@ -1272,12 +1272,20 @@
         <translation>无法读取此曲子：%1</translation>
     </message>
     <message>
-        <source>Stop</source>
-        <translation>停止</translation>
+        <source>Pause</source>
+        <translation>暂停</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>继续</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>播放</translation>
+    </message>
+    <message>
+        <source>Space bar</source>
+        <translation>空格键</translation>
     </message>
     <message>
         <source>Choose a piece in the list, or import one.</source>
@@ -1312,6 +1320,10 @@
     <message>
         <source>Looking for pieces in %1...</source>
         <translation>正在 %1 中查找曲子...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
     </message>
     <message>
         <source>No piece found in %1 (MIDI .mid, .midi, .kar or MusicXML files).</source>
@@ -1373,8 +1385,16 @@
         <translation>类别</translation>
     </message>
     <message>
+        <source>Level</source>
+        <translation>电平</translation>
+    </message>
+    <message>
         <source>File</source>
         <translation>文件</translation>
+    </message>
+    <message>
+        <source>Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at once on the keys.</source>
+        <translation>调大或调小，使其与其他音色音量一致。音色库中的乐器已预先调好；在键盘上立即生效。</translation>
     </message>
     <message>
         <source>Add &amp;files...</source>
@@ -1399,6 +1419,10 @@
     <message>
         <source>The library of free instruments: installed in one click, sorted by family.</source>
         <translation>免费乐器库：一键安装，按类别排列。</translation>
+    </message>
+    <message>
+        <source> dB</source>
+        <translation> dB</translation>
     </message>
     <message>
         <source>Add SFZ instruments</source>
@@ -1947,6 +1971,18 @@
         <translation>哇音深度</translation>
     </message>
     <message>
+        <source>&amp;New list...</source>
+        <translation>新建列表(&amp;N)...</translation>
+    </message>
+    <message>
+        <source>&amp;Rename this list...</source>
+        <translation>重命名此列表(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Re&amp;move this list</source>
+        <translation>删除此列表(&amp;M)</translation>
+    </message>
+    <message>
         <source>Sound of the keys</source>
         <translation>键盘音色</translation>
     </message>
@@ -1983,6 +2019,30 @@
         <translation>音色</translation>
     </message>
     <message>
+        <source>&amp;Show:</source>
+        <translation>显示(&amp;S)：</translation>
+    </message>
+    <message>
+        <source>New list, rename, remove</source>
+        <translation>新建列表、重命名、删除</translation>
+    </message>
+    <message>
+        <source>Add to a list</source>
+        <translation>添加到列表</translation>
+    </message>
+    <message>
+        <source>Puts this sound in one of your lists (favourites, a song...). When a list is shown, the encoder of the keyboard and Previous / Next go through its sounds only.</source>
+        <translation>把这个音色放入你的某个列表（收藏、某首曲子……）。显示列表时，键盘的旋钮和“上一个/下一个”只在其中的音色间切换。</translation>
+    </message>
+    <message>
+        <source>Number or name of a sound</source>
+        <translation>音色编号或名称</translation>
+    </message>
+    <message>
+        <source>Type a number (274) and the sound is chosen; or part of a name, then Enter.</source>
+        <translation>输入编号（274）即可选中该音色；或输入名称的一部分，然后按回车。</translation>
+    </message>
+    <message>
         <source>Drum kit of the &amp;pads:</source>
         <translation>打击垫鼓组(&amp;P)：</translation>
     </message>
@@ -2005,6 +2065,78 @@
     <message>
         <source>Every sound control back to the sound as it is</source>
         <translation>所有声音调节恢复为原始声音</translation>
+    </message>
+    <message>
+        <source>All the sounds</source>
+        <translation>全部音色</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1（%2）</translation>
+    </message>
+    <message>
+        <source>No sound found</source>
+        <translation>未找到音色</translation>
+    </message>
+    <message>
+        <source>%1 (not available)</source>
+        <translation>%1（不可用）</translation>
+    </message>
+    <message>
+        <source>This list is empty: right-click a sound of "All the sounds", or use "Add to a list".</source>
+        <translation>此列表为空：在“全部音色”中右键单击某个音色，或使用“添加到列表”。</translation>
+    </message>
+    <message>
+        <source>New list...</source>
+        <translation>新建列表...</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Remove from this list</source>
+        <translation>从此列表中移除</translation>
+    </message>
+    <message>
+        <source>New list</source>
+        <translation>新建列表</translation>
+    </message>
+    <message>
+        <source>Name of the list (favourites, a song...):</source>
+        <translation>列表名称（收藏、某首曲子……）：</translation>
+    </message>
+    <message>
+        <source>Favourites</source>
+        <translation>收藏</translation>
+    </message>
+    <message>
+        <source>My sounds %1</source>
+        <translation>我的音色 %1</translation>
+    </message>
+    <message>
+        <source>Rename the list</source>
+        <translation>重命名列表</translation>
+    </message>
+    <message>
+        <source>Name of the list:</source>
+        <translation>列表名称：</translation>
+    </message>
+    <message>
+        <source>Remove the list</source>
+        <translation>删除列表</translation>
+    </message>
+    <message>
+        <source>Remove the list "%1"? Its sounds stay in the bank.</source>
+        <translation>删除列表“%1”？其中的音色仍保留在音色库中。</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
     </message>
     <message>
         <source>No sound</source>

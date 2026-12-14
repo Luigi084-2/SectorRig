@@ -149,6 +149,71 @@ static void sfzTests(const QString& root) {
     }
 }
 
+// Lists of sounds: the encoder and Previous / Next go through the active list only; kept in the settings.
+static void listTests() {
+    {
+        Engine e;
+        e.start();
+        CHECK(ready(e));
+        CHECK(e.soundLists().empty() && e.activeList() == -1);
+        CHECK(e.browsed().size() == e.sounds().size());
+        CHECK(e.addSoundList(QStringLiteral("  ")) == -1);              // no name, no list
+        const int fav = e.addSoundList(QStringLiteral("Favourites"));
+        CHECK(fav == 0 && e.activeList() == 0);
+        CHECK(e.browsed().size() == e.sounds().size());                // empty: every sound still browsed
+        // Three sounds of three families, in the order the person chose.
+        CHECK(e.addToList(fav, 40));
+        CHECK(e.addToList(fav, 0));
+        CHECK(e.addToList(fav, 41));
+        CHECK(!e.addToList(fav, 0));                                   // once only
+        CHECK(e.inList(fav, 41) && !e.inList(fav, 1));
+        CHECK((e.browsed() == std::vector<int>{40, 0, 41}));
+        e.selectSound(5);                                              // outside the list
+        e.step(1);
+        CHECK(e.currentSound() == 40);
+        e.step(1);
+        CHECK(e.currentSound() == 0);
+        e.step(1);
+        CHECK(e.currentSound() == 41);
+        e.step(1);
+        CHECK(e.currentSound() == 40);                                 // wraps
+        e.step(-1);
+        CHECK(e.currentSound() == 41);
+        // Next family within the list: 40 and 41 are both organs, 0 a piano.
+        e.selectSound(40);
+        e.nextCategory();
+        CHECK(e.currentSound() == 0);
+        e.nextCategory();
+        CHECK(e.currentSound() == 41);
+        e.moveInList(fav, 2, -1);                                      // 41 before 0
+        CHECK((e.browsed() == std::vector<int>{40, 41, 0}));
+        e.removeFromList(fav, 0);
+        CHECK((e.browsed() == std::vector<int>{41, 0}));
+        const int song = e.addSoundList(QStringLiteral("Song A"));
+        CHECK(song == 1 && e.activeList() == 1);
+        e.addToList(song, 10);
+        e.renameSoundList(song, QStringLiteral("Song B"));
+        e.setActiveList(-1);
+        e.step(1);                                                     // every sound again: after 41
+        CHECK(e.currentSound() == 42);
+        e.setActiveList(fav);
+    }
+    {   // Read back by another engine (the next launch).
+        Engine e;
+        e.start();
+        CHECK(ready(e));
+        CHECK(e.soundLists().size() == 2 && e.activeList() == 0);
+        if (e.soundLists().size() == 2) {
+            CHECK(e.soundLists()[1].name == "Song B");
+            CHECK((e.browsed() == std::vector<int>{41, 0}));
+        }
+        e.removeSoundList(0);
+        CHECK(e.soundLists().size() == 1 && e.activeList() == -1);
+        e.removeSoundList(0);
+        CHECK(e.soundLists().empty());
+    }
+}
+
 int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
     QStandardPaths::setTestModeEnabled(true);   // settings of the test, not the user's
@@ -295,6 +360,7 @@ int main(int argc, char** argv) {
         CHECK(e.soundControl(Synth::Brightness) == 64);
     }
     sfzTests(dir.path());
+    listTests();
     std::printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures == 0 ? 0 : 1;
 }

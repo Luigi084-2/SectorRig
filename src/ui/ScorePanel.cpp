@@ -381,7 +381,10 @@ void ScorePanel::seek(double beat) {
 
 void ScorePanel::tick() {
     const bool playing = m_engine->scorePlaying();
-    m_play->setText(playing ? tr("Stop") : tr("Play"));
+    // Stopping keeps the place: it is a pause, and Play goes on from there.
+    const bool paused = !playing && m_score && m_beat > 0 && m_beat < m_score->endBeat();
+    m_play->setText(playing ? tr("Pause") : paused ? tr("Resume") : tr("Play"));
+    m_play->setToolTip(tr("Space bar"));
     m_play->setEnabled(m_score != nullptr);
     m_rewind->setEnabled(m_score != nullptr);
     if (!m_score) {

@@ -707,7 +707,11 @@ void MainWindow::buildMenus() {
     m_loopMenu = menuBar()->addMenu(QString());
     m_loopRecord = m_loopMenu->addAction(QString(), m_engine, &Engine::loopRecord);
     m_loopRecord->setShortcut(QKeySequence(Qt::Key_R));
-    m_loopPlay = m_loopMenu->addAction(QString(), m_engine, &Engine::loopTogglePlay);
+    // The space bar: on the Scores tab with a piece, pause and play again; elsewhere the loop.
+    m_loopPlay = m_loopMenu->addAction(QString(), this, [this] {
+        if (m_tabs->currentWidget() == m_scores && m_scores->hasScore()) m_scores->playOrStop();
+        else m_engine->loopTogglePlay();
+    });
     m_loopPlay->setShortcut(QKeySequence(Qt::Key_Space));
     m_loopUndo = m_loopMenu->addAction(QString(), m_engine, &Engine::loopUndo);
     m_loopUndo->setShortcut(QKeySequence::Undo);

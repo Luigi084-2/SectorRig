@@ -126,7 +126,13 @@ pas empaqueté.
    empreinte). `SfzLibraryDialog` télécharge un instrument à la fois (QNetworkAccessManager, fichier `.zip.part`),
    décompresse dans un fil, ajoute les programmes au moteur avec leur nom et leur famille (`Engine::addSfzSounds`)
    et supprime (`Engine::removeSfzIn`). Les 52 instruments vérifiés depuis des zips faits par `git archive` (ce que
-   sert GitHub). La réverbération des sons SFZ
+   sert GitHub). Niveaux (bêta 0.10) : un gain par programme dans le catalogue (`gain_db`, mesuré contre le son
+   General MIDI de sa famille sur les 50 ms les plus fortes, voir tools/sfz-catalog/README.md), porté par
+   `Sound::gainDb`, gardé dans la liste et les projets, appliqué par `SfzSynth` à chaque instrument (celui qui
+   s'en va garde le sien), table par fichier (`sfzGainDb`) pour que l'export l'applique aussi ; réglable dans
+   SfzDialog. Listes de sons (bêta 0.10) : `Engine::soundLists` (réglages, tableau `soundLists`), `browsed()` donne
+   ce que l'encodeur parcourt (la liste active, sinon tout) ; SoundPanel les montre, cherche par numéro ou nom.
+   La réverbération des sons SFZ
    pourra passer par l'effet fverb de sfizz ; il n'a pas de chorus.
    **bêta 0.1** (fait) : banque *Ritournelle 80s* calculée à la compilation (`tools/synthbank` : ondes à bande
    limitée en boucles exactes, FM à deux opérateurs, filtre et enveloppes SoundFont, couches désaccordées,

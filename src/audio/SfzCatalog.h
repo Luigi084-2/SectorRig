@@ -15,7 +15,8 @@ struct SfzProgram {
     QString file;      // in the instrument's folder
     QString name;
     int family = 0;    // Sound::category()
-    double levelDb = 0;   // measured against the General MIDI piano (not applied)
+    double levelDb = 0;   // measured against the General MIDI piano
+    double gainDb = 0;    // what puts it level with the General MIDI sounds of its family (applied)
 };
 
 struct SfzCatalogEntry {
@@ -34,6 +35,10 @@ struct SfzCatalogEntry {
 // Empty and ERROR set if it cannot be read.
 QList<SfzCatalogEntry> loadSfzCatalog(QString* error = nullptr);
 QList<SfzCatalogEntry> parseSfzCatalog(const QByteArray& json, QString* error = nullptr);
+
+// The catalogue's gain for FILE (an .sfz file, local path) if it is one of its programs installed in a library
+// folder ("<id>/<program file>" ending the path): instruments installed before gains existed get theirs.
+bool sfzCatalogGain(const QString& file, double* gainDb);
 
 // The hash of a folder's content as the catalogue gives it: SHA-256 of the lines "path NUL sha256 LF" of every
 // file (paths relative, "/" between folders, sorted by their UTF-8 bytes), hex.

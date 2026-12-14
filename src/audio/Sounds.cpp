@@ -2,6 +2,7 @@
 #include "Sounds.h"
 
 #include <algorithm>
+#include <map>
 #include <mutex>
 
 namespace rt::audio {
@@ -75,6 +76,25 @@ std::string sfzPath(int id) {
     std::lock_guard<std::mutex> lock(g_sfzLock);
     const auto& t = sfzTable();
     return id >= 0 && id < static_cast<int>(t.size()) ? t[static_cast<size_t>(id)] : std::string();
+}
+
+namespace {
+std::map<std::string, float>& gainTable() {
+    static std::map<std::string, float> t;
+    return t;
+}
+} // namespace
+
+void setSfzGainDb(const std::string& path, float db) {
+    std::lock_guard<std::mutex> lock(g_sfzLock);
+    gainTable()[path] = db;
+}
+
+float sfzGainDb(const std::string& path) {
+    std::lock_guard<std::mutex> lock(g_sfzLock);
+    const auto& t = gainTable();
+    const auto it = t.find(path);
+    return it == t.end() ? 0.0f : it->second;
 }
 
 int nextCategoryStart(const std::vector<Sound>& sounds, int from) {

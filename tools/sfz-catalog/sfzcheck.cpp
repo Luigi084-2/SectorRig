@@ -19,9 +19,16 @@ static Level play(Synth& s, int note, int vel, int frames) {
     s.send(0x80, uint8_t(note), 0);
     s.allSoundsOff();
     std::vector<float> tail(512); s.render(tail.data(), 256);
-    Level l; double sum = 0;
-    for (float v : b) { l.peak = std::max(l.peak, std::fabs(v)); sum += double(v) * v; }
-    l.rms = float(std::sqrt(sum / double(b.size())));
+    // Loudness: the loudest 50 ms (RMS), so that a plucked or struck sound and a held one compare by how loud
+    // they are heard, not by how long they last.
+    Level l;
+    const size_t win = 2 * 2400;
+    for (size_t w = 0; w + win <= b.size(); w += win / 2) {
+        double sum = 0;
+        for (size_t k = w; k < w + win; ++k) sum += double(b[k]) * b[k];
+        l.rms = std::max(l.rms, float(std::sqrt(sum / double(win))));
+    }
+    for (float v : b) l.peak = std::max(l.peak, std::fabs(v));
     return l;
 }
 int main(int argc, char** argv) {

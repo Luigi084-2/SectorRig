@@ -30,7 +30,8 @@ namespace rt::audio {
 //
 // sfizz does not apply the channel volume (CC 7) and pan (CC 10) unless the instrument asks for it: they are
 // applied here, on the channel's output, as FluidSynth does for General MIDI (volume squared; pan as a balance,
-// the centre leaving both sides as they are), with +3 dB to sit level with FluidSynth (SfzSynth.cpp, kLevel).
+// the centre leaving both sides as they are), with +3 dB to sit level with FluidSynth (SfzSynth.cpp, kLevel),
+// and each instrument's own gain (sfzGainDb: the catalogue's, or the one chosen in the SFZ window).
 // Other controllers go to sfizz.
 class SfzSynth {
 public:
@@ -48,6 +49,8 @@ public:
     std::string error(int channel) const;     // why the last instrument of CHANNEL failed (English)
     // The instrument of CHANNEL is ready on the audio thread: its new notes go to it.
     bool active(int channel) const;
+    // The instruments playing take their gain again (sfzGainDb, after it changed).
+    void updateGains();
 
     void noteOn(int channel, int key, int velocity);
     void noteOff(int channel, int key);
@@ -69,16 +72,18 @@ public:
     uint64_t dropped() const { return m_dropped.load(std::memory_order_relaxed); }
 
 private:
-    enum class Op : uint8_t { Note, Off, Cc, Bend, KeyPressure, Pressure, ChannelOff, AllNotesOff, AllSoundsOff, Install };
+    enum class Op : uint8_t { Note, Off, Cc, Bend, KeyPressure, Pressure, ChannelOff, AllNotesOff, AllSoundsOff, Install, Gain };
     struct Event {
         Op op = Op::Note;
         uint8_t channel = 0;
         int a = 0, b = 0;
         sfz::Sfizz* instrument = nullptr;    // Install (owned by the event until applied)
+        float gain = 1;                      // Install, Gain: the instrument's own gain (linear)
     };
     struct Channel {
         sfz::Sfizz* now = nullptr;           // audio thread: plays the channel's new notes
         sfz::Sfizz* leaving = nullptr;       // audio thread: the one replaced, until its notes are over
+        float gainNow = 1, gainLeaving = 1;  // their own gains (linear)
         std::array<bool, 128> held{};        // audio thread: keys down (for channelOff)
         int volume = 100, pan = 64;          // CC 7 and 10 (applied here)
         std::array<int16_t, 128> cc = filled(-1);   // the other controllers' last values, for a new instrument
@@ -97,7 +102,7 @@ private:
     void apply(const Event& e);              // audio thread (or off line)
     void toBoth(Channel& c, const Event& e);
     void retire(sfz::Sfizz* s);              // audio thread: to be deleted elsewhere
-    void install(int channel, sfz::Sfizz* s);
+    void install(int channel, sfz::Sfizz* s, const std::string& path);
     std::unique_ptr<sfz::Sfizz> make() const;
     void loader();                           // the loading thread
     void emptyTrash();

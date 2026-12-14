@@ -1272,12 +1272,20 @@
         <translation>Ce morceau ne peut pas être lu : %1</translation>
     </message>
     <message>
-        <source>Stop</source>
-        <translation>Arrêter</translation>
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>Reprendre</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>Lecture</translation>
+    </message>
+    <message>
+        <source>Space bar</source>
+        <translation>Barre d'espace</translation>
     </message>
     <message>
         <source>Choose a piece in the list, or import one.</source>
@@ -1312,6 +1320,10 @@
     <message>
         <source>Looking for pieces in %1...</source>
         <translation>Recherche des morceaux dans %1...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Arrêter</translation>
     </message>
     <message>
         <source>No piece found in %1 (MIDI .mid, .midi, .kar or MusicXML files).</source>
@@ -1373,8 +1385,16 @@
         <translation>Famille</translation>
     </message>
     <message>
+        <source>Level</source>
+        <translation>Niveau</translation>
+    </message>
+    <message>
         <source>File</source>
         <translation>Fichier</translation>
+    </message>
+    <message>
+        <source>Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at once on the keys.</source>
+        <translation>Plus fort ou plus doux, pour être au niveau des autres sons. Les instruments de la bibliothèque arrivent réglés ; s'entend tout de suite au clavier.</translation>
     </message>
     <message>
         <source>Add &amp;files...</source>
@@ -1399,6 +1419,10 @@
     <message>
         <source>The library of free instruments: installed in one click, sorted by family.</source>
         <translation>La bibliothèque d'instruments libres : installés en un clic, rangés par famille.</translation>
+    </message>
+    <message>
+        <source> dB</source>
+        <translation> dB</translation>
     </message>
     <message>
         <source>Add SFZ instruments</source>
@@ -1947,6 +1971,18 @@
         <translation>Profondeur wah</translation>
     </message>
     <message>
+        <source>&amp;New list...</source>
+        <translation>&amp;Nouvelle liste...</translation>
+    </message>
+    <message>
+        <source>&amp;Rename this list...</source>
+        <translation>&amp;Renommer cette liste...</translation>
+    </message>
+    <message>
+        <source>Re&amp;move this list</source>
+        <translation>&amp;Supprimer cette liste</translation>
+    </message>
+    <message>
         <source>Sound of the keys</source>
         <translation>Son du clavier</translation>
     </message>
@@ -1983,6 +2019,30 @@
         <translation>Sons</translation>
     </message>
     <message>
+        <source>&amp;Show:</source>
+        <translation>&amp;Afficher :</translation>
+    </message>
+    <message>
+        <source>New list, rename, remove</source>
+        <translation>Nouvelle liste, renommer, supprimer</translation>
+    </message>
+    <message>
+        <source>Add to a list</source>
+        <translation>Ajouter à une liste</translation>
+    </message>
+    <message>
+        <source>Puts this sound in one of your lists (favourites, a song...). When a list is shown, the encoder of the keyboard and Previous / Next go through its sounds only.</source>
+        <translation>Met ce son dans une de vos listes (favoris, un morceau...). Quand une liste est affichée, l'encodeur du clavier et Précédent / Suivant ne passent que par ses sons.</translation>
+    </message>
+    <message>
+        <source>Number or name of a sound</source>
+        <translation>Numéro ou nom d'un son</translation>
+    </message>
+    <message>
+        <source>Type a number (274) and the sound is chosen; or part of a name, then Enter.</source>
+        <translation>Tapez un numéro (274) et le son est choisi ; ou une partie d'un nom, puis Entrée.</translation>
+    </message>
+    <message>
         <source>Drum kit of the &amp;pads:</source>
         <translation>Kit de batterie des &amp;pads :</translation>
     </message>
@@ -2005,6 +2065,78 @@
     <message>
         <source>Every sound control back to the sound as it is</source>
         <translation>Tous les réglages du son remis au son tel quel</translation>
+    </message>
+    <message>
+        <source>All the sounds</source>
+        <translation>Tous les sons</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
+    </message>
+    <message>
+        <source>No sound found</source>
+        <translation>Aucun son trouvé</translation>
+    </message>
+    <message>
+        <source>%1 (not available)</source>
+        <translation>%1 (indisponible)</translation>
+    </message>
+    <message>
+        <source>This list is empty: right-click a sound of "All the sounds", or use "Add to a list".</source>
+        <translation>Cette liste est vide : clic droit sur un son de « Tous les sons », ou bouton « Ajouter à une liste ».</translation>
+    </message>
+    <message>
+        <source>New list...</source>
+        <translation>Nouvelle liste...</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Monter</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Descendre</translation>
+    </message>
+    <message>
+        <source>Remove from this list</source>
+        <translation>Retirer de cette liste</translation>
+    </message>
+    <message>
+        <source>New list</source>
+        <translation>Nouvelle liste</translation>
+    </message>
+    <message>
+        <source>Name of the list (favourites, a song...):</source>
+        <translation>Nom de la liste (favoris, un morceau...) :</translation>
+    </message>
+    <message>
+        <source>Favourites</source>
+        <translation>Favoris</translation>
+    </message>
+    <message>
+        <source>My sounds %1</source>
+        <translation>Mes sons %1</translation>
+    </message>
+    <message>
+        <source>Rename the list</source>
+        <translation>Renommer la liste</translation>
+    </message>
+    <message>
+        <source>Name of the list:</source>
+        <translation>Nom de la liste :</translation>
+    </message>
+    <message>
+        <source>Remove the list</source>
+        <translation>Supprimer la liste</translation>
+    </message>
+    <message>
+        <source>Remove the list "%1"? Its sounds stay in the bank.</source>
+        <translation>Supprimer la liste « %1 » ? Ses sons restent dans la banque.</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
     </message>
     <message>
         <source>No sound</source>

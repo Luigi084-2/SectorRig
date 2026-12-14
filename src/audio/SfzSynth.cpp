@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "SfzSynth.h"
+#include "Sounds.h"
 
 #include <algorithm>
 #include <chrono>
@@ -80,7 +81,7 @@ void SfzSynth::select(int channel, const std::string& path) {
         m_loaded[channel] = path;
         m_wanted[channel] = path;
         if (path.empty()) {
-            install(channel, nullptr);
+            install(channel, nullptr, path);
             m_status[channel] = Status::None;
             return;
         }
@@ -90,7 +91,7 @@ void SfzSynth::select(int channel, const std::string& path) {
             m_errors[channel] = "The SFZ instrument could not be read: " + path;
             return;
         }
-        install(channel, s.release());
+        install(channel, s.release(), path);
         m_status[channel] = Status::Ready;
         return;
     }
@@ -119,12 +120,35 @@ bool SfzSynth::active(int channel) const {
     return channel >= 0 && channel < kChannels && m_active[channel].load(std::memory_order_acquire);
 }
 
-void SfzSynth::install(int channel, sfz::Sfizz* s) {
+namespace {
+float linearGain(const std::string& path) {
+    return std::pow(10.0f, std::clamp(sfzGainDb(path), -48.0f, 24.0f) / 20.0f);
+}
+} // namespace
+
+void SfzSynth::install(int channel, sfz::Sfizz* s, const std::string& path) {
     Event e;
     e.op = Op::Install;
     e.channel = static_cast<uint8_t>(channel);
     e.instrument = s;
+    e.gain = linearGain(path);
     post(e);
+}
+
+void SfzSynth::updateGains() {
+    std::array<std::string, kChannels> paths;
+    {
+        std::lock_guard<std::mutex> lock(m_lock);
+        paths = m_loaded;
+    }
+    for (int c = 0; c < kChannels; ++c) {
+        if (paths[static_cast<size_t>(c)].empty()) continue;
+        Event e;
+        e.op = Op::Gain;
+        e.channel = static_cast<uint8_t>(c);
+        e.gain = linearGain(paths[static_cast<size_t>(c)]);
+        post(e);
+    }
 }
 
 void SfzSynth::loader() {
@@ -160,7 +184,7 @@ void SfzSynth::loader() {
             continue;
         }
         lock.unlock();
-        install(channel, s.release());
+        install(channel, s.release(), path);
         lock.lock();
         m_status[channel] = path.empty() ? Status::None : Status::Ready;
         m_errors[channel].clear();
@@ -325,7 +349,9 @@ void SfzSynth::apply(const Event& e) {
         // state (controllers, pitch bend) and its new notes.
         retire(c.leaving);
         c.leaving = c.now;
+        c.gainLeaving = c.gainNow;
         c.now = e.instrument;
+        c.gainNow = e.gain;
         if (c.now) {
             for (int n = 0; n < 128; ++n)
                 if (c.cc[static_cast<size_t>(n)] >= 0) c.now->cc(0, n, c.cc[static_cast<size_t>(n)]);
@@ -334,6 +360,9 @@ void SfzSynth::apply(const Event& e) {
         m_active[e.channel].store(c.now != nullptr, std::memory_order_release);
         break;
     }
+    case Op::Gain:
+        c.gainNow = e.gain;   // the instrument leaving keeps its own
+        break;
     }
 }
 
@@ -364,20 +393,25 @@ void SfzSynth::render(float* out, unsigned frames) {
         const float startL = c.gainL, startR = c.gainR;
         for (unsigned done = 0; done < frames;) {
             const unsigned n = std::min<unsigned>(kBlock, frames - done);
-            bool any = false;
+            // Each instrument at its own gain: the one leaving may have another than the one playing.
             if (c.now) {
                 float* b[2] = {l, r};
                 c.now->renderBlock(b, n);
-                any = true;
+                for (unsigned i = 0; i < n; ++i) {
+                    l[i] *= c.gainNow;
+                    r[i] *= c.gainNow;
+                }
+            } else {
+                std::fill(l, l + n, 0.0f);
+                std::fill(r, r + n, 0.0f);
             }
             if (c.leaving) {
-                float* b[2] = {any ? l2 : l, any ? r2 : r};
+                float* b[2] = {l2, r2};
                 c.leaving->renderBlock(b, n);
-                if (any)
-                    for (unsigned i = 0; i < n; ++i) {
-                        l[i] += l2[i];
-                        r[i] += r2[i];
-                    }
+                for (unsigned i = 0; i < n; ++i) {
+                    l[i] += l2[i] * c.gainLeaving;
+                    r[i] += r2[i] * c.gainLeaving;
+                }
             }
             for (unsigned i = 0; i < n; ++i) {
                 const float t = static_cast<float>(done + i + 1) / static_cast<float>(frames);

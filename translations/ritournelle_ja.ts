@@ -1272,12 +1272,20 @@
         <translation>この曲を読み込めません：%1</translation>
     </message>
     <message>
-        <source>Stop</source>
-        <translation>停止</translation>
+        <source>Pause</source>
+        <translation>一時停止</translation>
+    </message>
+    <message>
+        <source>Resume</source>
+        <translation>再開</translation>
     </message>
     <message>
         <source>Play</source>
         <translation>再生</translation>
+    </message>
+    <message>
+        <source>Space bar</source>
+        <translation>スペースキー</translation>
     </message>
     <message>
         <source>Choose a piece in the list, or import one.</source>
@@ -1312,6 +1320,10 @@
     <message>
         <source>Looking for pieces in %1...</source>
         <translation>%1 で曲を探しています...</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
     </message>
     <message>
         <source>No piece found in %1 (MIDI .mid, .midi, .kar or MusicXML files).</source>
@@ -1373,8 +1385,16 @@
         <translation>カテゴリー</translation>
     </message>
     <message>
+        <source>Level</source>
+        <translation>レベル</translation>
+    </message>
+    <message>
         <source>File</source>
         <translation>ファイル</translation>
+    </message>
+    <message>
+        <source>Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at once on the keys.</source>
+        <translation>他の音色と音量をそろえるための増減です。ライブラリの楽器は調整済みです。鍵盤ですぐに聞こえます。</translation>
     </message>
     <message>
         <source>Add &amp;files...</source>
@@ -1399,6 +1419,10 @@
     <message>
         <source>The library of free instruments: installed in one click, sorted by family.</source>
         <translation>無料の楽器ライブラリ：ワンクリックでインストールでき、ファミリー別に並んでいます。</translation>
+    </message>
+    <message>
+        <source> dB</source>
+        <translation> dB</translation>
     </message>
     <message>
         <source>Add SFZ instruments</source>
@@ -1947,6 +1971,18 @@
         <translation>ワウの深さ</translation>
     </message>
     <message>
+        <source>&amp;New list...</source>
+        <translation>新しいリスト(&amp;N)...</translation>
+    </message>
+    <message>
+        <source>&amp;Rename this list...</source>
+        <translation>このリストの名前を変更(&amp;R)...</translation>
+    </message>
+    <message>
+        <source>Re&amp;move this list</source>
+        <translation>このリストを削除(&amp;M)</translation>
+    </message>
+    <message>
         <source>Sound of the keys</source>
         <translation>鍵盤の音色</translation>
     </message>
@@ -1983,6 +2019,30 @@
         <translation>音色</translation>
     </message>
     <message>
+        <source>&amp;Show:</source>
+        <translation>表示(&amp;S)：</translation>
+    </message>
+    <message>
+        <source>New list, rename, remove</source>
+        <translation>新しいリスト、名前の変更、削除</translation>
+    </message>
+    <message>
+        <source>Add to a list</source>
+        <translation>リストに追加</translation>
+    </message>
+    <message>
+        <source>Puts this sound in one of your lists (favourites, a song...). When a list is shown, the encoder of the keyboard and Previous / Next go through its sounds only.</source>
+        <translation>この音色をあなたのリスト（お気に入り、曲など）に入れます。リストを表示中は、キーボードのエンコーダーと「前へ / 次へ」はそのリストの音色だけを巡ります。</translation>
+    </message>
+    <message>
+        <source>Number or name of a sound</source>
+        <translation>音色の番号または名前</translation>
+    </message>
+    <message>
+        <source>Type a number (274) and the sound is chosen; or part of a name, then Enter.</source>
+        <translation>番号（274）を入力すると音色が選ばれます。名前の一部なら入力後に Enter。</translation>
+    </message>
+    <message>
         <source>Drum kit of the &amp;pads:</source>
         <translation>パッドのドラムキット(&amp;P)：</translation>
     </message>
@@ -2005,6 +2065,78 @@
     <message>
         <source>Every sound control back to the sound as it is</source>
         <translation>すべてのサウンド調整を元の音に戻す</translation>
+    </message>
+    <message>
+        <source>All the sounds</source>
+        <translation>すべての音色</translation>
+    </message>
+    <message>
+        <source>%1 (%2)</source>
+        <translation>%1（%2）</translation>
+    </message>
+    <message>
+        <source>No sound found</source>
+        <translation>音色が見つかりません</translation>
+    </message>
+    <message>
+        <source>%1 (not available)</source>
+        <translation>%1（使用できません）</translation>
+    </message>
+    <message>
+        <source>This list is empty: right-click a sound of "All the sounds", or use "Add to a list".</source>
+        <translation>このリストは空です。「すべての音色」で音色を右クリックするか、「リストに追加」を使ってください。</translation>
+    </message>
+    <message>
+        <source>New list...</source>
+        <translation>新しいリスト...</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上へ</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下へ</translation>
+    </message>
+    <message>
+        <source>Remove from this list</source>
+        <translation>このリストから外す</translation>
+    </message>
+    <message>
+        <source>New list</source>
+        <translation>新しいリスト</translation>
+    </message>
+    <message>
+        <source>Name of the list (favourites, a song...):</source>
+        <translation>リスト名（お気に入り、曲など）：</translation>
+    </message>
+    <message>
+        <source>Favourites</source>
+        <translation>お気に入り</translation>
+    </message>
+    <message>
+        <source>My sounds %1</source>
+        <translation>マイ音色 %1</translation>
+    </message>
+    <message>
+        <source>Rename the list</source>
+        <translation>リストの名前を変更</translation>
+    </message>
+    <message>
+        <source>Name of the list:</source>
+        <translation>リスト名：</translation>
+    </message>
+    <message>
+        <source>Remove the list</source>
+        <translation>リストを削除</translation>
+    </message>
+    <message>
+        <source>Remove the list "%1"? Its sounds stay in the bank.</source>
+        <translation>リスト「%1」を削除しますか？音色はバンクに残ります。</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
     </message>
     <message>
         <source>No sound</source>

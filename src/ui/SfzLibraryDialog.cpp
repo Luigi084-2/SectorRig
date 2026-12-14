@@ -489,6 +489,7 @@ void SfzLibraryDialog::addToSounds(int index) {
         s.sfz = QFile::encodeName(folder.absoluteFilePath(p.file)).toStdString();
         s.name = p.name.toStdString();
         s.family = p.family;
+        s.gainDb = static_cast<float>(p.gainDb);
         sounds.push_back(s);
     }
     m_engine->addSfzSounds(sounds);

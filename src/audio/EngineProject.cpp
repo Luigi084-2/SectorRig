@@ -10,9 +10,6 @@
 #include "Engine.h"
 
 namespace rt::audio {
-namespace {
-
-constexpr int kFormat = 1;
 
 // A sound: bank and program, or an SFZ instrument (its file and family; older Ritournelle reads it as the
 // General MIDI sound 0 of bank 0, as the fields say).
@@ -22,6 +19,7 @@ QJsonObject soundJson(const Sound& s) {
     if (s.isSfz()) {
         o.insert(QStringLiteral("sfz"), QFile::decodeName(s.sfz.c_str()));
         o.insert(QStringLiteral("family"), s.family);
+        o.insert(QStringLiteral("gain"), static_cast<double>(s.gainDb));
     }
     return o;
 }
@@ -34,8 +32,13 @@ Sound soundFrom(const QJsonObject& o) {
     s.name = o.value(QStringLiteral("name")).toString().toStdString();
     s.sfz = QFile::encodeName(o.value(QStringLiteral("sfz")).toString()).toStdString();
     s.family = o.value(QStringLiteral("family")).toInt(-1);
+    s.gainDb = static_cast<float>(std::clamp(o.value(QStringLiteral("gain")).toDouble(), -24.0, 24.0));
     return s;
 }
+
+namespace {
+
+constexpr int kFormat = 1;
 
 QJsonObject gridJson(const LoopGrid& g) {
     return {{QStringLiteral("bars"), g.bars}, {QStringLiteral("bpm"), g.bpm}, {QStringLiteral("beatsPerBar"), g.beatsPerBar},
@@ -235,10 +238,12 @@ void Engine::applyProject(const QJsonObject& o) {
     if (!newSfz.isEmpty()) {
         const size_t before = m_sfzList.size();
         addSfz(newSfz);
-        // The family the project gave them, rather than the one guessed.
+        // The family and gain the project gave them, rather than the ones guessed.
         for (size_t k = before; k < m_sfzList.size(); ++k) {
             const auto fam = [&](const Sound& s) {
-                if (s.sfz == m_sfzList[k].sfz && s.family >= 0) m_sfzList[k].family = std::min(s.family, int(Sound::kSynth80Category));
+                if (s.sfz != m_sfzList[k].sfz) return;
+                if (s.family >= 0) m_sfzList[k].family = std::min(s.family, int(Sound::kSynth80Category));
+                m_sfzList[k].gainDb = s.gainDb;
             };
             fam(projectSound);
             for (const QJsonValue& v : o.value(QStringLiteral("loop")).toObject().value(QStringLiteral("layers")).toArray())
