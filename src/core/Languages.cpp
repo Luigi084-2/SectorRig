@@ -52,7 +52,7 @@ QString resolveLanguage(const QString& setting) {
 
 QString translationResource(const QString& code) {
     if (code.isEmpty() || code == QLatin1String("en")) return {};
-    return QStringLiteral(":/i18n/ritournelle_%1.ts").arg(code);
+    return QStringLiteral(":/i18n/sectorrig_%1.ts").arg(code);
 }
 
 } // namespace rt::core

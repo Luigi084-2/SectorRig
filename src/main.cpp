@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Ritournelle: free software for the Arturia MiniLab 3. Copyright (c) 2026 Luigi LAPLACE and contributors.
+// SectorRig: free software for the Arturia MiniLab 3. Copyright (c) 2026 Luigi LAPLACE and contributors.
 #include <QApplication>
 #include <QDir>
 #include <QElapsedTimer>
@@ -53,7 +53,7 @@ QPixmap splashPixmap() {
     p.setPen(QColor(0x5a, 0x63, 0x70));
     const int m = pix.height() / 20;
     p.drawText(pix.rect().adjusted(m, m, -m, -m), Qt::AlignRight | Qt::AlignBottom,
-               QStringLiteral("%1  -  GPL-3.0").arg(QStringLiteral(RITOURNELLE_VERSION_LABEL)));
+               QStringLiteral("%1  -  GPL-3.0").arg(QStringLiteral(SECTORRIG_VERSION_LABEL)));
     return pix;
 }
 
@@ -65,7 +65,7 @@ int selfTest(int argc, char* argv[]) {
     QString report;
     int code = 0;
     auto line = [&report](const QString& s) { report += s + QLatin1Char('\n'); };
-    line(QStringLiteral("Ritournelle %1 (%2)").arg(QStringLiteral(RITOURNELLE_VERSION_LABEL), QStringLiteral(RITOURNELLE_VERSION_STRING)));
+    line(QStringLiteral("SectorRig %1 (%2)").arg(QStringLiteral(SECTORRIG_VERSION_LABEL), QStringLiteral(SECTORRIG_VERSION_STRING)));
     QString reportPath;
     for (int i = 1; i + 1 < argc; ++i)
         if (std::strcmp(argv[i], "--selftest") == 0 && argv[i + 1][0] != '-') reportPath = QString::fromLocal8Bit(argv[i + 1]);
@@ -73,7 +73,7 @@ int selfTest(int argc, char* argv[]) {
     // Display plugin checked BEFORE the application is created (otherwise Qt shows a blocking error box).
     const QString exeDir = QFileInfo(QString::fromLocal8Bit(argv[0])).absolutePath();
     if (!QFile::exists(exeDir + QStringLiteral("/platforms/qwindows.dll"))) {
-        line(QStringLiteral("ERROR: platforms/qwindows.dll missing next to ritournelle.exe"));
+        line(QStringLiteral("ERROR: platforms/qwindows.dll missing next to sectorrig.exe"));
         code = 2;
     }
 #endif
@@ -209,7 +209,7 @@ int selfTest(int argc, char* argv[]) {
             }
 #endif
         }
-        if (splashPixmap().isNull() || QIcon(QStringLiteral(":/images/ritournelle.png")).isNull()) {
+        if (splashPixmap().isNull() || QIcon(QStringLiteral(":/images/sectorrig.png")).isNull()) {
             line(QStringLiteral("ERROR: images (splash screen, icon) missing"));
             code = 7;
         } else {
@@ -235,11 +235,11 @@ int main(int argc, char* argv[]) {
     if (qEnvironmentVariableIsSet("APPIMAGE") && qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM", "xcb");
 #endif
     QApplication app(argc, argv);
-    QApplication::setApplicationName(QStringLiteral("Ritournelle"));
-    QApplication::setOrganizationName(QStringLiteral("Ritournelle"));
-    QApplication::setApplicationVersion(QStringLiteral(RITOURNELLE_VERSION_STRING));
-    QApplication::setWindowIcon(QIcon(QStringLiteral(":/images/ritournelle.png")));
-    QGuiApplication::setDesktopFileName(QStringLiteral("ritournelle"));
+    QApplication::setApplicationName(QStringLiteral("SectorRig"));
+    QApplication::setOrganizationName(QStringLiteral("SectorRig"));
+    QApplication::setApplicationVersion(QStringLiteral(SECTORRIG_VERSION_STRING));
+    QApplication::setWindowIcon(QIcon(QStringLiteral(":/images/sectorrig.png")));
+    QGuiApplication::setDesktopFileName(QStringLiteral("sectorrig"));
 
     Translation::apply(rt::core::resolveLanguage(Translation::setting()));
 

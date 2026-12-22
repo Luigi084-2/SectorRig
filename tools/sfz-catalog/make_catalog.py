@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Writes data/sfz-catalog.json, the catalogue of free SFZ instruments Ritournelle offers to download.
+"""Writes data/sfz-catalog.json, the catalogue of free SFZ instruments SectorRig offers to download.
 
 From tools/sfz-catalog/source.json (the choices, written by hand) and clones of the instruments' repositories
 (git clone --depth 1, made by the person running this, see README.md), it adds what can be measured:
 
 - the commit each instrument is pinned to, and its download (GitHub's zip of that commit: never changes);
 - the installed size, the number of files, and a hash of the content (SHA-256 of the sorted lines
-  "path NUL sha256-of-the-file LF", .git left out): Ritournelle checks it after unpacking, so a zip GitHub would
+  "path NUL sha256-of-the-file LF", .git left out): SectorRig checks it after unpacking, so a zip GitHub would
   rebuild with other bytes still matches, and a changed file never does;
 - for each program, its level against the General MIDI piano (tools/sfz-catalog/check.tsv, written by the
   sfzcheck program: Synth off line, the same note at velocity 100), in dB, and the gain that brings it to the
   level of the General MIDI sounds of its family (gmref.tsv beside check.tsv, written by the gmref program:
-  the General MIDI sound standing for the family, against the piano, at the same note). Ritournelle applies the
+  the General MIDI sound standing for the family, against the piano, at the same note). SectorRig applies the
   gain; the person can change it.
 
 It refuses an instrument whose licence is not one that allows sharing and commercial use, whose program file is
@@ -180,7 +180,7 @@ def main():
     catalogue = {
         "format": 1,
         "generated": datetime.date.today().isoformat(),
-        "about": "Free SFZ instruments Ritournelle offers to download (tools/sfz-catalog). Each one pinned to a commit "
+        "about": "Free SFZ instruments SectorRig offers to download (tools/sfz-catalog). Each one pinned to a commit "
                  "and checked by its content hash after unpacking.",
         "instruments": instruments,
     }

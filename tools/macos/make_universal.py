@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Fusionne deux Ritournelle.app (arm64 et x86_64) en une application universelle.
+"""Fusionne deux SectorRig.app (arm64 et x86_64) en une application universelle.
 
-Usage : make_universal.py <arm64/Ritournelle.app> <x86_64/Ritournelle.app> <sortie/Ritournelle.app>
+Usage : make_universal.py <arm64/SectorRig.app> <x86_64/SectorRig.app> <sortie/SectorRig.app>
 
 Chaque fichier Mach-O (exécutable, bibliothèque, plugin) présent dans les deux applications est assemblé
 avec « lipo -create » ; les autres fichiers (ressources, Info.plist…) sont repris de la version arm64.

@@ -51,7 +51,7 @@ bool parseRelease(const QByteArray& json, Platform platform, ReleaseInfo& out, Q
         bool match = false;
         switch (platform) {
         case Platform::Windows:
-            match = name.startsWith(QStringLiteral("Ritournelle-Setup-"), Qt::CaseInsensitive) && name.endsWith(QStringLiteral(".exe"), Qt::CaseInsensitive);
+            match = name.startsWith(QStringLiteral("SectorRig-Setup-"), Qt::CaseInsensitive) && name.endsWith(QStringLiteral(".exe"), Qt::CaseInsensitive);
             break;
         case Platform::Linux: match = name.endsWith(QStringLiteral("-x86_64.AppImage")); break;
         case Platform::MacOS: match = name.endsWith(QStringLiteral("-macos-universal.dmg"), Qt::CaseInsensitive); break;

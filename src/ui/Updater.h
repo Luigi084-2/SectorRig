@@ -10,11 +10,11 @@ class QNetworkAccessManager;
 class QWidget;
 
 // Checks for and installs updates (GitHub Releases of the public repository), as VLCAD does.
-// Windows: downloads the installer and starts it (Windows asks for permission), then Ritournelle quits.
+// Windows: downloads the installer and starts it (Windows asks for permission), then SectorRig quits.
 // Linux (AppImage): downloads the new AppImage next to the old one, makes it executable, removes the old
 // one and starts the new one. macOS: the disk image goes to Downloads and is opened in the Finder.
 // Other cases (a local build): opens the download page.
-// The address checked can be replaced with the environment variable RITOURNELLE_UPDATE_URL (tests).
+// The address checked can be replaced with the environment variable SECTORRIG_UPDATE_URL (tests).
 class Updater : public QObject {
     Q_OBJECT
 public:

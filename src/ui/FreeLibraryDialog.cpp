@@ -59,7 +59,7 @@ FreeLibraryDialog::FreeLibraryDialog(QWidget* parent) : QDialog(parent), m_net(n
 
 QNetworkReply* FreeLibraryDialog::get(const QUrl& url) {
     QNetworkRequest rq(url);
-    rq.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Ritournelle/" RITOURNELLE_VERSION_STRING));
+    rq.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("SectorRig/" SECTORRIG_VERSION_STRING));
     rq.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     rq.setTransferTimeout(30000);
     return m_net->get(rq);

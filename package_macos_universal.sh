@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Assemble l'application universelle (Apple Silicon + Intel) et l'image disque à distribuer.
-# Entrée : dist/Ritournelle-arm64.app.tar.gz et dist/Ritournelle-x86_64.app.tar.gz (package_macos.sh sur chaque type de Mac).
+# Entrée : dist/SectorRig-arm64.app.tar.gz et dist/SectorRig-x86_64.app.tar.gz (package_macos.sh sur chaque type de Mac).
 # 1. fusionne les deux applications (tools/macos/make_universal.py, lipo) ;
 # 2. vérifie que chaque binaire contient bien arm64 ET x86_64 ;
 # 3. signe (ad hoc) et vérifie la signature ;
 # 4. autotest en arm64 et, si Rosetta est présent, en x86_64 ;
-# 5. fabrique dist/Ritournelle-<version>-macos-universal.dmg (glisser Ritournelle dans Applications), puis relance
+# 5. fabrique dist/SectorRig-<version>-macos-universal.dmg (glisser SectorRig dans Applications), puis relance
 #    l'autotest depuis l'image montée.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -13,20 +13,20 @@ cd "$(dirname "$0")"
 err() { echo "[ERREUR] $*" >&2; exit 1; }
 info() { echo "[INFO] $*"; }
 
-VERSION=$(sed -n 's/^project(Ritournelle VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+VERSION=$(sed -n 's/^project(SectorRig VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
 [[ -n "$VERSION" ]] || err "Version introuvable dans CMakeLists.txt"
 W=dist/universal
 rm -rf "$W"
 mkdir -p "$W/arm64" "$W/x86_64"
 for a in arm64 x86_64; do
-    [[ -f "dist/Ritournelle-$a.app.tar.gz" ]] || err "dist/Ritournelle-$a.app.tar.gz absent"
-    tar -xzf "dist/Ritournelle-$a.app.tar.gz" -C "$W/$a"
+    [[ -f "dist/SectorRig-$a.app.tar.gz" ]] || err "dist/SectorRig-$a.app.tar.gz absent"
+    tar -xzf "dist/SectorRig-$a.app.tar.gz" -C "$W/$a"
 done
 
 info "Fusion arm64 + x86_64"
-python3 tools/macos/make_universal.py "$W/arm64/Ritournelle.app" "$W/x86_64/Ritournelle.app" "$W/Ritournelle.app" || err "Fusion impossible."
-APP="$W/Ritournelle.app"
-EXE="$APP/Contents/MacOS/Ritournelle"
+python3 tools/macos/make_universal.py "$W/arm64/SectorRig.app" "$W/x86_64/SectorRig.app" "$W/SectorRig.app" || err "Fusion impossible."
+APP="$W/SectorRig.app"
+EXE="$APP/Contents/MacOS/SectorRig"
 
 info "Contrôle : chaque binaire contient les deux architectures"
 n=0
@@ -44,7 +44,7 @@ codesign --verify --deep --strict "$APP" || err "Signature invalide."
 
 selftest() {   # $1 : préfixe (vide ou « arch -x86_64 »), $2 : application, $3 : rapport
     set +e
-    $1 "$2/Contents/MacOS/Ritournelle" --selftest "$3"
+    $1 "$2/Contents/MacOS/SectorRig" --selftest "$3"
     local c=$?
     set -e
     cat "$3" 2>/dev/null || true
@@ -62,13 +62,13 @@ else
 fi
 
 info "Image disque"
-DMG="dist/Ritournelle-$VERSION-macos-universal.dmg"
+DMG="dist/SectorRig-$VERSION-macos-universal.dmg"
 STAGE="$W/dmg"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 rm -f "$DMG"
-hdiutil create -volname "Ritournelle $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG" || err "hdiutil create a échoué."
+hdiutil create -volname "SectorRig $VERSION" -srcfolder "$STAGE" -ov -format UDZO "$DMG" || err "hdiutil create a échoué."
 
 info "Autotest depuis l'image montée"
 MNT="$W/mnt"
@@ -82,7 +82,7 @@ for i in 1 2 3 4 5; do
 done
 [[ $attached -eq 1 ]] || err "Image disque illisible."
 set +e
-selftest "" "$MNT/Ritournelle.app" "$W/selftest-dmg.txt"
+selftest "" "$MNT/SectorRig.app" "$W/selftest-dmg.txt"
 code=$?
 set -e
 hdiutil detach "$MNT" >/dev/null || hdiutil detach -force "$MNT" >/dev/null || true

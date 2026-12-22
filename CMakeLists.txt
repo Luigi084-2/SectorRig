@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(Ritournelle VERSION 1.0.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.0.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(RITOURNELLE_VERSION_LABEL "1.0")
+set(SECTORRIG_VERSION_LABEL "alpha 0.00")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,10 +18,10 @@ if(WIN32)
 endif()
 
 # For a build without any MIDI or audio system (continuous integration of the layers below the interface only).
-option(RITOURNELLE_DUMMY_MIDI "Build RtMidi without any MIDI system (tests only)" OFF)
-option(RITOURNELLE_DUMMY_AUDIO "Add miniaudio's silent \"null\" output (tests only)" OFF)
+option(SECTORRIG_DUMMY_MIDI "Build RtMidi without any MIDI system (tests only)" OFF)
+option(SECTORRIG_DUMMY_AUDIO "Add miniaudio's silent \"null\" output (tests only)" OFF)
 # The sound bank GeneralUser GS is downloaded when the project is configured (see below).
-option(RITOURNELLE_DOWNLOAD_SOUNDS "Download the GeneralUser GS sound bank (32 MB) when configuring" ON)
+option(SECTORRIG_DOWNLOAD_SOUNDS "Download the GeneralUser GS sound bank (32 MB) when configuring" ON)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Network Test)
 find_package(Threads REQUIRED)
@@ -38,7 +38,7 @@ add_library(rtmidi STATIC third_party/rtmidi/RtMidi.cpp third_party/rtmidi/RtMid
 target_include_directories(rtmidi PUBLIC third_party/rtmidi)
 # Port names as the system gives them (no number added by RtMidi): src/device/MidiPorts.cpp reads them.
 target_compile_definitions(rtmidi PUBLIC RTMIDI_DO_NOT_ENSURE_UNIQUE_PORTNAMES)
-if(RITOURNELLE_DUMMY_MIDI)
+if(SECTORRIG_DUMMY_MIDI)
     target_compile_definitions(rtmidi PUBLIC __RTMIDI_DUMMY__)
 elseif(WIN32)
     target_compile_definitions(rtmidi PUBLIC __WINDOWS_MM__)
@@ -54,14 +54,14 @@ endif()
 
 # sfizz 1.2.3 (BSD-2-Clause): the SFZ player, for sample libraries (cmake/Sfizz.cmake), used by SfzSynth.
 include(cmake/Sfizz.cmake)
-ritournelle_add_sfizz()
+sectorrig_add_sfizz()
 
 # miniaudio 0.11.26 (public domain / MIT-0): the sound output. WASAPI then DirectSound on Windows, Core Audio on
 # macOS, PulseAudio (PipeWire too) then ALSA on Linux, those libraries being loaded at run time.
 add_library(miniaudio STATIC third_party/miniaudio/miniaudio.c third_party/miniaudio/miniaudio.h)
 target_include_directories(miniaudio PUBLIC third_party/miniaudio)
 set_target_properties(miniaudio PROPERTIES C_STANDARD 99 POSITION_INDEPENDENT_CODE ON)
-if(RITOURNELLE_DUMMY_AUDIO)
+if(SECTORRIG_DUMMY_AUDIO)
     target_compile_definitions(miniaudio PRIVATE MA_ENABLE_NULL)
 endif()
 if(APPLE)
@@ -77,12 +77,12 @@ endif()
 # demands the fluidsynth program (another package) and stops the configuration when it is not installed.
 if(WIN32 OR APPLE)
     find_package(FluidSynth CONFIG REQUIRED)
-    set(RITOURNELLE_FLUIDSYNTH FluidSynth::libfluidsynth)
+    set(SECTORRIG_FLUIDSYNTH FluidSynth::libfluidsynth)
     message(STATUS "FluidSynth ${FluidSynth_VERSION} (CMake package)")
 else()
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(FLUIDSYNTH REQUIRED IMPORTED_TARGET fluidsynth>=2.2)
-    set(RITOURNELLE_FLUIDSYNTH PkgConfig::FLUIDSYNTH)
+    set(SECTORRIG_FLUIDSYNTH PkgConfig::FLUIDSYNTH)
     message(STATUS "FluidSynth ${FLUIDSYNTH_VERSION} (pkg-config)")
 endif()
 
@@ -91,11 +91,11 @@ endif()
 # Ubuntu / Debian: libsndfile1-dev); a format the distribution's build lacks is shown as unavailable.
 if(WIN32 OR APPLE)
     find_package(SndFile CONFIG REQUIRED)
-    set(RITOURNELLE_SNDFILE SndFile::sndfile)
+    set(SECTORRIG_SNDFILE SndFile::sndfile)
     message(STATUS "libsndfile ${SndFile_VERSION} (CMake package)")
 else()
     pkg_check_modules(SNDFILE REQUIRED IMPORTED_TARGET sndfile>=1.1)
-    set(RITOURNELLE_SNDFILE PkgConfig::SNDFILE)
+    set(SECTORRIG_SNDFILE PkgConfig::SNDFILE)
     message(STATUS "libsndfile ${SNDFILE_VERSION} (pkg-config)")
 endif()
 
@@ -106,12 +106,12 @@ find_package(ZLIB REQUIRED)
 # GeneralUser GS v2.0.3 by S. Christian Collins (free licence: third_party/generaluser-gs/LICENSE.txt): the sounds.
 # Downloaded once into the build folder from a fixed commit of its GitHub repository, checked by its SHA-256,
 # then copied next to the executable (sounds/) after each build; the packaging scripts take it from there.
-# Without network the build goes on, and Ritournelle says that it has no sounds.
-set(RITOURNELLE_SOUNDS_DIR ${CMAKE_BINARY_DIR}/sounds)
-set(GUGS_FILE ${RITOURNELLE_SOUNDS_DIR}/GeneralUser-GS.sf2)
+# Without network the build goes on, and SectorRig says that it has no sounds.
+set(SECTORRIG_SOUNDS_DIR ${CMAKE_BINARY_DIR}/sounds)
+set(GUGS_FILE ${SECTORRIG_SOUNDS_DIR}/GeneralUser-GS.sf2)
 set(GUGS_SHA256 9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe)
 set(GUGS_URL https://raw.githubusercontent.com/mrbumpy409/GeneralUser-GS/684543d5e5efaef08d02be50dcda8d552478fa60/GeneralUser-GS.sf2)
-configure_file(third_party/generaluser-gs/LICENSE.txt ${RITOURNELLE_SOUNDS_DIR}/GeneralUser-GS-LICENSE.txt COPYONLY)
+configure_file(third_party/generaluser-gs/LICENSE.txt ${SECTORRIG_SOUNDS_DIR}/GeneralUser-GS-LICENSE.txt COPYONLY)
 if(EXISTS ${GUGS_FILE})
     file(SHA256 ${GUGS_FILE} _gugs_hash)
     if(NOT _gugs_hash STREQUAL GUGS_SHA256)
@@ -119,7 +119,7 @@ if(EXISTS ${GUGS_FILE})
         file(REMOVE ${GUGS_FILE})
     endif()
 endif()
-if(RITOURNELLE_DOWNLOAD_SOUNDS AND NOT EXISTS ${GUGS_FILE})
+if(SECTORRIG_DOWNLOAD_SOUNDS AND NOT EXISTS ${GUGS_FILE})
     message(STATUS "Downloading the GeneralUser GS sound bank (32 MB)")
     file(DOWNLOAD ${GUGS_URL} ${GUGS_FILE}.part STATUS _gugs_status TLS_VERIFY ON INACTIVITY_TIMEOUT 60)
     list(GET _gugs_status 0 _gugs_code)
@@ -132,7 +132,7 @@ if(RITOURNELLE_DOWNLOAD_SOUNDS AND NOT EXISTS ${GUGS_FILE})
     else()
         file(REMOVE ${GUGS_FILE}.part)
         message(WARNING "The GeneralUser GS sound bank could not be downloaded (${_gugs_status}${_gugs_hash}): "
-                        "Ritournelle will have no sounds. Configure again with network access.")
+                        "SectorRig will have no sounds. Configure again with network access.")
     endif()
 endif()
 
@@ -162,9 +162,9 @@ set_target_properties(make_80s_bank PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_
 if(MSVC)
     target_compile_definitions(make_80s_bank PRIVATE _CRT_SECURE_NO_WARNINGS)
 endif()
-set(SYNTH80_FILE ${RITOURNELLE_SOUNDS_DIR}/Ritournelle-80s.sf2)
+set(SYNTH80_FILE ${SECTORRIG_SOUNDS_DIR}/Ritournelle-80s.sf2)
 add_custom_command(OUTPUT ${SYNTH80_FILE}
-    COMMAND ${CMAKE_COMMAND} -E make_directory ${RITOURNELLE_SOUNDS_DIR}
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${SECTORRIG_SOUNDS_DIR}
     COMMAND make_80s_bank ${SYNTH80_FILE}
     DEPENDS make_80s_bank
     COMMENT "Computing the Ritournelle 80s sound bank"
@@ -187,7 +187,7 @@ add_library(rt_audio_core STATIC
     src/audio/Exporter.cpp src/audio/Exporter.h
     src/audio/MidiFile.cpp src/audio/MidiFile.h)
 target_include_directories(rt_audio_core PUBLIC src)
-target_link_libraries(rt_audio_core PUBLIC miniaudio ${RITOURNELLE_FLUIDSYNTH} ${RITOURNELLE_SNDFILE})
+target_link_libraries(rt_audio_core PUBLIC miniaudio ${SECTORRIG_FLUIDSYNTH} ${SECTORRIG_SNDFILE})
 target_link_libraries(rt_audio_core PRIVATE sfizz::sfizz)   # SfzSynth
 
 # --- The instrument seen by the application (Qt Core) ---
@@ -201,7 +201,7 @@ add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/En
 target_link_libraries(rt_audio PUBLIC rt_audio_core rt_score Qt6::Core ZLIB::ZLIB)
 
 # --- Application ---
-add_executable(ritournelle WIN32 MACOSX_BUNDLE
+add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/main.cpp
     src/ui/MainWindow.cpp src/ui/MainWindow.h
     src/ui/SurfaceView.cpp src/ui/SurfaceView.h
@@ -223,53 +223,53 @@ add_executable(ritournelle WIN32 MACOSX_BUNDLE
     src/ui/Updater.cpp src/ui/Updater.h
     src/resources/resources.qrc src/resources/scores.qrc)
 if(WIN32)
-    set(RC_ICON "${CMAKE_SOURCE_DIR}/src/resources/icons/ritournelle.ico")
-    configure_file(src/resources/ritournelle.rc.in ${CMAKE_BINARY_DIR}/generated/ritournelle.rc @ONLY)
-    target_sources(ritournelle PRIVATE ${CMAKE_BINARY_DIR}/generated/ritournelle.rc)
-    target_compile_definitions(ritournelle PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    set(RC_ICON "${CMAKE_SOURCE_DIR}/src/resources/icons/sectorrig.ico")
+    configure_file(src/resources/sectorrig.rc.in ${CMAKE_BINARY_DIR}/generated/sectorrig.rc @ONLY)
+    target_sources(sectorrig PRIVATE ${CMAKE_BINARY_DIR}/generated/sectorrig.rc)
+    target_compile_definitions(sectorrig PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
 endif()
 if(APPLE)
-    # macOS: "Ritournelle.app" (icon, version, identifier, Retina display, languages).
-    set(RITOURNELLE_ICNS ${CMAKE_SOURCE_DIR}/src/resources/icons/ritournelle.icns)
-    target_sources(ritournelle PRIVATE ${RITOURNELLE_ICNS})
-    set_source_files_properties(${RITOURNELLE_ICNS} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    set_target_properties(ritournelle PROPERTIES
-        OUTPUT_NAME Ritournelle
+    # macOS: "SectorRig.app" (icon, version, identifier, Retina display, languages).
+    set(SECTORRIG_ICNS ${CMAKE_SOURCE_DIR}/src/resources/icons/sectorrig.icns)
+    target_sources(sectorrig PRIVATE ${SECTORRIG_ICNS})
+    set_source_files_properties(${SECTORRIG_ICNS} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+    set_target_properties(sectorrig PROPERTIES
+        OUTPUT_NAME SectorRig
         MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/cmake/MacOSXBundleInfo.plist.in
-        MACOSX_BUNDLE_BUNDLE_NAME Ritournelle
-        MACOSX_BUNDLE_GUI_IDENTIFIER io.github.luigi084.ritournelle
-        MACOSX_BUNDLE_ICON_FILE ritournelle.icns
+        MACOSX_BUNDLE_BUNDLE_NAME SectorRig
+        MACOSX_BUNDLE_GUI_IDENTIFIER io.github.luigi084-2.sectorrig
+        MACOSX_BUNDLE_ICON_FILE sectorrig.icns
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION}
         MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
-        MACOSX_BUNDLE_INFO_STRING "Ritournelle ${RITOURNELLE_VERSION_LABEL}"
+        MACOSX_BUNDLE_INFO_STRING "SectorRig ${SECTORRIG_VERSION_LABEL}"
         MACOSX_BUNDLE_COPYRIGHT "Copyright (c) 2026 Luigi LAPLACE and contributors - GPL-3.0-or-later")
 endif()
-target_link_libraries(ritournelle PRIVATE rt_core rt_device rt_audio Qt6::Widgets Qt6::Network)
+target_link_libraries(sectorrig PRIVATE rt_core rt_device rt_audio Qt6::Widgets Qt6::Network)
 
 # The sound bank where the executable looks for it: sounds/ next to it (Windows, Linux build folder), or
 # Contents/Resources/sounds in the macOS application.
 if(APPLE)
-    set(_sounds_dest "$<TARGET_BUNDLE_CONTENT_DIR:ritournelle>/Resources/sounds")
+    set(_sounds_dest "$<TARGET_BUNDLE_CONTENT_DIR:sectorrig>/Resources/sounds")
 else()
-    set(_sounds_dest "$<TARGET_FILE_DIR:ritournelle>/sounds")
+    set(_sounds_dest "$<TARGET_FILE_DIR:sectorrig>/sounds")
 endif()
-add_dependencies(ritournelle synth80_bank)
-add_custom_command(TARGET ritournelle POST_BUILD
+add_dependencies(sectorrig synth80_bank)
+add_custom_command(TARGET sectorrig POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory "${_sounds_dest}"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "${SYNTH80_FILE}" "${_sounds_dest}/")
 if(EXISTS ${GUGS_FILE})
-    add_custom_command(TARGET ritournelle POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${GUGS_FILE}" "${RITOURNELLE_SOUNDS_DIR}/GeneralUser-GS-LICENSE.txt"
+    add_custom_command(TARGET sectorrig POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different "${GUGS_FILE}" "${SECTORRIG_SOUNDS_DIR}/GeneralUser-GS-LICENSE.txt"
                 "${_sounds_dest}/")
 endif()
 
 # Windows: the Qt display plugin next to the executable, so that it starts from the build folder.
 if(WIN32)
-    add_custom_command(TARGET ritournelle POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:ritournelle>/platforms"
+    add_custom_command(TARGET sectorrig POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:sectorrig>/platforms"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 "$<TARGET_FILE:Qt6::QWindowsIntegrationPlugin>"
-                "$<TARGET_FILE_DIR:ritournelle>/platforms/")
+                "$<TARGET_FILE_DIR:sectorrig>/platforms/")
 endif()
 
 # --- Tests ---
@@ -293,7 +293,7 @@ add_test(NAME test_export COMMAND test_export ${GUGS_FILE})
 
 # The whole engine and its projects: it plays a few notes, through miniaudio's silent output on a machine
 # without a sound card (CI): only with that output compiled in.
-if(RITOURNELLE_DUMMY_AUDIO)
+if(SECTORRIG_DUMMY_AUDIO)
     add_executable(test_project tests/test_project.cpp)
     target_link_libraries(test_project PRIVATE rt_audio Qt6::Core)
     add_dependencies(test_project synth80_bank)

@@ -72,7 +72,7 @@ SfzDialog::SfzDialog(Engine* engine, QWidget* parent) : QDialog(parent), m_engin
     auto* addFiles = new QPushButton(tr("Add &files..."));
     auto* addFolder = new QPushButton(tr("Add a f&older..."));
     m_remove = new QPushButton(tr("&Remove"));
-    m_remove->setToolTip(tr("Takes the instrument out of Ritournelle's list; its files stay where they are."));
+    m_remove->setToolTip(tr("Takes the instrument out of SectorRig's list; its files stay where they are."));
     auto* library = new QPushButton(tr("Free &instruments..."));
     library->setToolTip(tr("The library of free instruments: installed in one click, sorted by family."));
     row->addWidget(library);

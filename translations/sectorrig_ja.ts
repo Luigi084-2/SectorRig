@@ -28,8 +28,8 @@
         <translation>排他モード(&amp;E)（Windows）：遅延は最短ですが、その間ほかのプログラムの音は出ません</translation>
     </message>
     <message>
-        <source>Ritournelle alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
-        <translation>Ritournelle が出力を単独で使います（WASAPI 排他モード）。システムが拒否した場合は共有モードを使い、このウィンドウに表示します。</translation>
+        <source>SectorRig alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
+        <translation>SectorRig が出力を単独で使います（WASAPI 排他モード）。システムが拒否した場合は共有モードを使い、このウィンドウに表示します。</translation>
     </message>
     <message>
         <source>&amp;Apply</source>
@@ -123,8 +123,8 @@
         <translation>キーボードのすべてのポート</translation>
     </message>
     <message>
-        <source>Also shows what the keyboard sends on its other MIDI ports, which Ritournelle does not use. For a test of a new keyboard.</source>
-        <translation>Ritournelle が使わない他の MIDI ポートでキーボードが送る内容も表示します。新しいキーボードのテスト用です。</translation>
+        <source>Also shows what the keyboard sends on its other MIDI ports, which SectorRig does not use. For a test of a new keyboard.</source>
+        <translation>SectorRig が使わない他の MIDI ポートでキーボードが送る内容も表示します。新しいキーボードのテスト用です。</translation>
     </message>
     <message>
         <source>Copy all</source>
@@ -733,8 +733,8 @@
         <translation>プロジェクトを開く</translation>
     </message>
     <message>
-        <source>Ritournelle projects (*.rit *.ritournelle)</source>
-        <translation>Ritournelle プロジェクト (*.rit *.ritournelle)</translation>
+        <source>SectorRig and Ritournelle projects (*.srig *.rit *.ritournelle)</source>
+        <translation>SectorRig と Ritournelle のプロジェクト (*.srig *.rit *.ritournelle)</translation>
     </message>
     <message>
         <source>%1 cannot be opened: %2</source>
@@ -747,6 +747,10 @@
     <message>
         <source>Save the project</source>
         <translation>プロジェクトを保存</translation>
+    </message>
+    <message>
+        <source>SectorRig projects (*.srig)</source>
+        <translation>SectorRig プロジェクト (*.srig)</translation>
     </message>
     <message>
         <source>%1 cannot be written: %2</source>
@@ -925,8 +929,8 @@
         <translation>自動（システムの言語）</translation>
     </message>
     <message>
-        <source>Help translate Ritournelle...</source>
-        <translation>Ritournelle の翻訳に協力...</translation>
+        <source>Help translate SectorRig...</source>
+        <translation>SectorRig の翻訳に協力...</translation>
     </message>
     <message>
         <source>&amp;Help</source>
@@ -937,8 +941,8 @@
         <translation>アップデートを確認(&amp;U)...</translation>
     </message>
     <message>
-        <source>Ritournelle &amp;website (downloads)</source>
-        <translation>Ritournelle のウェブサイト(&amp;W)（ダウンロード）</translation>
+        <source>SectorRig &amp;website (downloads)</source>
+        <translation>SectorRig のウェブサイト(&amp;W)（ダウンロード）</translation>
     </message>
     <message>
         <source>Check for updates at start-up</source>
@@ -949,8 +953,8 @@
         <translation>問題を報告(&amp;R)...</translation>
     </message>
     <message>
-        <source>&amp;About Ritournelle</source>
-        <translation>Ritournelle について(&amp;A)</translation>
+        <source>&amp;About SectorRig</source>
+        <translation>SectorRig について(&amp;A)</translation>
     </message>
     <message>
         <source>&amp;Controller</source>
@@ -1061,16 +1065,20 @@
         <translation>ボタン %1</translation>
     </message>
     <message>
-        <source>About Ritournelle</source>
-        <translation>Ritournelle について</translation>
+        <source>About SectorRig</source>
+        <translation>SectorRig について</translation>
     </message>
     <message>
         <source>&lt;p&gt;By %1. Download page: %2&lt;/p&gt;</source>
         <translation>&lt;p&gt;作者：%1。ダウンロードページ：%2&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; Ritournelle is not affiliated with Arturia.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Arturia MiniLab 3、MiniLab 37、KeyLab Essential mk3、KeyLab mk3 のためのフリーソフトウェア：音色、ルーパー、録音。&lt;/p&gt;&lt;p&gt;ライセンス：GNU GPL バージョン 3 以降。ソースコードとダウンロード：%1&lt;/p&gt;&lt;p&gt;Qt（LGPL）、FluidSynth（LGPL）、Simon Peter による labsupport（BSD-2-Clause）、Gary P. Scavone による RtMidi（MIT 系ライセンス）、David Reid による miniaudio（パブリックドメイン）、S. Christian Collins による GeneralUser GS の音色を使用しています。MiniLab と KeyLab は Arturia の商標です。Ritournelle は Arturia とは関係ありません。&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Based on Ritournelle: %1&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Ritournelle がベース: %1&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Arturia MiniLab 3、MiniLab 37、KeyLab Essential mk3、KeyLab mk3 のためのフリーソフトウェア：音色、ルーパー、録音。&lt;/p&gt;&lt;p&gt;ライセンス：GNU GPL バージョン 3 以降。ソースコードとダウンロード：%1&lt;/p&gt;&lt;p&gt;Qt（LGPL）、FluidSynth（LGPL）、Simon Peter による labsupport（BSD-2-Clause）、Gary P. Scavone による RtMidi（MIT 系ライセンス）、David Reid による miniaudio（パブリックドメイン）、S. Christian Collins による GeneralUser GS の音色を使用しています。MiniLab と KeyLab は Arturia の商標です。SectorRig は Arturia とは関係ありません。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
@@ -1124,8 +1132,8 @@
         <translation>曲を読み込む(&amp;I)...</translation>
     </message>
     <message>
-        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in Ritournelle, updates included.</source>
-        <translation>MIDI (.mid) または MusicXML (.musicxml, .mxl) ファイル。ウィンドウにドロップすることもできます。アップデート後も Ritournelle に残ります。</translation>
+        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in SectorRig, updates included.</source>
+        <translation>MIDI (.mid) または MusicXML (.musicxml, .mxl) ファイル。ウィンドウにドロップすることもできます。アップデート後も SectorRig に残ります。</translation>
     </message>
     <message>
         <source>Import a &amp;folder...</source>
@@ -1248,8 +1256,8 @@
         <translation>自分の曲</translation>
     </message>
     <message>
-        <source>Public domain, arranged for Ritournelle</source>
-        <translation>パブリックドメイン、Ritournelle 用に編曲</translation>
+        <source>Public domain, arranged for SectorRig</source>
+        <translation>パブリックドメイン、SectorRig 用に編曲</translation>
     </message>
     <message>
         <source>From %1 (%2)</source>
@@ -1409,8 +1417,8 @@
         <translation>削除(&amp;R)</translation>
     </message>
     <message>
-        <source>Takes the instrument out of Ritournelle's list; its files stay where they are.</source>
-        <translation>音源を Ritournelle のリストから外します。ファイルはそのまま残ります。</translation>
+        <source>Takes the instrument out of SectorRig's list; its files stay where they are.</source>
+        <translation>音源を SectorRig のリストから外します。ファイルはそのまま残ります。</translation>
     </message>
     <message>
         <source>Free &amp;instruments...</source>
@@ -2163,20 +2171,20 @@
         <translation>サウンド：起動中...</translation>
     </message>
     <message>
-        <source>No sound bank found: reinstall Ritournelle (or set the RITOURNELLE_SOUNDS variable to a folder of .sf2 files).</source>
-        <translation>音色バンクが見つかりません：Ritournelle を再インストールしてください（または RITOURNELLE_SOUNDS 変数に .sf2 ファイルのフォルダーを設定してください）。</translation>
+        <source>No sound bank found: reinstall SectorRig (or set the SECTORRIG_SOUNDS variable to a folder of .sf2 files).</source>
+        <translation>音色バンクが見つかりません：SectorRig を再インストールしてください（または SECTORRIG_SOUNDS 変数に .sf2 ファイルのフォルダーを設定してください）。</translation>
     </message>
     <message>
         <source>The sound bank %1 cannot be read: %2</source>
         <translation>音色バンク %1 を読み込めません：%2</translation>
     </message>
     <message>
-        <source>No sound output found: plug in headphones or speakers. Ritournelle tries again every few seconds.</source>
-        <translation>音声出力が見つかりません：ヘッドホンまたはスピーカーを接続してください。Ritournelle は数秒ごとに再試行します。</translation>
+        <source>No sound output found: plug in headphones or speakers. SectorRig tries again every few seconds.</source>
+        <translation>音声出力が見つかりません：ヘッドホンまたはスピーカーを接続してください。SectorRig は数秒ごとに再試行します。</translation>
     </message>
     <message>
-        <source>The sound output cannot be used (%1). Close the programs that may hold it; Ritournelle tries again every few seconds.</source>
-        <translation>音声出力を使用できません（%1）。使用している可能性のあるプログラムを閉じてください。Ritournelle は数秒ごとに再試行します。</translation>
+        <source>The sound output cannot be used (%1). Close the programs that may hold it; SectorRig tries again every few seconds.</source>
+        <translation>音声出力を使用できません（%1）。使用している可能性のあるプログラムを閉じてください。SectorRig は数秒ごとに再試行します。</translation>
     </message>
     <message>
         <source>Sound: %1 (%2), %3 kHz, latency about %4 ms.</source>
@@ -2383,16 +2391,16 @@
         <translation>サーバーの応答を読み取れませんでした: %1</translation>
     </message>
     <message>
-        <source>Ritournelle is up to date (version %1).</source>
-        <translation>Ritournelle は最新です（バージョン %1）。</translation>
+        <source>SectorRig is up to date (version %1).</source>
+        <translation>SectorRig は最新です（バージョン %1）。</translation>
     </message>
     <message>
         <source>Update available</source>
         <translation>アップデートがあります</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Ritournelle %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
-        <translation>&lt;b&gt;Ritournelle %1&lt;/b&gt; が利用可能です。&lt;br&gt;現在のバージョンは %2 です。</translation>
+        <source>&lt;b&gt;SectorRig %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
+        <translation>&lt;b&gt;SectorRig %1&lt;/b&gt; が利用可能です。&lt;br&gt;現在のバージョンは %2 です。</translation>
     </message>
     <message>
         <source>What's new:</source>
@@ -2403,8 +2411,8 @@
         <translation>ダウンロードページを開きますか？</translation>
     </message>
     <message>
-        <source>Install now? Ritournelle will close and start again.</source>
-        <translation>今すぐインストールしますか？Ritournelle は終了して再起動します。</translation>
+        <source>Install now? SectorRig will close and start again.</source>
+        <translation>今すぐインストールしますか？SectorRig は終了して再起動します。</translation>
     </message>
     <message>
         <source>Skip this version (do not offer it again at start-up)</source>
@@ -2431,12 +2439,12 @@
         <translation>アップデート</translation>
     </message>
     <message>
-        <source>The folder of Ritournelle (%1) cannot be written to: download the new version from the page that will open.</source>
-        <translation>Ritournelle のフォルダー（%1）に書き込めません。これから開くページから新しいバージョンをダウンロードしてください。</translation>
+        <source>The folder of SectorRig (%1) cannot be written to: download the new version from the page that will open.</source>
+        <translation>SectorRig のフォルダー（%1）に書き込めません。これから開くページから新しいバージョンをダウンロードしてください。</translation>
     </message>
     <message>
-        <source>Downloading Ritournelle %1...</source>
-        <translation>Ritournelle %1 をダウンロード中...</translation>
+        <source>Downloading SectorRig %1...</source>
+        <translation>SectorRig %1 をダウンロード中...</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2473,12 +2481,12 @@ Open it from the Finder.</source>
 Finder から開いてください。</translation>
     </message>
     <message>
-        <source>The disk image of Ritournelle %1 is open in the Finder.
+        <source>The disk image of SectorRig %1 is open in the Finder.
 
-Ritournelle will now close: drag the new Ritournelle onto the Applications folder (choose "Replace"), then start it again.</source>
-        <translation>Ritournelle %1 のディスクイメージを Finder で開きました。
+SectorRig will now close: drag the new SectorRig onto the Applications folder (choose "Replace"), then start it again.</source>
+        <translation>SectorRig %1 のディスクイメージを Finder で開きました。
 
-Ritournelle を終了します。新しい Ritournelle を「アプリケーション」フォルダーにドラッグし（「置き換える」を選択）、もう一度起動してください。</translation>
+SectorRig を終了します。新しい SectorRig を「アプリケーション」フォルダーにドラッグし（「置き換える」を選択）、もう一度起動してください。</translation>
     </message>
     <message>
         <source>Could not start the installer: %1</source>

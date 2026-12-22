@@ -1,6 +1,6 @@
 <!DOCTYPE RCC>
 <RCC version="1.0">
-    <!-- The pieces Ritournelle ships: public domain works, arranged in Ritournelle's text (.rsc). -->
+    <!-- The pieces SectorRig ships: public domain works, arranged in SectorRig's text (.rsc). -->
     <qresource prefix="/scores">
         <file alias="au-clair-de-la-lune.rsc">scores/au-clair-de-la-lune.rsc</file>
         <file alias="frere-jacques.rsc">scores/frere-jacques.rsc</file>

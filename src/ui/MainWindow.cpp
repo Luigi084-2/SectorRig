@@ -74,9 +74,9 @@ QColor padColor(int pad) {
                             a.blueF() + (b.blueF() - a.blueF()) * t);
 }
 
-const char* kIssues = "https://github.com/Luigi084/Ritournelle/issues";
-const char* kSite = "https://ritournelle.arden-hifi.fr/";   // the download page for everyone
-const char* kTranslating = "https://github.com/Luigi084/Ritournelle/blob/main/docs/TRANSLATING.md";
+const char* kIssues = "https://github.com/Luigi084-2/SectorRig/issues";
+const char* kSite = "https://github.com/Luigi084-2/SectorRig/releases";   // the download page for everyone
+const char* kTranslating = "https://github.com/Luigi084-2/SectorRig/blob/main/docs/TRANSLATING.md";
 
 } // namespace
 
@@ -100,7 +100,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     auto* bl = new QHBoxLayout(banner);
     bl->setContentsMargins(12, 8, 12, 8);
     m_logo = new QLabel;
-    m_logo->setPixmap(QIcon(QStringLiteral(":/images/ritournelle.png")).pixmap(48, 48));
+    m_logo->setPixmap(QIcon(QStringLiteral(":/images/sectorrig.png")).pixmap(48, 48));
     bl->addWidget(m_logo);
     auto* texts = new QVBoxLayout;
     m_title = new QLabel;
@@ -270,7 +270,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(m_device, &MiniLabDevice::encoderTurned, this, [this](int steps) {
         m_surface->encoderTurned(steps);
         if (m_engine->sounds().empty()) {
-            sendDisplay(QStringLiteral("Ritournelle"), oled(QT_TR_NOOP("No sounds")));
+            sendDisplay(QStringLiteral("SectorRig"), oled(QT_TR_NOOP("No sounds")));
             showBriefly();
             return;
         }
@@ -320,7 +320,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
             showBriefly();
             break;
         default:
-            sendDisplay(QStringLiteral("Ritournelle"), transportName(button));
+            sendDisplay(QStringLiteral("SectorRig"), transportName(button));
             showBriefly();
             break;
         }
@@ -352,10 +352,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
             line = oled(QT_TR_NOOP("Project saved"));
             break;
         default:
-            return;   // Bank, Part: no role in Ritournelle
+            return;   // Bank, Part: no role in SectorRig
         }
         m_surface->setTransport(line);
-        sendDisplay(QStringLiteral("Ritournelle"), line);
+        sendDisplay(QStringLiteral("SectorRig"), line);
         showBriefly();
     });
     connect(m_device, &MiniLabDevice::noteChanged, this, [this](int note, int velocity, int channel) {
@@ -432,17 +432,13 @@ namespace {
 QString sessionFile() {
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     if (dir.isEmpty()) return QString();
-    // Named .rit since beta 0.2; the session of beta 0.1 is taken over.
-    const QString now = QDir(dir).filePath(QStringLiteral("session.rit"));
-    const QString before = QDir(dir).filePath(QStringLiteral("session.ritournelle"));
-    if (!QFileInfo::exists(now) && QFileInfo::exists(before)) QFile::rename(before, now);
-    return now;
+    return QDir(dir).filePath(QStringLiteral("session.srig"));
 }
 
 QString projectsFolder() {
     QString music = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
     if (music.isEmpty()) music = QDir::homePath();
-    return QDir(music).filePath(QStringLiteral("Ritournelle"));
+    return QDir(music).filePath(QStringLiteral("SectorRig"));
 }
 
 // Written whole or not at all (a temporary file renamed at the end).
@@ -503,7 +499,7 @@ void MainWindow::restoreSession() {
 }
 
 void MainWindow::showTitle() {
-    QString title = QStringLiteral("Ritournelle %1").arg(QStringLiteral(RITOURNELLE_VERSION_LABEL));
+    QString title = QStringLiteral("SectorRig %1").arg(QStringLiteral(SECTORRIG_VERSION_LABEL));
     if (!m_projectPath.isEmpty()) title = QFileInfo(m_projectPath).completeBaseName() + QStringLiteral(" - ") + title;
     setWindowTitle(title);
 }
@@ -525,7 +521,7 @@ void MainWindow::newProject() {
 void MainWindow::openProject() {
     QSettings s;
     const QString start = m_projectPath.isEmpty() ? projectsFolder() : QFileInfo(m_projectPath).absolutePath();
-    const QString path = QFileDialog::getOpenFileName(this, tr("Open a project"), start, tr("Ritournelle projects (*.rit *.ritournelle)"));
+    const QString path = QFileDialog::getOpenFileName(this, tr("Open a project"), start, tr("SectorRig and Ritournelle projects (*.srig *.rit *.ritournelle)"));
     if (path.isEmpty()) return;
     QJsonObject o;
     QString error;
@@ -533,8 +529,9 @@ void MainWindow::openProject() {
         Dialogs::warning(this, tr("Open a project"), tr("%1 cannot be opened: %2").arg(QDir::toNativeSeparators(path), error));
         return;
     }
-    m_projectPath = path;
-    s.setValue(QStringLiteral("project/path"), path);
+    // A project of Ritournelle is imported: Save asks for a new file, so that Ritournelle can still read its own.
+    m_projectPath = path.endsWith(QStringLiteral(".srig"), Qt::CaseInsensitive) ? path : QString();
+    s.setValue(QStringLiteral("project/path"), m_projectPath);
     showTitle();
     saveSession();
 }
@@ -544,13 +541,12 @@ bool MainWindow::saveProject(bool choosePath) {
     if (choosePath || path.isEmpty()) {
         const QString start = path.isEmpty()
                                   ? QDir(projectsFolder()).filePath(tr("Project %1").arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm"))) +
-                                                                    QStringLiteral(".rit"))
+                                                                    QStringLiteral(".srig"))
                                   : path;
         QDir().mkpath(QFileInfo(start).absolutePath());
-        path = QFileDialog::getSaveFileName(this, tr("Save the project"), start, tr("Ritournelle projects (*.rit *.ritournelle)"));
+        path = QFileDialog::getSaveFileName(this, tr("Save the project"), start, tr("SectorRig projects (*.srig)"));
         if (path.isEmpty()) return false;
-        if (!path.endsWith(QStringLiteral(".rit"), Qt::CaseInsensitive) && !path.endsWith(QStringLiteral(".ritournelle"), Qt::CaseInsensitive))
-            path += QStringLiteral(".rit");
+        if (!path.endsWith(QStringLiteral(".srig"), Qt::CaseInsensitive)) path += QStringLiteral(".srig");
     }
     QString error;
     if (!writeJson(path, m_engine->projectData(), error)) {
@@ -618,7 +614,7 @@ void MainWindow::buildMenus() {
         }
         QString music = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
         if (music.isEmpty()) music = QDir::homePath();
-        const QString start = QDir(QDir(music).filePath(QStringLiteral("Ritournelle")))
+        const QString start = QDir(QDir(music).filePath(QStringLiteral("SectorRig")))
                                   .filePath(tr("Loop %1").arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm"))) + QStringLiteral(".mid"));
         QDir().mkpath(QFileInfo(start).absolutePath());
         QString path = QFileDialog::getSaveFileName(this, tr("Export the loop as MIDI"), start, tr("MIDI files (*.mid)"));
@@ -772,7 +768,7 @@ void MainWindow::changeEvent(QEvent* e) {
 
 void MainWindow::retranslate() {
     showTitle();
-    m_title->setText(QStringLiteral("Ritournelle"));
+    m_title->setText(QStringLiteral("SectorRig"));
     m_reconnect->setText(tr("Reconnect"));
     m_reconnect->setToolTip(tr("Closes the connection to the keyboard and searches for it again."));
     refreshHint();
@@ -813,13 +809,13 @@ void MainWindow::retranslate() {
     m_loopPlay->setText(m_engine->looper().state() == rt::audio::Looper::State::Playing ? tr("&Stop the loop") : tr("&Play the loop"));
     m_languageMenu->setTitle(tr("&Language"));
     m_systemLanguage->setText(tr("Automatic (language of the system)"));
-    m_translate->setText(tr("Help translate Ritournelle..."));
+    m_translate->setText(tr("Help translate SectorRig..."));
     m_helpMenu->setTitle(tr("&Help"));
     m_checkUpdates->setText(tr("Check for &updates..."));
-    m_site->setText(tr("Ritournelle &website (downloads)"));
+    m_site->setText(tr("SectorRig &website (downloads)"));
     m_autoUpdates->setText(tr("Check for updates at start-up"));
     m_report->setText(tr("&Report a problem..."));
-    m_about->setText(tr("&About Ritournelle"));
+    m_about->setText(tr("&About SectorRig"));
     refreshStatus();
     // The display speaks the new language too.
     if (m_device->isConnected()) showHome();
@@ -986,7 +982,7 @@ void MainWindow::showHome() {
                     QString::fromStdString(sounds[i].name));
         return;
     }
-    sendDisplay(QStringLiteral("Ritournelle"), m_engine->state() == Engine::State::Ready || m_engine->state() == Engine::State::Off
+    sendDisplay(QStringLiteral("SectorRig"), m_engine->state() == Engine::State::Ready || m_engine->state() == Engine::State::Off
                                                    ? oled(QT_TR_NOOP("Ready to play"))
                                                    : oled(QT_TR_NOOP("No sound output")));
 }
@@ -1081,18 +1077,19 @@ void MainWindow::openDiagnostic() {
 
 void MainWindow::about() {
     QMessageBox box(this);
-    box.setWindowTitle(tr("About Ritournelle"));
-    box.setIconPixmap(QIcon(QStringLiteral(":/images/ritournelle.png")).pixmap(96, 96));
+    box.setWindowTitle(tr("About SectorRig"));
+    box.setIconPixmap(QIcon(QStringLiteral(":/images/sectorrig.png")).pixmap(96, 96));
     box.setTextFormat(Qt::RichText);
-    box.setText(QStringLiteral("<h3>Ritournelle %1</h3>").arg(QStringLiteral(RITOURNELLE_VERSION_LABEL)) +
+    box.setText(QStringLiteral("<h3>SectorRig %1</h3>").arg(QStringLiteral(SECTORRIG_VERSION_LABEL)) +
                 tr("<p>By %1. Download page: %2</p>")
                     .arg(QStringLiteral("Luigi LAPLACE"), QStringLiteral("<a href=\"%1\">%1</a>").arg(QString::fromLatin1(kSite))) +
+                tr("<p>Based on Ritournelle: %1</p>").arg(QStringLiteral("<a href=\"%1\">%1</a>").arg(QStringLiteral("https://github.com/Luigi084/Ritournelle"))) +
                 tr("<p>Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.</p>"
                    "<p>Licence: GNU GPL version 3 or later. Source code and downloads: %1</p>"
                    "<p>Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone "
                    "(MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by "
                    "S. Christian Collins. "
-                   "MiniLab and KeyLab are trademarks of Arturia; Ritournelle is not affiliated with Arturia.</p>")
+                   "MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.</p>")
                     .arg(QStringLiteral("<a href=\"%1\">%1</a>").arg(QString::fromLatin1(rt::core::kWebsite))));
     QPushButton* close = box.addButton(tr("Close"), QMessageBox::AcceptRole);
     box.setDefaultButton(close);

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Scores: Ritournelle's text (every piece shipped), how notes are written (spelling, values, bars), MIDI and
+// Scores: SectorRig's text (every piece shipped), how notes are written (spelling, values, bars), MIDI and
 // MusicXML files (also compressed, .mxl), and the import into the user's folder.
 #include <QCoreApplication>
 #include <QDir>
@@ -120,7 +120,7 @@ int main(int argc, char** argv) {
     QCoreApplication app(argc, argv);
     QStandardPaths::setTestModeEnabled(true);
 
-    // --- Ritournelle's text: lengths, chords, ties, bars checked.
+    // --- SectorRig's text: lengths, chords, ties, bars checked.
     {
         Score s;
         std::string e;

@@ -13,9 +13,9 @@ class QJsonObject;
 
 namespace rt::score {
 
-// The pieces Ritournelle knows: those it ships (public domain, Qt resource :/scores) and those the user
-// imported (copied into Ritournelle's own data folder, which updates leave alone). Files read: MIDI (.mid,
-// .midi), MusicXML (.musicxml, .xml, and .mxl, its compressed form) and Ritournelle's text (.rsc).
+// The pieces SectorRig knows: those it ships (public domain, Qt resource :/scores) and those the user
+// imported (copied into SectorRig's own data folder, which updates leave alone). Files read: MIDI (.mid,
+// .midi), MusicXML (.musicxml, .xml, and .mxl, its compressed form) and SectorRig's text (.rsc).
 class ScoreFiles {
 public:
     struct Entry {

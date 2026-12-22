@@ -1,4 +1,4 @@
-// sfizz, built from third_party/sfizz (cmake/Sfizz.cmake), from a C++20 program as Ritournelle is: an instrument
+// sfizz, built from third_party/sfizz (cmake/Sfizz.cmake), from a C++20 program as SectorRig is: an instrument
 // made of one sample written here, played and rendered off line; then SfzSynth (one instrument per channel,
 // volume and pan, loading on its own thread, messages from other threads, an instrument replaced while a note
 // sounds) and Synth (FluidSynth and sfizz on the same output).
@@ -473,7 +473,7 @@ void exportTest(const std::filesystem::path& dir, const std::string& bank) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    const std::filesystem::path dir = std::filesystem::temp_directory_path() / "ritournelle-test-sfz";
+    const std::filesystem::path dir = std::filesystem::temp_directory_path() / "sectorrig-test-sfz";
     std::filesystem::create_directories(dir);
     // The sample at 48 kHz, played at 44.1 kHz: sfizz converts the rate.
     writeWav(dir / "a440.wav", 48000, 440.0, 2.0);

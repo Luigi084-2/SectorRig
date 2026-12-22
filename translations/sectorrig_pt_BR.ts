@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="es" sourcelanguage="en">
+<TS version="2.1" language="pt_BR" sourcelanguage="en">
 <context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>
-        <translation>Salida de sonido y latencia</translation>
+        <translation>Saída de som e latência</translation>
     </message>
     <message>
         <source>The latency is the time between a key and its sound. Under 10 ms it cannot be felt; a smaller buffer gives less of it, but if the sound crackles, choose a bigger one.</source>
-        <translation>La latencia es el tiempo entre una tecla y su sonido. Por debajo de 10 ms no se nota; un búfer más pequeño la reduce, pero si el sonido chisporrotea, elija uno más grande.</translation>
+        <translation>A latência é o tempo entre uma tecla e o seu som. Abaixo de 10 ms ela não é sentida; um buffer menor a reduz, mas se o som estalar, escolha um maior.</translation>
     </message>
     <message>
         <source>Refresh</source>
-        <translation>Actualizar</translation>
+        <translation>Atualizar</translation>
     </message>
     <message>
         <source>&amp;Output:</source>
-        <translation>&amp;Salida:</translation>
+        <translation>&amp;Saída:</translation>
     </message>
     <message>
         <source>&amp;Buffer:</source>
-        <translation>&amp;Búfer:</translation>
+        <translation>&amp;Buffer:</translation>
     </message>
     <message>
         <source>&amp;Exclusive mode (Windows): the shortest delay, but no sound from other programs meanwhile</source>
-        <translation>Modo &amp;exclusivo (Windows): el menor retardo, pero sin sonido de otros programas mientras tanto</translation>
+        <translation>Modo &amp;exclusivo (Windows): o menor atraso, mas sem som de outros programas enquanto isso</translation>
     </message>
     <message>
-        <source>Ritournelle alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
-        <translation>Ritournelle usa la salida en exclusiva (modo exclusivo WASAPI). Si el sistema lo rechaza, se usa el modo compartido y esta ventana lo indica.</translation>
+        <source>SectorRig alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
+        <translation>O SectorRig usa a saída sozinho (modo exclusivo WASAPI). Se o sistema recusar, o modo compartilhado é usado e esta janela avisa.</translation>
     </message>
     <message>
         <source>&amp;Apply</source>
@@ -37,27 +37,27 @@
     </message>
     <message>
         <source>The system's default output</source>
-        <translation>La salida predeterminada del sistema</translation>
+        <translation>A saída padrão do sistema</translation>
     </message>
     <message>
         <source>The system's default output (now %1)</source>
-        <translation>La salida predeterminada del sistema (ahora %1)</translation>
+        <translation>A saída padrão do sistema (agora %1)</translation>
     </message>
     <message>
         <source>Automatic (%1 frames, %2 ms)</source>
-        <translation>Automático (%1 tramas, %2 ms)</translation>
+        <translation>Automático (%1 quadros, %2 ms)</translation>
     </message>
     <message>
         <source>%1 frames (%2 ms)</source>
-        <translation>%1 tramas (%2 ms)</translation>
+        <translation>%1 quadros (%2 ms)</translation>
     </message>
     <message>
         <source>The sound is not running.</source>
-        <translation>El sonido no está en marcha.</translation>
+        <translation>O som não está em execução.</translation>
     </message>
     <message>
         <source>Now: %1%2, "%3", %4 Hz, %5 buffers of %6 frames: latency %7 ms.</source>
-        <translation>Ahora: %1%2, «%3», %4 Hz, %5 búferes de %6 tramas: latencia %7 ms.</translation>
+        <translation>Agora: %1%2, "%3", %4 Hz, %5 buffers de %6 quadros: latência %7 ms.</translation>
     </message>
     <message>
         <source> exclusive</source>
@@ -65,23 +65,23 @@
     </message>
     <message>
         <source>Measured: a buffer every %1 ms.</source>
-        <translation>Medido: un búfer cada %1 ms.</translation>
+        <translation>Medido: um buffer a cada %1 ms.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Very good&lt;/b&gt;: the delay cannot be felt.</source>
-        <translation>&lt;b&gt;Muy bien&lt;/b&gt;: el retardo no se nota.</translation>
+        <translation>&lt;b&gt;Muito bom&lt;/b&gt;: o atraso não é sentido.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Good&lt;/b&gt;: fine for playing; a smaller buffer would make it shorter.</source>
-        <translation>&lt;b&gt;Bien&lt;/b&gt;: sirve para tocar; un búfer más pequeño lo acortaría.</translation>
+        <translation>&lt;b&gt;Bom&lt;/b&gt;: serve para tocar; um buffer menor o encurtaria.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Can be felt&lt;/b&gt;: choose a smaller buffer%1.</source>
-        <translation>&lt;b&gt;Se nota&lt;/b&gt;: elija un búfer más pequeño%1.</translation>
+        <translation>&lt;b&gt;É perceptível&lt;/b&gt;: escolha um buffer menor%1.</translation>
     </message>
     <message>
         <source> or the exclusive mode</source>
-        <translation> o el modo exclusivo</translation>
+        <translation> ou o modo exclusivo</translation>
     </message>
 </context>
 <context>
@@ -96,70 +96,70 @@
     </message>
     <message>
         <source>Pause</source>
-        <translation>Pausa</translation>
+        <translation>Pausar</translation>
     </message>
     <message>
         <source>Stops adding messages to the list (the keyboard keeps working).</source>
-        <translation>Deja de añadir mensajes a la lista (el teclado sigue funcionando).</translation>
+        <translation>Para de adicionar mensagens à lista (o teclado continua funcionando).</translation>
     </message>
     <message>
         <source>Ask the keyboard who it is</source>
-        <translation>Preguntar al teclado quién es</translation>
+        <translation>Perguntar ao teclado quem ele é</translation>
     </message>
     <message>
         <source>Sends the MIDI identity request: the answer shows the model and the firmware version.</source>
-        <translation>Envía la solicitud de identidad MIDI: la respuesta muestra el modelo y la versión del firmware.</translation>
+        <translation>Envia a solicitação de identidade MIDI: a resposta mostra o modelo e a versão do firmware.</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation>Borrar</translation>
+        <translation>Limpar</translation>
     </message>
     <message>
         <source>Adds a numbered line to the list, to tell the steps of a test apart.</source>
-        <translation>Añade una línea numerada a la lista, para distinguir los pasos de una prueba.</translation>
+        <translation>Adiciona uma linha numerada à lista, para separar as etapas de um teste.</translation>
     </message>
     <message>
         <source>All the keyboard's ports</source>
-        <translation>Todos los puertos del teclado</translation>
+        <translation>Todas as portas do teclado</translation>
     </message>
     <message>
-        <source>Also shows what the keyboard sends on its other MIDI ports, which Ritournelle does not use. For a test of a new keyboard.</source>
-        <translation>Muestra también lo que el teclado envía por sus otros puertos MIDI, que Ritournelle no usa. Para probar un teclado nuevo.</translation>
+        <source>Also shows what the keyboard sends on its other MIDI ports, which SectorRig does not use. For a test of a new keyboard.</source>
+        <translation>Mostra também o que o teclado envia pelas suas outras portas MIDI, que o SectorRig não usa. Para testar um teclado novo.</translation>
     </message>
     <message>
         <source>Copy all</source>
-        <translation>Copiar todo</translation>
+        <translation>Copiar tudo</translation>
     </message>
     <message>
         <source>Save...</source>
-        <translation>Guardar...</translation>
+        <translation>Salvar...</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Cerrar</translation>
+        <translation>Fechar</translation>
     </message>
     <message>
         <source>Save the MIDI diagnostic</source>
-        <translation>Guardar el diagnóstico MIDI</translation>
+        <translation>Salvar o diagnóstico MIDI</translation>
     </message>
     <message>
         <source>Text files (*.txt)</source>
-        <translation>Archivos de texto (*.txt)</translation>
+        <translation>Arquivos de texto (*.txt)</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
-        <translation>No se pudo escribir %1: %2</translation>
+        <translation>Não foi possível gravar %1: %2</translation>
     </message>
     <message>
         <source>Saved to %1</source>
-        <translation>Guardado en %1</translation>
+        <translation>Salvo em %1</translation>
     </message>
 </context>
 <context>
     <name>Dialogs</name>
     <message>
         <source>OK</source>
-        <translation>Aceptar</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -170,27 +170,27 @@
     <name>ExportDialog</name>
     <message>
         <source>Export the loop</source>
-        <translation>Exportar el bucle</translation>
+        <translation>Exportar o loop</translation>
     </message>
     <message>
         <source>Export the recording</source>
-        <translation>Exportar la grabación</translation>
+        <translation>Exportar a gravação</translation>
     </message>
     <message>
         <source>FLAC (lossless)</source>
-        <translation>FLAC (sin pérdida)</translation>
+        <translation>FLAC (sem perdas)</translation>
     </message>
     <message>
         <source>Ogg Opus (compressed, very good)</source>
-        <translation>Ogg Opus (comprimido, muy bueno)</translation>
+        <translation>Ogg Opus (comprimido, muito bom)</translation>
     </message>
     <message>
         <source>MP3 (compressed, plays everywhere)</source>
-        <translation>MP3 (comprimido, se reproduce en todas partes)</translation>
+        <translation>MP3 (comprimido, toca em qualquer lugar)</translation>
     </message>
     <message>
         <source>%1, not available on this computer</source>
-        <translation>%1, no disponible en este ordenador</translation>
+        <translation>%1, não disponível neste computador</translation>
     </message>
     <message>
         <source>&amp;Format:</source>
@@ -206,27 +206,27 @@
     </message>
     <message>
         <source>&amp;Resolution:</source>
-        <translation>&amp;Resolución:</translation>
+        <translation>&amp;Resolução:</translation>
     </message>
     <message>
         <source>&amp;Sample rate:</source>
-        <translation>&amp;Frecuencia de muestreo:</translation>
+        <translation>&amp;Taxa de amostragem:</translation>
     </message>
     <message>
         <source>How many times the loop is played in the file. With 1, the file loops without a gap.</source>
-        <translation>Cuántas veces se toca el bucle en el archivo. Con 1, el archivo se repite sin hueco.</translation>
+        <translation>Quantas vezes o loop é tocado no arquivo. Com 1, o arquivo se repete sem intervalo.</translation>
     </message>
     <message>
         <source>&amp;Times round:</source>
-        <translation>&amp;Vueltas:</translation>
+        <translation>&amp;Voltas:</translation>
     </message>
     <message>
         <source>&amp;Browse...</source>
-        <translation>&amp;Examinar...</translation>
+        <translation>&amp;Procurar...</translation>
     </message>
     <message>
         <source>&amp;File:</source>
-        <translation>&amp;Archivo:</translation>
+        <translation>&amp;Arquivo:</translation>
     </message>
     <message>
         <source>Export</source>
@@ -238,11 +238,11 @@
     </message>
     <message>
         <source>Loop</source>
-        <translation>Bucle</translation>
+        <translation>Loop</translation>
     </message>
     <message>
         <source>Recording</source>
-        <translation>Grabación</translation>
+        <translation>Gravação</translation>
     </message>
     <message>
         <source>%1 kHz</source>
@@ -250,140 +250,140 @@
     </message>
     <message>
         <source>Exactly the sound played, about 5 to 10 MB a minute at 24 bits / 48 kHz. 16 bits / 44.1 kHz is CD quality.</source>
-        <translation>Exactamente el sonido tocado, unos 5 a 10 MB por minuto en 24 bits / 48 kHz. 16 bits / 44,1 kHz es calidad CD.</translation>
+        <translation>Exatamente o som tocado, cerca de 5 a 10 MB por minuto em 24 bits / 48 kHz. 16 bits / 44,1 kHz é qualidade de CD.</translation>
     </message>
     <message>
         <source>About 260 kbit/s: hard to tell from the original, smaller than MP3 at the same quality. Always 48 kHz.</source>
-        <translation>Unos 260 kbit/s: difícil de distinguir del original, más pequeño que un MP3 de la misma calidad. Siempre 48 kHz.</translation>
+        <translation>Cerca de 260 kbit/s: difícil de distinguir do original, menor que um MP3 da mesma qualidade. Sempre 48 kHz.</translation>
     </message>
     <message>
         <source>320 kbit/s, the highest quality of MP3; reads on any player, car radio or phone.</source>
-        <translation>320 kbit/s, la máxima calidad de MP3; se reproduce en cualquier reproductor, autorradio o teléfono.</translation>
+        <translation>320 kbit/s, a maior qualidade do MP3; toca em qualquer player, rádio de carro ou celular.</translation>
     </message>
     <message>
         <source>%1 files (*.%2)</source>
-        <translation>Archivos %1 (*.%2)</translation>
+        <translation>Arquivos %1 (*.%2)</translation>
     </message>
     <message>
         <source>The folder %1 cannot be created.</source>
-        <translation>No se puede crear la carpeta %1.</translation>
+        <translation>Não é possível criar a pasta %1.</translation>
     </message>
     <message>
         <source>%1 already exists. Replace it?</source>
-        <translation>%1 ya existe. ¿Reemplazarlo?</translation>
+        <translation>%1 já existe. Substituir?</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation>Reemplazar</translation>
+        <translation>Substituir</translation>
     </message>
     <message>
         <source>Nothing recorded yet: click Record (Ctrl+R), play, then Stop.</source>
-        <translation>Aún no hay nada grabado: pulsa Grabar (Ctrl+R), toca y luego detén.</translation>
+        <translation>Nada gravado ainda: clique em Gravar (Ctrl+R), toque e depois pare.</translation>
     </message>
     <message>
         <source>There is no loop to export.</source>
-        <translation>No hay ningún bucle que exportar.</translation>
+        <translation>Não há loop para exportar.</translation>
     </message>
     <message>
         <source>The loop cannot be exported now (a recording is running?).</source>
-        <translation>El bucle no se puede exportar ahora (¿hay una grabación en curso?).</translation>
+        <translation>O loop não pode ser exportado agora (há uma gravação em andamento?).</translation>
     </message>
     <message>
         <source>Writing %1...</source>
-        <translation>Escribiendo %1...</translation>
+        <translation>Gravando %1...</translation>
     </message>
     <message>
         <source>The file could not be written: %1</source>
-        <translation>No se pudo escribir el archivo: %1</translation>
+        <translation>Não foi possível gravar o arquivo: %1</translation>
     </message>
     <message>
         <source>Saved: %1</source>
-        <translation>Guardado: %1</translation>
+        <translation>Salvo: %1</translation>
     </message>
     <message>
         <source>Show in folder</source>
-        <translation>Mostrar en la carpeta</translation>
+        <translation>Mostrar na pasta</translation>
     </message>
 </context>
 <context>
     <name>FallingView</name>
     <message>
         <source>Falling notes</source>
-        <translation>Notas que caen</translation>
+        <translation>Notas caindo</translation>
     </message>
     <message>
         <source>Choose a piece in the list.</source>
-        <translation>Elige una pieza de la lista.</translation>
+        <translation>Escolha uma peça na lista.</translation>
     </message>
 </context>
 <context>
     <name>FreeLibraryDialog</name>
     <message>
         <source>Free libraries</source>
-        <translation>Bibliotecas libres</translation>
+        <translation>Bibliotecas livres</translation>
     </message>
     <message>
         <source>&lt;b&gt;The Mutopia Project&lt;/b&gt; (mutopiaproject.org): hundreds of pieces for piano and harpsichord, free to play, copy and share: in the public domain or under Creative Commons licences. Mostly classical music (Bach, Mozart, Beethoven, Chopin, Satie...), with some folk tunes, hymns, ragtime and dances.&lt;br&gt;&lt;br&gt;They are received into your pieces, sorted by genre, with a guessed level, and credited to their source. About 20 MB; it can be run again later to receive only the new ones.&lt;br&gt;&lt;br&gt;Pop, rock or electro hits are not in free libraries: their melodies belong to their authors. Pieces you have (MIDI, MusicXML) can be imported and filed in those genres.</source>
-        <translation>&lt;b&gt;El proyecto Mutopia&lt;/b&gt; (mutopiaproject.org): cientos de piezas para piano y clave, libres para tocar, copiar y compartir: de dominio público o con licencias Creative Commons. Sobre todo música clásica (Bach, Mozart, Beethoven, Chopin, Satie...), con algunas canciones tradicionales, himnos, ragtimes y danzas.&lt;br&gt;&lt;br&gt;Llegan a tus piezas, ordenadas por género, con un nivel estimado y citando su origen. Unos 20 MB; se puede volver a ejecutar más tarde para recibir solo las nuevas.&lt;br&gt;&lt;br&gt;Los éxitos pop, rock o electro no están en bibliotecas libres: sus melodías pertenecen a sus autores. Las piezas que tengas (MIDI, MusicXML) se pueden importar y clasificar en esos géneros.</translation>
+        <translation>&lt;b&gt;O projeto Mutopia&lt;/b&gt; (mutopiaproject.org): centenas de peças para piano e cravo, livres para tocar, copiar e compartilhar: em domínio público ou sob licenças Creative Commons. Sobretudo música clássica (Bach, Mozart, Beethoven, Chopin, Satie...), com algumas músicas folclóricas, hinos, ragtimes e danças.&lt;br&gt;&lt;br&gt;Elas chegam às suas peças, ordenadas por gênero, com um nível estimado e creditadas à fonte. Cerca de 20 MB; pode ser executado de novo depois para receber só as novas.&lt;br&gt;&lt;br&gt;Sucessos pop, rock ou eletrônicos não estão em bibliotecas livres: suas melodias pertencem aos autores. Peças que você tem (MIDI, MusicXML) podem ser importadas e classificadas nesses gêneros.</translation>
     </message>
     <message>
         <source>Receive the library</source>
-        <translation>Recibir la biblioteca</translation>
+        <translation>Receber a biblioteca</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Cerrar</translation>
+        <translation>Fechar</translation>
     </message>
     <message>
         <source>Stopped: %1 pieces received.</source>
-        <translation>Detenido: %1 piezas recibidas.</translation>
+        <translation>Parado: %1 peças recebidas.</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Detener</translation>
+        <translation>Parar</translation>
     </message>
     <message>
         <source>Reading the list of pieces...</source>
-        <translation>Leyendo la lista de piezas...</translation>
+        <translation>Lendo a lista de peças...</translation>
     </message>
     <message>
         <source>Everything is already in your pieces.</source>
-        <translation>Todo está ya en tus piezas.</translation>
+        <translation>Tudo já está nas suas peças.</translation>
     </message>
     <message>
         <source>The library cannot be reached: %1</source>
-        <translation>No se puede acceder a la biblioteca: %1</translation>
+        <translation>A biblioteca não está acessível: %1</translation>
     </message>
     <message>
         <source>%1 of %2 pieces received</source>
-        <translation>%1 de %2 piezas recibidas</translation>
+        <translation>%1 de %2 peças recebidas</translation>
     </message>
     <message>
         <source>%1 not readable, left out</source>
-        <translation>%1 ilegibles, descartadas</translation>
+        <translation>%1 ilegíveis, deixadas de lado</translation>
     </message>
     <message>
         <source>Done: %1 pieces received into your pieces.</source>
-        <translation>Terminado: %1 piezas recibidas en tus piezas.</translation>
+        <translation>Pronto: %1 peças recebidas nas suas peças.</translation>
     </message>
     <message>
         <source>%1 not readable, left out.</source>
-        <translation>%1 ilegibles, descartadas.</translation>
+        <translation>%1 ilegíveis, deixadas de lado.</translation>
     </message>
 </context>
 <context>
     <name>LoopPanel</name>
     <message>
         <source>Loop</source>
-        <translation>Bucle</translation>
+        <translation>Loop</translation>
     </message>
     <message>
         <source>Remove layer %1 (%2)?</source>
-        <translation>¿Borrar la capa %1 (%2)?</translation>
+        <translation>Apagar a camada %1 (%2)?</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Borrar</translation>
+        <translation>Apagar</translation>
     </message>
     <message>
         <source>Rec</source>
@@ -391,43 +391,43 @@
     </message>
     <message>
         <source>Record a loop, then a new layer over it (R; on the MiniLab: Shift + Pad 7)</source>
-        <translation>Grabar un bucle y luego una nueva capa encima (R; en el MiniLab: Shift + Pad 7)</translation>
+        <translation>Gravar um loop e depois uma nova camada por cima (R; no MiniLab: Shift + Pad 7)</translation>
     </message>
     <message>
         <source>Play or stop the loop (Space; on the MiniLab: Shift + Pad 6)</source>
-        <translation>Reproducir o detener el bucle (Espacio; en el MiniLab: Shift + Pad 6)</translation>
+        <translation>Tocar ou parar o loop (Espaço; no MiniLab: Shift + Pad 6)</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation>Deshacer</translation>
+        <translation>Desfazer</translation>
     </message>
     <message>
         <source>Remove the layer being recorded, or the last one (Ctrl+Z; on the MiniLab: Shift + Pad 4)</source>
-        <translation>Quitar la capa que se está grabando, o la última (Ctrl+Z; en el MiniLab: Shift + Pad 4)</translation>
+        <translation>Remover a camada sendo gravada, ou a última (Ctrl+Z; no MiniLab: Shift + Pad 4)</translation>
     </message>
     <message>
         <source>Clear...</source>
-        <translation>Borrar...</translation>
+        <translation>Apagar...</translation>
     </message>
     <message>
         <source>Remove the whole loop</source>
-        <translation>Borrar todo el bucle</translation>
+        <translation>Apagar o loop inteiro</translation>
     </message>
     <message>
         <source>&amp;Next loop:</source>
-        <translation>&amp;Siguiente bucle:</translation>
+        <translation>&amp;Próximo loop:</translation>
     </message>
     <message>
         <source>Free</source>
-        <translation>Libre</translation>
+        <translation>Livre</translation>
     </message>
     <message>
         <source>In bars</source>
-        <translation>En compases</translation>
+        <translation>Em compassos</translation>
     </message>
     <message>
         <source>Free: the loop lasts until you close it. In bars: a bar of count-in, then the loop records the number of bars chosen and closes by itself.</source>
-        <translation>Libre: el bucle dura hasta que lo cierres. En compases: un compás de cuenta atrás, luego el bucle graba el número de compases elegido y se cierra solo.</translation>
+        <translation>Livre: o loop dura até você fechá-lo. Em compassos: um compasso de contagem, depois o loop grava o número de compassos escolhido e se fecha sozinho.</translation>
     </message>
     <message>
         <source>&amp;Tempo:</source>
@@ -439,87 +439,87 @@
     </message>
     <message>
         <source>Beats per minute (Tap tempo: Shift + Pad 8 on the MiniLab, tapped in time)</source>
-        <translation>Pulsos por minuto (tap tempo: Shift + Pad 8 en el MiniLab, pulsado a tiempo)</translation>
+        <translation>Batidas por minuto (tap tempo: Shift + Pad 8 no MiniLab, tocado no tempo)</translation>
     </message>
     <message>
         <source>1 bar</source>
-        <translation>1 compás</translation>
+        <translation>1 compasso</translation>
     </message>
     <message>
         <source>%1 bars</source>
-        <translation>%1 compases</translation>
+        <translation>%1 compassos</translation>
     </message>
     <message>
         <source>&amp;Metronome</source>
-        <translation>&amp;Metrónomo</translation>
+        <translation>&amp;Metrônomo</translation>
     </message>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
-        <translation>Un clic en cada pulso mientras suena un bucle en compases</translation>
+        <translation>Um clique em cada tempo enquanto um loop em compassos toca</translation>
     </message>
     <message>
         <source>Recording to a file</source>
-        <translation>Grabación en un archivo</translation>
+        <translation>Gravação em arquivo</translation>
     </message>
     <message>
         <source>Records everything you play (keys, pads and loop) until you click again (Ctrl+R)</source>
-        <translation>Graba todo lo que tocas (teclado, pads y bucle) hasta el siguiente clic (Ctrl+R)</translation>
+        <translation>Grava tudo o que você toca (teclado, pads e loop) até o próximo clique (Ctrl+R)</translation>
     </message>
     <message>
         <source>Export the recording...</source>
-        <translation>Exportar la grabación...</translation>
+        <translation>Exportar a gravação...</translation>
     </message>
     <message>
         <source>Writes the last recording as FLAC, Ogg Opus or MP3 (Ctrl+E)</source>
-        <translation>Escribe la última grabación en FLAC, Ogg Opus o MP3 (Ctrl+E)</translation>
+        <translation>Grava a última gravação em FLAC, Ogg Opus ou MP3 (Ctrl+E)</translation>
     </message>
     <message>
         <source>Export the loop...</source>
-        <translation>Exportar el bucle...</translation>
+        <translation>Exportar o loop...</translation>
     </message>
     <message>
         <source>Writes the loop, played a number of times, as FLAC, Ogg Opus or MP3</source>
-        <translation>Escribe el bucle, tocado varias veces, en FLAC, Ogg Opus o MP3</translation>
+        <translation>Grava o loop, tocado várias vezes, em FLAC, Ogg Opus ou MP3</translation>
     </message>
     <message>
         <source>No loop</source>
-        <translation>Sin bucle</translation>
+        <translation>Sem loop</translation>
     </message>
     <message>
         <source>Play to record</source>
-        <translation>Toca para grabar</translation>
+        <translation>Toque para gravar</translation>
     </message>
     <message>
         <source>Recording</source>
-        <translation>Grabando</translation>
+        <translation>Gravando</translation>
     </message>
     <message>
         <source>Count-in</source>
-        <translation>Cuenta atrás</translation>
+        <translation>Contagem</translation>
     </message>
     <message>
         <source>Recording layer %1</source>
-        <translation>Grabando capa %1</translation>
+        <translation>Gravando camada %1</translation>
     </message>
     <message>
         <source>Playing, layers: %1</source>
-        <translation>Reproduciendo, capas: %1</translation>
+        <translation>Tocando, camadas: %1</translation>
     </message>
     <message>
         <source>Stopped, layers: %1</source>
-        <translation>Detenido, capas: %1</translation>
+        <translation>Parado, camadas: %1</translation>
     </message>
     <message>
         <source>Stop recording</source>
-        <translation>Detener la grabación</translation>
+        <translation>Parar a gravação</translation>
     </message>
     <message>
         <source>Record</source>
-        <translation>Grabar</translation>
+        <translation>Gravar</translation>
     </message>
     <message>
         <source>No room left for another block (the loop is at its longest).</source>
-        <translation>No queda sitio para otro bloque (el bucle está en su longitud máxima).</translation>
+        <translation>Não há mais espaço para outro bloco (o loop está no comprimento máximo).</translation>
     </message>
     <message>
         <source>Duplicate</source>
@@ -527,27 +527,27 @@
     </message>
     <message>
         <source>How many copies of this block, placed one after the other after it?</source>
-        <translation>¿Cuántas copias de este bloque, colocadas una tras otra después de él?</translation>
+        <translation>Quantas cópias deste bloco, colocadas uma após a outra depois dele?</translation>
     </message>
     <message>
         <source>%1 copies made out of %2: the loop is at its longest.</source>
-        <translation>%1 copias hechas de %2: el bucle está en su longitud máxima.</translation>
+        <translation>%1 cópias feitas de %2: o loop está no comprimento máximo.</translation>
     </message>
     <message>
         <source>Layer %1: %2</source>
-        <translation>Capa %1: %2</translation>
+        <translation>Camada %1: %2</translation>
     </message>
     <message>
         <source>&amp;Volume:</source>
-        <translation>&amp;Volumen:</translation>
+        <translation>&amp;Volume:</translation>
     </message>
     <message>
         <source>&amp;Pan:</source>
-        <translation>&amp;Panorama:</translation>
+        <translation>&amp;Pan:</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation>Aceptar</translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -559,78 +559,78 @@
     </message>
     <message>
         <source>left %1</source>
-        <translation>izquierda %1</translation>
+        <translation>esquerda %1</translation>
     </message>
     <message>
         <source>right %1</source>
-        <translation>derecha %1</translation>
+        <translation>direita %1</translation>
     </message>
     <message>
         <source>Remove the whole loop and all its layers?</source>
-        <translation>¿Borrar todo el bucle y todas sus capas?</translation>
+        <translation>Apagar o loop inteiro e todas as suas camadas?</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Detener</translation>
+        <translation>Parar</translation>
     </message>
     <message>
         <source>Play</source>
-        <translation>Reproducir</translation>
+        <translation>Tocar</translation>
     </message>
     <message>
         <source>Press Rec (Shift + Pad 7 on the MiniLab): a bar of count-in, then %1 recorded at %2 BPM.</source>
-        <translation>Pulsa Rec (Shift + Pad 7 en el MiniLab): un compás de cuenta atrás y luego %1 grabados a %2 BPM.</translation>
+        <translation>Pressione Rec (Shift + Pad 7 no MiniLab): um compasso de contagem, depois %1 gravados a %2 BPM.</translation>
     </message>
     <message>
         <source>Press Rec (Shift + Pad 7 on the MiniLab) to record a loop.</source>
-        <translation>Pulsa Rec (Shift + Pad 7 en el MiniLab) para grabar un bucle.</translation>
+        <translation>Pressione Rec (Shift + Pad 7 no MiniLab) para gravar um loop.</translation>
     </message>
     <message>
         <source>Ready: the recording starts with the first note you play.</source>
-        <translation>Listo: la grabación empieza con la primera nota que toques.</translation>
+        <translation>Pronto: a gravação começa com a primeira nota tocada.</translation>
     </message>
     <message>
         <source>Recording the loop: %1 s. Press Rec or Play at the end of the phrase to close the loop.</source>
-        <translation>Grabando el bucle: %1 s. Pulsa Rec o Reproducir al final de la frase para cerrar el bucle.</translation>
+        <translation>Gravando o loop: %1 s. Pressione Rec ou Tocar no fim da frase para fechar o loop.</translation>
     </message>
     <message>
         <source>Count-in: get ready, the recording starts on the next bar.</source>
-        <translation>Cuenta atrás: prepárate, la grabación empieza en el compás siguiente.</translation>
+        <translation>Contagem: prepare-se, a gravação começa no próximo compasso.</translation>
     </message>
     <message>
         <source>Recording layer %1 over the loop (%2 s). Press Rec to keep it, Undo to drop it.</source>
-        <translation>Grabando la capa %1 sobre el bucle (%2 s). Rec para conservarla, Deshacer para descartarla.</translation>
+        <translation>Gravando a camada %1 sobre o loop (%2 s). Rec para mantê-la, Desfazer para descartá-la.</translation>
     </message>
     <message>
         <source>Playing: loop of %1 s, layers: %2. Press Rec to add a layer.</source>
-        <translation>Reproduciendo: bucle de %1 s, capas: %2. Pulsa Rec para añadir una capa.</translation>
+        <translation>Tocando: loop de %1 s, camadas: %2. Pressione Rec para adicionar uma camada.</translation>
     </message>
     <message>
         <source>Stopped: loop of %1 s, layers: %2. Press Play to hear it again.</source>
-        <translation>Detenido: bucle de %1 s, capas: %2. Pulsa Reproducir para volver a oírlo.</translation>
+        <translation>Parado: loop de %1 s, camadas: %2. Pressione Tocar para ouvi-lo de novo.</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Layer %1 muted</source>
-        <translation>Capa %1 silenciada</translation>
+        <translation>Camada %1 silenciada</translation>
     </message>
     <message>
         <source>Layer %1 heard</source>
-        <translation>Capa %1 audible</translation>
+        <translation>Camada %1 audível</translation>
     </message>
     <message>
         <source>Layer %1 removed</source>
-        <translation>Capa %1 borrada</translation>
+        <translation>Camada %1 apagada</translation>
     </message>
     <message>
         <source>Loop</source>
-        <translation>Bucle</translation>
+        <translation>Loop</translation>
     </message>
     <message>
         <source>Pad %1, velocity %2</source>
-        <translation>Pad %1, velocidad %2</translation>
+        <translation>Pad %1, velocidade %2</translation>
     </message>
     <message>
         <source>Pads</source>
@@ -638,19 +638,19 @@
     </message>
     <message>
         <source>Bank A: drums</source>
-        <translation>Banco A: batería</translation>
+        <translation>Banco A: bateria</translation>
     </message>
     <message>
         <source>Bank B: loop layers</source>
-        <translation>Banco B: capas</translation>
+        <translation>Banco B: camadas</translation>
     </message>
     <message>
         <source>Knob %1</source>
-        <translation>Perilla %1</translation>
+        <translation>Knob %1</translation>
     </message>
     <message>
         <source>Layer %1 volume</source>
-        <translation>Volumen capa %1</translation>
+        <translation>Volume camada %1</translation>
     </message>
     <message>
         <source>Fader %1</source>
@@ -658,7 +658,7 @@
     </message>
     <message>
         <source>No sounds</source>
-        <translation>Sin sonidos</translation>
+        <translation>Sem sons</translation>
     </message>
     <message>
         <source>Tap tempo</source>
@@ -666,111 +666,115 @@
     </message>
     <message>
         <source>Kit of the pads</source>
-        <translation>Kit de los pads</translation>
+        <translation>Kit dos pads</translation>
     </message>
     <message>
         <source>Same loudness</source>
-        <translation>Mismo volumen</translation>
+        <translation>Mesmo volume</translation>
     </message>
     <message>
         <source>On: velocity off</source>
-        <translation>Sí: velocidad off</translation>
+        <translation>Sim: velocidade off</translation>
     </message>
     <message>
         <source>Off: velocity on</source>
-        <translation>No: velocidad on</translation>
+        <translation>Não: velocidade on</translation>
     </message>
     <message>
         <source>Metronome on</source>
-        <translation>Metrónomo activado</translation>
+        <translation>Metrônomo ligado</translation>
     </message>
     <message>
         <source>Metronome off</source>
-        <translation>Metrónomo desactivado</translation>
+        <translation>Metrônomo desligado</translation>
     </message>
     <message>
         <source>Last layer undone</source>
-        <translation>Última capa deshecha</translation>
+        <translation>Última camada desfeita</translation>
     </message>
     <message>
         <source>Nothing to undo</source>
-        <translation>Nada que deshacer</translation>
+        <translation>Nada para desfazer</translation>
     </message>
     <message>
         <source>Layer back</source>
-        <translation>Capa restaurada</translation>
+        <translation>Camada restaurada</translation>
     </message>
     <message>
         <source>Nothing to redo</source>
-        <translation>Nada que rehacer</translation>
+        <translation>Nada para refazer</translation>
     </message>
     <message>
         <source>Layer quantized</source>
-        <translation>Capa cuantizada</translation>
+        <translation>Camada quantizada</translation>
     </message>
     <message>
         <source>As played again</source>
-        <translation>Como se tocó</translation>
+        <translation>Como foi tocado</translation>
     </message>
     <message>
         <source>Nothing to quantize</source>
-        <translation>Nada que cuantizar</translation>
+        <translation>Nada para quantizar</translation>
     </message>
     <message>
         <source>Project saved</source>
-        <translation>Proyecto guardado</translation>
+        <translation>Projeto salvo</translation>
     </message>
     <message>
         <source>New project</source>
-        <translation>Proyecto nuevo</translation>
+        <translation>Novo projeto</translation>
     </message>
     <message>
         <source>The loop and the last recording will be cleared (the projects you saved stay in their files). Start a new project?</source>
-        <translation>Se borrarán el bucle y la última grabación (los proyectos que guardaste siguen en sus archivos). ¿Empezar un proyecto nuevo?</translation>
+        <translation>O loop e a última gravação serão apagados (os projetos que você salvou continuam em seus arquivos). Começar um novo projeto?</translation>
     </message>
     <message>
         <source>Open a project</source>
-        <translation>Abrir un proyecto</translation>
+        <translation>Abrir um projeto</translation>
     </message>
     <message>
-        <source>Ritournelle projects (*.rit *.ritournelle)</source>
-        <translation>Proyectos de Ritournelle (*.rit *.ritournelle)</translation>
+        <source>SectorRig and Ritournelle projects (*.srig *.rit *.ritournelle)</source>
+        <translation>Projetos do SectorRig e do Ritournelle (*.srig *.rit *.ritournelle)</translation>
     </message>
     <message>
         <source>%1 cannot be opened: %2</source>
-        <translation>No se puede abrir %1: %2</translation>
+        <translation>Não é possível abrir %1: %2</translation>
     </message>
     <message>
         <source>Project %1</source>
-        <translation>Proyecto %1</translation>
+        <translation>Projeto %1</translation>
     </message>
     <message>
         <source>Save the project</source>
-        <translation>Guardar el proyecto</translation>
+        <translation>Salvar o projeto</translation>
+    </message>
+    <message>
+        <source>SectorRig projects (*.srig)</source>
+        <translation>Projetos do SectorRig (*.srig)</translation>
     </message>
     <message>
         <source>%1 cannot be written: %2</source>
-        <translation>No se puede escribir %1: %2</translation>
+        <translation>Não é possível gravar %1: %2</translation>
     </message>
     <message>
         <source>Project saved: %1</source>
-        <translation>Proyecto guardado: %1</translation>
+        <translation>Projeto salvo: %1</translation>
     </message>
     <message>
         <source>Export the loop as MIDI</source>
-        <translation>Exportar el bucle en MIDI</translation>
+        <translation>Exportar o loop em MIDI</translation>
     </message>
     <message>
         <source>There is no loop to export.</source>
-        <translation>No hay ningún bucle que exportar.</translation>
+        <translation>Não há loop para exportar.</translation>
     </message>
     <message>
         <source>Loop %1</source>
-        <translation>Bucle %1</translation>
+        <translation>Loop %1</translation>
     </message>
     <message>
         <source>MIDI files (*.mid)</source>
-        <translation>Archivos MIDI (*.mid)</translation>
+        <translation>Arquivos MIDI (*.mid)</translation>
     </message>
     <message>
         <source>Reconnect</source>
@@ -778,51 +782,51 @@
     </message>
     <message>
         <source>Closes the connection to the keyboard and searches for it again.</source>
-        <translation>Cierra la conexión con el teclado y lo vuelve a buscar.</translation>
+        <translation>Fecha a conexão com o teclado e o procura novamente.</translation>
     </message>
     <message>
         <source>&amp;File</source>
-        <translation>&amp;Archivo</translation>
+        <translation>&amp;Arquivo</translation>
     </message>
     <message>
         <source>&amp;Record / stop recording</source>
-        <translation>G&amp;rabar / detener la grabación</translation>
+        <translation>&amp;Gravar / parar a gravação</translation>
     </message>
     <message>
         <source>&amp;Export the recording...</source>
-        <translation>&amp;Exportar la grabación...</translation>
+        <translation>&amp;Exportar a gravação...</translation>
     </message>
     <message>
         <source>Export the &amp;loop...</source>
-        <translation>Exportar el &amp;bucle...</translation>
+        <translation>Exportar o &amp;loop...</translation>
     </message>
     <message>
         <source>&amp;New project...</source>
-        <translation>&amp;Proyecto nuevo...</translation>
+        <translation>&amp;Novo projeto...</translation>
     </message>
     <message>
         <source>&amp;Open a project...</source>
-        <translation>&amp;Abrir un proyecto...</translation>
+        <translation>&amp;Abrir um projeto...</translation>
     </message>
     <message>
         <source>&amp;Save the project</source>
-        <translation>&amp;Guardar el proyecto</translation>
+        <translation>&amp;Salvar o projeto</translation>
     </message>
     <message>
         <source>Save the project &amp;as...</source>
-        <translation>Guardar el proyecto &amp;como...</translation>
+        <translation>Salvar o projeto &amp;como...</translation>
     </message>
     <message>
         <source>Export the loop as &amp;MIDI...</source>
-        <translation>Exportar el bucle en &amp;MIDI...</translation>
+        <translation>Exportar o loop em &amp;MIDI...</translation>
     </message>
     <message>
         <source>&amp;Import a piece (MIDI, MusicXML)...</source>
-        <translation>&amp;Importar una pieza (MIDI, MusicXML)...</translation>
+        <translation>&amp;Importar uma peça (MIDI, MusicXML)...</translation>
     </message>
     <message>
         <source>Import a &amp;folder of pieces...</source>
-        <translation>Importar una carpe&amp;ta de piezas...</translation>
+        <translation>Importar uma &amp;pasta de peças...</translation>
     </message>
     <message>
         <source>Scores</source>
@@ -830,7 +834,7 @@
     </message>
     <message>
         <source>Sound o&amp;utput and latency...</source>
-        <translation>Salida de sonido y &amp;latencia...</translation>
+        <translation>Saída de som e &amp;latência...</translation>
     </message>
     <message>
         <source>SF&amp;Z instruments...</source>
@@ -838,11 +842,11 @@
     </message>
     <message>
         <source>Free SFZ instruments (li&amp;brary)...</source>
-        <translation>Instrumentos SFZ libres (bibli&amp;oteca)...</translation>
+        <translation>Instrumentos SFZ livres (&amp;biblioteca)...</translation>
     </message>
     <message>
         <source>&amp;Quit</source>
-        <translation>&amp;Salir</translation>
+        <translation>Sai&amp;r</translation>
     </message>
     <message>
         <source>&amp;Keyboard</source>
@@ -858,63 +862,63 @@
     </message>
     <message>
         <source>Show the &amp;names of the notes on the keys</source>
-        <translation>Mostrar el &amp;nombre de las notas en las teclas</translation>
+        <translation>Mostrar o &amp;nome das notas nas teclas</translation>
     </message>
     <message>
         <source>Same &amp;loudness for every key (velocity off)</source>
-        <translation>Misma &amp;fuerza para todas las teclas (sin velocidad)</translation>
+        <translation>Mesma &amp;força para todas as teclas (sem velocity)</translation>
     </message>
     <message>
         <source>For beginners: every key and pad plays at the same loudness, however hard it is struck.</source>
-        <translation>Para principiantes: todas las teclas y pads suenan con la misma fuerza, se toquen como se toquen.</translation>
+        <translation>Para iniciantes: todas as teclas e pads tocam com a mesma força, como quer que sejam tocados.</translation>
     </message>
     <message>
         <source>L&amp;oop</source>
-        <translation>B&amp;ucle</translation>
+        <translation>L&amp;oop</translation>
     </message>
     <message>
         <source>&amp;Record (loop, then a new layer)</source>
-        <translation>&amp;Grabar (bucle, luego nueva capa)</translation>
+        <translation>&amp;Gravar (loop, depois nova camada)</translation>
     </message>
     <message>
         <source>&amp;Undo the last layer</source>
-        <translation>&amp;Deshacer la última capa</translation>
+        <translation>&amp;Desfazer a última camada</translation>
     </message>
     <message>
         <source>&amp;Redo the layer undone</source>
-        <translation>&amp;Rehacer la capa deshecha</translation>
+        <translation>&amp;Refazer a camada desfeita</translation>
     </message>
     <message>
         <source>&amp;Quantize the last layer (again: as played)</source>
-        <translation>&amp;Cuantizar la última capa (otra vez: como se tocó)</translation>
+        <translation>&amp;Quantizar a última camada (de novo: como foi tocada)</translation>
     </message>
     <message>
         <source>&amp;Clear the loop...</source>
-        <translation>&amp;Borrar el bucle...</translation>
+        <translation>&amp;Apagar o loop...</translation>
     </message>
     <message>
         <source>Cop&amp;y the selected block</source>
-        <translation>Co&amp;piar el bloque seleccionado</translation>
+        <translation>Co&amp;piar o bloco selecionado</translation>
     </message>
     <message>
         <source>P&amp;aste it after the copied block</source>
-        <translation>Pe&amp;gar después del bloque copiado</translation>
+        <translation>C&amp;olar depois do bloco copiado</translation>
     </message>
     <message>
         <source>Dup&amp;licate the selected block...</source>
-        <translation>D&amp;uplicar el bloque seleccionado...</translation>
+        <translation>D&amp;uplicar o bloco selecionado...</translation>
     </message>
     <message>
         <source>Remove the selected &amp;block</source>
-        <translation>Quitar el &amp;bloque seleccionado</translation>
+        <translation>Remover o &amp;bloco selecionado</translation>
     </message>
     <message>
         <source>&amp;Stop the loop</source>
-        <translation>&amp;Detener el bucle</translation>
+        <translation>&amp;Parar o loop</translation>
     </message>
     <message>
         <source>&amp;Play the loop</source>
-        <translation>&amp;Reproducir el bucle</translation>
+        <translation>&amp;Tocar o loop</translation>
     </message>
     <message>
         <source>&amp;Language</source>
@@ -922,35 +926,35 @@
     </message>
     <message>
         <source>Automatic (language of the system)</source>
-        <translation>Automático (idioma del sistema)</translation>
+        <translation>Automático (idioma do sistema)</translation>
     </message>
     <message>
-        <source>Help translate Ritournelle...</source>
-        <translation>Ayudar a traducir Ritournelle...</translation>
+        <source>Help translate SectorRig...</source>
+        <translation>Ajudar a traduzir o SectorRig...</translation>
     </message>
     <message>
         <source>&amp;Help</source>
-        <translation>A&amp;yuda</translation>
+        <translation>A&amp;juda</translation>
     </message>
     <message>
         <source>Check for &amp;updates...</source>
-        <translation>Buscar &amp;actualizaciones...</translation>
+        <translation>Procurar &amp;atualizações...</translation>
     </message>
     <message>
-        <source>Ritournelle &amp;website (downloads)</source>
-        <translation>&amp;Sitio web de Ritournelle (descargas)</translation>
+        <source>SectorRig &amp;website (downloads)</source>
+        <translation>&amp;Site do SectorRig (downloads)</translation>
     </message>
     <message>
         <source>Check for updates at start-up</source>
-        <translation>Buscar actualizaciones al iniciar</translation>
+        <translation>Procurar atualizações ao iniciar</translation>
     </message>
     <message>
         <source>&amp;Report a problem...</source>
-        <translation>&amp;Informar de un problema...</translation>
+        <translation>&amp;Relatar um problema...</translation>
     </message>
     <message>
-        <source>&amp;About Ritournelle</source>
-        <translation>A&amp;cerca de Ritournelle</translation>
+        <source>&amp;About SectorRig</source>
+        <translation>&amp;Sobre o SectorRig</translation>
     </message>
     <message>
         <source>&amp;Controller</source>
@@ -962,43 +966,43 @@
     </message>
     <message>
         <source>&amp;Automatic (the MiniLab 3 first when several are plugged in)</source>
-        <translation>&amp;Automático (primero el MiniLab 3 si hay varios conectados)</translation>
+        <translation>&amp;Automático (o MiniLab 3 primeiro quando vários estão conectados)</translation>
     </message>
     <message>
         <source>Pads 1 to 8: drums; 9 to 12: one pad per loop layer (1 to 4), press to record, mute or hear, hold to remove.</source>
-        <translation>Pads 1 a 8: batería; 9 a 12: un pad por capa del bucle (1 a 4), pulsa para grabar, silenciar u oír, mantén para quitar.</translation>
+        <translation>Pads 1 a 8: bateria; 9 a 12: um pad por camada do loop (1 a 4), pressione para gravar, silenciar ou ouvir, segure para remover.</translation>
     </message>
     <message>
         <source>Pads of bank A: drums; bank B: one pad per loop layer, press to record, mute or hear, hold to remove.</source>
-        <translation>Pads del banco A: batería; banco B: un pad por capa del bucle, pulsa para grabar, silenciar u oír, mantén para quitar.</translation>
+        <translation>Pads do banco A: bateria; banco B: um pad por camada do loop, pressione para gravar, silenciar ou ouvir, segure para remover.</translation>
     </message>
     <message>
         <source>Main encoder: turn to change the sound, press for the next family. %1 Knobs 1 and 2: volume and pan of the keys, 3 to 8: the sound. Faders 1 to 4: volume, reverb, chorus, drums; 5 to 9: volume of loop layers 1 to 5. Record, Play, Stop: the loop; Undo: its last layer, Redo: brings it back; Quantize: the last layer on the beat (again: as played); Metronome: on or off; Tap: tempo; Save: the project. Buttons under the display: family before or after, drum kit before or after (KeyLab mk3: and the same loudness for every key).</source>
-        <translation>Codificador principal: gire para cambiar de sonido, pulse para la familia siguiente. %1 Perillas 1 y 2: volumen y panorama del teclado, 3 a 8: el sonido. Faders 1 a 4: volumen, reverberación, chorus, batería; 5 a 9: volumen de las capas 1 a 5 del bucle. Record, Play, Stop: el bucle; Undo: su última capa, Redo: la recupera; Quantize: la última capa a tiempo (otra vez: como se tocó); Metronome: encendido o apagado; Tap: tempo; Save: el proyecto. Botones bajo la pantalla: familia anterior o siguiente, kit de batería anterior o siguiente (KeyLab mk3: y el mismo volumen para todas las teclas).</translation>
+        <translation>Encoder principal: gire para trocar o som, pressione para a próxima família. %1 Knobs 1 e 2: volume e pan do teclado, 3 a 8: o som. Faders 1 a 4: volume, reverberação, chorus, bateria; 5 a 9: volume das camadas 1 a 5 do loop. Record, Play, Stop: o loop; Undo: a última camada, Redo: a traz de volta; Quantize: a última camada no tempo (de novo: como foi tocada); Metronome: liga ou desliga; Tap: andamento; Save: o projeto. Botões sob a tela: família anterior ou seguinte, kit de bateria anterior ou seguinte (KeyLab mk3: e o mesmo volume para todas as teclas).</translation>
     </message>
     <message>
         <source>Main encoder: turn to change the sound, press for the next family. Pads of bank A: drums; bank B: one pad per loop layer, press to record, mute or hear, hold to remove. Faders: volume, reverb, chorus, drums. Knobs 1 and 2: volume and pan of the keys, 3 to 8: the sound. Transport pads: Record and Play/Stop for the loop, Loop undoes its last layer, Metro: the metronome, Tap: tempo.</source>
-        <translation>Codificador principal: gira para cambiar el sonido, pulsa para la familia siguiente. Pads del banco A: batería; banco B: un pad por capa del bucle, pulsa para grabar, silenciar u oír, mantén para quitar. Faders: volumen, reverberación, chorus, batería. Perillas 1 y 2: volumen y panorama de las teclas, 3 a 8: el sonido. Pads de transporte: Record y Play/Stop para el bucle, Loop deshace su última capa, Metro: el metrónomo, Tap: tempo.</translation>
+        <translation>Encoder principal: gire para mudar o som, pressione para a próxima família. Pads do banco A: bateria; banco B: um pad por camada do loop, pressione para gravar, silenciar ou ouvir, segure para remover. Faders: volume, reverb, chorus, bateria. Knobs 1 e 2: volume e pan das teclas, 3 a 8: o som. Pads de transporte: Record e Play/Stop para o loop, Loop desfaz sua última camada, Metro: o metrônomo, Tap: andamento.</translation>
     </message>
     <message>
         <source>Main encoder: turn to change the sound, press for the next family. Pads of bank A: drums. Faders: volume, reverb, chorus, drums. Knobs 1 and 2: volume and pan of the keys. Loop: Shift + Pad 7 records, Shift + Pad 6 plays or stops, Shift + Pad 4 undoes; pads of bank B (Shift + Pad 2): one pad per layer, press to record, mute or hear, hold to remove. Notes repeating by themselves? The MiniLab's arpeggiator is on: Shift + Pad 1 turns it off.</source>
-        <translation>Codificador principal: gíralo para cambiar de sonido, púlsalo para la familia siguiente. Pads del banco A: batería. Faders: volumen, reverberación, chorus, batería. Perillas 1 y 2: volumen y panorama del teclado. Bucle: Shift + Pad 7 graba, Shift + Pad 6 reproduce o detiene, Shift + Pad 4 deshace; pads del banco B (Shift + Pad 2): un pad por capa, pulsa para grabar, silenciar u oír, mantén para borrar. ¿Las notas se repiten solas? El arpegiador del MiniLab está activado: Shift + Pad 1 lo apaga.</translation>
+        <translation>Encoder principal: gire para trocar de som, pressione para a próxima família. Pads do banco A: bateria. Faders: volume, reverberação, chorus, bateria. Knobs 1 e 2: volume e pan do teclado. Loop: Shift + Pad 7 grava, Shift + Pad 6 toca ou para, Shift + Pad 4 desfaz; pads do banco B (Shift + Pad 2): um pad por camada, pressione para gravar, silenciar ou ouvir, segure para apagar. Notas se repetindo sozinhas? O arpejador do MiniLab está ligado: Shift + Pad 1 o desliga.</translation>
     </message>
     <message>
         <source>Looking for your keyboard (MiniLab 3, MiniLab 37, KeyLab Essential mk3 or KeyLab mk3)... Plug it in with its USB cable.</source>
-        <translation>Buscando tu teclado (MiniLab 3, MiniLab 37, KeyLab Essential mk3 o KeyLab mk3)... Conéctalo con su cable USB.</translation>
+        <translation>Procurando seu teclado (MiniLab 3, MiniLab 37, KeyLab Essential mk3 ou KeyLab mk3)... Conecte-o com o cabo USB.</translation>
     </message>
     <message>
         <source>Your %1 is not in DAW mode: press Shift + Pad 3 until its display shows DAW.</source>
-        <translation>Tu %1 no está en modo DAW: pulsa Shift + Pad 3 hasta que su pantalla muestre DAW.</translation>
+        <translation>O seu %1 não está no modo DAW: pressione Shift + Pad 3 até a tela mostrar DAW.</translation>
     </message>
     <message>
         <source>Your %1 is not in DAW mode: press Shift + the Prog pad until its display shows DAW.</source>
-        <translation>Tu %1 no está en modo DAW: pulsa Shift + el pad Prog hasta que su pantalla muestre DAW.</translation>
+        <translation>Seu %1 não está no modo DAW: pressione Shift + o pad Prog até o display mostrar DAW.</translation>
     </message>
     <message>
         <source>Your %1 is not in its DAW program: choose DAW with its Prog button, or click Reconnect.</source>
-        <translation>Tu %1 no está en su programa DAW: elige DAW con su botón Prog, o haz clic en Reconectar.</translation>
+        <translation>Seu %1 não está no programa DAW: escolha DAW com o botão Prog, ou clique em Reconectar.</translation>
     </message>
     <message>
         <source>%1 connected.</source>
@@ -1010,15 +1014,15 @@
     </message>
     <message>
         <source>Its display and lights cannot be reached (no MIDI output).</source>
-        <translation>No se puede acceder a su pantalla ni a sus luces (sin salida MIDI).</translation>
+        <translation>A tela e as luzes não podem ser acessadas (sem saída MIDI).</translation>
     </message>
     <message>
         <source>The keyboard seems to be used by another program: close the other music software (Analog Lab, your DAW...) then click Reconnect.</source>
-        <translation>Parece que otro programa está usando el teclado: cierra el otro software de música (Analog Lab, tu DAW...) y haz clic en Reconectar.</translation>
+        <translation>O teclado parece estar sendo usado por outro programa: feche o outro software de música (Analog Lab, sua DAW...) e clique em Reconectar.</translation>
     </message>
     <message>
         <source>No MIDI system is available on this computer.</source>
-        <translation>No hay ningún sistema MIDI disponible en este ordenador.</translation>
+        <translation>Nenhum sistema MIDI está disponível neste computador.</translation>
     </message>
     <message>
         <source>MIDI problem: %1</source>
@@ -1026,55 +1030,59 @@
     </message>
     <message>
         <source>Ready to play</source>
-        <translation>Listo para tocar</translation>
+        <translation>Pronto para tocar</translation>
     </message>
     <message>
         <source>No sound output</source>
-        <translation>Sin salida de sonido</translation>
+        <translation>Sem saída de som</translation>
     </message>
     <message>
         <source>Play</source>
-        <translation>Reproducir</translation>
+        <translation>Tocar</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Detener</translation>
+        <translation>Parar</translation>
     </message>
     <message>
         <source>Record</source>
-        <translation>Grabar</translation>
+        <translation>Gravar</translation>
     </message>
     <message>
         <source>Rewind</source>
-        <translation>Retroceder</translation>
+        <translation>Voltar</translation>
     </message>
     <message>
         <source>Forward</source>
-        <translation>Avanzar</translation>
+        <translation>Avançar</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation>Atrás</translation>
+        <translation>Voltar</translation>
     </message>
     <message>
         <source>Button %1</source>
-        <translation>Botón %1</translation>
+        <translation>Botão %1</translation>
     </message>
     <message>
-        <source>About Ritournelle</source>
-        <translation>Acerca de Ritournelle</translation>
+        <source>About SectorRig</source>
+        <translation>Sobre o SectorRig</translation>
     </message>
     <message>
         <source>&lt;p&gt;By %1. Download page: %2&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Por %1. Página de descarga: %2&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;Por %1. Página de download: %2&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; Ritournelle is not affiliated with Arturia.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Software libre para Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 y KeyLab mk3: sonidos, looper y grabación.&lt;/p&gt;&lt;p&gt;Licencia: GNU GPL versión 3 o posterior. Código fuente y descargas: %1&lt;/p&gt;&lt;p&gt;Usa Qt (LGPL), FluidSynth (LGPL), labsupport de Simon Peter (BSD-2-Clause), RtMidi de Gary P. Scavone (licencia tipo MIT), miniaudio de David Reid (dominio público), y los sonidos GeneralUser GS de S. Christian Collins. MiniLab y KeyLab son marcas de Arturia; Ritournelle no está afiliado a Arturia.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Based on Ritournelle: %1&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Baseado no Ritournelle: %1&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Software livre para Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 e KeyLab mk3: sons, looper e gravação.&lt;/p&gt;&lt;p&gt;Licença: GNU GPL versão 3 ou posterior. Código-fonte e downloads: %1&lt;/p&gt;&lt;p&gt;Usa Qt (LGPL), FluidSynth (LGPL), labsupport de Simon Peter (BSD-2-Clause), RtMidi de Gary P. Scavone (licença do tipo MIT), miniaudio de David Reid (domínio público) e os sons GeneralUser GS de S. Christian Collins. MiniLab e KeyLab são marcas da Arturia; o SectorRig não é afiliado à Arturia.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Cerrar</translation>
+        <translation>Fechar</translation>
     </message>
 </context>
 <context>
@@ -1085,87 +1093,87 @@
     </message>
     <message>
         <source>Every piece</source>
-        <translation>Todas las piezas</translation>
+        <translation>Todas as peças</translation>
     </message>
     <message>
         <source>Beginner</source>
-        <translation>Principiante</translation>
+        <translation>Iniciante</translation>
     </message>
     <message>
         <source>Intermediate</source>
-        <translation>Intermedio</translation>
+        <translation>Intermediário</translation>
     </message>
     <message>
         <source>Advanced</source>
-        <translation>Avanzado</translation>
+        <translation>Avançado</translation>
     </message>
     <message>
         <source>My pieces</source>
-        <translation>Mis piezas</translation>
+        <translation>Minhas peças</translation>
     </message>
     <message>
         <source>&amp;Genre:</source>
-        <translation>&amp;Género:</translation>
+        <translation>&amp;Gênero:</translation>
     </message>
     <message>
         <source>Search a title or a composer</source>
-        <translation>Buscar un título o un compositor</translation>
+        <translation>Procurar um título ou um compositor</translation>
     </message>
     <message>
         <source>Free libraries...</source>
-        <translation>Bibliotecas libres...</translation>
+        <translation>Bibliotecas livres...</translation>
     </message>
     <message>
         <source>Receive a whole free library of pieces into your pieces (public domain and Creative Commons)</source>
-        <translation>Recibir toda una biblioteca libre de piezas en tus piezas (dominio público y Creative Commons)</translation>
+        <translation>Receber toda uma biblioteca livre de peças nas suas peças (domínio público e Creative Commons)</translation>
     </message>
     <message>
         <source>&amp;Import a piece...</source>
-        <translation>&amp;Importar una pieza...</translation>
+        <translation>&amp;Importar uma peça...</translation>
     </message>
     <message>
-        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in Ritournelle, updates included.</source>
-        <translation>Un archivo MIDI (.mid) o MusicXML (.musicxml, .mxl). También puedes soltarlo en la ventana. Se queda en Ritournelle, también tras las actualizaciones.</translation>
+        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in SectorRig, updates included.</source>
+        <translation>Um arquivo MIDI (.mid) ou MusicXML (.musicxml, .mxl). Você também pode soltá-lo na janela. Ele fica no SectorRig, mesmo após atualizações.</translation>
     </message>
     <message>
         <source>Import a &amp;folder...</source>
-        <translation>Importar una &amp;carpeta...</translation>
+        <translation>Importar uma &amp;pasta...</translation>
     </message>
     <message>
         <source>Every piece of a folder and its sub-folders (MIDI, karaoke, MusicXML), filed by genre when the folders are named like one (Rock, Pop, Film...). You can also drop the folder on the window.</source>
-        <translation>Todas las piezas de una carpeta y sus subcarpetas (MIDI, karaoke, MusicXML), clasificadas por género cuando las carpetas llevan su nombre (Rock, Pop, Cine...). También puedes soltar la carpeta en la ventana.</translation>
+        <translation>Todas as peças de uma pasta e das suas subpastas (MIDI, karaokê, MusicXML), classificadas por gênero quando as pastas têm esse nome (Rock, Pop, Filme...). Você também pode soltar a pasta na janela.</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Quitar</translation>
+        <translation>Remover</translation>
     </message>
     <message>
         <source>Removes the selected piece from your pieces (only the ones you imported)</source>
-        <translation>Quita la pieza seleccionada de tus piezas (solo las importadas)</translation>
+        <translation>Remove a peça selecionada das suas peças (só as importadas)</translation>
     </message>
     <message>
         <source>From the start</source>
-        <translation>Desde el principio</translation>
+        <translation>Do início</translation>
     </message>
     <message>
         <source>&amp;Hear it</source>
-        <translation>&amp;Oírla</translation>
+        <translation>&amp;Ouvir</translation>
     </message>
     <message>
         <source>Played with the sound of the keys; unticked, the piece scrolls silently and the keys to play light up.</source>
-        <translation>Tocada con el sonido del teclado; sin marcar, la pieza avanza en silencio y se iluminan las teclas que hay que tocar.</translation>
+        <translation>Tocada com o som do teclado; desmarcado, a peça rola em silêncio e as teclas a tocar acendem.</translation>
     </message>
     <message>
         <source>&amp;Count-in</source>
-        <translation>Cuenta &amp;previa</translation>
+        <translation>&amp;Contagem</translation>
     </message>
     <message>
         <source>A bar of metronome before the piece starts, to be ready to play along</source>
-        <translation>Un compás de metrónomo antes de que empiece la pieza, para estar listo para tocar con ella</translation>
+        <translation>Um compasso de metrônomo antes de a peça começar, para estar pronto para tocar junto</translation>
     </message>
     <message>
         <source>&amp;Tempo:</source>
-        <translation>&amp;Tempo:</translation>
+        <translation>&amp;Andamento:</translation>
     </message>
     <message>
         <source>Score</source>
@@ -1173,7 +1181,7 @@
     </message>
     <message>
         <source>Falling notes</source>
-        <translation>Notas que caen</translation>
+        <translation>Notas caindo</translation>
     </message>
     <message>
         <source>Pop</source>
@@ -1185,7 +1193,7 @@
     </message>
     <message>
         <source>Electro</source>
-        <translation>Electro</translation>
+        <translation>Eletrônica</translation>
     </message>
     <message>
         <source>Hip-hop</source>
@@ -1205,15 +1213,15 @@
     </message>
     <message>
         <source>Film music</source>
-        <translation>Música de cine</translation>
+        <translation>Trilha sonora</translation>
     </message>
     <message>
         <source>Video games</source>
-        <translation>Videojuegos</translation>
+        <translation>Videogames</translation>
     </message>
     <message>
         <source>Classical</source>
-        <translation>Clásica</translation>
+        <translation>Clássica</translation>
     </message>
     <message>
         <source>Baroque</source>
@@ -1221,35 +1229,35 @@
     </message>
     <message>
         <source>Romantic</source>
-        <translation>Romántica</translation>
+        <translation>Romântica</translation>
     </message>
     <message>
         <source>Folk and traditional</source>
-        <translation>Folk y tradicional</translation>
+        <translation>Folclórica e tradicional</translation>
     </message>
     <message>
         <source>Christmas</source>
-        <translation>Navidad</translation>
+        <translation>Natal</translation>
     </message>
     <message>
         <source>Hymns</source>
-        <translation>Himnos</translation>
+        <translation>Hinos</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation>Otro</translation>
+        <translation>Outro</translation>
     </message>
     <message>
         <source>Every genre</source>
-        <translation>Todos los géneros</translation>
+        <translation>Todos os gêneros</translation>
     </message>
     <message>
         <source>my piece</source>
-        <translation>mi pieza</translation>
+        <translation>minha peça</translation>
     </message>
     <message>
-        <source>Public domain, arranged for Ritournelle</source>
-        <translation>Dominio público, arreglada para Ritournelle</translation>
+        <source>Public domain, arranged for SectorRig</source>
+        <translation>Domínio público, arranjada para o SectorRig</translation>
     </message>
     <message>
         <source>From %1 (%2)</source>
@@ -1257,11 +1265,11 @@
     </message>
     <message>
         <source>licence not given</source>
-        <translation>licencia no indicada</translation>
+        <translation>licença não indicada</translation>
     </message>
     <message>
         <source>%1 pieces shown</source>
-        <translation>%1 piezas mostradas</translation>
+        <translation>%1 peças mostradas</translation>
     </message>
     <message>
         <source>Scores</source>
@@ -1269,7 +1277,7 @@
     </message>
     <message>
         <source>This piece cannot be read: %1</source>
-        <translation>Esta pieza no se puede leer: %1</translation>
+        <translation>Esta peça não pode ser lida: %1</translation>
     </message>
     <message>
         <source>Pause</source>
@@ -1277,31 +1285,31 @@
     </message>
     <message>
         <source>Resume</source>
-        <translation>Reanudar</translation>
+        <translation>Retomar</translation>
     </message>
     <message>
         <source>Play</source>
-        <translation>Reproducir</translation>
+        <translation>Tocar</translation>
     </message>
     <message>
         <source>Space bar</source>
-        <translation>Barra espaciadora</translation>
+        <translation>Barra de espaço</translation>
     </message>
     <message>
         <source>Choose a piece in the list, or import one.</source>
-        <translation>Elige una pieza de la lista o importa una.</translation>
+        <translation>Escolha uma peça na lista ou importe uma.</translation>
     </message>
     <message>
         <source>Count-in: %1 / %2</source>
-        <translation>Cuenta previa: %1 / %2</translation>
+        <translation>Contagem: %1 / %2</translation>
     </message>
     <message>
         <source>Bar %1 of %2</source>
-        <translation>Compás %1 de %2</translation>
+        <translation>Compasso %1 de %2</translation>
     </message>
     <message>
         <source>Import a piece</source>
-        <translation>Importar una pieza</translation>
+        <translation>Importar uma peça</translation>
     </message>
     <message>
         <source>Scores (%1)</source>
@@ -1310,60 +1318,60 @@
     <message>
         <source>Not imported:
 %1</source>
-        <translation>No importadas:
+        <translation>Não importadas:
 %1</translation>
     </message>
     <message>
         <source>Import a folder of pieces</source>
-        <translation>Importar una carpeta de piezas</translation>
+        <translation>Importar uma pasta de peças</translation>
     </message>
     <message>
         <source>Looking for pieces in %1...</source>
-        <translation>Buscando piezas en %1...</translation>
+        <translation>Procurando peças em %1...</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Detener</translation>
+        <translation>Parar</translation>
     </message>
     <message>
         <source>No piece found in %1 (MIDI .mid, .midi, .kar or MusicXML files).</source>
-        <translation>No se encontró ninguna pieza en %1 (archivos MIDI .mid, .midi, .kar o MusicXML).</translation>
+        <translation>Nenhuma peça encontrada em %1 (arquivos MIDI .mid, .midi, .kar ou MusicXML).</translation>
     </message>
     <message>
         <source>%1 of %2 pieces: %3</source>
-        <translation>%1 de %2 piezas: %3</translation>
+        <translation>%1 de %2 peças: %3</translation>
     </message>
     <message>
         <source>Stopped: %1 pieces imported.</source>
-        <translation>Detenido: %1 piezas importadas.</translation>
+        <translation>Parado: %1 peças importadas.</translation>
     </message>
     <message>
         <source>%1 pieces imported.</source>
-        <translation>%1 piezas importadas.</translation>
+        <translation>%1 peças importadas.</translation>
     </message>
     <message>
         <source>%1 were already in your pieces.</source>
-        <translation>%1 ya estaban en tus piezas.</translation>
+        <translation>%1 já estavam nas suas peças.</translation>
     </message>
     <message>
         <source>%1 could not be read (no notes, or not a score), left out.</source>
-        <translation>%1 ilegibles (sin notas, o no son una partitura), descartadas.</translation>
+        <translation>%1 ilegíveis (sem notas, ou não são uma partitura), deixadas de lado.</translation>
     </message>
     <message>
         <source>Right click on a piece to change its genre.</source>
-        <translation>Clic derecho en una pieza para cambiar su género.</translation>
+        <translation>Clique com o botão direito numa peça para mudar o gênero.</translation>
     </message>
     <message>
         <source>Genre</source>
-        <translation>Género</translation>
+        <translation>Gênero</translation>
     </message>
     <message>
         <source>Remove from my pieces</source>
-        <translation>Quitar de mis piezas</translation>
+        <translation>Remover das minhas peças</translation>
     </message>
     <message>
         <source>Remove "%1" from your pieces?</source>
-        <translation>¿Quitar «%1» de tus piezas?</translation>
+        <translation>Remover "%1" das suas peças?</translation>
     </message>
 </context>
 <context>
@@ -1374,7 +1382,7 @@
     </message>
     <message>
         <source>Sampled instruments in the SFZ format: a .sfz file and its sound files. Once added, each one is a sound of the list, at the head of its family; its family is guessed from its name, and can be changed here. Free instruments can be found on &lt;a href="https://sfzinstruments.github.io"&gt;sfzinstruments.github.io&lt;/a&gt;: check the licence of each one before sharing what you make with it.</source>
-        <translation>Instrumentos sampleados en formato SFZ: un archivo .sfz y sus archivos de sonido. Una vez añadido, cada uno es un sonido de la lista, al principio de su familia; su familia se adivina por su nombre y puede cambiarse aquí. Hay instrumentos libres en &lt;a href="https://sfzinstruments.github.io"&gt;sfzinstruments.github.io&lt;/a&gt;: compruebe la licencia de cada uno antes de compartir lo que haga con él.</translation>
+        <translation>Instrumentos sampleados no formato SFZ: um arquivo .sfz e seus arquivos de som. Depois de adicionado, cada um é um som da lista, no início da sua família; a família é adivinhada pelo nome e pode ser alterada aqui. Há instrumentos livres em &lt;a href="https://sfzinstruments.github.io"&gt;sfzinstruments.github.io&lt;/a&gt;: verifique a licença de cada um antes de compartilhar o que fizer com ele.</translation>
     </message>
     <message>
         <source>Instrument</source>
@@ -1382,43 +1390,43 @@
     </message>
     <message>
         <source>Family</source>
-        <translation>Familia</translation>
+        <translation>Família</translation>
     </message>
     <message>
         <source>Level</source>
-        <translation>Nivel</translation>
+        <translation>Nível</translation>
     </message>
     <message>
         <source>File</source>
-        <translation>Archivo</translation>
+        <translation>Arquivo</translation>
     </message>
     <message>
         <source>Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at once on the keys.</source>
-        <translation>Más fuerte o más suave, para quedar al nivel de los demás sonidos. Los instrumentos de la biblioteca vienen ajustados; se oye al instante en el teclado.</translation>
+        <translation>Mais alto ou mais baixo, para ficar no nível dos outros sons. Os instrumentos da biblioteca já vêm ajustados; ouve-se na hora no teclado.</translation>
     </message>
     <message>
         <source>Add &amp;files...</source>
-        <translation>Añadir &amp;archivos...</translation>
+        <translation>Adicionar &amp;arquivos...</translation>
     </message>
     <message>
         <source>Add a f&amp;older...</source>
-        <translation>Añadir una &amp;carpeta...</translation>
+        <translation>Adicionar uma &amp;pasta...</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>&amp;Quitar</translation>
+        <translation>&amp;Remover</translation>
     </message>
     <message>
-        <source>Takes the instrument out of Ritournelle's list; its files stay where they are.</source>
-        <translation>Quita el instrumento de la lista de Ritournelle; sus archivos se quedan donde están.</translation>
+        <source>Takes the instrument out of SectorRig's list; its files stay where they are.</source>
+        <translation>Tira o instrumento da lista do SectorRig; seus arquivos ficam onde estão.</translation>
     </message>
     <message>
         <source>Free &amp;instruments...</source>
-        <translation>&amp;Instrumentos libres...</translation>
+        <translation>&amp;Instrumentos livres...</translation>
     </message>
     <message>
         <source>The library of free instruments: installed in one click, sorted by family.</source>
-        <translation>La biblioteca de instrumentos libres: se instalan con un clic, ordenados por familia.</translation>
+        <translation>A biblioteca de instrumentos livres: instalados com um clique, organizados por família.</translation>
     </message>
     <message>
         <source> dB</source>
@@ -1426,7 +1434,7 @@
     </message>
     <message>
         <source>Add SFZ instruments</source>
-        <translation>Añadir instrumentos SFZ</translation>
+        <translation>Adicionar instrumentos SFZ</translation>
     </message>
     <message>
         <source>SFZ instruments (*.sfz)</source>
@@ -1434,19 +1442,19 @@
     </message>
     <message>
         <source>Add the SFZ instruments of a folder</source>
-        <translation>Añadir los instrumentos SFZ de una carpeta</translation>
+        <translation>Adicionar os instrumentos SFZ de uma pasta</translation>
     </message>
     <message>
         <source>There is no .sfz file in this folder or its subfolders.</source>
-        <translation>No hay ningún archivo .sfz en esta carpeta ni en sus subcarpetas.</translation>
+        <translation>Não há nenhum arquivo .sfz nesta pasta nem nas suas subpastas.</translation>
     </message>
     <message>
         <source>These instruments are already in the list.</source>
-        <translation>Estos instrumentos ya están en la lista.</translation>
+        <translation>Esses instrumentos já estão na lista.</translation>
     </message>
     <message>
         <source>Instruments added: %1. The others were already in the list.</source>
-        <translation>Instrumentos añadidos: %1. Los demás ya estaban en la lista.</translation>
+        <translation>Instrumentos adicionados: %1. Os outros já estavam na lista.</translation>
     </message>
 </context>
 <context>
@@ -1465,15 +1473,15 @@
     </message>
     <message>
         <source>Free sampled instruments, made and shared by their authors. Check the ones you want and install them: each one is downloaded from its authors' repository, checked, then added to the list of sounds in its family. The light selection holds the small instruments; the large ones (grand pianos, orchestra) take several hundred megabytes each.</source>
-        <translation>Instrumentos muestreados libres, creados y compartidos por sus autores. Marque los que quiera e instálelos: cada uno se descarga del repositorio de sus autores, se verifica y se añade a la lista de sonidos en su familia. La selección ligera reúne los instrumentos pequeños; los grandes (pianos de cola, orquesta) ocupan varios cientos de megabytes cada uno.</translation>
+        <translation>Instrumentos sampleados livres, feitos e compartilhados por seus autores. Marque os que quiser e instale-os: cada um é baixado do repositório de seus autores, verificado e então adicionado à lista de sons na sua família. A seleção leve reúne os instrumentos pequenos; os grandes (pianos de cauda, orquestra) ocupam várias centenas de megabytes cada.</translation>
     </message>
     <message>
         <source>C&amp;hange...</source>
-        <translation>Cam&amp;biar...</translation>
+        <translation>Al&amp;terar...</translation>
     </message>
     <message>
         <source>Where new instruments are installed. Those already installed stay where they are.</source>
-        <translation>Dónde se instalan los instrumentos nuevos. Los ya instalados se quedan donde están.</translation>
+        <translation>Onde os novos instrumentos são instalados. Os já instalados ficam onde estão.</translation>
     </message>
     <message>
         <source>Instrument</source>
@@ -1481,11 +1489,11 @@
     </message>
     <message>
         <source>Size</source>
-        <translation>Tamaño</translation>
+        <translation>Tamanho</translation>
     </message>
     <message>
         <source>Licence</source>
-        <translation>Licencia</translation>
+        <translation>Licença</translation>
     </message>
     <message>
         <source>State</source>
@@ -1493,15 +1501,15 @@
     </message>
     <message>
         <source>&amp;Light selection</source>
-        <translation>Selección &amp;ligera</translation>
+        <translation>Seleção &amp;leve</translation>
     </message>
     <message>
         <source>&amp;Everything</source>
-        <translation>&amp;Todo</translation>
+        <translation>&amp;Tudo</translation>
     </message>
     <message>
         <source>N&amp;one</source>
-        <translation>&amp;Ninguno</translation>
+        <translation>&amp;Nenhum</translation>
     </message>
     <message>
         <source>&amp;Install</source>
@@ -1509,19 +1517,19 @@
     </message>
     <message>
         <source>Installs the checked instruments that are not installed yet, and updates the others.</source>
-        <translation>Instala los instrumentos marcados que aún no están instalados y actualiza los demás.</translation>
+        <translation>Instala os instrumentos marcados que ainda não estão instalados e atualiza os outros.</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>&amp;Eliminar</translation>
+        <translation>&amp;Remover</translation>
     </message>
     <message>
         <source>Takes the checked instruments out of the list of sounds and deletes their files.</source>
-        <translation>Quita los instrumentos marcados de la lista de sonidos y borra sus archivos.</translation>
+        <translation>Retira os instrumentos marcados da lista de sons e apaga seus arquivos.</translation>
     </message>
     <message>
         <source>&amp;Stop</source>
-        <translation>&amp;Detener</translation>
+        <translation>&amp;Parar</translation>
     </message>
     <message>
         <source>Checking and installing %1 (%2 of %3)...</source>
@@ -1529,11 +1537,11 @@
     </message>
     <message>
         <source>The catalogue of instruments is empty.</source>
-        <translation>El catálogo de instrumentos está vacío.</translation>
+        <translation>O catálogo de instrumentos está vazio.</translation>
     </message>
     <message>
         <source> (%1 sounds)</source>
-        <translation> (%1 sonidos)</translation>
+        <translation> (%1 sons)</translation>
     </message>
     <message>
         <source>By %1</source>
@@ -1541,7 +1549,7 @@
     </message>
     <message>
         <source>Folder: %1</source>
-        <translation>Carpeta: %1</translation>
+        <translation>Pasta: %1</translation>
     </message>
     <message>
         <source>Installed</source>
@@ -1549,7 +1557,7 @@
     </message>
     <message>
         <source>Update available</source>
-        <translation>Actualización disponible</translation>
+        <translation>Atualização disponível</translation>
     </message>
     <message>
         <source>Installing...</source>
@@ -1561,7 +1569,7 @@
     </message>
     <message>
         <source>Checked: %1 instruments, %2 to install.</source>
-        <translation>Marcados: %1 instrumentos, %2 por instalar.</translation>
+        <translation>Marcados: %1 instrumentos, %2 a instalar.</translation>
     </message>
     <message>
         <source>by %1</source>
@@ -1569,63 +1577,63 @@
     </message>
     <message>
         <source>Licence: %1</source>
-        <translation>Licencia: %1</translation>
+        <translation>Licença: %1</translation>
     </message>
     <message>
         <source>its page</source>
-        <translation>su página</translation>
+        <translation>sua página</translation>
     </message>
     <message>
         <source>Credit to give when sharing what you make with it: %1</source>
-        <translation>Crédito que debe indicar al compartir lo que haga con él: %1</translation>
+        <translation>Crédito a indicar ao compartilhar o que fizer com ele: %1</translation>
     </message>
     <message>
         <source>Folder of the SFZ instruments</source>
-        <translation>Carpeta de los instrumentos SFZ</translation>
+        <translation>Pasta dos instrumentos SFZ</translation>
     </message>
     <message>
         <source>The folder %1 cannot be made.</source>
-        <translation>No se puede crear la carpeta %1.</translation>
+        <translation>Não é possível criar a pasta %1.</translation>
     </message>
     <message>
         <source>There is not enough room on the disk: %1 needed, %2 free. Check fewer instruments, or choose another folder.</source>
-        <translation>No hay espacio suficiente en el disco: se necesitan %1, hay %2 libres. Marque menos instrumentos o elija otra carpeta.</translation>
+        <translation>Não há espaço suficiente no disco: %1 necessários, %2 livres. Marque menos instrumentos ou escolha outra pasta.</translation>
     </message>
     <message>
         <source>Stopped.</source>
-        <translation>Detenido.</translation>
+        <translation>Interrompido.</translation>
     </message>
     <message>
         <source>%1: %2 cannot be written.</source>
-        <translation>%1: no se puede escribir %2.</translation>
+        <translation>%1: não é possível gravar %2.</translation>
     </message>
     <message>
         <source>Downloading %1...</source>
-        <translation>Descargando %1...</translation>
+        <translation>Baixando %1...</translation>
     </message>
     <message>
         <source>Downloading %1 (%2 of %3)...</source>
-        <translation>Descargando %1 (%2 de %3)...</translation>
+        <translation>Baixando %1 (%2 de %3)...</translation>
     </message>
     <message>
         <source>Downloading %1 (%2)...</source>
-        <translation>Descargando %1 (%2)...</translation>
+        <translation>Baixando %1 (%2)...</translation>
     </message>
     <message>
         <source>stopped</source>
-        <translation>detenido</translation>
+        <translation>interrompido</translation>
     </message>
     <message>
         <source>the disk is full, or the folder cannot be written</source>
-        <translation>el disco está lleno o no se puede escribir en la carpeta</translation>
+        <translation>o disco está cheio ou a pasta não pode ser gravada</translation>
     </message>
     <message>
         <source>the server answered %1</source>
-        <translation>el servidor respondió %1</translation>
+        <translation>o servidor respondeu %1</translation>
     </message>
     <message>
         <source>what was received is not what the catalogue checked (damaged download?)</source>
-        <translation>lo recibido no coincide con lo que verificó el catálogo (¿descarga dañada?)</translation>
+        <translation>o que foi recebido não corresponde ao que o catálogo verificou (download danificado?)</translation>
     </message>
     <message>
         <source>%1: %2</source>
@@ -1633,31 +1641,31 @@
     </message>
     <message>
         <source>Instruments installed: %1. They are in the list of sounds, at the head of their family.</source>
-        <translation>Instrumentos instalados: %1. Están en la lista de sonidos, al principio de su familia.</translation>
+        <translation>Instrumentos instalados: %1. Estão na lista de sons, no início da sua família.</translation>
     </message>
     <message>
         <source>Not installed:</source>
-        <translation>No instalados:</translation>
+        <translation>Não instalados:</translation>
     </message>
     <message>
         <source>Remove these instruments? They leave the list of sounds and their files are deleted.
 
 %1</source>
-        <translation>¿Eliminar estos instrumentos? Salen de la lista de sonidos y se borran sus archivos.
+        <translation>Remover estes instrumentos? Eles saem da lista de sons e seus arquivos são apagados.
 
 %1</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Eliminar</translation>
+        <translation>Remover</translation>
     </message>
     <message>
         <source>Instruments removed: %1.</source>
-        <translation>Instrumentos eliminados: %1.</translation>
+        <translation>Instrumentos removidos: %1.</translation>
     </message>
     <message>
         <source>Some files could not be deleted (in use?): %1</source>
-        <translation>Algunos archivos no se pudieron borrar (¿en uso?): %1</translation>
+        <translation>Alguns arquivos não puderam ser apagados (em uso?): %1</translation>
     </message>
 </context>
 <context>
@@ -1668,23 +1676,23 @@
     </message>
     <message>
         <source>Chromatic percussion</source>
-        <translation>Percusión cromática</translation>
+        <translation>Percussão cromática</translation>
     </message>
     <message>
         <source>Organs</source>
-        <translation>Órganos</translation>
+        <translation>Órgãos</translation>
     </message>
     <message>
         <source>Guitars</source>
-        <translation>Guitarras</translation>
+        <translation>Violões e guitarras</translation>
     </message>
     <message>
         <source>Basses</source>
-        <translation>Bajos</translation>
+        <translation>Baixos</translation>
     </message>
     <message>
         <source>Strings</source>
-        <translation>Cuerdas</translation>
+        <translation>Cordas</translation>
     </message>
     <message>
         <source>Ensembles</source>
@@ -1692,11 +1700,11 @@
     </message>
     <message>
         <source>Brass</source>
-        <translation>Metales</translation>
+        <translation>Metais</translation>
     </message>
     <message>
         <source>Reeds</source>
-        <translation>Lengüetas</translation>
+        <translation>Palhetas</translation>
     </message>
     <message>
         <source>Pipes and flutes</source>
@@ -1704,15 +1712,15 @@
     </message>
     <message>
         <source>Synth leads</source>
-        <translation>Synth solista</translation>
+        <translation>Synth lead</translation>
     </message>
     <message>
         <source>Synth pads</source>
-        <translation>Pads de sintetizador</translation>
+        <translation>Synth pad</translation>
     </message>
     <message>
         <source>Synth effects</source>
-        <translation>Efectos de sintetizador</translation>
+        <translation>Efeitos de synth</translation>
     </message>
     <message>
         <source>World</source>
@@ -1720,35 +1728,35 @@
     </message>
     <message>
         <source>Percussion</source>
-        <translation>Percusión</translation>
+        <translation>Percussão</translation>
     </message>
     <message>
         <source>Sound effects</source>
-        <translation>Efectos de sonido</translation>
+        <translation>Efeitos sonoros</translation>
     </message>
     <message>
         <source>80s synths</source>
-        <translation>Sintes de los 80</translation>
+        <translation>Synths anos 80</translation>
     </message>
     <message>
         <source>Drum kits on the keys</source>
-        <translation>Baterías en las teclas</translation>
+        <translation>Kits de bateria nas teclas</translation>
     </message>
     <message>
         <source>Kick 2</source>
-        <translation>Bombo 2</translation>
+        <translation>Bumbo 2</translation>
     </message>
     <message>
         <source>Kick</source>
-        <translation>Bombo</translation>
+        <translation>Bumbo</translation>
     </message>
     <message>
         <source>Side stick</source>
-        <translation>Golpe de aro</translation>
+        <translation>Batida de aro</translation>
     </message>
     <message>
         <source>Snare</source>
-        <translation>Caja</translation>
+        <translation>Caixa</translation>
     </message>
     <message>
         <source>Hand clap</source>
@@ -1756,23 +1764,23 @@
     </message>
     <message>
         <source>Snare 2</source>
-        <translation>Caja 2</translation>
+        <translation>Caixa 2</translation>
     </message>
     <message>
         <source>Low floor tom</source>
-        <translation>Tom de pie grave</translation>
+        <translation>Surdo grave</translation>
     </message>
     <message>
         <source>Closed hi-hat</source>
-        <translation>Hi-hat cerrado</translation>
+        <translation>Chimbal fechado</translation>
     </message>
     <message>
         <source>High floor tom</source>
-        <translation>Tom de pie agudo</translation>
+        <translation>Surdo agudo</translation>
     </message>
     <message>
         <source>Pedal hi-hat</source>
-        <translation>Hi-hat de pedal</translation>
+        <translation>Chimbal de pedal</translation>
     </message>
     <message>
         <source>Low tom</source>
@@ -1780,19 +1788,19 @@
     </message>
     <message>
         <source>Open hi-hat</source>
-        <translation>Hi-hat abierto</translation>
+        <translation>Chimbal aberto</translation>
     </message>
     <message>
         <source>Low-mid tom</source>
-        <translation>Tom medio grave</translation>
+        <translation>Tom médio grave</translation>
     </message>
     <message>
         <source>High-mid tom</source>
-        <translation>Tom medio agudo</translation>
+        <translation>Tom médio agudo</translation>
     </message>
     <message>
         <source>Crash cymbal</source>
-        <translation>Platillo crash</translation>
+        <translation>Prato de ataque</translation>
     </message>
     <message>
         <source>High tom</source>
@@ -1800,31 +1808,31 @@
     </message>
     <message>
         <source>Ride cymbal</source>
-        <translation>Platillo ride</translation>
+        <translation>Prato de condução</translation>
     </message>
     <message>
         <source>Chinese cymbal</source>
-        <translation>Platillo chino</translation>
+        <translation>Prato chinês</translation>
     </message>
     <message>
         <source>Ride bell</source>
-        <translation>Campana del ride</translation>
+        <translation>Cúpula do prato de condução</translation>
     </message>
     <message>
         <source>Tambourine</source>
-        <translation>Pandereta</translation>
+        <translation>Pandeirola</translation>
     </message>
     <message>
         <source>Splash cymbal</source>
-        <translation>Platillo splash</translation>
+        <translation>Prato splash</translation>
     </message>
     <message>
         <source>Cowbell</source>
-        <translation>Cencerro</translation>
+        <translation>Cowbell</translation>
     </message>
     <message>
         <source>Crash cymbal 2</source>
-        <translation>Platillo crash 2</translation>
+        <translation>Prato de ataque 2</translation>
     </message>
     <message>
         <source>Vibraslap</source>
@@ -1836,19 +1844,19 @@
     </message>
     <message>
         <source>High bongo</source>
-        <translation>Bongó agudo</translation>
+        <translation>Bongô agudo</translation>
     </message>
     <message>
         <source>Low bongo</source>
-        <translation>Bongó grave</translation>
+        <translation>Bongô grave</translation>
     </message>
     <message>
         <source>Mute high conga</source>
-        <translation>Conga aguda apagada</translation>
+        <translation>Conga aguda abafada</translation>
     </message>
     <message>
         <source>Open high conga</source>
-        <translation>Conga aguda abierta</translation>
+        <translation>Conga aguda aberta</translation>
     </message>
     <message>
         <source>Low conga</source>
@@ -1856,19 +1864,19 @@
     </message>
     <message>
         <source>High timbale</source>
-        <translation>Timbal agudo</translation>
+        <translation>Timbale agudo</translation>
     </message>
     <message>
         <source>Low timbale</source>
-        <translation>Timbal grave</translation>
+        <translation>Timbale grave</translation>
     </message>
     <message>
         <source>High agogo</source>
-        <translation>Agogó agudo</translation>
+        <translation>Agogô agudo</translation>
     </message>
     <message>
         <source>Low agogo</source>
-        <translation>Agogó grave</translation>
+        <translation>Agogô grave</translation>
     </message>
     <message>
         <source>Cabasa</source>
@@ -1880,19 +1888,19 @@
     </message>
     <message>
         <source>Short whistle</source>
-        <translation>Silbato corto</translation>
+        <translation>Apito curto</translation>
     </message>
     <message>
         <source>Long whistle</source>
-        <translation>Silbato largo</translation>
+        <translation>Apito longo</translation>
     </message>
     <message>
         <source>Short guiro</source>
-        <translation>Güiro corto</translation>
+        <translation>Reco-reco curto</translation>
     </message>
     <message>
         <source>Long guiro</source>
-        <translation>Güiro largo</translation>
+        <translation>Reco-reco longo</translation>
     </message>
     <message>
         <source>Claves</source>
@@ -1908,27 +1916,27 @@
     </message>
     <message>
         <source>Mute cuica</source>
-        <translation>Cuíca apagada</translation>
+        <translation>Cuíca abafada</translation>
     </message>
     <message>
         <source>Open cuica</source>
-        <translation>Cuíca abierta</translation>
+        <translation>Cuíca aberta</translation>
     </message>
     <message>
         <source>Mute triangle</source>
-        <translation>Triángulo apagado</translation>
+        <translation>Triângulo abafado</translation>
     </message>
     <message>
         <source>Open triangle</source>
-        <translation>Triángulo abierto</translation>
+        <translation>Triângulo aberto</translation>
     </message>
     <message>
         <source>Volume</source>
-        <translation>Volumen</translation>
+        <translation>Volume</translation>
     </message>
     <message>
         <source>Reverb</source>
-        <translation>Reverberación</translation>
+        <translation>Reverberação</translation>
     </message>
     <message>
         <source>Chorus</source>
@@ -1936,23 +1944,23 @@
     </message>
     <message>
         <source>Drums</source>
-        <translation>Batería</translation>
+        <translation>Bateria</translation>
     </message>
     <message>
         <source>Keys volume</source>
-        <translation>Volumen del teclado</translation>
+        <translation>Volume do teclado</translation>
     </message>
     <message>
         <source>Keys pan</source>
-        <translation>Panorama del teclado</translation>
+        <translation>Pan do teclado</translation>
     </message>
     <message>
         <source>Brightness</source>
-        <translation>Brillo</translation>
+        <translation>Brilho</translation>
     </message>
     <message>
         <source>Resonance</source>
-        <translation>Resonancia</translation>
+        <translation>Ressonância</translation>
     </message>
     <message>
         <source>Attack</source>
@@ -1960,39 +1968,39 @@
     </message>
     <message>
         <source>Release</source>
-        <translation>Liberación</translation>
+        <translation>Liberação</translation>
     </message>
     <message>
         <source>Wah speed</source>
-        <translation>Velocidad wah</translation>
+        <translation>Velocidade wah</translation>
     </message>
     <message>
         <source>Wah depth</source>
-        <translation>Profundidad wah</translation>
+        <translation>Profundidade wah</translation>
     </message>
     <message>
         <source>Drum kit (pads)</source>
-        <translation>Kit de batería (pads)</translation>
+        <translation>Kit de bateria (pads)</translation>
     </message>
     <message>
         <source>&amp;New list...</source>
-        <translation>&amp;Nueva lista...</translation>
+        <translation>&amp;Nova lista...</translation>
     </message>
     <message>
         <source>&amp;Rename this list...</source>
-        <translation>&amp;Renombrar esta lista...</translation>
+        <translation>&amp;Renomear esta lista...</translation>
     </message>
     <message>
         <source>Re&amp;move this list</source>
-        <translation>&amp;Eliminar esta lista</translation>
+        <translation>Re&amp;mover esta lista</translation>
     </message>
     <message>
         <source>Sound of the keys</source>
-        <translation>Sonido del teclado</translation>
+        <translation>Som do teclado</translation>
     </message>
     <message>
         <source>Drums and mix</source>
-        <translation>Batería y mezcla</translation>
+        <translation>Bateria e mixagem</translation>
     </message>
     <message>
         <source>Previous</source>
@@ -2000,27 +2008,27 @@
     </message>
     <message>
         <source>Next</source>
-        <translation>Siguiente</translation>
+        <translation>Próximo</translation>
     </message>
     <message>
         <source>Next family</source>
-        <translation>Familia siguiente</translation>
+        <translation>Próxima família</translation>
     </message>
     <message>
         <source>Previous sound (main encoder of the MiniLab turned left)</source>
-        <translation>Sonido anterior (codificador principal del MiniLab girado a la izquierda)</translation>
+        <translation>Som anterior (encoder principal do MiniLab girado para a esquerda)</translation>
     </message>
     <message>
         <source>Next sound (main encoder of the MiniLab turned right)</source>
-        <translation>Sonido siguiente (codificador principal del MiniLab girado a la derecha)</translation>
+        <translation>Próximo som (encoder principal do MiniLab girado para a direita)</translation>
     </message>
     <message>
         <source>First sound of the next family (main encoder of the MiniLab pressed)</source>
-        <translation>Primer sonido de la familia siguiente (codificador principal del MiniLab pulsado)</translation>
+        <translation>Primeiro som da próxima família (encoder principal do MiniLab pressionado)</translation>
     </message>
     <message>
         <source>Sounds</source>
-        <translation>Sonidos</translation>
+        <translation>Sons</translation>
     </message>
     <message>
         <source>&amp;Show:</source>
@@ -2028,51 +2036,51 @@
     </message>
     <message>
         <source>New list, rename, remove</source>
-        <translation>Nueva lista, renombrar, eliminar</translation>
+        <translation>Nova lista, renomear, remover</translation>
     </message>
     <message>
         <source>Add to a list</source>
-        <translation>Añadir a una lista</translation>
+        <translation>Adicionar a uma lista</translation>
     </message>
     <message>
         <source>Puts this sound in one of your lists (favourites, a song...). When a list is shown, the encoder of the keyboard and Previous / Next go through its sounds only.</source>
-        <translation>Pone este sonido en una de sus listas (favoritos, una canción...). Cuando se muestra una lista, el codificador del teclado y Anterior / Siguiente solo recorren sus sonidos.</translation>
+        <translation>Coloca este som em uma das suas listas (favoritos, uma música...). Quando uma lista é mostrada, o encoder do teclado e Anterior / Próximo passam só pelos sons dela.</translation>
     </message>
     <message>
         <source>Number or name of a sound</source>
-        <translation>Número o nombre de un sonido</translation>
+        <translation>Número ou nome de um som</translation>
     </message>
     <message>
         <source>Type a number (274) and the sound is chosen; or part of a name, then Enter.</source>
-        <translation>Escriba un número (274) y se elige el sonido; o parte de un nombre, y luego Intro.</translation>
+        <translation>Digite um número (274) e o som é escolhido; ou parte de um nome, depois Enter.</translation>
     </message>
     <message>
         <source>Drum kit of the &amp;pads:</source>
-        <translation>Kit de batería de los &amp;pads:</translation>
+        <translation>Kit de bateria dos &amp;pads:</translation>
     </message>
     <message>
         <source>Fader %1 of the MiniLab</source>
-        <translation>Fader %1 del MiniLab</translation>
+        <translation>Fader %1 do MiniLab</translation>
     </message>
     <message>
         <source>Sound controls</source>
-        <translation>Controles del sonido</translation>
+        <translation>Controles do som</translation>
     </message>
     <message>
         <source>Knob %1 of the MiniLab</source>
-        <translation>Perilla %1 del MiniLab</translation>
+        <translation>Knob %1 do MiniLab</translation>
     </message>
     <message>
         <source>Reset</source>
-        <translation>Restablecer</translation>
+        <translation>Redefinir</translation>
     </message>
     <message>
         <source>Every sound control back to the sound as it is</source>
-        <translation>Todos los controles del sonido vuelven al sonido original</translation>
+        <translation>Todos os controles do som voltam ao som original</translation>
     </message>
     <message>
         <source>All the sounds</source>
-        <translation>Todos los sonidos</translation>
+        <translation>Todos os sons</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -2080,39 +2088,39 @@
     </message>
     <message>
         <source>No sound found</source>
-        <translation>No se encontró ningún sonido</translation>
+        <translation>Nenhum som encontrado</translation>
     </message>
     <message>
         <source>%1 (not available)</source>
-        <translation>%1 (no disponible)</translation>
+        <translation>%1 (indisponível)</translation>
     </message>
     <message>
         <source>This list is empty: right-click a sound of "All the sounds", or use "Add to a list".</source>
-        <translation>Esta lista está vacía: clic derecho en un sonido de «Todos los sonidos», o use «Añadir a una lista».</translation>
+        <translation>Esta lista está vazia: clique com o botão direito em um som de "Todos os sons" ou use "Adicionar a uma lista".</translation>
     </message>
     <message>
         <source>New list...</source>
-        <translation>Nueva lista...</translation>
+        <translation>Nova lista...</translation>
     </message>
     <message>
         <source>Move up</source>
-        <translation>Subir</translation>
+        <translation>Mover para cima</translation>
     </message>
     <message>
         <source>Move down</source>
-        <translation>Bajar</translation>
+        <translation>Mover para baixo</translation>
     </message>
     <message>
         <source>Remove from this list</source>
-        <translation>Quitar de esta lista</translation>
+        <translation>Retirar desta lista</translation>
     </message>
     <message>
         <source>New list</source>
-        <translation>Nueva lista</translation>
+        <translation>Nova lista</translation>
     </message>
     <message>
         <source>Name of the list (favourites, a song...):</source>
-        <translation>Nombre de la lista (favoritos, una canción...):</translation>
+        <translation>Nome da lista (favoritos, uma música...):</translation>
     </message>
     <message>
         <source>Favourites</source>
@@ -2120,67 +2128,67 @@
     </message>
     <message>
         <source>My sounds %1</source>
-        <translation>Mis sonidos %1</translation>
+        <translation>Meus sons %1</translation>
     </message>
     <message>
         <source>Rename the list</source>
-        <translation>Renombrar la lista</translation>
+        <translation>Renomear a lista</translation>
     </message>
     <message>
         <source>Name of the list:</source>
-        <translation>Nombre de la lista:</translation>
+        <translation>Nome da lista:</translation>
     </message>
     <message>
         <source>Remove the list</source>
-        <translation>Eliminar la lista</translation>
+        <translation>Remover a lista</translation>
     </message>
     <message>
         <source>Remove the list "%1"? Its sounds stay in the bank.</source>
-        <translation>¿Eliminar la lista «%1»? Sus sonidos siguen en el banco.</translation>
+        <translation>Remover a lista "%1"? Os sons continuam no banco.</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Eliminar</translation>
+        <translation>Remover</translation>
     </message>
     <message>
         <source>No sound</source>
-        <translation>Ningún sonido</translation>
+        <translation>Nenhum som</translation>
     </message>
     <message>
         <source>%1 - sound %2 of %3</source>
-        <translation>%1 - sonido %2 de %3</translation>
+        <translation>%1 - som %2 de %3</translation>
     </message>
     <message>
         <source>loading...</source>
-        <translation>cargando...</translation>
+        <translation>carregando...</translation>
     </message>
     <message>
         <source>could not be read</source>
-        <translation>no se pudo leer</translation>
+        <translation>não pôde ser lido</translation>
     </message>
     <message>
         <source>Sound: starting...</source>
-        <translation>Sonido: iniciando...</translation>
+        <translation>Som: iniciando...</translation>
     </message>
     <message>
-        <source>No sound bank found: reinstall Ritournelle (or set the RITOURNELLE_SOUNDS variable to a folder of .sf2 files).</source>
-        <translation>No se encontró ningún banco de sonidos: reinstala Ritournelle (o asigna a la variable RITOURNELLE_SOUNDS una carpeta de archivos .sf2).</translation>
+        <source>No sound bank found: reinstall SectorRig (or set the SECTORRIG_SOUNDS variable to a folder of .sf2 files).</source>
+        <translation>Nenhum banco de sons encontrado: reinstale o SectorRig (ou defina a variável SECTORRIG_SOUNDS com uma pasta de arquivos .sf2).</translation>
     </message>
     <message>
         <source>The sound bank %1 cannot be read: %2</source>
-        <translation>No se puede leer el banco de sonidos %1: %2</translation>
+        <translation>Não é possível ler o banco de sons %1: %2</translation>
     </message>
     <message>
-        <source>No sound output found: plug in headphones or speakers. Ritournelle tries again every few seconds.</source>
-        <translation>No se encontró ninguna salida de sonido: conecta auriculares o altavoces. Ritournelle vuelve a intentarlo cada pocos segundos.</translation>
+        <source>No sound output found: plug in headphones or speakers. SectorRig tries again every few seconds.</source>
+        <translation>Nenhuma saída de som encontrada: conecte fones de ouvido ou caixas de som. O SectorRig tenta de novo a cada poucos segundos.</translation>
     </message>
     <message>
-        <source>The sound output cannot be used (%1). Close the programs that may hold it; Ritournelle tries again every few seconds.</source>
-        <translation>No se puede usar la salida de sonido (%1). Cierra los programas que puedan estar usándola; Ritournelle vuelve a intentarlo cada pocos segundos.</translation>
+        <source>The sound output cannot be used (%1). Close the programs that may hold it; SectorRig tries again every few seconds.</source>
+        <translation>Não é possível usar a saída de som (%1). Feche os programas que possam estar usando-a; o SectorRig tenta de novo a cada poucos segundos.</translation>
     </message>
     <message>
         <source>Sound: %1 (%2), %3 kHz, latency about %4 ms.</source>
-        <translation>Sonido: %1 (%2), %3 kHz, latencia de unos %4 ms.</translation>
+        <translation>Som: %1 (%2), %3 kHz, latência de cerca de %4 ms.</translation>
     </message>
 </context>
 <context>
@@ -2191,18 +2199,18 @@
     </message>
     <message>
         <source>Choose a piece in the list.</source>
-        <translation>Elige una pieza de la lista.</translation>
+        <translation>Escolha uma peça na lista.</translation>
     </message>
 </context>
 <context>
     <name>SurfaceView</name>
     <message>
         <source>%1 view</source>
-        <translation>Vista del %1</translation>
+        <translation>Vista do %1</translation>
     </message>
     <message>
         <source>Shows the knobs, faders, pads and keys of the %1 as you play them.</source>
-        <translation>Muestra las perillas, faders, pads y teclas del %1 mientras tocas.</translation>
+        <translation>Mostra os knobs, faders, pads e teclas do %1 enquanto você toca.</translation>
     </message>
     <message>
         <source>C</source>
@@ -2214,11 +2222,11 @@
     </message>
     <message>
         <source>D</source>
-        <translation>Re</translation>
+        <translation>Ré</translation>
     </message>
     <message>
         <source>D#</source>
-        <translation>Re#</translation>
+        <translation>Ré#</translation>
     </message>
     <message>
         <source>E</source>
@@ -2266,7 +2274,7 @@
     </message>
     <message>
         <source>Plug in your keyboard</source>
-        <translation>Conecta tu teclado</translation>
+        <translation>Conecte seu teclado</translation>
     </message>
     <message>
         <source>Pads - bank A (1-8)</source>
@@ -2285,27 +2293,27 @@
     <name>TrackView</name>
     <message>
         <source>Loop layers</source>
-        <translation>Capas del bucle</translation>
+        <translation>Camadas do loop</translation>
     </message>
     <message>
         <source>Drums</source>
-        <translation>Batería</translation>
+        <translation>Bateria</translation>
     </message>
     <message>
         <source>%1 + drums</source>
-        <translation>%1 + batería</translation>
+        <translation>%1 + bateria</translation>
     </message>
     <message>
         <source>(empty)</source>
-        <translation>(vacía)</translation>
+        <translation>(vazia)</translation>
     </message>
     <message>
         <source>The layers of the loop will appear here, one colour each.</source>
-        <translation>Las capas del bucle aparecerán aquí, cada una con su color.</translation>
+        <translation>As camadas do loop aparecerão aqui, cada uma com sua cor.</translation>
     </message>
     <message>
         <source>(muted)</source>
-        <translation>(silenciada)</translation>
+        <translation>(muda)</translation>
     </message>
     <message>
         <source>REC</source>
@@ -2313,106 +2321,106 @@
     </message>
     <message>
         <source>Count-in...</source>
-        <translation>Cuenta atrás...</translation>
+        <translation>Contagem...</translation>
     </message>
     <message>
         <source>Cut the start up to here</source>
-        <translation>Cortar el principio hasta aquí</translation>
+        <translation>Cortar o início até aqui</translation>
     </message>
     <message>
         <source>Cut the end from here</source>
-        <translation>Cortar el final desde aquí</translation>
+        <translation>Cortar o fim a partir daqui</translation>
     </message>
     <message>
         <source>Undo the cut</source>
-        <translation>Deshacer el corte</translation>
+        <translation>Desfazer o corte</translation>
     </message>
     <message>
         <source>Duplicate this block...</source>
-        <translation>Duplicar este bloque...</translation>
+        <translation>Duplicar este bloco...</translation>
     </message>
     <message>
         <source>Copy this block</source>
-        <translation>Copiar este bloque</translation>
+        <translation>Copiar este bloco</translation>
     </message>
     <message>
         <source>Paste after the copied block</source>
-        <translation>Pegar después del bloque copiado</translation>
+        <translation>Colar depois do bloco copiado</translation>
     </message>
     <message>
         <source>Volume and pan...</source>
-        <translation>Volumen y panorama...</translation>
+        <translation>Volume e pan...</translation>
     </message>
     <message>
         <source>Hear this layer</source>
-        <translation>Oír esta capa</translation>
+        <translation>Ouvir esta camada</translation>
     </message>
     <message>
         <source>Mute this layer</source>
-        <translation>Silenciar esta capa</translation>
+        <translation>Silenciar esta camada</translation>
     </message>
     <message>
         <source>Remove this block</source>
-        <translation>Quitar este bloque</translation>
+        <translation>Remover este bloco</translation>
     </message>
     <message>
         <source>Remove this layer</source>
-        <translation>Borrar esta capa</translation>
+        <translation>Apagar esta camada</translation>
     </message>
     <message>
         <source>%1. Drag a block to move it along the loop, or the yellow bars of the selected block to cut its start or end; double click: mute or hear the layer; right click: cut, duplicate, copy, volume...</source>
-        <translation>%1. Arrastra un bloque para moverlo en el bucle, o las barras amarillas del bloque seleccionado para cortar su principio o su final; doble clic: silenciar u oír la capa; clic derecho: cortar, duplicar, copiar, volumen...</translation>
+        <translation>%1. Arraste um bloco para movê-lo no loop, ou as barras amarelas do bloco selecionado para cortar o início ou o fim; clique duplo: silenciar ou ouvir a camada; clique direito: cortar, duplicar, copiar, volume...</translation>
     </message>
 </context>
 <context>
     <name>Updater</name>
     <message>
         <source>no version has been published yet.</source>
-        <translation>todavía no se ha publicado ninguna versión.</translation>
+        <translation>nenhuma versão foi publicada ainda.</translation>
     </message>
     <message>
         <source>Updates</source>
-        <translation>Actualizaciones</translation>
+        <translation>Atualizações</translation>
     </message>
     <message>
         <source>Could not check for updates: %1</source>
-        <translation>No se pudieron buscar actualizaciones: %1</translation>
+        <translation>Não foi possível procurar atualizações: %1</translation>
     </message>
     <message>
         <source>The server's answer could not be read: %1</source>
-        <translation>No se pudo leer la respuesta del servidor: %1</translation>
+        <translation>Não foi possível ler a resposta do servidor: %1</translation>
     </message>
     <message>
-        <source>Ritournelle is up to date (version %1).</source>
-        <translation>Ritournelle está actualizado (versión %1).</translation>
+        <source>SectorRig is up to date (version %1).</source>
+        <translation>O SectorRig está atualizado (versão %1).</translation>
     </message>
     <message>
         <source>Update available</source>
-        <translation>Actualización disponible</translation>
+        <translation>Atualização disponível</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Ritournelle %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
-        <translation>&lt;b&gt;Ritournelle %1&lt;/b&gt; está disponible.&lt;br&gt;Tienes la versión %2.</translation>
+        <source>&lt;b&gt;SectorRig %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
+        <translation>&lt;b&gt;SectorRig %1&lt;/b&gt; está disponível.&lt;br&gt;Você tem a versão %2.</translation>
     </message>
     <message>
         <source>What's new:</source>
-        <translation>Novedades:</translation>
+        <translation>Novidades:</translation>
     </message>
     <message>
         <source>Open the download page?</source>
-        <translation>¿Abrir la página de descarga?</translation>
+        <translation>Abrir a página de download?</translation>
     </message>
     <message>
-        <source>Install now? Ritournelle will close and start again.</source>
-        <translation>¿Instalar ahora? Ritournelle se cerrará y volverá a iniciarse.</translation>
+        <source>Install now? SectorRig will close and start again.</source>
+        <translation>Instalar agora? O SectorRig será fechado e iniciado novamente.</translation>
     </message>
     <message>
         <source>Skip this version (do not offer it again at start-up)</source>
-        <translation>Omitir esta versión (no volver a ofrecerla al iniciar)</translation>
+        <translation>Pular esta versão (não oferecer de novo ao iniciar)</translation>
     </message>
     <message>
         <source>Open the page</source>
-        <translation>Abrir la página</translation>
+        <translation>Abrir a página</translation>
     </message>
     <message>
         <source>Install</source>
@@ -2420,23 +2428,23 @@
     </message>
     <message>
         <source>Close</source>
-        <translation>Cerrar</translation>
+        <translation>Fechar</translation>
     </message>
     <message>
         <source>Later</source>
-        <translation>Más tarde</translation>
+        <translation>Mais tarde</translation>
     </message>
     <message>
         <source>Update</source>
-        <translation>Actualización</translation>
+        <translation>Atualização</translation>
     </message>
     <message>
-        <source>The folder of Ritournelle (%1) cannot be written to: download the new version from the page that will open.</source>
-        <translation>No se puede escribir en la carpeta de Ritournelle (%1): descarga la nueva versión desde la página que se abrirá.</translation>
+        <source>The folder of SectorRig (%1) cannot be written to: download the new version from the page that will open.</source>
+        <translation>Não é possível gravar na pasta do SectorRig (%1): baixe a nova versão na página que será aberta.</translation>
     </message>
     <message>
-        <source>Downloading Ritournelle %1...</source>
-        <translation>Descargando Ritournelle %1...</translation>
+        <source>Downloading SectorRig %1...</source>
+        <translation>Baixando o SectorRig %1...</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2444,60 +2452,60 @@
     </message>
     <message>
         <source>Could not write %1: %2</source>
-        <translation>No se pudo escribir %1: %2</translation>
+        <translation>Não foi possível gravar %1: %2</translation>
     </message>
     <message>
         <source>Incomplete download (%1). Nothing was changed.</source>
-        <translation>Descarga incompleta (%1). No se ha cambiado nada.</translation>
+        <translation>Download incompleto (%1). Nada foi alterado.</translation>
     </message>
     <message>
         <source>%1 bytes received out of %2</source>
-        <translation>%1 bytes recibidos de %2</translation>
+        <translation>%1 bytes recebidos de %2</translation>
     </message>
     <message>
         <source>The download could not be saved.</source>
-        <translation>No se pudo guardar la descarga.</translation>
+        <translation>Não foi possível salvar o download.</translation>
     </message>
     <message>
         <source>Could not rename the downloaded file to %1.</source>
-        <translation>No se pudo cambiar el nombre del archivo descargado a %1.</translation>
+        <translation>Não foi possível renomear o arquivo baixado para %1.</translation>
     </message>
     <message>
         <source>Installation postponed. The file is ready: %1</source>
-        <translation>Instalación aplazada. El archivo está listo: %1</translation>
+        <translation>Instalação adiada. O arquivo está pronto: %1</translation>
     </message>
     <message>
         <source>New version downloaded: %1
 Open it from the Finder.</source>
-        <translation>Nueva versión descargada: %1
-Ábrela desde el Finder.</translation>
+        <translation>Nova versão baixada: %1
+Abra-a pelo Finder.</translation>
     </message>
     <message>
-        <source>The disk image of Ritournelle %1 is open in the Finder.
+        <source>The disk image of SectorRig %1 is open in the Finder.
 
-Ritournelle will now close: drag the new Ritournelle onto the Applications folder (choose "Replace"), then start it again.</source>
-        <translation>La imagen de disco de Ritournelle %1 está abierta en el Finder.
+SectorRig will now close: drag the new SectorRig onto the Applications folder (choose "Replace"), then start it again.</source>
+        <translation>A imagem de disco do SectorRig %1 está aberta no Finder.
 
-Ritournelle se cerrará: arrastra el nuevo Ritournelle a la carpeta Aplicaciones (elige «Reemplazar») y vuelve a abrirlo.</translation>
+O SectorRig será fechado: arraste o novo SectorRig para a pasta Aplicativos (escolha "Substituir") e abra-o novamente.</translation>
     </message>
     <message>
         <source>Could not start the installer: %1</source>
-        <translation>No se pudo iniciar el instalador: %1</translation>
+        <translation>Não foi possível iniciar o instalador: %1</translation>
     </message>
     <message>
         <source>New version downloaded but it could not be started: %1</source>
-        <translation>Nueva versión descargada, pero no se pudo iniciar: %1</translation>
+        <translation>Nova versão baixada, mas não foi possível iniciá-la: %1</translation>
     </message>
 </context>
 <context>
     <name>VuMeter</name>
     <message>
         <source>Output level</source>
-        <translation>Nivel de salida</translation>
+        <translation>Nível de saída</translation>
     </message>
     <message>
         <source>Output level, left and right (dB)</source>
-        <translation>Nivel de salida, izquierda y derecha (dB)</translation>
+        <translation>Nível de saída, esquerda e direita (dB)</translation>
     </message>
 </context>
 </TS>

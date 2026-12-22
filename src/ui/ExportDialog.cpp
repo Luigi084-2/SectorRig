@@ -62,7 +62,7 @@ QString fromPath(const std::filesystem::path& p) {
 QString defaultFolder() {
     QString music = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
     if (music.isEmpty()) music = QDir::homePath();
-    return QDir(music).filePath(QStringLiteral("Ritournelle"));
+    return QDir(music).filePath(QStringLiteral("SectorRig"));
 }
 
 } // namespace
@@ -147,7 +147,7 @@ QString ExportDialog::defaultName() const {
     const auto fmt = static_cast<ExportOptions::Format>(m_format->currentData().toInt());
     const QString what = m_source == Loop ? tr("Loop") : tr("Recording");
     // Letters, digits, spaces and - only: a name every system takes.
-    return QStringLiteral("Ritournelle %1 %2.%3")
+    return QStringLiteral("SectorRig %1 %2.%3")
         .arg(what, QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss")),
              QString::fromLatin1(Exporter::extension(fmt)));
 }

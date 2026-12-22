@@ -8,8 +8,8 @@ namespace rt::core {
 // Updates published on GitHub (Releases of the public repository). No network here: parsing and comparison only.
 // Convention: git tag "v<MAJOR>.<MINOR>.<PATCH>" = CMake version (v0.0.14 = alpha 0.14).
 
-inline const char* kRepository = "Luigi084/Ritournelle";
-inline const char* kWebsite = "https://github.com/Luigi084/Ritournelle";
+inline const char* kRepository = "Luigi084-2/SectorRig";
+inline const char* kWebsite = "https://github.com/Luigi084-2/SectorRig";
 
 enum class Platform { Windows, Linux, MacOS };
 

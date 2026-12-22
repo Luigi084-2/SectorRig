@@ -105,15 +105,15 @@ Engine::~Engine() {
 
 QStringList Engine::bankCandidates() {
     QStringList out;
-    const QString env = qEnvironmentVariable("RITOURNELLE_SOUNDS");
+    const QString env = qEnvironmentVariable("SECTORRIG_SOUNDS");
     if (!env.isEmpty()) out << env;
     const QString app = QCoreApplication::applicationDirPath();
     out << app + QStringLiteral("/sounds")                          // Windows, and the build folders
-        << app + QStringLiteral("/../share/ritournelle/sounds")     // AppImage, Linux installation
+        << app + QStringLiteral("/../share/sectorrig/sounds")     // AppImage, Linux installation
         << app + QStringLiteral("/../Resources/sounds");            // macOS application bundle
 #if defined(Q_OS_LINUX)
-    // Banks of the distribution, if Ritournelle's own is missing.
-    out << QStringLiteral("/usr/share/ritournelle/sounds") << QStringLiteral("/usr/share/soundfonts/default.sf2")
+    // Banks of the distribution, if SectorRig's own is missing.
+    out << QStringLiteral("/usr/share/sectorrig/sounds") << QStringLiteral("/usr/share/soundfonts/default.sf2")
         << QStringLiteral("/usr/share/soundfonts/FluidR3_GM.sf2") << QStringLiteral("/usr/share/sounds/sf2/FluidR3_GM.sf2")
         << QStringLiteral("/usr/share/sounds/sf2/default-GM.sf2");
 #endif

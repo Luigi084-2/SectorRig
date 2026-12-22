@@ -1,11 +1,11 @@
-# Build, tests and publication of Ritournelle.
+# Build, tests and publication of SectorRig.
 #  - Push on main with a NEW version in CMakeLists.txt (no tag "vX.Y.Z" yet): Windows installer, Linux AppImage
 #    and universal macOS disk image, then the GitHub release is published with its tag. That is where an
-#    installed Ritournelle looks for its updates: every change pushed with a new number becomes an update.
+#    installed SectorRig looks for its updates: every change pushed with a new number becomes an update.
 #  - Push on main without a new version (already published): Linux build + tests only.
 #  - Tag "vX.Y.Z" pushed by hand: same publication (still accepted).
 #  - Started by hand (Actions tab > Run workflow): installer, AppImage and dmg as artefacts, nothing published.
-name: Ritournelle
+name: SectorRig
 
 on:
   push:
@@ -19,7 +19,7 @@ permissions:
 
 # Deux pushes rapprochés : le second attend la fin du premier (jamais deux publications en même temps).
 concurrency:
-  group: ritournelle-${{ github.ref }}
+  group: sectorrig-${{ github.ref }}
   cancel-in-progress: false
 
 env:
@@ -41,8 +41,8 @@ jobs:
       - uses: actions/checkout@v5
       - id: v
         run: |
-          version=$(sed -n 's/^project(Ritournelle VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
-          label=$(sed -n 's/^set(RITOURNELLE_VERSION_LABEL "\(.*\)").*/\1/p' CMakeLists.txt)
+          version=$(sed -n 's/^project(SectorRig VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          label=$(sed -n 's/^set(SECTORRIG_VERSION_LABEL "\(.*\)").*/\1/p' CMakeLists.txt)
           tag="v$version"
           publish=false
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
@@ -55,15 +55,20 @@ jobs:
             if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
               echo "Version $label ($tag) déjà publiée : compilation et tests seulement."
               # Bien visible dans le résumé de l'exécution : rien n'est publié tant que la version n'a pas changé.
-              msg="$label est déjà publiée : ce push est compilé et testé, mais AUCUN fichier n'est publié. Pour publier, augmentez la version dans CMakeLists.txt (project(Ritournelle VERSION ...) et RITOURNELLE_VERSION_LABEL)."
+              msg="$label est déjà publiée : ce push est compilé et testé, mais AUCUN fichier n'est publié. Pour publier, augmentez la version dans CMakeLists.txt (project(SectorRig VERSION ...) et SECTORRIG_VERSION_LABEL)."
               echo "::warning title=Pas de publication::$msg"
               echo "### ⚠️ Pas de publication" >> "$GITHUB_STEP_SUMMARY"
               echo "$msg" >> "$GITHUB_STEP_SUMMARY"
             else
               echo "Nouvelle version $label : elle sera publiée sous l'étiquette $tag."
-              echo "### Publication de $label ($tag)" >> "$GITHUB_STEP_SUMMARY"
+              [ "$version" = "0.0.0" ] || echo "### Publication de $label ($tag)" >> "$GITHUB_STEP_SUMMARY"
               publish=true
             fi
+          fi
+          # 0.0.0 : base du fork, pas encore une version pour les utilisateurs. Jamais publiée.
+          if [ "$version" = "0.0.0" ] && [ "$publish" = "true" ]; then
+            publish=false
+            echo "Version 0.0.0 : compilation et tests seulement, rien n'est publié." | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           package=$publish
           [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && package=true
@@ -94,7 +99,7 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: ${{ needs.version.outputs.package == 'true' }}
         with:
-          name: ritournelle-linux
+          name: sectorrig-linux
           path: dist/*.AppImage
           if-no-files-found: error
 
@@ -117,7 +122,7 @@ jobs:
           & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
           New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
       # Qt compiled once (about an hour), then reused from this cache. Restored and saved separately: the cache
-      # is saved even when a later step fails (a compile error in Ritournelle must not cost another hour of Qt).
+      # is saved even when a later step fails (a compile error in SectorRig must not cost another hour of Qt).
       - name: Cache vcpkg (restauration)
         uses: actions/cache/restore@v5
         with:
@@ -156,9 +161,9 @@ jobs:
         run: .\package_windows.ps1
       - uses: actions/upload-artifact@v6
         with:
-          name: ritournelle-windows
+          name: sectorrig-windows
           path: |
-            dist/Ritournelle-Setup-*.exe
+            dist/SectorRig-Setup-*.exe
             dist/*-portable.zip
           if-no-files-found: error
 
@@ -174,10 +179,10 @@ jobs:
         include:
           - arch: arm64
             runner: macos-15
-            triplet: arm64-osx-ritournelle
+            triplet: arm64-osx-sectorrig
           - arch: x86_64
             runner: macos-15-intel
-            triplet: x64-osx-ritournelle
+            triplet: x64-osx-sectorrig
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 300
     env:
@@ -229,8 +234,8 @@ jobs:
         run: find "$VCPKG_ROOT/buildtrees" -name '*-err.log' -size +0 -exec sh -c 'echo "=== $1"; tail -n 60 "$1"' _ {} \; || true
       - uses: actions/upload-artifact@v6
         with:
-          name: ritournelle-macos-${{ matrix.arch }}
-          path: dist/Ritournelle-${{ matrix.arch }}.app.tar.gz
+          name: sectorrig-macos-${{ matrix.arch }}
+          path: dist/SectorRig-${{ matrix.arch }}.app.tar.gz
           if-no-files-found: error
 
   macos-universal:
@@ -242,15 +247,15 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v7
         with:
-          pattern: ritournelle-macos-*
+          pattern: sectorrig-macos-*
           path: dist
           merge-multiple: true
       - name: Application universelle et image disque (auto-tests arm64 et x86_64)
         run: ./package_macos_universal.sh
       - uses: actions/upload-artifact@v6
         with:
-          name: ritournelle-macos
-          path: dist/Ritournelle-*-macos-universal.dmg
+          name: sectorrig-macos
+          path: dist/SectorRig-*-macos-universal.dmg
           if-no-files-found: error
 
   release:
@@ -268,7 +273,7 @@ jobs:
       - name: Fichiers publiés
         # Les deux applications macOS mono-architecture servent seulement à fabriquer l'universelle.
         run: |
-          rm -f artefacts/Ritournelle-arm64.app.tar.gz artefacts/Ritournelle-x86_64.app.tar.gz
+          rm -f artefacts/SectorRig-arm64.app.tar.gz artefacts/SectorRig-x86_64.app.tar.gz
           if ! ls artefacts/*-macos-universal.dmg >/dev/null 2>&1; then
             echo "::warning title=Pas de version macOS::La compilation macOS a échoué : cette version est publiée sans .dmg (voir les jobs macOS)."
           fi
@@ -282,14 +287,14 @@ jobs:
         run: |
           # Notes : section correspondante du CHANGELOG (de « ## <label> » à la section suivante).
           awk -v l="## $LABEL" 'index($0,l)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > notes.md
-          printf '\n---\nWindows: Ritournelle-Setup-*.exe - Linux: *.AppImage - macOS: *-macos-universal.dmg\n' >> notes.md
+          printf '\n---\nWindows: SectorRig-Setup-*.exe - Linux: *.AppImage - macOS: *-macos-universal.dmg\n' >> notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Version déjà publiée (relance de la compilation) : fichiers et texte remplacés.
             gh release upload "$TAG" artefacts/* --clobber
-            gh release edit "$TAG" --title "Ritournelle $LABEL" --notes-file notes.md --latest
+            gh release edit "$TAG" --title "SectorRig $LABEL" --notes-file notes.md --latest
           else
             # L'étiquette est créée ici, sur le commit compilé (une étiquette créée par le jeton
             # du workflow ne relance pas de compilation).
             gh release create "$TAG" artefacts/* --target "$GITHUB_SHA" \
-              --title "Ritournelle $LABEL" --notes-file notes.md --latest
+              --title "SectorRig $LABEL" --notes-file notes.md --latest
           fi

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Makes the AppImage of Ritournelle (one file for the Linux distributions of 2024 and later).
+# Makes the AppImage of SectorRig (one file for the Linux distributions of 2024 and later).
 #   ./package_linux.sh
-# 1. builds Ritournelle and runs the tests (build_linux.sh);
-# 2. gathers ritournelle, Qt and their dependencies in an AppDir (linuxdeploy + its Qt plugin);
-# 3. makes dist/Ritournelle-<version>-x86_64.AppImage;
-# 4. checks that the AppImage starts (ritournelle --selftest), otherwise nothing is delivered.
+# 1. builds SectorRig and runs the tests (build_linux.sh);
+# 2. gathers sectorrig, Qt and their dependencies in an AppDir (linuxdeploy + its Qt plugin);
+# 3. makes dist/SectorRig-<version>-x86_64.AppImage;
+# 4. checks that the AppImage starts (sectorrig --selftest), otherwise nothing is delivered.
 # The linuxdeploy tools are downloaded from GitHub the first time (folder tools/linux).
 set -euo pipefail
 
@@ -20,15 +20,15 @@ ARCH="$(uname -m)"
 [[ "$ARCH" == "x86_64" ]] || err "Architecture $ARCH not supported (x86_64 only)."
 
 # --- 1. Build (incremental: a few seconds when nothing changed), only delivered if every test passes ---
-if [[ -n "${RITOURNELLE_PACKAGING:-}" ]] || grep -q "Makes the AppImage of Ritournelle" build_linux.sh 2>/dev/null; then
+if [[ -n "${SECTORRIG_PACKAGING:-}" ]] || grep -q "Makes the AppImage of SectorRig" build_linux.sh 2>/dev/null; then
     err "build_linux.sh contains the AppImage script (file overwritten?). Put the real build_linux.sh back."
 fi
-export RITOURNELLE_PACKAGING=1
+export SECTORRIG_PACKAGING=1
 info "Build and tests (build_linux.sh)"
 ./build_linux.sh
 VERSION_H="$BUILD_DIR/generated/core/Version.h"
 [[ -f "$VERSION_H" ]] || err "Version file not found ($VERSION_H): run ./build_linux.sh"
-LABEL="$(sed -n 's/.*RITOURNELLE_VERSION_LABEL "\(.*\)".*/\1/p' "$VERSION_H")"
+LABEL="$(sed -n 's/.*SECTORRIG_VERSION_LABEL "\(.*\)".*/\1/p' "$VERSION_H")"
 [[ -n "$LABEL" ]] || err "Unreadable version in $VERSION_H"
 FILE_LABEL="$(echo "$LABEL" | sed 's/[^A-Za-z0-9.]\+/-/g; s/^-//; s/-$//')"
 info "Version: $LABEL"
@@ -80,7 +80,7 @@ info "qmake: $QMAKE"
 # --- 3. AppDir ---
 APPDIR="$DIST/AppDir"
 rm -rf "$APPDIR"
-mkdir -p "$APPDIR" "$DIST" "$APPDIR/usr/share/doc/ritournelle"
+mkdir -p "$APPDIR" "$DIST" "$APPDIR/usr/share/doc/sectorrig"
 # Qt TLS plugin (https for the update checks): copied on purpose, linuxdeploy adds its dependencies.
 # The OpenSSL plugin loads the system's libssl at run time (present on every common distribution).
 QT_PLUGIN_DIR="$("$QMAKE" -query QT_INSTALL_PLUGINS 2>/dev/null || true)"
@@ -91,20 +91,20 @@ if [[ -d "$QT_PLUGIN_DIR/tls" ]]; then
 else
     info "WARNING: Qt TLS plugin not found ($QT_PLUGIN_DIR/tls): no https in the AppImage"
 fi
-cp LICENSE THIRD_PARTY.md "$APPDIR/usr/share/doc/ritournelle/" 2>/dev/null || true
+cp LICENSE THIRD_PARTY.md "$APPDIR/usr/share/doc/sectorrig/" 2>/dev/null || true
 # The sounds (GeneralUser GS and its licence, downloaded by CMake; Ritournelle 80s, computed at build time):
-# Ritournelle looks in ../share/ritournelle/sounds.
+# SectorRig looks in ../share/sectorrig/sounds.
 [[ -f "$BUILD_DIR/sounds/GeneralUser-GS.sf2" ]] || err "Sound bank missing ($BUILD_DIR/sounds/GeneralUser-GS.sf2): configure again with network access."
-mkdir -p "$APPDIR/usr/share/ritournelle/sounds"
+mkdir -p "$APPDIR/usr/share/sectorrig/sounds"
 [[ -f "$BUILD_DIR/sounds/Ritournelle-80s.sf2" ]] || err "Sound bank missing ($BUILD_DIR/sounds/Ritournelle-80s.sf2): build again."
 cp "$BUILD_DIR"/sounds/GeneralUser-GS.sf2 "$BUILD_DIR"/sounds/GeneralUser-GS-LICENSE.txt "$BUILD_DIR"/sounds/Ritournelle-80s.sf2 \
-    "$APPDIR/usr/share/ritournelle/sounds/"
-info "Sounds: $(du -sh "$APPDIR/usr/share/ritournelle/sounds" | cut -f1)"
-DESKTOP="$DIST/ritournelle.desktop"
+    "$APPDIR/usr/share/sectorrig/sounds/"
+info "Sounds: $(du -sh "$APPDIR/usr/share/sectorrig/sounds" | cut -f1)"
+DESKTOP="$DIST/sectorrig.desktop"
 cat > "$DESKTOP" <<DESKTOP_EOF
 [Desktop Entry]
 Type=Application
-Name=Ritournelle
+Name=SectorRig
 GenericName=Looper for Arturia keyboards
 GenericName[fr]=Looper pour claviers Arturia
 GenericName[de]=Looper für Arturia-Keyboards
@@ -116,18 +116,18 @@ GenericName[zh_CN]=Arturia 键盘循环器
 GenericName[ja]=Arturia キーボード用ルーパー
 Comment=Play, loop and record with an Arturia keyboard (MiniLab, KeyLab: 25 to 88 keys)
 Comment[fr]=Jouer, boucler et enregistrer avec un clavier Arturia (MiniLab, KeyLab : 25 à 88 touches)
-Exec=ritournelle
-Icon=ritournelle
+Exec=sectorrig
+Icon=sectorrig
 Terminal=false
 Categories=AudioVideo;Audio;Midi;
 Keywords=MIDI;MiniLab;KeyLab;Arturia;looper;music;
 DESKTOP_EOF
-ICON="$DIST/ritournelle.png"
-cp src/resources/icons/ritournelle.png "$ICON"   # 256 x 256
+ICON="$DIST/sectorrig.png"
+cp src/resources/icons/sectorrig.png "$ICON"   # 256 x 256
 
 # xcb: X11 / XWayland display; offscreen: for the self-test without a screen.
 export EXTRA_PLATFORM_PLUGINS="libqoffscreen.so"
-OUT="$DIST/Ritournelle-$FILE_LABEL-x86_64.AppImage"
+OUT="$DIST/SectorRig-$FILE_LABEL-x86_64.AppImage"
 rm -f "$OUT"
 export LDAI_OUTPUT="$OUT"
 export OUTPUT="$OUT"
@@ -135,7 +135,7 @@ export LINUXDEPLOY_OUTPUT_VERSION="$FILE_LABEL"
 LOG="$DIST/linuxdeploy.log"
 info "Assembling the AppImage (log: dist/linuxdeploy.log)"
 if ! linuxdeploy-x86_64.AppImage --appdir "$APPDIR" \
-        --executable "$BUILD_DIR/ritournelle" \
+        --executable "$BUILD_DIR/sectorrig" \
         --desktop-file "$DESKTOP" \
         --icon-file "$ICON" \
         --plugin qt \
@@ -164,7 +164,7 @@ if [[ $rc -ne 0 ]]; then
     echo "----- output of the self-test (dist/selftest-linux.log) -----" >&2
     grep -v '^\*\*\*\*\|^$' "$TESTLOG" | tail -25 >&2 || true
     echo "----- libraries not found in the AppDir (ldd) -----" >&2
-    LD_LIBRARY_PATH="$APPDIR/usr/lib" ldd "$APPDIR/usr/bin/ritournelle" 2>&1 | grep -i "not found" >&2 || echo "(none)" >&2
+    LD_LIBRARY_PATH="$APPDIR/usr/lib" ldd "$APPDIR/usr/bin/sectorrig" 2>&1 | grep -i "not found" >&2 || echo "(none)" >&2
     err "Self-test of the AppImage failed (code $rc). Send the output above, dist/selftest-linux.log and dist/linuxdeploy.log"
 fi
 rm -rf "$APPDIR" "$DESKTOP" "$ICON"
@@ -172,4 +172,4 @@ rm -rf "$APPDIR" "$DESKTOP" "$ICON"
 size="$(du -h "$OUT" | cut -f1)"
 echo
 echo "[OK] AppImage: $OUT ($size)"
-echo "     Once: right click > Properties > \"Executable\" (or chmod +x), then double-click to start Ritournelle."
+echo "     Once: right click > Properties > \"Executable\" (or chmod +x), then double-click to start SectorRig."

@@ -44,7 +44,7 @@ protected:
 private:
     void buildMenus();
     void showSfzLibrary();
-    // Projects (.ritournelle files) and the session: what was there when Ritournelle closed (or 2 s after
+    // Projects (.srig files) and the session: what was there when SectorRig closed (or 2 s after
     // the last change, in case the computer stops) comes back at the next launch.
     void newProject();
     void openProject();
@@ -65,7 +65,7 @@ private:
     // English source text (the display only has ASCII).
     QString oled(const char* source) const;
     void sendDisplay(const QString& line1, const QString& line2);
-    void showHome();              // the sound of the keys on the display (or "Ritournelle / Ready to play")
+    void showHome();              // the sound of the keys on the display (or "SectorRig / Ready to play")
     void showValue(bool fader, int value, const QString& line1);
     void showLoop();              // the state of the loop on the display, for a moment   // a level bar, then home again
     void showBriefly();           // the text just shown stays 2.5 s, then the display goes back home

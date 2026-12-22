@@ -196,7 +196,7 @@ bool Exporter::write(const Performance& take, const std::vector<std::string>& ba
         sf_command(file.get(), SFC_SET_COMPRESSION_LEVEL, &level, sizeof level);
     }
     if (!o.title.empty()) sf_set_string(file.get(), SF_STR_TITLE, o.title.c_str());
-    sf_set_string(file.get(), SF_STR_SOFTWARE, "Ritournelle");
+    sf_set_string(file.get(), SF_STR_SOFTWARE, "SectorRig");
 
     const double scale = synthRate / (take.rate > 0 ? take.rate : 48000.0);
     const auto at = [scale](uint64_t frame) { return static_cast<uint64_t>(std::llround(static_cast<double>(frame) * scale)); };

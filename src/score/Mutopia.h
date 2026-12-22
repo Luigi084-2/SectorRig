@@ -24,7 +24,7 @@ struct Piece {
 bool parseRdf(const QByteArray& rdf, Piece& out);
 // Mutopia's composer codes: "BachJS" -> "J. S. Bach", "BeethovenLv" -> "L. v. Beethoven", "Traditional" as it is.
 QString composerName(const QString& code);
-// Its styles to Ritournelle's genres (ScoreFiles::genreKeys()).
+// Its styles to SectorRig's genres (ScoreFiles::genreKeys()).
 QString genreFor(const QString& style);
 
 } // namespace mutopia

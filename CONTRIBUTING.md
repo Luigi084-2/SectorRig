@@ -5,8 +5,8 @@ Tout le monde est bienvenu : musiciens, traducteurs, développeurs, créateurs d
 
 ## Report a problem / Signaler un problème
 
-Open an [issue](https://github.com/Luigi084/Ritournelle/issues) with:
-- your system (Windows 11, Fedora 45, macOS 15...) and the version of Ritournelle (Help > About);
+Open an [issue](https://github.com/Luigi084-2/SectorRig/issues) with:
+- your system (Windows 11, Fedora 45, macOS 15...) and the version of SectorRig (Help > About);
 - what you did, what you expected, what happened;
 - the **MIDI diagnostic** file for anything about the keyboard: *Keyboard > MIDI diagnostic...*, reproduce the
   problem, then *Save...*.

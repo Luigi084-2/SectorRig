@@ -218,7 +218,7 @@ static void identity() {
 static std::string oled(const char* s) { return toOledAscii(s); }
 
 static void displayText() {
-    CHECK_EQ(oled("Ritournelle"), std::string("Ritournelle"));
+    CHECK_EQ(oled("SectorRig"), std::string("SectorRig"));
     CHECK_EQ(oled("Réglages généraux"), std::string("Reglages generaux"));
     CHECK_EQ(oled("Größe Straße"), std::string("Grosse Strasse"));
     CHECK_EQ(oled("Ação São Paulo"), std::string("Acao Sao Paulo"));

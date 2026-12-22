@@ -5,7 +5,7 @@
 
 class QWidget;
 
-// Message boxes whose buttons are translated by Ritournelle itself (Qt's standard buttons would stay in
+// Message boxes whose buttons are translated by SectorRig itself (Qt's standard buttons would stay in
 // English: Qt's own translations are not shipped).
 class Dialogs {
     Q_DECLARE_TR_FUNCTIONS(Dialogs)

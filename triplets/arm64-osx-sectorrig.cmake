@@ -1,4 +1,4 @@
-# Triplet vcpkg de Ritournelle pour macOS arm64 : bibliothèques partagées (Qt LGPL), macOS 14.4 minimum
+# Triplet vcpkg de SectorRig pour macOS arm64 : bibliothèques partagées (Qt LGPL), macOS 14.4 minimum
 # (minimum de Qt 6.12). Les deux architectures sont compilées séparément puis fusionnées en une
 # application universelle (tools/macos/make_universal.py).
 set(VCPKG_TARGET_ARCHITECTURE arm64)

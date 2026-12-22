@@ -1,4 +1,9 @@
-# Architecture de Ritournelle
+# Architecture de SectorRig
+
+> **Fork de Ritournelle 1.0** (2026-12-22). Tout ce document décrit la base héritée ; les étapes alpha, bêta et 1.0
+> citées plus bas sont celles de Ritournelle. Le plan de SectorRig (entrée audio, amplis, boucles audio, timeline,
+> mixage, master) est dans le README. Aujourd'hui le moteur est entièrement MIDI : `AudioOutput` n'ouvre que la
+> sortie, `Looper` et `Performance` gardent des notes, pas de son.
 
 Objectif : exploiter 100 % des claviers Arturia, de 25 à 88 touches (MiniLab 3 et 37, KeyLab Essential mk3, KeyLab mk3) (sons choisis depuis le clavier, jeu, boucles, enregistrement
 haute qualité) sous Windows 10/11, Linux (Fedora KDE en tête) et macOS (application universelle), en logiciel
@@ -45,7 +50,7 @@ src/
     Exporter       rejoue une prise hors temps réel sur un synthétiseur à part, à la fréquence du fichier
                    (au-delà de 96 kHz : moitié puis suréchantillonnage ×2, sinc fenêtré Kaiser), écrit FLAC 16/24
                    (tramage TPDF en 16), Ogg Opus, MP3 avec libsndfile (C++ pur, testé)
-    EngineProject  projets : l'état de l'Engine en JSON (fichiers .ritournelle et session reprise au lancement)
+    EngineProject  projets : l'état de l'Engine en JSON (fichiers .srig et session reprise au lancement)
     Engine         QObject : l'instrument (son du clavier, kit des pads, niveaux, boucle, reprise si la sortie
                    disparaît)
   score/     Les partitions
@@ -66,7 +71,7 @@ src/
     Updater, Dialogs, Translation
 third_party/
   labsupport     protocole des MiniLab 3 et 37 et des KeyLab (BSD-2-Clause) ; MiniLab 37, voyants des boutons et
-                 libellés des boutons sous l'écran ajoutés, pads du KeyLab mk3 corrigés par Ritournelle (voir
+                 libellés des boutons sous l'écran ajoutés, pads du KeyLab mk3 corrigés par SectorRig (voir
                  UPSTREAM.txt)
   rtmidi         RtMidi 6.0.0 (ALSA, CoreMIDI, Windows MM), inchangé
   miniaudio      miniaudio 0.11.26 (WASAPI, DirectSound, Core Audio, PulseAudio / PipeWire, ALSA), inchangé
@@ -122,7 +127,7 @@ pas empaqueté.
    catalogue intégré (`:/data/sfz-catalog.json`), décompresse un zip par morceaux (stocké ou deflate, ZIP64,
    descripteurs de données ; taille et CRC de chaque fichier vérifiés ; chemins qui sortiraient du dossier, liens
    symboliques et entrées hors du dossier racine refusés), calcule l'empreinte du contenu comme `make_catalog.py`,
-   installe à côté (`<id>.part`) puis remplace l'ancien dossier, avec une note `ritournelle-installed.json` (commit,
+   installe à côté (`<id>.part`) puis remplace l'ancien dossier, avec une note `sectorrig-installed.json` (commit,
    empreinte). `SfzLibraryDialog` télécharge un instrument à la fois (QNetworkAccessManager, fichier `.zip.part`),
    décompresse dans un fil, ajoute les programmes au moteur avec leur nom et leur famille (`Engine::addSfzSounds`)
    et supprime (`Engine::removeSfzIn`). Les 52 instruments vérifiés depuis des zips faits par `git archive` (ce que

@@ -556,17 +556,17 @@ void SoundPanel::refreshState() {
         text = tr("Sound: starting...");
         break;
     case Engine::State::NoBank:
-        text = tr("No sound bank found: reinstall Ritournelle (or set the RITOURNELLE_SOUNDS variable to a folder "
+        text = tr("No sound bank found: reinstall SectorRig (or set the SECTORRIG_SOUNDS variable to a folder "
                   "of .sf2 files).");
         break;
     case Engine::State::BankError:
         text = tr("The sound bank %1 cannot be read: %2").arg(m_engine->bankPath(), m_engine->detail());
         break;
     case Engine::State::NoDevice:
-        text = tr("No sound output found: plug in headphones or speakers. Ritournelle tries again every few seconds.");
+        text = tr("No sound output found: plug in headphones or speakers. SectorRig tries again every few seconds.");
         break;
     case Engine::State::DeviceError:
-        text = tr("The sound output cannot be used (%1). Close the programs that may hold it; Ritournelle tries "
+        text = tr("The sound output cannot be used (%1). Close the programs that may hold it; SectorRig tries "
                   "again every few seconds.").arg(m_engine->detail());
         break;
     case Engine::State::Ready:

@@ -400,9 +400,9 @@ bool write(const char* path) {
     }
     w.zstr("isng", "EMU8000");
     w.zstr("INAM", "Ritournelle 80s");
-    w.zstr("ICOP", "Ritournelle authors, GPL-3.0-or-later");
-    w.zstr("ICMT", "Synthesizer sounds in the spirit of the 1980s, computed by Ritournelle (tools/synthbank).");
-    w.zstr("ISFT", "Ritournelle make_80s_bank");
+    w.zstr("ICOP", "SectorRig authors, GPL-3.0-or-later");
+    w.zstr("ICMT", "Synthesizer sounds in the spirit of the 1980s, computed by SectorRig (tools/synthbank).");
+    w.zstr("ISFT", "SectorRig make_80s_bank");
     w.close(list);
 
     list = w.open("LIST");

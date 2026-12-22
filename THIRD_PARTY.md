@@ -1,6 +1,8 @@
 # Third-party software / Logiciels tiers
 
-Ritournelle is free software under the GNU General Public License, version 3 or later (see `LICENSE`).
+SectorRig is free software under the GNU General Public License, version 3 or later (see `LICENSE`).
+It is a fork of [Ritournelle](https://github.com/Luigi084/Ritournelle) 1.0 by Luigi LAPLACE and contributors
+(GPL-3.0-or-later, commit `7a3fcfa`, 2026-12-14), modified since 2026-12-22: see `CHANGELOG.md`.
 It uses the following software, each under its own licence.
 
 | Software | Version | Licence | Where | Use |
@@ -18,8 +20,8 @@ It uses the following software, each under its own licence.
 | [mpg123](https://www.mpg123.de) | vcpkg (Windows and macOS) | LGPL-2.1 | linked dynamically (through libsndfile) | MP3 reading (part of libsndfile's MP3 support) |
 | [zlib](https://zlib.net) | vcpkg (Windows and macOS); the distribution's on Linux | Zlib | linked dynamically | reading compressed MusicXML (.mxl) |
 | [Mutopia Project](https://www.mutopiaproject.org) pieces | received on request (Scores > Free libraries), not shipped | public domain or Creative Commons (as each piece says; shown with it) | downloaded into the user's folder with their source and licence | free library of pieces |
-| Pieces in `src/resources/scores` | works in the public domain (Beethoven, Bach, Pachelbel, Gruber, Pierpont, traditional songs) | arrangements: GPL-3.0-or-later | compiled into Ritournelle | the Scores tab |
-| Ritournelle 80s | made with Ritournelle | GPL-3.0-or-later (Ritournelle's own work) | computed at build time by `tools/synthbank/make_80s_bank.cpp`, shipped in `sounds/` | 20 synthesizer sounds of the 1980s: analog waves and FM synthesized from nothing, no recording of anyone's instrument |
+| Pieces in `src/resources/scores` | works in the public domain (Beethoven, Bach, Pachelbel, Gruber, Pierpont, traditional songs) | arrangements: GPL-3.0-or-later | compiled into SectorRig | the Scores tab |
+| Ritournelle 80s | made for [Ritournelle](https://github.com/Luigi084/Ritournelle) | GPL-3.0-or-later (Ritournelle's own work) | computed at build time by `tools/synthbank/make_80s_bank.cpp`, shipped in `sounds/` | 20 synthesizer sounds of the 1980s: analog waves and FM synthesized from nothing, no recording of anyone's instrument |
 | [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) by S. Christian Collins | 2.0.3 (commit `684543d`) | GeneralUser GS licence v2.0 (free use, including in software; see `third_party/generaluser-gs/LICENSE.txt`) | downloaded at build time, shipped in `sounds/` with its licence | the sounds: 274 instruments, 13 drum kits |
 
 Tools used to build the packages (not shipped): [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) and its Qt
@@ -29,5 +31,5 @@ The protocol knowledge of the MiniLab 3 also comes from the work, published unde
 [soyersoyer/sysex-controls](https://github.com/soyersoyer/sysex-controls) (GPL-3.0) and the community notes listed in
 `docs/MINILAB3.md`.
 
-MiniLab and Arturia are trademarks of Arturia. Ritournelle is an independent project, not affiliated with
+MiniLab and Arturia are trademarks of Arturia. SectorRig is an independent project, not affiliated with
 nor endorsed by Arturia.

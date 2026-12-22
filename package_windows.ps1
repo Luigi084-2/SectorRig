@@ -1,8 +1,8 @@
 ﻿#Requires -Version 5.1
-# Fabrique l'installateur Windows de Ritournelle à partir de la compilation Release (build_windows.bat).
-#  1. rassemble ritournelle.exe et tout ce dont il a besoin dans dist\Ritournelle (Qt, plugins, runtime Visual C++) ;
-#  2. vérifie que Ritournelle démarre depuis ce dossier seul (auto-test, sans le PATH du poste de développement) ;
-#  3. compile l'installateur avec Inno Setup 6 : dist\Ritournelle-Setup-<version>.exe (+ une archive portable).
+# Fabrique l'installateur Windows de SectorRig à partir de la compilation Release (build_windows.bat).
+#  1. rassemble sectorrig.exe et tout ce dont il a besoin dans dist\SectorRig (Qt, plugins, runtime Visual C++) ;
+#  2. vérifie que SectorRig démarre depuis ce dossier seul (auto-test, sans le PATH du poste de développement) ;
+#  3. compile l'installateur avec Inno Setup 6 : dist\SectorRig-Setup-<version>.exe (+ une archive portable).
 param([string]$Config = "Release")
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -14,15 +14,15 @@ function Warn([string]$msg) { Write-Host "[ATTENTION] $msg" -ForegroundColor Yel
 # --- 1. Compilation présente ? ---
 $build = Join-Path $root "build\windows"
 $bin = Join-Path $build $Config
-$exe = Join-Path $bin "ritournelle.exe"
-if (-not (Test-Path $exe)) { Fail "ritournelle.exe introuvable ($exe). Lancez d'abord build_windows.bat." }
+$exe = Join-Path $bin "sectorrig.exe"
+if (-not (Test-Path $exe)) { Fail "sectorrig.exe introuvable ($exe). Lancez d'abord build_windows.bat." }
 
 # --- Version (générée par CMake) ---
 $verFile = Join-Path $build "generated\core\Version.h"
 if (-not (Test-Path $verFile)) { Fail "Fichier de version introuvable ($verFile). Relancez build_windows.bat." }
 $verText = Get-Content $verFile -Raw
-$ver = [regex]::Match($verText, 'RITOURNELLE_VERSION_STRING "([^"]+)"').Groups[1].Value
-$label = [regex]::Match($verText, 'RITOURNELLE_VERSION_LABEL "([^"]+)"').Groups[1].Value
+$ver = [regex]::Match($verText, 'SECTORRIG_VERSION_STRING "([^"]+)"').Groups[1].Value
+$label = [regex]::Match($verText, 'SECTORRIG_VERSION_LABEL "([^"]+)"').Groups[1].Value
 if (-not $ver) { Fail "Version illisible dans $verFile." }
 if (-not $label) { $label = $ver }
 $fileLabel = ($label -replace '[^A-Za-z0-9.]+', '-').Trim('-')
@@ -30,14 +30,14 @@ Info "Version : $label ($ver)"
 
 # --- 2. Dossier de distribution ---
 $dist = Join-Path $root "dist"
-$stage = Join-Path $dist "Ritournelle"
+$stage = Join-Path $dist "SectorRig"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Path $stage -Force | Out-Null
 Get-ChildItem $bin -File | Where-Object { ($_.Extension -in '.exe', '.dll', '.conf') -and ($_.Name -notlike 'test_*') } |
     Copy-Item -Destination $stage
 Get-ChildItem $bin -Directory | Where-Object { $_.Name -notlike '*.dir' } |
     ForEach-Object { Copy-Item $_.FullName -Destination $stage -Recurse }
-# Licences : celle de Ritournelle et celles des bibliothèques livrées (Qt, labsupport, RtMidi…).
+# Licences : celle de SectorRig et celles des bibliothèques livrées (Qt, labsupport, RtMidi…).
 foreach ($doc in 'LICENSE', 'THIRD_PARTY.md') {
     if (Test-Path (Join-Path $root $doc)) { Copy-Item (Join-Path $root $doc) (Join-Path $stage "$doc.txt") }
 }
@@ -54,7 +54,7 @@ if ($windeployqt) {
     $wdqLog = Join-Path $dist "windeployqt.log"
     $wdqErr = Join-Path $dist "windeployqt.err"
     $wdqArgs = @('--release', '--no-translations', '--no-system-d3d-compiler', '--no-opengl-sw', '--no-compiler-runtime',
-                 '--dir', "`"$stage`"", "`"$(Join-Path $stage 'ritournelle.exe')`"")
+                 '--dir', "`"$stage`"", "`"$(Join-Path $stage 'sectorrig.exe')`"")
     $w = Start-Process -FilePath $windeployqt -ArgumentList $wdqArgs -Wait -PassThru -NoNewWindow `
         -RedirectStandardOutput $wdqLog -RedirectStandardError $wdqErr
     if (Test-Path $wdqErr) { Get-Content $wdqErr | Add-Content $wdqLog; Remove-Item $wdqErr -Force }
@@ -78,7 +78,7 @@ foreach ($base in $vcpkgInstalled) {
     }
 }
 if (-not (Test-Path (Join-Path $stage "platforms\qwindows.dll"))) { Fail "Plugin d'affichage Qt (platforms\qwindows.dll) introuvable." }
-# Les sons (GeneralUser GS et sa licence), téléchargés par CMake et copiés à côté de ritournelle.exe.
+# Les sons (GeneralUser GS et sa licence), téléchargés par CMake et copiés à côté de sectorrig.exe.
 if (-not (Test-Path (Join-Path $stage "sounds\GeneralUser-GS.sf2"))) { Fail "Banque de sons absente (sounds\GeneralUser-GS.sf2) : relancer la configuration avec accès au réseau." }
 if (-not (Test-Path (Join-Path $stage "sounds\Ritournelle-80s.sf2"))) { Fail "Banque Ritournelle 80s absente (sounds\Ritournelle-80s.sf2) : recompiler." }
 Info "Sons : sounds\GeneralUser-GS.sf2, sounds\Ritournelle-80s.sf2"
@@ -125,7 +125,7 @@ if ($dumpbin) {
     }
 }
 
-# Runtime Visual C++ : copié à côté de ritournelle.exe pour que le PC du testeur n'ait rien à installer.
+# Runtime Visual C++ : copié à côté de sectorrig.exe pour que le PC du testeur n'ait rien à installer.
 $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
 $crtCopied = $false
 if (Test-Path $vswhere) {
@@ -146,19 +146,19 @@ if (-not $crtCopied) {
     Warn "Runtime Visual C++ introuvable : le PC du testeur devra avoir « Microsoft Visual C++ 2015-2022 (x64) » installé."
 }
 
-# --- 3. Auto-test : Ritournelle doit démarrer depuis dist\Ritournelle sans rien d'autre (PATH réduit au système). ---
+# --- 3. Auto-test : SectorRig doit démarrer depuis dist\SectorRig sans rien d'autre (PATH réduit au système). ---
 $report = Join-Path $dist "autotest.txt"
 if (Test-Path $report) { Remove-Item $report -Force }
 $savedPath = $env:PATH
 $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
 try {
-    $p = Start-Process -FilePath (Join-Path $stage "ritournelle.exe") -ArgumentList "--selftest", "`"$report`"" -Wait -PassThru -WindowStyle Hidden
+    $p = Start-Process -FilePath (Join-Path $stage "sectorrig.exe") -ArgumentList "--selftest", "`"$report`"" -Wait -PassThru -WindowStyle Hidden
 } finally {
     $env:PATH = $savedPath
 }
 if (Test-Path $report) { Get-Content $report -Encoding UTF8 | ForEach-Object { Write-Host "    $_" } }
 if ($p.ExitCode -ne 0) {
-    if ($p.ExitCode -eq -1073741515) { Fail "Auto-test : une bibliothèque (DLL) manque dans dist\Ritournelle (code 0xC0000135)." }
+    if ($p.ExitCode -eq -1073741515) { Fail "Auto-test : une bibliothèque (DLL) manque dans dist\SectorRig (code 0xC0000135)." }
     Fail "Auto-test échoué (code $($p.ExitCode)). Voir le détail ci-dessus."
 }
 Info "Auto-test réussi."
@@ -174,13 +174,13 @@ if (-not $iscc) {
     Fail "Inno Setup 6 introuvable. Installez-le (gratuit) puis relancez : winget install JRSoftware.InnoSetup  (ou https://jrsoftware.org/isdl.php)"
 }
 Info "Inno Setup : $iscc"
-& $iscc "/DAppVersion=$ver" "/DAppLabel=$label" "/DFileLabel=$fileLabel" "/DDistDir=$stage" "/DOutputDir=$dist" (Join-Path $root "installer\ritournelle.iss") | Out-Host
+& $iscc "/DAppVersion=$ver" "/DAppLabel=$label" "/DFileLabel=$fileLabel" "/DDistDir=$stage" "/DOutputDir=$dist" (Join-Path $root "installer\sectorrig.iss") | Out-Host
 if ($LASTEXITCODE -ne 0) { Fail "Échec de la compilation de l'installateur (Inno Setup, code $LASTEXITCODE)." }
-$setup = Join-Path $dist "Ritournelle-Setup-$fileLabel.exe"
+$setup = Join-Path $dist "SectorRig-Setup-$fileLabel.exe"
 if (-not (Test-Path $setup)) { Fail "Installateur non produit : $setup" }
 
 # Archive portable (sans installation), pratique pour un essai rapide.
-$zip = Join-Path $dist "Ritournelle-$fileLabel-portable.zip"
+$zip = Join-Path $dist "SectorRig-$fileLabel-portable.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path (Join-Path $stage "*") -DestinationPath $zip
 
@@ -188,4 +188,4 @@ $mo = [math]::Round((Get-Item $setup).Length / 1MB, 1)
 Write-Host ""
 Write-Host "[OK] Installateur : $setup ($mo Mo)" -ForegroundColor Green
 Write-Host "     Archive portable : $zip"
-Write-Host "     À envoyer au testeur : le fichier Ritournelle-Setup. Double-clic = installation ou mise à jour, puis Ritournelle se lance."
+Write-Host "     À envoyer au testeur : le fichier SectorRig-Setup. Double-clic = installation ou mise à jour, puis SectorRig se lance."

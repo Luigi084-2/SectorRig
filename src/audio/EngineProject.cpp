@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Projects: the engine's state written as JSON (a .ritournelle file, and the session kept between two
+// Projects: the engine's state written as JSON (a .srig file, and the session kept between two
 // launches), and read back.
 #include <QFile>
 #include <QFileInfo>
@@ -11,7 +11,7 @@
 
 namespace rt::audio {
 
-// A sound: bank and program, or an SFZ instrument (its file and family; older Ritournelle reads it as the
+// A sound: bank and program, or an SFZ instrument (its file and family; older SectorRig reads it as the
 // General MIDI sound 0 of bank 0, as the fields say).
 QJsonObject soundJson(const Sound& s) {
     QJsonObject o{{QStringLiteral("bank"), s.bank}, {QStringLiteral("program"), s.program}, {QStringLiteral("sfont"), s.sfont},
@@ -89,7 +89,7 @@ std::vector<LoopEvent> loopEventsFrom(const QJsonArray& a) {
 }
 
 // Take events: nine numbers each (frame, kind, status, d1, d2, bank, program, sfont, gain x 1000). A sound chosen
-// that is an SFZ instrument: sfont -1 - n, n its place in the take's "sfz" list of files (older Ritournelle
+// that is an SFZ instrument: sfont -1 - n, n its place in the take's "sfz" list of files (older SectorRig
 // leaves it out, no bank having that number).
 QJsonArray perfJson(const std::vector<PerfEvent>& ev, QJsonArray& sfzFiles) {
     QJsonArray a;
@@ -147,7 +147,7 @@ std::vector<PerfEvent> perfFrom(const QJsonArray& a, const QJsonArray& sfzFiles)
 
 QJsonObject Engine::projectData() const {
     QJsonObject o;
-    o.insert(QStringLiteral("app"), QStringLiteral("Ritournelle"));
+    o.insert(QStringLiteral("app"), QStringLiteral("SectorRig"));
     o.insert(QStringLiteral("format"), kFormat);
     if (m_synth && m_sound >= 0 && m_sound < static_cast<int>(m_synth->sounds().size()))
         o.insert(QStringLiteral("sound"), soundJson(m_synth->sounds()[m_sound]));
@@ -198,12 +198,14 @@ QJsonObject Engine::projectData() const {
 }
 
 bool Engine::loadProject(const QJsonObject& data, QString& error) {
-    if (data.value(QStringLiteral("app")).toString() != QStringLiteral("Ritournelle")) {
-        error = QStringLiteral("not a Ritournelle project");
+    // Ritournelle's projects are read too: the format came from there.
+    const QString app = data.value(QStringLiteral("app")).toString();
+    if (app != QStringLiteral("SectorRig") && app != QStringLiteral("Ritournelle")) {
+        error = QStringLiteral("not a SectorRig project");
         return false;
     }
     if (data.value(QStringLiteral("format")).toInt() > kFormat) {
-        error = QStringLiteral("made by a newer version of Ritournelle");
+        error = QStringLiteral("made by a newer version of SectorRig");
         return false;
     }
     if (m_recorder.recording()) stopTake();

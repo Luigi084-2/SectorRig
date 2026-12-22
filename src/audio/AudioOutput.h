@@ -29,7 +29,7 @@ public:
     static std::vector<DeviceInfo> devices();
 
     // What the user chose: a device (empty: the system's default), the frames of a buffer (0: automatic),
-    // the exclusive mode (WASAPI only: the device for Ritournelle alone, the shortest delay).
+    // the exclusive mode (WASAPI only: the device for SectorRig alone, the shortest delay).
     struct Choice {
         std::string deviceId;
         unsigned bufferFrames = 0;

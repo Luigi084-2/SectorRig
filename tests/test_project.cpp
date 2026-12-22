@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Projects with the whole engine (needs miniaudio's silent "null" output: RITOURNELLE_DUMMY_AUDIO, and the two
+// Projects with the whole engine (needs miniaudio's silent "null" output: SECTORRIG_DUMMY_AUDIO, and the two
 // sound banks): an 80s sound, levels, sound controls, a loop with blocks and a recording, written as JSON,
 // read back by another engine (as after a restart) and found identical. Then SFZ instruments: added, in their
 // family, played, kept in a project and its take, added back on another computer, replaced when gone.
@@ -135,6 +135,14 @@ static void sfzTests(const QString& root) {
             if (ev.kind == PerfEvent::Select && ev.sfz >= 0 && sfzPath(ev.sfz) == QFile::encodeName(sfz).toStdString()) ++selects;
         CHECK(selects == 1);
         CHECK(e.projectData() == project);                       // saved again: the same
+        CHECK(project.value(QStringLiteral("app")).toString() == QStringLiteral("SectorRig"));
+        // A project of Ritournelle opens as well (and is written back as SectorRig's); another program's does not.
+        QJsonObject other = project;
+        other.insert(QStringLiteral("app"), QStringLiteral("Ritournelle"));
+        CHECK(e.loadProject(other, error));
+        CHECK(e.projectData() == project);
+        other.insert(QStringLiteral("app"), QStringLiteral("Something else"));
+        CHECK(!e.loadProject(other, error));
         e.removeSfz(0);
     }
     // The file gone: a piano of the bank instead.
@@ -270,15 +278,15 @@ int main(int argc, char** argv) {
     QTemporaryDir dir;
     QFile::copy(QString::fromLocal8Bit(argv[1]), dir.filePath(QStringLiteral("GeneralUser-GS.sf2")));
     QFile::copy(QString::fromLocal8Bit(argv[2]), dir.filePath(QStringLiteral("Ritournelle-80s.sf2")));
-    qputenv("RITOURNELLE_SOUNDS", QFile::encodeName(dir.path()));
-    if (argc > 3) qputenv("RITOURNELLE_SFZ_CATALOG", QFile::encodeName(QString::fromLocal8Bit(argv[3])));   // the real one
+    qputenv("SECTORRIG_SOUNDS", QFile::encodeName(dir.path()));
+    if (argc > 3) qputenv("SECTORRIG_SFZ_CATALOG", QFile::encodeName(QString::fromLocal8Bit(argv[3])));   // the real one
 
     QJsonObject saved;
     {
         Engine e;
         e.start();
         if (!ready(e)) {
-            std::printf("SKIP: no sound output (build with RITOURNELLE_DUMMY_AUDIO)\n");
+            std::printf("SKIP: no sound output (build with SECTORRIG_DUMMY_AUDIO)\n");
             return 0;
         }
         CHECK(e.bankPaths().size() == 2);

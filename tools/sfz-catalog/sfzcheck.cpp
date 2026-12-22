@@ -1,6 +1,6 @@
-// Built with Ritournelle's audio core (rt_audio_core, sfizz): add_executable(sfzcheck tools/sfz-catalog/sfzcheck.cpp) and
+// Built with SectorRig's audio core (rt_audio_core, sfizz): add_executable(sfzcheck tools/sfz-catalog/sfzcheck.cpp) and
 // target_link_libraries(sfzcheck PRIVATE rt_audio_core sfizz::sfizz). Usage: sfzcheck GENERAL_MIDI_BANK.sf2 FILE.sfz...
-// Checks SFZ instruments as Ritournelle plays them (Synth: FluidSynth + sfizz, off line): loads each file, counts
+// Checks SFZ instruments as SectorRig plays them (Synth: FluidSynth + sfizz, off line): loads each file, counts
 // its regions, finds a note that sounds, and compares its level with the General MIDI piano at the same note and
 // velocity. Output: one tab-separated line per file.
 #include "audio/Synth.h"

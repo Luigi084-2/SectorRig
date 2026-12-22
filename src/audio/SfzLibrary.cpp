@@ -11,7 +11,7 @@ namespace {
 
 namespace fs = std::filesystem;
 
-// Paths in UTF-8 (std::string), as everywhere in Ritournelle's core.
+// Paths in UTF-8 (std::string), as everywhere in SectorRig's core.
 fs::path fromUtf8(const std::string& s) { return fs::path(std::u8string(s.begin(), s.end())); }
 std::string toUtf8(const fs::path& p) {
     const std::u8string u = p.u8string();

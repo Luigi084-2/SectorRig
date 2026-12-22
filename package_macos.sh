@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Fabrique une Ritournelle.app autonome pour UNE architecture (arm64 ou x86_64) :
+# Fabrique une SectorRig.app autonome pour UNE architecture (arm64 ou x86_64) :
 # 1. compile et teste (build_macos.sh) ;
 # 2. copie Qt et ses dépendances dans l'application (macdeployqt) ;
 # 3. vérifie qu'aucune bibliothèque n'est cherchée hors de l'application ou du système ;
 # 4. signe l'application (signature « ad hoc », indispensable pour démarrer sur Apple Silicon) ;
-# 5. vérifie qu'elle démarre (Ritournelle --selftest) sans le dossier vcpkg, sans quoi rien n'est livré.
-# Résultat : dist/Ritournelle-<arch>.app.tar.gz (fusionné ensuite en application universelle par package_macos_universal.sh).
+# 5. vérifie qu'elle démarre (SectorRig --selftest) sans le dossier vcpkg, sans quoi rien n'est livré.
+# Résultat : dist/SectorRig-<arch>.app.tar.gz (fusionné ensuite en application universelle par package_macos_universal.sh).
 # Usage : VCPKG_ROOT=~/vcpkg ./package_macos.sh [arm64|x86_64]
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -15,8 +15,8 @@ info() { echo "[INFO] $*"; }
 
 ARCH="${1:-$(uname -m)}"
 case "$ARCH" in
-    arm64) TRIPLET=arm64-osx-ritournelle ;;
-    x86_64) TRIPLET=x64-osx-ritournelle ;;
+    arm64) TRIPLET=arm64-osx-sectorrig ;;
+    x86_64) TRIPLET=x64-osx-sectorrig ;;
     *) err "Architecture inconnue : $ARCH" ;;
 esac
 
@@ -28,10 +28,10 @@ MACDEPLOYQT="$PWD/vcpkg_installed/$TRIPLET/tools/Qt6/bin/macdeployqt"
 [[ -x "$MACDEPLOYQT" ]] || err "macdeployqt introuvable : $MACDEPLOYQT"
 
 OUT="dist/macos-$ARCH"
-APP="$OUT/Ritournelle.app"
+APP="$OUT/SectorRig.app"
 rm -rf "$OUT"
 mkdir -p "$OUT"
-cp -R "build/macos-$ARCH/Ritournelle.app" "$APP"
+cp -R "build/macos-$ARCH/SectorRig.app" "$APP"
 [[ -f "$APP/Contents/Resources/sounds/GeneralUser-GS.sf2" ]] || err "Banque de sons absente de l'application (Contents/Resources/sounds) : relancer la configuration avec accès au réseau."
 [[ -f "$APP/Contents/Resources/sounds/Ritournelle-80s.sf2" ]] || err "Banque Ritournelle 80s absente de l'application (Contents/Resources/sounds) : recompiler."
 
@@ -57,7 +57,7 @@ ls -la "$APP/Contents/Frameworks" | sed 's/^/    /'
 # absolus, puis vérifie que tout se résout dans l'application (sinon : erreur, rien n'est livré).
 info "Références et chemins de recherche (tools/macos/fix_bundle.py)"
 python3 tools/macos/fix_bundle.py "$APP" "$VCPKG_LIB" || err "Dépendances non embarquées (voir ci-dessus)."
-EXE="$APP/Contents/MacOS/Ritournelle"
+EXE="$APP/Contents/MacOS/SectorRig"
 info "Dépendances de l'exécutable et du plugin Cocoa"
 otool -L "$EXE" | sed 's/^/    /'
 otool -L "$APP/Contents/PlugIns/platforms/libqcocoa.dylib" | sed 's/^/    /'
@@ -79,5 +79,5 @@ cat "$OUT/selftest.txt" 2>/dev/null || true
 [[ $code -eq 0 ]] || err "L'autotest a échoué (code $code) : rien n'est livré."
 
 file "$EXE"
-( cd "$OUT" && tar -czf "../Ritournelle-$ARCH.app.tar.gz" Ritournelle.app )
-info "Prêt : dist/Ritournelle-$ARCH.app.tar.gz"
+( cd "$OUT" && tar -czf "../SectorRig-$ARCH.app.tar.gz" SectorRig.app )
+info "Prêt : dist/SectorRig-$ARCH.app.tar.gz"

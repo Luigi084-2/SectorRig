@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Ritournelle on Linux (Fedora, Ubuntu / Debian) with the system's packages, then runs the tests.
+# Builds SectorRig on Linux (Fedora, Ubuntu / Debian) with the system's packages, then runs the tests.
 # Usage: ./build_linux.sh            (Release, in build/linux)
 #        ./build_linux.sh --debug    (Debug, in build/linux-debug)
 set -euo pipefail
@@ -40,4 +40,4 @@ cmake --build "$BUILD_DIR" --parallel || err "Build failed."
 info "Tests"
 QT_QPA_PLATFORM=offscreen ctest --test-dir "$BUILD_DIR" --output-on-failure || err "Some tests failed."
 
-echo "[OK] Program: $BUILD_DIR/ritournelle"
+echo "[OK] Program: $BUILD_DIR/sectorrig"

@@ -233,7 +233,7 @@ void ScorePanel::retranslate() {
     m_libraries->setToolTip(tr("Receive a whole free library of pieces into your pieces (public domain and Creative Commons)"));
     m_import->setText(tr("&Import a piece..."));
     m_import->setToolTip(tr("A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. "
-                            "It stays in Ritournelle, updates included."));
+                            "It stays in SectorRig, updates included."));
     m_importFolder->setText(tr("Import a &folder..."));
     m_importFolder->setToolTip(tr("Every piece of a folder and its sub-folders (MIDI, karaoke, MusicXML), filed by genre when the "
                                   "folders are named like one (Rock, Pop, Film...). You can also drop the folder on the window."));
@@ -321,7 +321,7 @@ void ScorePanel::reloadList(const QString& select) {
         if (!e.builtIn && e.source.isEmpty()) details << tr("my piece");
         auto* item = new QListWidgetItem(e.title + QStringLiteral("\n") + details.join(QStringLiteral(" \u2022 ")), m_list);
         item->setData(Qt::UserRole, e.path);
-        QString tip = e.builtIn ? tr("Public domain, arranged for Ritournelle") : QFileInfo(e.path).fileName();
+        QString tip = e.builtIn ? tr("Public domain, arranged for SectorRig") : QFileInfo(e.path).fileName();
         if (!e.source.isEmpty()) tip = tr("From %1 (%2)").arg(e.source, e.licence.isEmpty() ? tr("licence not given") : e.licence);
         item->setToolTip(tip);
         if (e.path == select) chosen = item;

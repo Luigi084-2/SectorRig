@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Translations of Ritournelle: Qt Linguist .ts files kept in step with the source code.
+"""Translations of SectorRig: Qt Linguist .ts files kept in step with the source code.
 
     python3 tools/i18n/ts_tool.py update    add the new texts of the code to every translations/*.ts
                                              (empty, "unfinished"), remove the texts the code no longer has
     python3 tools/i18n/ts_tool.py check     fails (code 1) when a .ts file is not in step with the code, or when
                                              a translation lost a placeholder (%1...) or a tag (<b>...);
                                              reports how much of each language is translated
-    python3 tools/i18n/ts_tool.py new xx    creates translations/ritournelle_xx.ts (a new language)
+    python3 tools/i18n/ts_tool.py new xx    creates translations/sectorrig_xx.ts (a new language)
 
 No Qt tool is needed (lupdate does the same job; both write files Qt Linguist and Weblate read).
 Rules of the code, checked here: texts are marked with tr("...") or QT_TR_NOOP("...") in src/**/*.cpp, and the
@@ -135,7 +135,7 @@ def problems_of(src, text):
 
 
 def ts_files():
-    return sorted(glob.glob(os.path.join(TS_DIR, "ritournelle_*.ts")))
+    return sorted(glob.glob(os.path.join(TS_DIR, "sectorrig_*.ts")))
 
 
 def cmd_update():
@@ -183,7 +183,7 @@ def cmd_check():
 
 
 def cmd_new(code):
-    path = os.path.join(TS_DIR, f"ritournelle_{code}.ts")
+    path = os.path.join(TS_DIR, f"sectorrig_{code}.ts")
     if os.path.exists(path):
         print(f"{path} already exists")
         return 1

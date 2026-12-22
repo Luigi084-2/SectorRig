@@ -1,248 +1,248 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="pt_BR" sourcelanguage="en">
+<TS version="2.1" language="zh_CN" sourcelanguage="en">
 <context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>
-        <translation>Saída de som e latência</translation>
+        <translation>声音输出与延迟</translation>
     </message>
     <message>
         <source>The latency is the time between a key and its sound. Under 10 ms it cannot be felt; a smaller buffer gives less of it, but if the sound crackles, choose a bigger one.</source>
-        <translation>A latência é o tempo entre uma tecla e o seu som. Abaixo de 10 ms ela não é sentida; um buffer menor a reduz, mas se o som estalar, escolha um maior.</translation>
+        <translation>延迟是按下琴键到发出声音之间的时间。低于 10 毫秒时感觉不到；缓冲区越小延迟越短，但如果声音有爆音，请选择更大的缓冲区。</translation>
     </message>
     <message>
         <source>Refresh</source>
-        <translation>Atualizar</translation>
+        <translation>刷新</translation>
     </message>
     <message>
         <source>&amp;Output:</source>
-        <translation>&amp;Saída:</translation>
+        <translation>输出(&amp;O)：</translation>
     </message>
     <message>
         <source>&amp;Buffer:</source>
-        <translation>&amp;Buffer:</translation>
+        <translation>缓冲区(&amp;B)：</translation>
     </message>
     <message>
         <source>&amp;Exclusive mode (Windows): the shortest delay, but no sound from other programs meanwhile</source>
-        <translation>Modo &amp;exclusivo (Windows): o menor atraso, mas sem som de outros programas enquanto isso</translation>
+        <translation>独占模式(&amp;E)（Windows）：延迟最短，但期间其他程序没有声音</translation>
     </message>
     <message>
-        <source>Ritournelle alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
-        <translation>O Ritournelle usa a saída sozinho (modo exclusivo WASAPI). Se o sistema recusar, o modo compartilhado é usado e esta janela avisa.</translation>
+        <source>SectorRig alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
+        <translation>SectorRig 独占使用输出（WASAPI 独占模式）。如果系统拒绝，将使用共享模式，本窗口会提示。</translation>
     </message>
     <message>
         <source>&amp;Apply</source>
-        <translation>&amp;Aplicar</translation>
+        <translation>应用(&amp;A)</translation>
     </message>
     <message>
         <source>The system's default output</source>
-        <translation>A saída padrão do sistema</translation>
+        <translation>系统默认输出</translation>
     </message>
     <message>
         <source>The system's default output (now %1)</source>
-        <translation>A saída padrão do sistema (agora %1)</translation>
+        <translation>系统默认输出（当前为 %1）</translation>
     </message>
     <message>
         <source>Automatic (%1 frames, %2 ms)</source>
-        <translation>Automático (%1 quadros, %2 ms)</translation>
+        <translation>自动（%1 帧，%2 毫秒）</translation>
     </message>
     <message>
         <source>%1 frames (%2 ms)</source>
-        <translation>%1 quadros (%2 ms)</translation>
+        <translation>%1 帧（%2 毫秒）</translation>
     </message>
     <message>
         <source>The sound is not running.</source>
-        <translation>O som não está em execução.</translation>
+        <translation>声音未运行。</translation>
     </message>
     <message>
         <source>Now: %1%2, "%3", %4 Hz, %5 buffers of %6 frames: latency %7 ms.</source>
-        <translation>Agora: %1%2, "%3", %4 Hz, %5 buffers de %6 quadros: latência %7 ms.</translation>
+        <translation>当前：%1%2，“%3”，%4 Hz，%5 个缓冲区，每个 %6 帧：延迟 %7 毫秒。</translation>
     </message>
     <message>
         <source> exclusive</source>
-        <translation> exclusivo</translation>
+        <translation> 独占</translation>
     </message>
     <message>
         <source>Measured: a buffer every %1 ms.</source>
-        <translation>Medido: um buffer a cada %1 ms.</translation>
+        <translation>实测：每 %1 毫秒一个缓冲区。</translation>
     </message>
     <message>
         <source>&lt;b&gt;Very good&lt;/b&gt;: the delay cannot be felt.</source>
-        <translation>&lt;b&gt;Muito bom&lt;/b&gt;: o atraso não é sentido.</translation>
+        <translation>&lt;b&gt;很好&lt;/b&gt;：感觉不到延迟。</translation>
     </message>
     <message>
         <source>&lt;b&gt;Good&lt;/b&gt;: fine for playing; a smaller buffer would make it shorter.</source>
-        <translation>&lt;b&gt;Bom&lt;/b&gt;: serve para tocar; um buffer menor o encurtaria.</translation>
+        <translation>&lt;b&gt;良好&lt;/b&gt;：适合演奏；更小的缓冲区会让延迟更短。</translation>
     </message>
     <message>
         <source>&lt;b&gt;Can be felt&lt;/b&gt;: choose a smaller buffer%1.</source>
-        <translation>&lt;b&gt;É perceptível&lt;/b&gt;: escolha um buffer menor%1.</translation>
+        <translation>&lt;b&gt;能感觉到&lt;/b&gt;：请选择更小的缓冲区%1。</translation>
     </message>
     <message>
         <source> or the exclusive mode</source>
-        <translation> ou o modo exclusivo</translation>
+        <translation>或独占模式</translation>
     </message>
 </context>
 <context>
     <name>DiagnosticDialog</name>
     <message>
         <source>Mark %1</source>
-        <translation>Marca %1</translation>
+        <translation>标记 %1</translation>
     </message>
     <message>
         <source>MIDI diagnostic</source>
-        <translation>Diagnóstico MIDI</translation>
+        <translation>MIDI 诊断</translation>
     </message>
     <message>
         <source>Pause</source>
-        <translation>Pausar</translation>
+        <translation>暂停</translation>
     </message>
     <message>
         <source>Stops adding messages to the list (the keyboard keeps working).</source>
-        <translation>Para de adicionar mensagens à lista (o teclado continua funcionando).</translation>
+        <translation>停止向列表添加消息（键盘照常工作）。</translation>
     </message>
     <message>
         <source>Ask the keyboard who it is</source>
-        <translation>Perguntar ao teclado quem ele é</translation>
+        <translation>询问键盘身份</translation>
     </message>
     <message>
         <source>Sends the MIDI identity request: the answer shows the model and the firmware version.</source>
-        <translation>Envia a solicitação de identidade MIDI: a resposta mostra o modelo e a versão do firmware.</translation>
+        <translation>发送 MIDI 身份请求：回复中包含型号和固件版本。</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation>Limpar</translation>
+        <translation>清空</translation>
     </message>
     <message>
         <source>Adds a numbered line to the list, to tell the steps of a test apart.</source>
-        <translation>Adiciona uma linha numerada à lista, para separar as etapas de um teste.</translation>
+        <translation>在列表中加入一行编号，用来区分测试的各个步骤。</translation>
     </message>
     <message>
         <source>All the keyboard's ports</source>
-        <translation>Todas as portas do teclado</translation>
+        <translation>键盘的所有端口</translation>
     </message>
     <message>
-        <source>Also shows what the keyboard sends on its other MIDI ports, which Ritournelle does not use. For a test of a new keyboard.</source>
-        <translation>Mostra também o que o teclado envia pelas suas outras portas MIDI, que o Ritournelle não usa. Para testar um teclado novo.</translation>
+        <source>Also shows what the keyboard sends on its other MIDI ports, which SectorRig does not use. For a test of a new keyboard.</source>
+        <translation>同时显示键盘在其他 MIDI 端口上发送的内容（SectorRig 不使用这些端口）。用于测试新键盘。</translation>
     </message>
     <message>
         <source>Copy all</source>
-        <translation>Copiar tudo</translation>
+        <translation>全部复制</translation>
     </message>
     <message>
         <source>Save...</source>
-        <translation>Salvar...</translation>
+        <translation>保存...</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Fechar</translation>
+        <translation>关闭</translation>
     </message>
     <message>
         <source>Save the MIDI diagnostic</source>
-        <translation>Salvar o diagnóstico MIDI</translation>
+        <translation>保存 MIDI 诊断</translation>
     </message>
     <message>
         <source>Text files (*.txt)</source>
-        <translation>Arquivos de texto (*.txt)</translation>
+        <translation>文本文件 (*.txt)</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
-        <translation>Não foi possível gravar %1: %2</translation>
+        <translation>无法写入 %1：%2</translation>
     </message>
     <message>
         <source>Saved to %1</source>
-        <translation>Salvo em %1</translation>
+        <translation>已保存到 %1</translation>
     </message>
 </context>
 <context>
     <name>Dialogs</name>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>确定</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancelar</translation>
+        <translation>取消</translation>
     </message>
 </context>
 <context>
     <name>ExportDialog</name>
     <message>
         <source>Export the loop</source>
-        <translation>Exportar o loop</translation>
+        <translation>导出循环</translation>
     </message>
     <message>
         <source>Export the recording</source>
-        <translation>Exportar a gravação</translation>
+        <translation>导出录音</translation>
     </message>
     <message>
         <source>FLAC (lossless)</source>
-        <translation>FLAC (sem perdas)</translation>
+        <translation>FLAC（无损）</translation>
     </message>
     <message>
         <source>Ogg Opus (compressed, very good)</source>
-        <translation>Ogg Opus (comprimido, muito bom)</translation>
+        <translation>Ogg Opus（压缩，音质很好）</translation>
     </message>
     <message>
         <source>MP3 (compressed, plays everywhere)</source>
-        <translation>MP3 (comprimido, toca em qualquer lugar)</translation>
+        <translation>MP3（压缩，到处都能播放）</translation>
     </message>
     <message>
         <source>%1, not available on this computer</source>
-        <translation>%1, não disponível neste computador</translation>
+        <translation>%1，此电脑上不可用</translation>
     </message>
     <message>
         <source>&amp;Format:</source>
-        <translation>&amp;Formato:</translation>
+        <translation>格式(&amp;F)：</translation>
     </message>
     <message>
         <source>24 bits</source>
-        <translation>24 bits</translation>
+        <translation>24 位</translation>
     </message>
     <message>
         <source>16 bits (CD)</source>
-        <translation>16 bits (CD)</translation>
+        <translation>16 位（CD）</translation>
     </message>
     <message>
         <source>&amp;Resolution:</source>
-        <translation>&amp;Resolução:</translation>
+        <translation>位深(&amp;R)：</translation>
     </message>
     <message>
         <source>&amp;Sample rate:</source>
-        <translation>&amp;Taxa de amostragem:</translation>
+        <translation>采样率(&amp;S)：</translation>
     </message>
     <message>
         <source>How many times the loop is played in the file. With 1, the file loops without a gap.</source>
-        <translation>Quantas vezes o loop é tocado no arquivo. Com 1, o arquivo se repete sem intervalo.</translation>
+        <translation>循环在文件中播放的次数。为 1 时，文件可无缝循环播放。</translation>
     </message>
     <message>
         <source>&amp;Times round:</source>
-        <translation>&amp;Voltas:</translation>
+        <translation>循环次数(&amp;T)：</translation>
     </message>
     <message>
         <source>&amp;Browse...</source>
-        <translation>&amp;Procurar...</translation>
+        <translation>浏览(&amp;B)...</translation>
     </message>
     <message>
         <source>&amp;File:</source>
-        <translation>&amp;Arquivo:</translation>
+        <translation>文件(&amp;F)：</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation>Exportar</translation>
+        <translation>导出</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancelar</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Loop</source>
-        <translation>Loop</translation>
+        <translation>循环</translation>
     </message>
     <message>
         <source>Recording</source>
-        <translation>Gravação</translation>
+        <translation>录音</translation>
     </message>
     <message>
         <source>%1 kHz</source>
@@ -250,188 +250,188 @@
     </message>
     <message>
         <source>Exactly the sound played, about 5 to 10 MB a minute at 24 bits / 48 kHz. 16 bits / 44.1 kHz is CD quality.</source>
-        <translation>Exatamente o som tocado, cerca de 5 a 10 MB por minuto em 24 bits / 48 kHz. 16 bits / 44,1 kHz é qualidade de CD.</translation>
+        <translation>与演奏的声音完全一致，24 位 / 48 kHz 时每分钟约 5 到 10 MB。16 位 / 44.1 kHz 为 CD 音质。</translation>
     </message>
     <message>
         <source>About 260 kbit/s: hard to tell from the original, smaller than MP3 at the same quality. Always 48 kHz.</source>
-        <translation>Cerca de 260 kbit/s: difícil de distinguir do original, menor que um MP3 da mesma qualidade. Sempre 48 kHz.</translation>
+        <translation>约 260 kbit/s：与原声几乎无法区分，同等音质下比 MP3 更小。固定 48 kHz。</translation>
     </message>
     <message>
         <source>320 kbit/s, the highest quality of MP3; reads on any player, car radio or phone.</source>
-        <translation>320 kbit/s, a maior qualidade do MP3; toca em qualquer player, rádio de carro ou celular.</translation>
+        <translation>320 kbit/s，MP3 的最高音质；任何播放器、车载音响或手机都能播放。</translation>
     </message>
     <message>
         <source>%1 files (*.%2)</source>
-        <translation>Arquivos %1 (*.%2)</translation>
+        <translation>%1 文件 (*.%2)</translation>
     </message>
     <message>
         <source>The folder %1 cannot be created.</source>
-        <translation>Não é possível criar a pasta %1.</translation>
+        <translation>无法创建文件夹 %1。</translation>
     </message>
     <message>
         <source>%1 already exists. Replace it?</source>
-        <translation>%1 já existe. Substituir?</translation>
+        <translation>%1 已存在。要替换吗？</translation>
     </message>
     <message>
         <source>Replace</source>
-        <translation>Substituir</translation>
+        <translation>替换</translation>
     </message>
     <message>
         <source>Nothing recorded yet: click Record (Ctrl+R), play, then Stop.</source>
-        <translation>Nada gravado ainda: clique em Gravar (Ctrl+R), toque e depois pare.</translation>
+        <translation>还没有录音：点击“录音”（Ctrl+R），演奏，然后停止。</translation>
     </message>
     <message>
         <source>There is no loop to export.</source>
-        <translation>Não há loop para exportar.</translation>
+        <translation>没有可导出的循环。</translation>
     </message>
     <message>
         <source>The loop cannot be exported now (a recording is running?).</source>
-        <translation>O loop não pode ser exportado agora (há uma gravação em andamento?).</translation>
+        <translation>现在无法导出循环（是否正在录音？）。</translation>
     </message>
     <message>
         <source>Writing %1...</source>
-        <translation>Gravando %1...</translation>
+        <translation>正在写入 %1...</translation>
     </message>
     <message>
         <source>The file could not be written: %1</source>
-        <translation>Não foi possível gravar o arquivo: %1</translation>
+        <translation>无法写入文件：%1</translation>
     </message>
     <message>
         <source>Saved: %1</source>
-        <translation>Salvo: %1</translation>
+        <translation>已保存：%1</translation>
     </message>
     <message>
         <source>Show in folder</source>
-        <translation>Mostrar na pasta</translation>
+        <translation>在文件夹中显示</translation>
     </message>
 </context>
 <context>
     <name>FallingView</name>
     <message>
         <source>Falling notes</source>
-        <translation>Notas caindo</translation>
+        <translation>下落音符</translation>
     </message>
     <message>
         <source>Choose a piece in the list.</source>
-        <translation>Escolha uma peça na lista.</translation>
+        <translation>请在列表中选择一首曲子。</translation>
     </message>
 </context>
 <context>
     <name>FreeLibraryDialog</name>
     <message>
         <source>Free libraries</source>
-        <translation>Bibliotecas livres</translation>
+        <translation>自由曲库</translation>
     </message>
     <message>
         <source>&lt;b&gt;The Mutopia Project&lt;/b&gt; (mutopiaproject.org): hundreds of pieces for piano and harpsichord, free to play, copy and share: in the public domain or under Creative Commons licences. Mostly classical music (Bach, Mozart, Beethoven, Chopin, Satie...), with some folk tunes, hymns, ragtime and dances.&lt;br&gt;&lt;br&gt;They are received into your pieces, sorted by genre, with a guessed level, and credited to their source. About 20 MB; it can be run again later to receive only the new ones.&lt;br&gt;&lt;br&gt;Pop, rock or electro hits are not in free libraries: their melodies belong to their authors. Pieces you have (MIDI, MusicXML) can be imported and filed in those genres.</source>
-        <translation>&lt;b&gt;O projeto Mutopia&lt;/b&gt; (mutopiaproject.org): centenas de peças para piano e cravo, livres para tocar, copiar e compartilhar: em domínio público ou sob licenças Creative Commons. Sobretudo música clássica (Bach, Mozart, Beethoven, Chopin, Satie...), com algumas músicas folclóricas, hinos, ragtimes e danças.&lt;br&gt;&lt;br&gt;Elas chegam às suas peças, ordenadas por gênero, com um nível estimado e creditadas à fonte. Cerca de 20 MB; pode ser executado de novo depois para receber só as novas.&lt;br&gt;&lt;br&gt;Sucessos pop, rock ou eletrônicos não estão em bibliotecas livres: suas melodias pertencem aos autores. Peças que você tem (MIDI, MusicXML) podem ser importadas e classificadas nesses gêneros.</translation>
+        <translation>&lt;b&gt;Mutopia 项目&lt;/b&gt;（mutopiaproject.org）：数百首钢琴和羽管键琴曲目，可自由演奏、复制和分享：属于公有领域或采用知识共享（Creative Commons）许可。以古典音乐为主（巴赫、莫扎特、贝多芬、肖邦、萨蒂……），也有一些民歌、赞美诗、拉格泰姆和舞曲。&lt;br&gt;&lt;br&gt;它们会被加入你的曲子，按风格分类，附带估计的难度并注明来源。约 20 MB；以后可以再次运行，只接收新增的曲子。&lt;br&gt;&lt;br&gt;流行、摇滚或电子热门歌曲不在自由曲库中：它们的旋律属于其作者。你拥有的曲子（MIDI、MusicXML）可以导入并归入这些风格。</translation>
     </message>
     <message>
         <source>Receive the library</source>
-        <translation>Receber a biblioteca</translation>
+        <translation>接收曲库</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Fechar</translation>
+        <translation>关闭</translation>
     </message>
     <message>
         <source>Stopped: %1 pieces received.</source>
-        <translation>Parado: %1 peças recebidas.</translation>
+        <translation>已停止：已接收 %1 首曲子。</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Parar</translation>
+        <translation>停止</translation>
     </message>
     <message>
         <source>Reading the list of pieces...</source>
-        <translation>Lendo a lista de peças...</translation>
+        <translation>正在读取曲目列表...</translation>
     </message>
     <message>
         <source>Everything is already in your pieces.</source>
-        <translation>Tudo já está nas suas peças.</translation>
+        <translation>全部曲子都已在你的曲子中。</translation>
     </message>
     <message>
         <source>The library cannot be reached: %1</source>
-        <translation>A biblioteca não está acessível: %1</translation>
+        <translation>无法连接曲库：%1</translation>
     </message>
     <message>
         <source>%1 of %2 pieces received</source>
-        <translation>%1 de %2 peças recebidas</translation>
+        <translation>已接收 %1 首，共 %2 首</translation>
     </message>
     <message>
         <source>%1 not readable, left out</source>
-        <translation>%1 ilegíveis, deixadas de lado</translation>
+        <translation>%1 首无法读取，已跳过</translation>
     </message>
     <message>
         <source>Done: %1 pieces received into your pieces.</source>
-        <translation>Pronto: %1 peças recebidas nas suas peças.</translation>
+        <translation>完成：已接收 %1 首曲子。</translation>
     </message>
     <message>
         <source>%1 not readable, left out.</source>
-        <translation>%1 ilegíveis, deixadas de lado.</translation>
+        <translation>%1 首无法读取，已跳过。</translation>
     </message>
 </context>
 <context>
     <name>LoopPanel</name>
     <message>
         <source>Loop</source>
-        <translation>Loop</translation>
+        <translation>循环</translation>
     </message>
     <message>
         <source>Remove layer %1 (%2)?</source>
-        <translation>Apagar a camada %1 (%2)?</translation>
+        <translation>删除第 %1 层（%2）？</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Apagar</translation>
+        <translation>清除</translation>
     </message>
     <message>
         <source>Rec</source>
-        <translation>Rec</translation>
+        <translation>录制</translation>
     </message>
     <message>
         <source>Record a loop, then a new layer over it (R; on the MiniLab: Shift + Pad 7)</source>
-        <translation>Gravar um loop e depois uma nova camada por cima (R; no MiniLab: Shift + Pad 7)</translation>
+        <translation>录制一个循环，然后在其上叠加新层（R；MiniLab 上：Shift + 打击垫 7）</translation>
     </message>
     <message>
         <source>Play or stop the loop (Space; on the MiniLab: Shift + Pad 6)</source>
-        <translation>Tocar ou parar o loop (Espaço; no MiniLab: Shift + Pad 6)</translation>
+        <translation>播放或停止循环（空格；MiniLab 上：Shift + 打击垫 6）</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation>Desfazer</translation>
+        <translation>撤销</translation>
     </message>
     <message>
         <source>Remove the layer being recorded, or the last one (Ctrl+Z; on the MiniLab: Shift + Pad 4)</source>
-        <translation>Remover a camada sendo gravada, ou a última (Ctrl+Z; no MiniLab: Shift + Pad 4)</translation>
+        <translation>移除正在录制的层，或最后一层（Ctrl+Z；MiniLab 上：Shift + 打击垫 4）</translation>
     </message>
     <message>
         <source>Clear...</source>
-        <translation>Apagar...</translation>
+        <translation>清除...</translation>
     </message>
     <message>
         <source>Remove the whole loop</source>
-        <translation>Apagar o loop inteiro</translation>
+        <translation>清除整个循环</translation>
     </message>
     <message>
         <source>&amp;Next loop:</source>
-        <translation>&amp;Próximo loop:</translation>
+        <translation>下一个循环(&amp;N)：</translation>
     </message>
     <message>
         <source>Free</source>
-        <translation>Livre</translation>
+        <translation>自由</translation>
     </message>
     <message>
         <source>In bars</source>
-        <translation>Em compassos</translation>
+        <translation>按小节</translation>
     </message>
     <message>
         <source>Free: the loop lasts until you close it. In bars: a bar of count-in, then the loop records the number of bars chosen and closes by itself.</source>
-        <translation>Livre: o loop dura até você fechá-lo. Em compassos: um compasso de contagem, depois o loop grava o número de compassos escolhido e se fecha sozinho.</translation>
+        <translation>自由：循环持续到你将其闭合。按小节：先预备一小节，然后循环录制所选小节数并自动闭合。</translation>
     </message>
     <message>
         <source>&amp;Tempo:</source>
-        <translation>&amp;Tempo:</translation>
+        <translation>速度(&amp;T)：</translation>
     </message>
     <message>
         <source> BPM</source>
@@ -439,986 +439,994 @@
     </message>
     <message>
         <source>Beats per minute (Tap tempo: Shift + Pad 8 on the MiniLab, tapped in time)</source>
-        <translation>Batidas por minuto (tap tempo: Shift + Pad 8 no MiniLab, tocado no tempo)</translation>
+        <translation>每分钟拍数（敲击速度：MiniLab 上 Shift + 打击垫 8，按节拍敲击）</translation>
     </message>
     <message>
         <source>1 bar</source>
-        <translation>1 compasso</translation>
+        <translation>1 小节</translation>
     </message>
     <message>
         <source>%1 bars</source>
-        <translation>%1 compassos</translation>
+        <translation>%1 小节</translation>
     </message>
     <message>
         <source>&amp;Metronome</source>
-        <translation>&amp;Metrônomo</translation>
+        <translation>节拍器(&amp;M)</translation>
     </message>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
-        <translation>Um clique em cada tempo enquanto um loop em compassos toca</translation>
+        <translation>按小节的循环播放时每拍一声</translation>
     </message>
     <message>
         <source>Recording to a file</source>
-        <translation>Gravação em arquivo</translation>
+        <translation>录音到文件</translation>
     </message>
     <message>
         <source>Records everything you play (keys, pads and loop) until you click again (Ctrl+R)</source>
-        <translation>Grava tudo o que você toca (teclado, pads e loop) até o próximo clique (Ctrl+R)</translation>
+        <translation>录下你演奏的全部内容（键盘、打击垫和循环），直到再次点击（Ctrl+R）</translation>
     </message>
     <message>
         <source>Export the recording...</source>
-        <translation>Exportar a gravação...</translation>
+        <translation>导出录音...</translation>
     </message>
     <message>
         <source>Writes the last recording as FLAC, Ogg Opus or MP3 (Ctrl+E)</source>
-        <translation>Grava a última gravação em FLAC, Ogg Opus ou MP3 (Ctrl+E)</translation>
+        <translation>将最近一次录音保存为 FLAC、Ogg Opus 或 MP3（Ctrl+E）</translation>
     </message>
     <message>
         <source>Export the loop...</source>
-        <translation>Exportar o loop...</translation>
+        <translation>导出循环...</translation>
     </message>
     <message>
         <source>Writes the loop, played a number of times, as FLAC, Ogg Opus or MP3</source>
-        <translation>Grava o loop, tocado várias vezes, em FLAC, Ogg Opus ou MP3</translation>
+        <translation>将循环按设定次数播放并保存为 FLAC、Ogg Opus 或 MP3</translation>
     </message>
     <message>
         <source>No loop</source>
-        <translation>Sem loop</translation>
+        <translation>没有循环</translation>
     </message>
     <message>
         <source>Play to record</source>
-        <translation>Toque para gravar</translation>
+        <translation>弹奏开始录制</translation>
     </message>
     <message>
         <source>Recording</source>
-        <translation>Gravando</translation>
+        <translation>正在录制</translation>
     </message>
     <message>
         <source>Count-in</source>
-        <translation>Contagem</translation>
+        <translation>预备拍</translation>
     </message>
     <message>
         <source>Recording layer %1</source>
-        <translation>Gravando camada %1</translation>
+        <translation>正在录制第 %1 层</translation>
     </message>
     <message>
         <source>Playing, layers: %1</source>
-        <translation>Tocando, camadas: %1</translation>
+        <translation>播放中，层数：%1</translation>
     </message>
     <message>
         <source>Stopped, layers: %1</source>
-        <translation>Parado, camadas: %1</translation>
+        <translation>已停止，层数：%1</translation>
     </message>
     <message>
         <source>Stop recording</source>
-        <translation>Parar a gravação</translation>
+        <translation>停止录音</translation>
     </message>
     <message>
         <source>Record</source>
-        <translation>Gravar</translation>
+        <translation>录音</translation>
     </message>
     <message>
         <source>No room left for another block (the loop is at its longest).</source>
-        <translation>Não há mais espaço para outro bloco (o loop está no comprimento máximo).</translation>
+        <translation>没有空间放置另一个块了（循环已达最大长度）。</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation>Duplicar</translation>
+        <translation>复制多份</translation>
     </message>
     <message>
         <source>How many copies of this block, placed one after the other after it?</source>
-        <translation>Quantas cópias deste bloco, colocadas uma após a outra depois dele?</translation>
+        <translation>要在它后面依次放置多少个该块的副本？</translation>
     </message>
     <message>
         <source>%1 copies made out of %2: the loop is at its longest.</source>
-        <translation>%1 cópias feitas de %2: o loop está no comprimento máximo.</translation>
+        <translation>已创建 %1 个副本（共 %2 个）：循环已达最大长度。</translation>
     </message>
     <message>
         <source>Layer %1: %2</source>
-        <translation>Camada %1: %2</translation>
+        <translation>第 %1 层：%2</translation>
     </message>
     <message>
         <source>&amp;Volume:</source>
-        <translation>&amp;Volume:</translation>
+        <translation>音量(&amp;V)：</translation>
     </message>
     <message>
         <source>&amp;Pan:</source>
-        <translation>&amp;Pan:</translation>
+        <translation>声像(&amp;P)：</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
+        <translation>确定</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancelar</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>centre</source>
-        <translation>centro</translation>
+        <translation>居中</translation>
     </message>
     <message>
         <source>left %1</source>
-        <translation>esquerda %1</translation>
+        <translation>左 %1</translation>
     </message>
     <message>
         <source>right %1</source>
-        <translation>direita %1</translation>
+        <translation>右 %1</translation>
     </message>
     <message>
         <source>Remove the whole loop and all its layers?</source>
-        <translation>Apagar o loop inteiro e todas as suas camadas?</translation>
+        <translation>清除整个循环及其所有层？</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Parar</translation>
+        <translation>停止</translation>
     </message>
     <message>
         <source>Play</source>
-        <translation>Tocar</translation>
+        <translation>播放</translation>
     </message>
     <message>
         <source>Press Rec (Shift + Pad 7 on the MiniLab): a bar of count-in, then %1 recorded at %2 BPM.</source>
-        <translation>Pressione Rec (Shift + Pad 7 no MiniLab): um compasso de contagem, depois %1 gravados a %2 BPM.</translation>
+        <translation>按“录制”（MiniLab 上 Shift + 打击垫 7）：先预备一小节，然后以 %2 BPM 录制 %1。</translation>
     </message>
     <message>
         <source>Press Rec (Shift + Pad 7 on the MiniLab) to record a loop.</source>
-        <translation>Pressione Rec (Shift + Pad 7 no MiniLab) para gravar um loop.</translation>
+        <translation>按“录制”（MiniLab 上 Shift + 打击垫 7）录制一个循环。</translation>
     </message>
     <message>
         <source>Ready: the recording starts with the first note you play.</source>
-        <translation>Pronto: a gravação começa com a primeira nota tocada.</translation>
+        <translation>就绪：弹奏第一个音符时开始录制。</translation>
     </message>
     <message>
         <source>Recording the loop: %1 s. Press Rec or Play at the end of the phrase to close the loop.</source>
-        <translation>Gravando o loop: %1 s. Pressione Rec ou Tocar no fim da frase para fechar o loop.</translation>
+        <translation>正在录制循环：%1 秒。在乐句结尾按“录制”或“播放”以闭合循环。</translation>
     </message>
     <message>
         <source>Count-in: get ready, the recording starts on the next bar.</source>
-        <translation>Contagem: prepare-se, a gravação começa no próximo compasso.</translation>
+        <translation>预备拍：准备好，录制将在下一小节开始。</translation>
     </message>
     <message>
         <source>Recording layer %1 over the loop (%2 s). Press Rec to keep it, Undo to drop it.</source>
-        <translation>Gravando a camada %1 sobre o loop (%2 s). Rec para mantê-la, Desfazer para descartá-la.</translation>
+        <translation>正在循环上录制第 %1 层（%2 秒）。按“录制”保留，按“撤销”放弃。</translation>
     </message>
     <message>
         <source>Playing: loop of %1 s, layers: %2. Press Rec to add a layer.</source>
-        <translation>Tocando: loop de %1 s, camadas: %2. Pressione Rec para adicionar uma camada.</translation>
+        <translation>播放中：循环长 %1 秒，层数：%2。按“录制”添加一层。</translation>
     </message>
     <message>
         <source>Stopped: loop of %1 s, layers: %2. Press Play to hear it again.</source>
-        <translation>Parado: loop de %1 s, camadas: %2. Pressione Tocar para ouvi-lo de novo.</translation>
+        <translation>已停止：循环长 %1 秒，层数：%2。按“播放”再次收听。</translation>
     </message>
 </context>
 <context>
     <name>MainWindow</name>
     <message>
         <source>Layer %1 muted</source>
-        <translation>Camada %1 silenciada</translation>
+        <translation>第 %1 层已静音</translation>
     </message>
     <message>
         <source>Layer %1 heard</source>
-        <translation>Camada %1 audível</translation>
+        <translation>第 %1 层已开启</translation>
     </message>
     <message>
         <source>Layer %1 removed</source>
-        <translation>Camada %1 apagada</translation>
+        <translation>第 %1 层已删除</translation>
     </message>
     <message>
         <source>Loop</source>
-        <translation>Loop</translation>
+        <translation>循环</translation>
     </message>
     <message>
         <source>Pad %1, velocity %2</source>
-        <translation>Pad %1, velocidade %2</translation>
+        <translation>打击垫 %1，力度 %2</translation>
     </message>
     <message>
         <source>Pads</source>
-        <translation>Pads</translation>
+        <translation>打击垫</translation>
     </message>
     <message>
         <source>Bank A: drums</source>
-        <translation>Banco A: bateria</translation>
+        <translation>A 组：鼓</translation>
     </message>
     <message>
         <source>Bank B: loop layers</source>
-        <translation>Banco B: camadas</translation>
+        <translation>B 组：循环层</translation>
     </message>
     <message>
         <source>Knob %1</source>
-        <translation>Knob %1</translation>
+        <translation>旋钮 %1</translation>
     </message>
     <message>
         <source>Layer %1 volume</source>
-        <translation>Volume camada %1</translation>
+        <translation>第 %1 层音量</translation>
     </message>
     <message>
         <source>Fader %1</source>
-        <translation>Fader %1</translation>
+        <translation>推子 %1</translation>
     </message>
     <message>
         <source>No sounds</source>
-        <translation>Sem sons</translation>
+        <translation>没有音色</translation>
     </message>
     <message>
         <source>Tap tempo</source>
-        <translation>Tap tempo</translation>
+        <translation>敲击速度</translation>
     </message>
     <message>
         <source>Kit of the pads</source>
-        <translation>Kit dos pads</translation>
+        <translation>打击垫鼓组</translation>
     </message>
     <message>
         <source>Same loudness</source>
-        <translation>Mesmo volume</translation>
+        <translation>统一音量</translation>
     </message>
     <message>
         <source>On: velocity off</source>
-        <translation>Sim: velocidade off</translation>
+        <translation>开：力度关</translation>
     </message>
     <message>
         <source>Off: velocity on</source>
-        <translation>Não: velocidade on</translation>
+        <translation>关：力度开</translation>
     </message>
     <message>
         <source>Metronome on</source>
-        <translation>Metrônomo ligado</translation>
+        <translation>节拍器开</translation>
     </message>
     <message>
         <source>Metronome off</source>
-        <translation>Metrônomo desligado</translation>
+        <translation>节拍器关</translation>
     </message>
     <message>
         <source>Last layer undone</source>
-        <translation>Última camada desfeita</translation>
+        <translation>已撤销最后一层</translation>
     </message>
     <message>
         <source>Nothing to undo</source>
-        <translation>Nada para desfazer</translation>
+        <translation>没有可撤销的</translation>
     </message>
     <message>
         <source>Layer back</source>
-        <translation>Camada restaurada</translation>
+        <translation>已恢复该层</translation>
     </message>
     <message>
         <source>Nothing to redo</source>
-        <translation>Nada para refazer</translation>
+        <translation>没有可重做的</translation>
     </message>
     <message>
         <source>Layer quantized</source>
-        <translation>Camada quantizada</translation>
+        <translation>已量化该层</translation>
     </message>
     <message>
         <source>As played again</source>
-        <translation>Como foi tocado</translation>
+        <translation>恢复原演奏</translation>
     </message>
     <message>
         <source>Nothing to quantize</source>
-        <translation>Nada para quantizar</translation>
+        <translation>没有可量化的</translation>
     </message>
     <message>
         <source>Project saved</source>
-        <translation>Projeto salvo</translation>
+        <translation>项目已保存</translation>
     </message>
     <message>
         <source>New project</source>
-        <translation>Novo projeto</translation>
+        <translation>新项目</translation>
     </message>
     <message>
         <source>The loop and the last recording will be cleared (the projects you saved stay in their files). Start a new project?</source>
-        <translation>O loop e a última gravação serão apagados (os projetos que você salvou continuam em seus arquivos). Começar um novo projeto?</translation>
+        <translation>循环和最近一次录音将被清除（你保存的项目仍保留在各自的文件中）。要开始新项目吗？</translation>
     </message>
     <message>
         <source>Open a project</source>
-        <translation>Abrir um projeto</translation>
+        <translation>打开项目</translation>
     </message>
     <message>
-        <source>Ritournelle projects (*.rit *.ritournelle)</source>
-        <translation>Projetos do Ritournelle (*.rit *.ritournelle)</translation>
+        <source>SectorRig and Ritournelle projects (*.srig *.rit *.ritournelle)</source>
+        <translation>SectorRig 和 Ritournelle 工程 (*.srig *.rit *.ritournelle)</translation>
     </message>
     <message>
         <source>%1 cannot be opened: %2</source>
-        <translation>Não é possível abrir %1: %2</translation>
+        <translation>无法打开 %1：%2</translation>
     </message>
     <message>
         <source>Project %1</source>
-        <translation>Projeto %1</translation>
+        <translation>项目 %1</translation>
     </message>
     <message>
         <source>Save the project</source>
-        <translation>Salvar o projeto</translation>
+        <translation>保存项目</translation>
+    </message>
+    <message>
+        <source>SectorRig projects (*.srig)</source>
+        <translation>SectorRig 工程 (*.srig)</translation>
     </message>
     <message>
         <source>%1 cannot be written: %2</source>
-        <translation>Não é possível gravar %1: %2</translation>
+        <translation>无法写入 %1：%2</translation>
     </message>
     <message>
         <source>Project saved: %1</source>
-        <translation>Projeto salvo: %1</translation>
+        <translation>项目已保存：%1</translation>
     </message>
     <message>
         <source>Export the loop as MIDI</source>
-        <translation>Exportar o loop em MIDI</translation>
+        <translation>将循环导出为 MIDI</translation>
     </message>
     <message>
         <source>There is no loop to export.</source>
-        <translation>Não há loop para exportar.</translation>
+        <translation>没有可导出的循环。</translation>
     </message>
     <message>
         <source>Loop %1</source>
-        <translation>Loop %1</translation>
+        <translation>循环 %1</translation>
     </message>
     <message>
         <source>MIDI files (*.mid)</source>
-        <translation>Arquivos MIDI (*.mid)</translation>
+        <translation>MIDI 文件 (*.mid)</translation>
     </message>
     <message>
         <source>Reconnect</source>
-        <translation>Reconectar</translation>
+        <translation>重新连接</translation>
     </message>
     <message>
         <source>Closes the connection to the keyboard and searches for it again.</source>
-        <translation>Fecha a conexão com o teclado e o procura novamente.</translation>
+        <translation>关闭与键盘的连接并重新搜索。</translation>
     </message>
     <message>
         <source>&amp;File</source>
-        <translation>&amp;Arquivo</translation>
+        <translation>文件(&amp;F)</translation>
     </message>
     <message>
         <source>&amp;Record / stop recording</source>
-        <translation>&amp;Gravar / parar a gravação</translation>
+        <translation>录音 / 停止录音(&amp;R)</translation>
     </message>
     <message>
         <source>&amp;Export the recording...</source>
-        <translation>&amp;Exportar a gravação...</translation>
+        <translation>导出录音(&amp;E)...</translation>
     </message>
     <message>
         <source>Export the &amp;loop...</source>
-        <translation>Exportar o &amp;loop...</translation>
+        <translation>导出循环(&amp;L)...</translation>
     </message>
     <message>
         <source>&amp;New project...</source>
-        <translation>&amp;Novo projeto...</translation>
+        <translation>新项目(&amp;N)...</translation>
     </message>
     <message>
         <source>&amp;Open a project...</source>
-        <translation>&amp;Abrir um projeto...</translation>
+        <translation>打开项目(&amp;O)...</translation>
     </message>
     <message>
         <source>&amp;Save the project</source>
-        <translation>&amp;Salvar o projeto</translation>
+        <translation>保存项目(&amp;S)</translation>
     </message>
     <message>
         <source>Save the project &amp;as...</source>
-        <translation>Salvar o projeto &amp;como...</translation>
+        <translation>项目另存为(&amp;A)...</translation>
     </message>
     <message>
         <source>Export the loop as &amp;MIDI...</source>
-        <translation>Exportar o loop em &amp;MIDI...</translation>
+        <translation>将循环导出为 MIDI(&amp;M)...</translation>
     </message>
     <message>
         <source>&amp;Import a piece (MIDI, MusicXML)...</source>
-        <translation>&amp;Importar uma peça (MIDI, MusicXML)...</translation>
+        <translation>导入曲子(&amp;I)（MIDI、MusicXML）...</translation>
     </message>
     <message>
         <source>Import a &amp;folder of pieces...</source>
-        <translation>Importar uma &amp;pasta de peças...</translation>
+        <translation>导入曲子文件夹(&amp;F)...</translation>
     </message>
     <message>
         <source>Scores</source>
-        <translation>Partituras</translation>
+        <translation>乐谱</translation>
     </message>
     <message>
         <source>Sound o&amp;utput and latency...</source>
-        <translation>Saída de som e &amp;latência...</translation>
+        <translation>声音输出与延迟(&amp;U)...</translation>
     </message>
     <message>
         <source>SF&amp;Z instruments...</source>
-        <translation>Instrumentos SF&amp;Z...</translation>
+        <translation>SFZ 乐器(&amp;Z)...</translation>
     </message>
     <message>
         <source>Free SFZ instruments (li&amp;brary)...</source>
-        <translation>Instrumentos SFZ livres (&amp;biblioteca)...</translation>
+        <translation>免费 SFZ 乐器（音色库）(&amp;B)...</translation>
     </message>
     <message>
         <source>&amp;Quit</source>
-        <translation>Sai&amp;r</translation>
+        <translation>退出(&amp;Q)</translation>
     </message>
     <message>
         <source>&amp;Keyboard</source>
-        <translation>&amp;Teclado</translation>
+        <translation>键盘(&amp;K)</translation>
     </message>
     <message>
         <source>&amp;Reconnect</source>
-        <translation>&amp;Reconectar</translation>
+        <translation>重新连接(&amp;R)</translation>
     </message>
     <message>
         <source>MIDI &amp;diagnostic...</source>
-        <translation>&amp;Diagnóstico MIDI...</translation>
+        <translation>MIDI 诊断(&amp;D)...</translation>
     </message>
     <message>
         <source>Show the &amp;names of the notes on the keys</source>
-        <translation>Mostrar o &amp;nome das notas nas teclas</translation>
+        <translation>在琴键上显示音名(&amp;N)</translation>
     </message>
     <message>
         <source>Same &amp;loudness for every key (velocity off)</source>
-        <translation>Mesma &amp;força para todas as teclas (sem velocity)</translation>
+        <translation>所有琴键力度相同(&amp;L)（关闭力度）</translation>
     </message>
     <message>
         <source>For beginners: every key and pad plays at the same loudness, however hard it is struck.</source>
-        <translation>Para iniciantes: todas as teclas e pads tocam com a mesma força, como quer que sejam tocados.</translation>
+        <translation>适合初学者：无论按得多重，所有琴键和打击垫都以相同力度发声。</translation>
     </message>
     <message>
         <source>L&amp;oop</source>
-        <translation>L&amp;oop</translation>
+        <translation>循环(&amp;O)</translation>
     </message>
     <message>
         <source>&amp;Record (loop, then a new layer)</source>
-        <translation>&amp;Gravar (loop, depois nova camada)</translation>
+        <translation>录制(&amp;R)（循环，然后新层）</translation>
     </message>
     <message>
         <source>&amp;Undo the last layer</source>
-        <translation>&amp;Desfazer a última camada</translation>
+        <translation>撤销最后一层(&amp;U)</translation>
     </message>
     <message>
         <source>&amp;Redo the layer undone</source>
-        <translation>&amp;Refazer a camada desfeita</translation>
+        <translation>重做撤销的层(&amp;R)</translation>
     </message>
     <message>
         <source>&amp;Quantize the last layer (again: as played)</source>
-        <translation>&amp;Quantizar a última camada (de novo: como foi tocada)</translation>
+        <translation>量化最后一层(&amp;Q)（再次：恢复原演奏）</translation>
     </message>
     <message>
         <source>&amp;Clear the loop...</source>
-        <translation>&amp;Apagar o loop...</translation>
+        <translation>清除循环(&amp;C)...</translation>
     </message>
     <message>
         <source>Cop&amp;y the selected block</source>
-        <translation>Co&amp;piar o bloco selecionado</translation>
+        <translation>复制所选块(&amp;Y)</translation>
     </message>
     <message>
         <source>P&amp;aste it after the copied block</source>
-        <translation>C&amp;olar depois do bloco copiado</translation>
+        <translation>粘贴到复制的块之后(&amp;A)</translation>
     </message>
     <message>
         <source>Dup&amp;licate the selected block...</source>
-        <translation>D&amp;uplicar o bloco selecionado...</translation>
+        <translation>复制多份所选块(&amp;L)...</translation>
     </message>
     <message>
         <source>Remove the selected &amp;block</source>
-        <translation>Remover o &amp;bloco selecionado</translation>
+        <translation>删除所选块(&amp;B)</translation>
     </message>
     <message>
         <source>&amp;Stop the loop</source>
-        <translation>&amp;Parar o loop</translation>
+        <translation>停止循环(&amp;S)</translation>
     </message>
     <message>
         <source>&amp;Play the loop</source>
-        <translation>&amp;Tocar o loop</translation>
+        <translation>播放循环(&amp;P)</translation>
     </message>
     <message>
         <source>&amp;Language</source>
-        <translation>&amp;Idioma</translation>
+        <translation>语言(&amp;L)</translation>
     </message>
     <message>
         <source>Automatic (language of the system)</source>
-        <translation>Automático (idioma do sistema)</translation>
+        <translation>自动（系统语言）</translation>
     </message>
     <message>
-        <source>Help translate Ritournelle...</source>
-        <translation>Ajudar a traduzir o Ritournelle...</translation>
+        <source>Help translate SectorRig...</source>
+        <translation>帮助翻译 SectorRig...</translation>
     </message>
     <message>
         <source>&amp;Help</source>
-        <translation>A&amp;juda</translation>
+        <translation>帮助(&amp;H)</translation>
     </message>
     <message>
         <source>Check for &amp;updates...</source>
-        <translation>Procurar &amp;atualizações...</translation>
+        <translation>检查更新(&amp;U)...</translation>
     </message>
     <message>
-        <source>Ritournelle &amp;website (downloads)</source>
-        <translation>&amp;Site do Ritournelle (downloads)</translation>
+        <source>SectorRig &amp;website (downloads)</source>
+        <translation>SectorRig 网站(&amp;W)（下载）</translation>
     </message>
     <message>
         <source>Check for updates at start-up</source>
-        <translation>Procurar atualizações ao iniciar</translation>
+        <translation>启动时检查更新</translation>
     </message>
     <message>
         <source>&amp;Report a problem...</source>
-        <translation>&amp;Relatar um problema...</translation>
+        <translation>报告问题(&amp;R)...</translation>
     </message>
     <message>
-        <source>&amp;About Ritournelle</source>
-        <translation>&amp;Sobre o Ritournelle</translation>
+        <source>&amp;About SectorRig</source>
+        <translation>关于 SectorRig(&amp;A)</translation>
     </message>
     <message>
         <source>&amp;Controller</source>
-        <translation>&amp;Controlador</translation>
+        <translation>控制器(&amp;C)</translation>
     </message>
     <message>
         <source>%1 (plugged in: %2)</source>
-        <translation>%1 (conectado: %2)</translation>
+        <translation>%1（已连接：%2）</translation>
     </message>
     <message>
         <source>&amp;Automatic (the MiniLab 3 first when several are plugged in)</source>
-        <translation>&amp;Automático (o MiniLab 3 primeiro quando vários estão conectados)</translation>
+        <translation>自动(&amp;A)（连接多台时优先 MiniLab 3）</translation>
     </message>
     <message>
         <source>Pads 1 to 8: drums; 9 to 12: one pad per loop layer (1 to 4), press to record, mute or hear, hold to remove.</source>
-        <translation>Pads 1 a 8: bateria; 9 a 12: um pad por camada do loop (1 a 4), pressione para gravar, silenciar ou ouvir, segure para remover.</translation>
+        <translation>打击垫 1 到 8：鼓；9 到 12：每个垫对应循环的一层（1 到 4），按下录音、静音或收听，按住删除。</translation>
     </message>
     <message>
         <source>Pads of bank A: drums; bank B: one pad per loop layer, press to record, mute or hear, hold to remove.</source>
-        <translation>Pads do banco A: bateria; banco B: um pad por camada do loop, pressione para gravar, silenciar ou ouvir, segure para remover.</translation>
+        <translation>A 组打击垫：鼓；B 组：每个垫对应循环的一层，按下录音、静音或收听，按住删除。</translation>
     </message>
     <message>
         <source>Main encoder: turn to change the sound, press for the next family. %1 Knobs 1 and 2: volume and pan of the keys, 3 to 8: the sound. Faders 1 to 4: volume, reverb, chorus, drums; 5 to 9: volume of loop layers 1 to 5. Record, Play, Stop: the loop; Undo: its last layer, Redo: brings it back; Quantize: the last layer on the beat (again: as played); Metronome: on or off; Tap: tempo; Save: the project. Buttons under the display: family before or after, drum kit before or after (KeyLab mk3: and the same loudness for every key).</source>
-        <translation>Encoder principal: gire para trocar o som, pressione para a próxima família. %1 Knobs 1 e 2: volume e pan do teclado, 3 a 8: o som. Faders 1 a 4: volume, reverberação, chorus, bateria; 5 a 9: volume das camadas 1 a 5 do loop. Record, Play, Stop: o loop; Undo: a última camada, Redo: a traz de volta; Quantize: a última camada no tempo (de novo: como foi tocada); Metronome: liga ou desliga; Tap: andamento; Save: o projeto. Botões sob a tela: família anterior ou seguinte, kit de bateria anterior ou seguinte (KeyLab mk3: e o mesmo volume para todas as teclas).</translation>
+        <translation>主编码器：旋转切换音色，按下切换到下一个类别。%1 旋钮 1 和 2：琴键的音量和声像，3 到 8：音色。推子 1 到 4：音量、混响、合唱、鼓；5 到 9：循环第 1 到 5 层的音量。Record、Play、Stop：循环；Undo：撤销最后一层，Redo：恢复它；Quantize：把最后一层对齐到节拍（再次：恢复原演奏）；Metronome：开或关；Tap：速度；Save：项目。屏幕下方的按钮：上一个或下一个类别，上一个或下一个鼓组（KeyLab mk3：以及所有琴键统一音量）。</translation>
     </message>
     <message>
         <source>Main encoder: turn to change the sound, press for the next family. Pads of bank A: drums; bank B: one pad per loop layer, press to record, mute or hear, hold to remove. Faders: volume, reverb, chorus, drums. Knobs 1 and 2: volume and pan of the keys, 3 to 8: the sound. Transport pads: Record and Play/Stop for the loop, Loop undoes its last layer, Metro: the metronome, Tap: tempo.</source>
-        <translation>Encoder principal: gire para mudar o som, pressione para a próxima família. Pads do banco A: bateria; banco B: um pad por camada do loop, pressione para gravar, silenciar ou ouvir, segure para remover. Faders: volume, reverb, chorus, bateria. Knobs 1 e 2: volume e pan das teclas, 3 a 8: o som. Pads de transporte: Record e Play/Stop para o loop, Loop desfaz sua última camada, Metro: o metrônomo, Tap: andamento.</translation>
+        <translation>主旋钮：旋转切换音色，按下切换到下一类。A 组打击垫：鼓；B 组：每个垫对应循环的一层，按下录音、静音或收听，按住删除。推子：音量、混响、合唱、鼓。旋钮 1 和 2：琴键的音量和声像，3 到 8：音色。走带打击垫：Record 和 Play/Stop 控制循环，Loop 撤销最后一层，Metro：节拍器，Tap：速度。</translation>
     </message>
     <message>
         <source>Main encoder: turn to change the sound, press for the next family. Pads of bank A: drums. Faders: volume, reverb, chorus, drums. Knobs 1 and 2: volume and pan of the keys. Loop: Shift + Pad 7 records, Shift + Pad 6 plays or stops, Shift + Pad 4 undoes; pads of bank B (Shift + Pad 2): one pad per layer, press to record, mute or hear, hold to remove. Notes repeating by themselves? The MiniLab's arpeggiator is on: Shift + Pad 1 turns it off.</source>
-        <translation>Encoder principal: gire para trocar de som, pressione para a próxima família. Pads do banco A: bateria. Faders: volume, reverberação, chorus, bateria. Knobs 1 e 2: volume e pan do teclado. Loop: Shift + Pad 7 grava, Shift + Pad 6 toca ou para, Shift + Pad 4 desfaz; pads do banco B (Shift + Pad 2): um pad por camada, pressione para gravar, silenciar ou ouvir, segure para apagar. Notas se repetindo sozinhas? O arpejador do MiniLab está ligado: Shift + Pad 1 o desliga.</translation>
+        <translation>主编码器：旋转切换音色，按下跳到下一个类别。A 组打击垫：鼓。推子：音量、混响、合唱、鼓。旋钮 1 和 2：键盘的音量和声像。循环：Shift + 打击垫 7 录制，Shift + 打击垫 6 播放或停止，Shift + 打击垫 4 撤销；B 组打击垫（Shift + 打击垫 2）：每个打击垫一层，按下录制、静音或开启，按住删除。音符自己重复？MiniLab 的琶音器已开启：Shift + 打击垫 1 可将其关闭。</translation>
     </message>
     <message>
         <source>Looking for your keyboard (MiniLab 3, MiniLab 37, KeyLab Essential mk3 or KeyLab mk3)... Plug it in with its USB cable.</source>
-        <translation>Procurando seu teclado (MiniLab 3, MiniLab 37, KeyLab Essential mk3 ou KeyLab mk3)... Conecte-o com o cabo USB.</translation>
+        <translation>正在查找你的键盘（MiniLab 3、MiniLab 37、KeyLab Essential mk3 或 KeyLab mk3）……请用 USB 线连接。</translation>
     </message>
     <message>
         <source>Your %1 is not in DAW mode: press Shift + Pad 3 until its display shows DAW.</source>
-        <translation>O seu %1 não está no modo DAW: pressione Shift + Pad 3 até a tela mostrar DAW.</translation>
+        <translation>您的 %1 不在 DAW 模式：请按 Shift + Pad 3，直到屏幕显示 DAW。</translation>
     </message>
     <message>
         <source>Your %1 is not in DAW mode: press Shift + the Prog pad until its display shows DAW.</source>
-        <translation>Seu %1 não está no modo DAW: pressione Shift + o pad Prog até o display mostrar DAW.</translation>
+        <translation>你的 %1 不在 DAW 模式：按 Shift + Prog 打击垫，直到屏幕显示 DAW。</translation>
     </message>
     <message>
         <source>Your %1 is not in its DAW program: choose DAW with its Prog button, or click Reconnect.</source>
-        <translation>Seu %1 não está no programa DAW: escolha DAW com o botão Prog, ou clique em Reconectar.</translation>
+        <translation>你的 %1 不在 DAW 程序中：用它的 Prog 按钮选择 DAW，或点击“重新连接”。</translation>
     </message>
     <message>
         <source>%1 connected.</source>
-        <translation>%1 conectado.</translation>
+        <translation>%1 已连接。</translation>
     </message>
     <message>
         <source>Firmware %1.</source>
-        <translation>Firmware %1.</translation>
+        <translation>固件 %1。</translation>
     </message>
     <message>
         <source>Its display and lights cannot be reached (no MIDI output).</source>
-        <translation>A tela e as luzes não podem ser acessadas (sem saída MIDI).</translation>
+        <translation>无法访问其屏幕和灯光（没有 MIDI 输出）。</translation>
     </message>
     <message>
         <source>The keyboard seems to be used by another program: close the other music software (Analog Lab, your DAW...) then click Reconnect.</source>
-        <translation>O teclado parece estar sendo usado por outro programa: feche o outro software de música (Analog Lab, sua DAW...) e clique em Reconectar.</translation>
+        <translation>键盘似乎正被其他程序使用：请关闭其他音乐软件（Analog Lab、您的 DAW……），然后点击“重新连接”。</translation>
     </message>
     <message>
         <source>No MIDI system is available on this computer.</source>
-        <translation>Nenhum sistema MIDI está disponível neste computador.</translation>
+        <translation>此计算机上没有可用的 MIDI 系统。</translation>
     </message>
     <message>
         <source>MIDI problem: %1</source>
-        <translation>Problema MIDI: %1</translation>
+        <translation>MIDI 问题：%1</translation>
     </message>
     <message>
         <source>Ready to play</source>
-        <translation>Pronto para tocar</translation>
+        <translation>准备就绪</translation>
     </message>
     <message>
         <source>No sound output</source>
-        <translation>Sem saída de som</translation>
+        <translation>没有声音输出</translation>
     </message>
     <message>
         <source>Play</source>
-        <translation>Tocar</translation>
+        <translation>播放</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Parar</translation>
+        <translation>停止</translation>
     </message>
     <message>
         <source>Record</source>
-        <translation>Gravar</translation>
+        <translation>录音</translation>
     </message>
     <message>
         <source>Rewind</source>
-        <translation>Voltar</translation>
+        <translation>后退</translation>
     </message>
     <message>
         <source>Forward</source>
-        <translation>Avançar</translation>
+        <translation>前进</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation>Voltar</translation>
+        <translation>返回</translation>
     </message>
     <message>
         <source>Button %1</source>
-        <translation>Botão %1</translation>
+        <translation>按钮 %1</translation>
     </message>
     <message>
-        <source>About Ritournelle</source>
-        <translation>Sobre o Ritournelle</translation>
+        <source>About SectorRig</source>
+        <translation>关于 SectorRig</translation>
     </message>
     <message>
         <source>&lt;p&gt;By %1. Download page: %2&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Por %1. Página de download: %2&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;作者：%1。下载页面：%2&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; Ritournelle is not affiliated with Arturia.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Software livre para Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 e KeyLab mk3: sons, looper e gravação.&lt;/p&gt;&lt;p&gt;Licença: GNU GPL versão 3 ou posterior. Código-fonte e downloads: %1&lt;/p&gt;&lt;p&gt;Usa Qt (LGPL), FluidSynth (LGPL), labsupport de Simon Peter (BSD-2-Clause), RtMidi de Gary P. Scavone (licença do tipo MIT), miniaudio de David Reid (domínio público) e os sons GeneralUser GS de S. Christian Collins. MiniLab e KeyLab são marcas da Arturia; o Ritournelle não é afiliado à Arturia.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Based on Ritournelle: %1&lt;/p&gt;</source>
+        <translation>&lt;p&gt;基于 Ritournelle：%1&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;适用于 Arturia MiniLab 3、MiniLab 37、KeyLab Essential mk3 和 KeyLab mk3 的自由软件：音色、循环器和录音。&lt;/p&gt;&lt;p&gt;许可证：GNU GPL 第 3 版或更高版本。源代码和下载：%1&lt;/p&gt;&lt;p&gt;使用 Qt（LGPL）、FluidSynth（LGPL）、Simon Peter 的 labsupport（BSD-2-Clause）、Gary P. Scavone 的 RtMidi（类 MIT 许可证）、David Reid 的 miniaudio（公有领域），以及 S. Christian Collins 的 GeneralUser GS 音色。MiniLab 和 KeyLab 是 Arturia 的商标；SectorRig 与 Arturia 无关联。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Fechar</translation>
+        <translation>关闭</translation>
     </message>
 </context>
 <context>
     <name>ScorePanel</name>
     <message>
         <source>&amp;Show:</source>
-        <translation>&amp;Mostrar:</translation>
+        <translation>显示(&amp;S)：</translation>
     </message>
     <message>
         <source>Every piece</source>
-        <translation>Todas as peças</translation>
+        <translation>全部曲子</translation>
     </message>
     <message>
         <source>Beginner</source>
-        <translation>Iniciante</translation>
+        <translation>初级</translation>
     </message>
     <message>
         <source>Intermediate</source>
-        <translation>Intermediário</translation>
+        <translation>中级</translation>
     </message>
     <message>
         <source>Advanced</source>
-        <translation>Avançado</translation>
+        <translation>高级</translation>
     </message>
     <message>
         <source>My pieces</source>
-        <translation>Minhas peças</translation>
+        <translation>我的曲子</translation>
     </message>
     <message>
         <source>&amp;Genre:</source>
-        <translation>&amp;Gênero:</translation>
+        <translation>风格(&amp;G)：</translation>
     </message>
     <message>
         <source>Search a title or a composer</source>
-        <translation>Procurar um título ou um compositor</translation>
+        <translation>搜索标题或作曲家</translation>
     </message>
     <message>
         <source>Free libraries...</source>
-        <translation>Bibliotecas livres...</translation>
+        <translation>自由曲库...</translation>
     </message>
     <message>
         <source>Receive a whole free library of pieces into your pieces (public domain and Creative Commons)</source>
-        <translation>Receber toda uma biblioteca livre de peças nas suas peças (domínio público e Creative Commons)</translation>
+        <translation>将整个自由曲库接收到你的曲子中（公有领域和知识共享）</translation>
     </message>
     <message>
         <source>&amp;Import a piece...</source>
-        <translation>&amp;Importar uma peça...</translation>
+        <translation>导入曲子(&amp;I)...</translation>
     </message>
     <message>
-        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in Ritournelle, updates included.</source>
-        <translation>Um arquivo MIDI (.mid) ou MusicXML (.musicxml, .mxl). Você também pode soltá-lo na janela. Ele fica no Ritournelle, mesmo após atualizações.</translation>
+        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in SectorRig, updates included.</source>
+        <translation>MIDI (.mid) 或 MusicXML (.musicxml, .mxl) 文件。也可以直接拖到窗口上。它会保留在 SectorRig 中，更新后也不会丢失。</translation>
     </message>
     <message>
         <source>Import a &amp;folder...</source>
-        <translation>Importar uma &amp;pasta...</translation>
+        <translation>导入文件夹(&amp;F)...</translation>
     </message>
     <message>
         <source>Every piece of a folder and its sub-folders (MIDI, karaoke, MusicXML), filed by genre when the folders are named like one (Rock, Pop, Film...). You can also drop the folder on the window.</source>
-        <translation>Todas as peças de uma pasta e das suas subpastas (MIDI, karaokê, MusicXML), classificadas por gênero quando as pastas têm esse nome (Rock, Pop, Filme...). Você também pode soltar a pasta na janela.</translation>
+        <translation>导入一个文件夹及其子文件夹中的所有曲子（MIDI、卡拉OK、MusicXML）；文件夹以风格命名时（Rock、Pop、Film……）按风格分类。也可以把文件夹拖到窗口上。</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Remover</translation>
+        <translation>移除</translation>
     </message>
     <message>
         <source>Removes the selected piece from your pieces (only the ones you imported)</source>
-        <translation>Remove a peça selecionada das suas peças (só as importadas)</translation>
+        <translation>从你的曲子中移除所选曲子（仅限导入的）</translation>
     </message>
     <message>
         <source>From the start</source>
-        <translation>Do início</translation>
+        <translation>从头开始</translation>
     </message>
     <message>
         <source>&amp;Hear it</source>
-        <translation>&amp;Ouvir</translation>
+        <translation>播放声音(&amp;H)</translation>
     </message>
     <message>
         <source>Played with the sound of the keys; unticked, the piece scrolls silently and the keys to play light up.</source>
-        <translation>Tocada com o som do teclado; desmarcado, a peça rola em silêncio e as teclas a tocar acendem.</translation>
+        <translation>用键盘的音色演奏；不勾选时，曲子静音滚动，需要弹的琴键会亮起。</translation>
     </message>
     <message>
         <source>&amp;Count-in</source>
-        <translation>&amp;Contagem</translation>
+        <translation>预备拍(&amp;C)</translation>
     </message>
     <message>
         <source>A bar of metronome before the piece starts, to be ready to play along</source>
-        <translation>Um compasso de metrônomo antes de a peça começar, para estar pronto para tocar junto</translation>
+        <translation>曲子开始前先响一小节节拍器，以便准备好一起演奏</translation>
     </message>
     <message>
         <source>&amp;Tempo:</source>
-        <translation>&amp;Andamento:</translation>
+        <translation>速度(&amp;T)：</translation>
     </message>
     <message>
         <source>Score</source>
-        <translation>Partitura</translation>
+        <translation>五线谱</translation>
     </message>
     <message>
         <source>Falling notes</source>
-        <translation>Notas caindo</translation>
+        <translation>下落音符</translation>
     </message>
     <message>
         <source>Pop</source>
-        <translation>Pop</translation>
+        <translation>流行</translation>
     </message>
     <message>
         <source>Rock</source>
-        <translation>Rock</translation>
+        <translation>摇滚</translation>
     </message>
     <message>
         <source>Electro</source>
-        <translation>Eletrônica</translation>
+        <translation>电子</translation>
     </message>
     <message>
         <source>Hip-hop</source>
-        <translation>Hip-hop</translation>
+        <translation>嘻哈</translation>
     </message>
     <message>
         <source>Jazz</source>
-        <translation>Jazz</translation>
+        <translation>爵士</translation>
     </message>
     <message>
         <source>Blues</source>
-        <translation>Blues</translation>
+        <translation>布鲁斯</translation>
     </message>
     <message>
         <source>Soul</source>
-        <translation>Soul</translation>
+        <translation>灵魂乐</translation>
     </message>
     <message>
         <source>Film music</source>
-        <translation>Trilha sonora</translation>
+        <translation>电影音乐</translation>
     </message>
     <message>
         <source>Video games</source>
-        <translation>Videogames</translation>
+        <translation>电子游戏</translation>
     </message>
     <message>
         <source>Classical</source>
-        <translation>Clássica</translation>
+        <translation>古典</translation>
     </message>
     <message>
         <source>Baroque</source>
-        <translation>Barroca</translation>
+        <translation>巴洛克</translation>
     </message>
     <message>
         <source>Romantic</source>
-        <translation>Romântica</translation>
+        <translation>浪漫派</translation>
     </message>
     <message>
         <source>Folk and traditional</source>
-        <translation>Folclórica e tradicional</translation>
+        <translation>民歌与传统</translation>
     </message>
     <message>
         <source>Christmas</source>
-        <translation>Natal</translation>
+        <translation>圣诞</translation>
     </message>
     <message>
         <source>Hymns</source>
-        <translation>Hinos</translation>
+        <translation>赞美诗</translation>
     </message>
     <message>
         <source>Other</source>
-        <translation>Outro</translation>
+        <translation>其他</translation>
     </message>
     <message>
         <source>Every genre</source>
-        <translation>Todos os gêneros</translation>
+        <translation>全部风格</translation>
     </message>
     <message>
         <source>my piece</source>
-        <translation>minha peça</translation>
+        <translation>我的曲子</translation>
     </message>
     <message>
-        <source>Public domain, arranged for Ritournelle</source>
-        <translation>Domínio público, arranjada para o Ritournelle</translation>
+        <source>Public domain, arranged for SectorRig</source>
+        <translation>公有领域，为 SectorRig 编配</translation>
     </message>
     <message>
         <source>From %1 (%2)</source>
-        <translation>De %1 (%2)</translation>
+        <translation>来自 %1（%2）</translation>
     </message>
     <message>
         <source>licence not given</source>
-        <translation>licença não indicada</translation>
+        <translation>未注明许可</translation>
     </message>
     <message>
         <source>%1 pieces shown</source>
-        <translation>%1 peças mostradas</translation>
+        <translation>显示 %1 首曲子</translation>
     </message>
     <message>
         <source>Scores</source>
-        <translation>Partituras</translation>
+        <translation>乐谱</translation>
     </message>
     <message>
         <source>This piece cannot be read: %1</source>
-        <translation>Esta peça não pode ser lida: %1</translation>
+        <translation>无法读取此曲子：%1</translation>
     </message>
     <message>
         <source>Pause</source>
-        <translation>Pausa</translation>
+        <translation>暂停</translation>
     </message>
     <message>
         <source>Resume</source>
-        <translation>Retomar</translation>
+        <translation>继续</translation>
     </message>
     <message>
         <source>Play</source>
-        <translation>Tocar</translation>
+        <translation>播放</translation>
     </message>
     <message>
         <source>Space bar</source>
-        <translation>Barra de espaço</translation>
+        <translation>空格键</translation>
     </message>
     <message>
         <source>Choose a piece in the list, or import one.</source>
-        <translation>Escolha uma peça na lista ou importe uma.</translation>
+        <translation>请在列表中选择一首曲子，或导入一首。</translation>
     </message>
     <message>
         <source>Count-in: %1 / %2</source>
-        <translation>Contagem: %1 / %2</translation>
+        <translation>预备拍：%1 / %2</translation>
     </message>
     <message>
         <source>Bar %1 of %2</source>
-        <translation>Compasso %1 de %2</translation>
+        <translation>第 %1 小节，共 %2 小节</translation>
     </message>
     <message>
         <source>Import a piece</source>
-        <translation>Importar uma peça</translation>
+        <translation>导入曲子</translation>
     </message>
     <message>
         <source>Scores (%1)</source>
-        <translation>Partituras (%1)</translation>
+        <translation>乐谱 (%1)</translation>
     </message>
     <message>
         <source>Not imported:
 %1</source>
-        <translation>Não importadas:
+        <translation>未导入：
 %1</translation>
     </message>
     <message>
         <source>Import a folder of pieces</source>
-        <translation>Importar uma pasta de peças</translation>
+        <translation>导入曲子文件夹</translation>
     </message>
     <message>
         <source>Looking for pieces in %1...</source>
-        <translation>Procurando peças em %1...</translation>
+        <translation>正在 %1 中查找曲子...</translation>
     </message>
     <message>
         <source>Stop</source>
-        <translation>Parar</translation>
+        <translation>停止</translation>
     </message>
     <message>
         <source>No piece found in %1 (MIDI .mid, .midi, .kar or MusicXML files).</source>
-        <translation>Nenhuma peça encontrada em %1 (arquivos MIDI .mid, .midi, .kar ou MusicXML).</translation>
+        <translation>在 %1 中没有找到曲子（MIDI .mid、.midi、.kar 或 MusicXML 文件）。</translation>
     </message>
     <message>
         <source>%1 of %2 pieces: %3</source>
-        <translation>%1 de %2 peças: %3</translation>
+        <translation>%2 首中的第 %1 首：%3</translation>
     </message>
     <message>
         <source>Stopped: %1 pieces imported.</source>
-        <translation>Parado: %1 peças importadas.</translation>
+        <translation>已停止：已导入 %1 首曲子。</translation>
     </message>
     <message>
         <source>%1 pieces imported.</source>
-        <translation>%1 peças importadas.</translation>
+        <translation>已导入 %1 首曲子。</translation>
     </message>
     <message>
         <source>%1 were already in your pieces.</source>
-        <translation>%1 já estavam nas suas peças.</translation>
+        <translation>%1 首已在你的曲子中。</translation>
     </message>
     <message>
         <source>%1 could not be read (no notes, or not a score), left out.</source>
-        <translation>%1 ilegíveis (sem notas, ou não são uma partitura), deixadas de lado.</translation>
+        <translation>%1 首无法读取（没有音符或不是乐谱），已跳过。</translation>
     </message>
     <message>
         <source>Right click on a piece to change its genre.</source>
-        <translation>Clique com o botão direito numa peça para mudar o gênero.</translation>
+        <translation>右键单击曲子可更改其风格。</translation>
     </message>
     <message>
         <source>Genre</source>
-        <translation>Gênero</translation>
+        <translation>风格</translation>
     </message>
     <message>
         <source>Remove from my pieces</source>
-        <translation>Remover das minhas peças</translation>
+        <translation>从我的曲子中移除</translation>
     </message>
     <message>
         <source>Remove "%1" from your pieces?</source>
-        <translation>Remover "%1" das suas peças?</translation>
+        <translation>要从你的曲子中移除“%1”吗？</translation>
     </message>
 </context>
 <context>
     <name>SfzDialog</name>
     <message>
         <source>SFZ instruments</source>
-        <translation>Instrumentos SFZ</translation>
+        <translation>SFZ 乐器</translation>
     </message>
     <message>
         <source>Sampled instruments in the SFZ format: a .sfz file and its sound files. Once added, each one is a sound of the list, at the head of its family; its family is guessed from its name, and can be changed here. Free instruments can be found on &lt;a href="https://sfzinstruments.github.io"&gt;sfzinstruments.github.io&lt;/a&gt;: check the licence of each one before sharing what you make with it.</source>
-        <translation>Instrumentos sampleados no formato SFZ: um arquivo .sfz e seus arquivos de som. Depois de adicionado, cada um é um som da lista, no início da sua família; a família é adivinhada pelo nome e pode ser alterada aqui. Há instrumentos livres em &lt;a href="https://sfzinstruments.github.io"&gt;sfzinstruments.github.io&lt;/a&gt;: verifique a licença de cada um antes de compartilhar o que fizer com ele.</translation>
+        <translation>SFZ 格式的采样乐器：一个 .sfz 文件及其声音文件。添加后，每个乐器都会成为列表中的一个音色，位于其类别的最前面；类别根据名称猜测，可在此更改。可在 &lt;a href="https://sfzinstruments.github.io"&gt;sfzinstruments.github.io&lt;/a&gt; 找到免费乐器：分享用它们制作的作品前，请检查每个乐器的许可证。</translation>
     </message>
     <message>
         <source>Instrument</source>
-        <translation>Instrumento</translation>
+        <translation>乐器</translation>
     </message>
     <message>
         <source>Family</source>
-        <translation>Família</translation>
+        <translation>类别</translation>
     </message>
     <message>
         <source>Level</source>
-        <translation>Nível</translation>
+        <translation>电平</translation>
     </message>
     <message>
         <source>File</source>
-        <translation>Arquivo</translation>
+        <translation>文件</translation>
     </message>
     <message>
         <source>Louder or softer, to sit level with the other sounds. The instruments of the library come set; heard at once on the keys.</source>
-        <translation>Mais alto ou mais baixo, para ficar no nível dos outros sons. Os instrumentos da biblioteca já vêm ajustados; ouve-se na hora no teclado.</translation>
+        <translation>调大或调小，使其与其他音色音量一致。音色库中的乐器已预先调好；在键盘上立即生效。</translation>
     </message>
     <message>
         <source>Add &amp;files...</source>
-        <translation>Adicionar &amp;arquivos...</translation>
+        <translation>添加文件(&amp;F)...</translation>
     </message>
     <message>
         <source>Add a f&amp;older...</source>
-        <translation>Adicionar uma &amp;pasta...</translation>
+        <translation>添加文件夹(&amp;O)...</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>&amp;Remover</translation>
+        <translation>移除(&amp;R)</translation>
     </message>
     <message>
-        <source>Takes the instrument out of Ritournelle's list; its files stay where they are.</source>
-        <translation>Tira o instrumento da lista do Ritournelle; seus arquivos ficam onde estão.</translation>
+        <source>Takes the instrument out of SectorRig's list; its files stay where they are.</source>
+        <translation>将乐器从 SectorRig 的列表中移除；其文件保留在原处。</translation>
     </message>
     <message>
         <source>Free &amp;instruments...</source>
-        <translation>&amp;Instrumentos livres...</translation>
+        <translation>免费乐器(&amp;I)...</translation>
     </message>
     <message>
         <source>The library of free instruments: installed in one click, sorted by family.</source>
-        <translation>A biblioteca de instrumentos livres: instalados com um clique, organizados por família.</translation>
+        <translation>免费乐器库：一键安装，按类别排列。</translation>
     </message>
     <message>
         <source> dB</source>
@@ -1426,27 +1434,27 @@
     </message>
     <message>
         <source>Add SFZ instruments</source>
-        <translation>Adicionar instrumentos SFZ</translation>
+        <translation>添加 SFZ 乐器</translation>
     </message>
     <message>
         <source>SFZ instruments (*.sfz)</source>
-        <translation>Instrumentos SFZ (*.sfz)</translation>
+        <translation>SFZ 乐器 (*.sfz)</translation>
     </message>
     <message>
         <source>Add the SFZ instruments of a folder</source>
-        <translation>Adicionar os instrumentos SFZ de uma pasta</translation>
+        <translation>添加文件夹中的 SFZ 乐器</translation>
     </message>
     <message>
         <source>There is no .sfz file in this folder or its subfolders.</source>
-        <translation>Não há nenhum arquivo .sfz nesta pasta nem nas suas subpastas.</translation>
+        <translation>此文件夹及其子文件夹中没有 .sfz 文件。</translation>
     </message>
     <message>
         <source>These instruments are already in the list.</source>
-        <translation>Esses instrumentos já estão na lista.</translation>
+        <translation>这些乐器已在列表中。</translation>
     </message>
     <message>
         <source>Instruments added: %1. The others were already in the list.</source>
-        <translation>Instrumentos adicionados: %1. Os outros já estavam na lista.</translation>
+        <translation>已添加的乐器：%1。其他的已在列表中。</translation>
     </message>
 </context>
 <context>
@@ -1461,851 +1469,851 @@
     </message>
     <message>
         <source>Library of SFZ instruments</source>
-        <translation>Biblioteca de instrumentos SFZ</translation>
+        <translation>SFZ 乐器库</translation>
     </message>
     <message>
         <source>Free sampled instruments, made and shared by their authors. Check the ones you want and install them: each one is downloaded from its authors' repository, checked, then added to the list of sounds in its family. The light selection holds the small instruments; the large ones (grand pianos, orchestra) take several hundred megabytes each.</source>
-        <translation>Instrumentos sampleados livres, feitos e compartilhados por seus autores. Marque os que quiser e instale-os: cada um é baixado do repositório de seus autores, verificado e então adicionado à lista de sons na sua família. A seleção leve reúne os instrumentos pequenos; os grandes (pianos de cauda, orquestra) ocupam várias centenas de megabytes cada.</translation>
+        <translation>由作者制作并分享的免费采样乐器。勾选想要的乐器并安装：每个乐器都会从作者的仓库下载、校验，然后加入音色列表的相应类别。轻量选择包含小型乐器；大型乐器（三角钢琴、管弦乐）每个占用数百 MB。</translation>
     </message>
     <message>
         <source>C&amp;hange...</source>
-        <translation>Al&amp;terar...</translation>
+        <translation>更改(&amp;H)...</translation>
     </message>
     <message>
         <source>Where new instruments are installed. Those already installed stay where they are.</source>
-        <translation>Onde os novos instrumentos são instalados. Os já instalados ficam onde estão.</translation>
+        <translation>新乐器的安装位置。已安装的乐器保持原位。</translation>
     </message>
     <message>
         <source>Instrument</source>
-        <translation>Instrumento</translation>
+        <translation>乐器</translation>
     </message>
     <message>
         <source>Size</source>
-        <translation>Tamanho</translation>
+        <translation>大小</translation>
     </message>
     <message>
         <source>Licence</source>
-        <translation>Licença</translation>
+        <translation>许可证</translation>
     </message>
     <message>
         <source>State</source>
-        <translation>Estado</translation>
+        <translation>状态</translation>
     </message>
     <message>
         <source>&amp;Light selection</source>
-        <translation>Seleção &amp;leve</translation>
+        <translation>轻量选择(&amp;L)</translation>
     </message>
     <message>
         <source>&amp;Everything</source>
-        <translation>&amp;Tudo</translation>
+        <translation>全部(&amp;E)</translation>
     </message>
     <message>
         <source>N&amp;one</source>
-        <translation>&amp;Nenhum</translation>
+        <translation>不选(&amp;O)</translation>
     </message>
     <message>
         <source>&amp;Install</source>
-        <translation>&amp;Instalar</translation>
+        <translation>安装(&amp;I)</translation>
     </message>
     <message>
         <source>Installs the checked instruments that are not installed yet, and updates the others.</source>
-        <translation>Instala os instrumentos marcados que ainda não estão instalados e atualiza os outros.</translation>
+        <translation>安装已勾选但尚未安装的乐器，并更新其他乐器。</translation>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>&amp;Remover</translation>
+        <translation>删除(&amp;R)</translation>
     </message>
     <message>
         <source>Takes the checked instruments out of the list of sounds and deletes their files.</source>
-        <translation>Retira os instrumentos marcados da lista de sons e apaga seus arquivos.</translation>
+        <translation>从音色列表中移除已勾选的乐器并删除其文件。</translation>
     </message>
     <message>
         <source>&amp;Stop</source>
-        <translation>&amp;Parar</translation>
+        <translation>停止(&amp;S)</translation>
     </message>
     <message>
         <source>Checking and installing %1 (%2 of %3)...</source>
-        <translation>Verificando e instalando %1 (%2 de %3)...</translation>
+        <translation>正在校验并安装 %1（%2 / %3）...</translation>
     </message>
     <message>
         <source>The catalogue of instruments is empty.</source>
-        <translation>O catálogo de instrumentos está vazio.</translation>
+        <translation>乐器目录为空。</translation>
     </message>
     <message>
         <source> (%1 sounds)</source>
-        <translation> (%1 sons)</translation>
+        <translation>（%1 个音色）</translation>
     </message>
     <message>
         <source>By %1</source>
-        <translation>Por %1</translation>
+        <translation>作者：%1</translation>
     </message>
     <message>
         <source>Folder: %1</source>
-        <translation>Pasta: %1</translation>
+        <translation>文件夹：%1</translation>
     </message>
     <message>
         <source>Installed</source>
-        <translation>Instalado</translation>
+        <translation>已安装</translation>
     </message>
     <message>
         <source>Update available</source>
-        <translation>Atualização disponível</translation>
+        <translation>有可用更新</translation>
     </message>
     <message>
         <source>Installing...</source>
-        <translation>Instalando...</translation>
+        <translation>正在安装...</translation>
     </message>
     <message>
         <source>Nothing checked.</source>
-        <translation>Nada marcado.</translation>
+        <translation>未勾选任何项。</translation>
     </message>
     <message>
         <source>Checked: %1 instruments, %2 to install.</source>
-        <translation>Marcados: %1 instrumentos, %2 a instalar.</translation>
+        <translation>已勾选：%1 个乐器，需安装 %2。</translation>
     </message>
     <message>
         <source>by %1</source>
-        <translation>por %1</translation>
+        <translation>作者：%1</translation>
     </message>
     <message>
         <source>Licence: %1</source>
-        <translation>Licença: %1</translation>
+        <translation>许可证：%1</translation>
     </message>
     <message>
         <source>its page</source>
-        <translation>sua página</translation>
+        <translation>其主页</translation>
     </message>
     <message>
         <source>Credit to give when sharing what you make with it: %1</source>
-        <translation>Crédito a indicar ao compartilhar o que fizer com ele: %1</translation>
+        <translation>分享用它制作的作品时需注明：%1</translation>
     </message>
     <message>
         <source>Folder of the SFZ instruments</source>
-        <translation>Pasta dos instrumentos SFZ</translation>
+        <translation>SFZ 乐器文件夹</translation>
     </message>
     <message>
         <source>The folder %1 cannot be made.</source>
-        <translation>Não é possível criar a pasta %1.</translation>
+        <translation>无法创建文件夹 %1。</translation>
     </message>
     <message>
         <source>There is not enough room on the disk: %1 needed, %2 free. Check fewer instruments, or choose another folder.</source>
-        <translation>Não há espaço suficiente no disco: %1 necessários, %2 livres. Marque menos instrumentos ou escolha outra pasta.</translation>
+        <translation>磁盘空间不足：需要 %1，可用 %2。请少勾选一些乐器，或选择其他文件夹。</translation>
     </message>
     <message>
         <source>Stopped.</source>
-        <translation>Interrompido.</translation>
+        <translation>已停止。</translation>
     </message>
     <message>
         <source>%1: %2 cannot be written.</source>
-        <translation>%1: não é possível gravar %2.</translation>
+        <translation>%1：无法写入 %2。</translation>
     </message>
     <message>
         <source>Downloading %1...</source>
-        <translation>Baixando %1...</translation>
+        <translation>正在下载 %1...</translation>
     </message>
     <message>
         <source>Downloading %1 (%2 of %3)...</source>
-        <translation>Baixando %1 (%2 de %3)...</translation>
+        <translation>正在下载 %1（%2 / %3）...</translation>
     </message>
     <message>
         <source>Downloading %1 (%2)...</source>
-        <translation>Baixando %1 (%2)...</translation>
+        <translation>正在下载 %1（%2）...</translation>
     </message>
     <message>
         <source>stopped</source>
-        <translation>interrompido</translation>
+        <translation>已停止</translation>
     </message>
     <message>
         <source>the disk is full, or the folder cannot be written</source>
-        <translation>o disco está cheio ou a pasta não pode ser gravada</translation>
+        <translation>磁盘已满，或文件夹不可写</translation>
     </message>
     <message>
         <source>the server answered %1</source>
-        <translation>o servidor respondeu %1</translation>
+        <translation>服务器返回 %1</translation>
     </message>
     <message>
         <source>what was received is not what the catalogue checked (damaged download?)</source>
-        <translation>o que foi recebido não corresponde ao que o catálogo verificou (download danificado?)</translation>
+        <translation>收到的内容与目录校验的不一致（下载损坏？）</translation>
     </message>
     <message>
         <source>%1: %2</source>
-        <translation>%1: %2</translation>
+        <translation>%1：%2</translation>
     </message>
     <message>
         <source>Instruments installed: %1. They are in the list of sounds, at the head of their family.</source>
-        <translation>Instrumentos instalados: %1. Estão na lista de sons, no início da sua família.</translation>
+        <translation>已安装乐器：%1。它们位于音色列表中相应类别的最前面。</translation>
     </message>
     <message>
         <source>Not installed:</source>
-        <translation>Não instalados:</translation>
+        <translation>未安装：</translation>
     </message>
     <message>
         <source>Remove these instruments? They leave the list of sounds and their files are deleted.
 
 %1</source>
-        <translation>Remover estes instrumentos? Eles saem da lista de sons e seus arquivos são apagados.
+        <translation>删除这些乐器？它们将从音色列表中移除，文件也会被删除。
 
 %1</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Remover</translation>
+        <translation>删除</translation>
     </message>
     <message>
         <source>Instruments removed: %1.</source>
-        <translation>Instrumentos removidos: %1.</translation>
+        <translation>已删除乐器：%1。</translation>
     </message>
     <message>
         <source>Some files could not be deleted (in use?): %1</source>
-        <translation>Alguns arquivos não puderam ser apagados (em uso?): %1</translation>
+        <translation>部分文件无法删除（正在使用？）：%1</translation>
     </message>
 </context>
 <context>
     <name>SoundPanel</name>
     <message>
         <source>Pianos</source>
-        <translation>Pianos</translation>
+        <translation>钢琴</translation>
     </message>
     <message>
         <source>Chromatic percussion</source>
-        <translation>Percussão cromática</translation>
+        <translation>半音阶打击乐器</translation>
     </message>
     <message>
         <source>Organs</source>
-        <translation>Órgãos</translation>
+        <translation>风琴</translation>
     </message>
     <message>
         <source>Guitars</source>
-        <translation>Violões e guitarras</translation>
+        <translation>吉他</translation>
     </message>
     <message>
         <source>Basses</source>
-        <translation>Baixos</translation>
+        <translation>贝斯</translation>
     </message>
     <message>
         <source>Strings</source>
-        <translation>Cordas</translation>
+        <translation>弦乐</translation>
     </message>
     <message>
         <source>Ensembles</source>
-        <translation>Conjuntos</translation>
+        <translation>合奏</translation>
     </message>
     <message>
         <source>Brass</source>
-        <translation>Metais</translation>
+        <translation>铜管</translation>
     </message>
     <message>
         <source>Reeds</source>
-        <translation>Palhetas</translation>
+        <translation>簧管</translation>
     </message>
     <message>
         <source>Pipes and flutes</source>
-        <translation>Flautas</translation>
+        <translation>笛类</translation>
     </message>
     <message>
         <source>Synth leads</source>
-        <translation>Synth lead</translation>
+        <translation>合成主音</translation>
     </message>
     <message>
         <source>Synth pads</source>
-        <translation>Synth pad</translation>
+        <translation>合成音垫</translation>
     </message>
     <message>
         <source>Synth effects</source>
-        <translation>Efeitos de synth</translation>
+        <translation>合成效果</translation>
     </message>
     <message>
         <source>World</source>
-        <translation>Étnicos</translation>
+        <translation>民族乐器</translation>
     </message>
     <message>
         <source>Percussion</source>
-        <translation>Percussão</translation>
+        <translation>打击乐</translation>
     </message>
     <message>
         <source>Sound effects</source>
-        <translation>Efeitos sonoros</translation>
+        <translation>音效</translation>
     </message>
     <message>
         <source>80s synths</source>
-        <translation>Synths anos 80</translation>
+        <translation>80 年代合成器</translation>
     </message>
     <message>
         <source>Drum kits on the keys</source>
-        <translation>Kits de bateria nas teclas</translation>
+        <translation>琴键上的鼓组</translation>
     </message>
     <message>
         <source>Kick 2</source>
-        <translation>Bumbo 2</translation>
+        <translation>底鼓 2</translation>
     </message>
     <message>
         <source>Kick</source>
-        <translation>Bumbo</translation>
+        <translation>底鼓</translation>
     </message>
     <message>
         <source>Side stick</source>
-        <translation>Batida de aro</translation>
+        <translation>边击</translation>
     </message>
     <message>
         <source>Snare</source>
-        <translation>Caixa</translation>
+        <translation>军鼓</translation>
     </message>
     <message>
         <source>Hand clap</source>
-        <translation>Palmas</translation>
+        <translation>拍手</translation>
     </message>
     <message>
         <source>Snare 2</source>
-        <translation>Caixa 2</translation>
+        <translation>军鼓 2</translation>
     </message>
     <message>
         <source>Low floor tom</source>
-        <translation>Surdo grave</translation>
+        <translation>低音落地嗵鼓</translation>
     </message>
     <message>
         <source>Closed hi-hat</source>
-        <translation>Chimbal fechado</translation>
+        <translation>闭镲</translation>
     </message>
     <message>
         <source>High floor tom</source>
-        <translation>Surdo agudo</translation>
+        <translation>高音落地嗵鼓</translation>
     </message>
     <message>
         <source>Pedal hi-hat</source>
-        <translation>Chimbal de pedal</translation>
+        <translation>脚踏踩镲</translation>
     </message>
     <message>
         <source>Low tom</source>
-        <translation>Tom grave</translation>
+        <translation>低音嗵鼓</translation>
     </message>
     <message>
         <source>Open hi-hat</source>
-        <translation>Chimbal aberto</translation>
+        <translation>开镲</translation>
     </message>
     <message>
         <source>Low-mid tom</source>
-        <translation>Tom médio grave</translation>
+        <translation>中低音嗵鼓</translation>
     </message>
     <message>
         <source>High-mid tom</source>
-        <translation>Tom médio agudo</translation>
+        <translation>中高音嗵鼓</translation>
     </message>
     <message>
         <source>Crash cymbal</source>
-        <translation>Prato de ataque</translation>
+        <translation>强音镲</translation>
     </message>
     <message>
         <source>High tom</source>
-        <translation>Tom agudo</translation>
+        <translation>高音嗵鼓</translation>
     </message>
     <message>
         <source>Ride cymbal</source>
-        <translation>Prato de condução</translation>
+        <translation>叮叮镲</translation>
     </message>
     <message>
         <source>Chinese cymbal</source>
-        <translation>Prato chinês</translation>
+        <translation>中国镲</translation>
     </message>
     <message>
         <source>Ride bell</source>
-        <translation>Cúpula do prato de condução</translation>
+        <translation>叮叮镲帽</translation>
     </message>
     <message>
         <source>Tambourine</source>
-        <translation>Pandeirola</translation>
+        <translation>铃鼓</translation>
     </message>
     <message>
         <source>Splash cymbal</source>
-        <translation>Prato splash</translation>
+        <translation>水镲</translation>
     </message>
     <message>
         <source>Cowbell</source>
-        <translation>Cowbell</translation>
+        <translation>牛铃</translation>
     </message>
     <message>
         <source>Crash cymbal 2</source>
-        <translation>Prato de ataque 2</translation>
+        <translation>强音镲 2</translation>
     </message>
     <message>
         <source>Vibraslap</source>
-        <translation>Vibraslap</translation>
+        <translation>颤音器</translation>
     </message>
     <message>
         <source>Ride cymbal 2</source>
-        <translation>Ride 2</translation>
+        <translation>叮叮镲 2</translation>
     </message>
     <message>
         <source>High bongo</source>
-        <translation>Bongô agudo</translation>
+        <translation>高音邦戈鼓</translation>
     </message>
     <message>
         <source>Low bongo</source>
-        <translation>Bongô grave</translation>
+        <translation>低音邦戈鼓</translation>
     </message>
     <message>
         <source>Mute high conga</source>
-        <translation>Conga aguda abafada</translation>
+        <translation>高音康加鼓（闷音）</translation>
     </message>
     <message>
         <source>Open high conga</source>
-        <translation>Conga aguda aberta</translation>
+        <translation>高音康加鼓（开音）</translation>
     </message>
     <message>
         <source>Low conga</source>
-        <translation>Conga grave</translation>
+        <translation>低音康加鼓</translation>
     </message>
     <message>
         <source>High timbale</source>
-        <translation>Timbale agudo</translation>
+        <translation>高音天巴鼓</translation>
     </message>
     <message>
         <source>Low timbale</source>
-        <translation>Timbale grave</translation>
+        <translation>低音天巴鼓</translation>
     </message>
     <message>
         <source>High agogo</source>
-        <translation>Agogô agudo</translation>
+        <translation>高音阿哥哥铃</translation>
     </message>
     <message>
         <source>Low agogo</source>
-        <translation>Agogô grave</translation>
+        <translation>低音阿哥哥铃</translation>
     </message>
     <message>
         <source>Cabasa</source>
-        <translation>Cabasa</translation>
+        <translation>卡巴萨</translation>
     </message>
     <message>
         <source>Maracas</source>
-        <translation>Maracas</translation>
+        <translation>沙锤</translation>
     </message>
     <message>
         <source>Short whistle</source>
-        <translation>Apito curto</translation>
+        <translation>短哨</translation>
     </message>
     <message>
         <source>Long whistle</source>
-        <translation>Apito longo</translation>
+        <translation>长哨</translation>
     </message>
     <message>
         <source>Short guiro</source>
-        <translation>Reco-reco curto</translation>
+        <translation>短刮瓜</translation>
     </message>
     <message>
         <source>Long guiro</source>
-        <translation>Reco-reco longo</translation>
+        <translation>长刮瓜</translation>
     </message>
     <message>
         <source>Claves</source>
-        <translation>Claves</translation>
+        <translation>响棒</translation>
     </message>
     <message>
         <source>High wood block</source>
-        <translation>Wood block agudo</translation>
+        <translation>高音木鱼</translation>
     </message>
     <message>
         <source>Low wood block</source>
-        <translation>Wood block grave</translation>
+        <translation>低音木鱼</translation>
     </message>
     <message>
         <source>Mute cuica</source>
-        <translation>Cuíca abafada</translation>
+        <translation>闷音奎卡</translation>
     </message>
     <message>
         <source>Open cuica</source>
-        <translation>Cuíca aberta</translation>
+        <translation>开音奎卡</translation>
     </message>
     <message>
         <source>Mute triangle</source>
-        <translation>Triângulo abafado</translation>
+        <translation>闷音三角铁</translation>
     </message>
     <message>
         <source>Open triangle</source>
-        <translation>Triângulo aberto</translation>
+        <translation>开音三角铁</translation>
     </message>
     <message>
         <source>Volume</source>
-        <translation>Volume</translation>
+        <translation>音量</translation>
     </message>
     <message>
         <source>Reverb</source>
-        <translation>Reverberação</translation>
+        <translation>混响</translation>
     </message>
     <message>
         <source>Chorus</source>
-        <translation>Chorus</translation>
+        <translation>合唱</translation>
     </message>
     <message>
         <source>Drums</source>
-        <translation>Bateria</translation>
+        <translation>鼓</translation>
     </message>
     <message>
         <source>Keys volume</source>
-        <translation>Volume do teclado</translation>
+        <translation>键盘音量</translation>
     </message>
     <message>
         <source>Keys pan</source>
-        <translation>Pan do teclado</translation>
+        <translation>键盘声像</translation>
     </message>
     <message>
         <source>Brightness</source>
-        <translation>Brilho</translation>
+        <translation>亮度</translation>
     </message>
     <message>
         <source>Resonance</source>
-        <translation>Ressonância</translation>
+        <translation>共鸣</translation>
     </message>
     <message>
         <source>Attack</source>
-        <translation>Ataque</translation>
+        <translation>起音</translation>
     </message>
     <message>
         <source>Release</source>
-        <translation>Liberação</translation>
+        <translation>释音</translation>
     </message>
     <message>
         <source>Wah speed</source>
-        <translation>Velocidade wah</translation>
+        <translation>哇音速度</translation>
     </message>
     <message>
         <source>Wah depth</source>
-        <translation>Profundidade wah</translation>
+        <translation>哇音深度</translation>
     </message>
     <message>
         <source>Drum kit (pads)</source>
-        <translation>Kit de bateria (pads)</translation>
+        <translation>鼓组（打击垫）</translation>
     </message>
     <message>
         <source>&amp;New list...</source>
-        <translation>&amp;Nova lista...</translation>
+        <translation>新建列表(&amp;N)...</translation>
     </message>
     <message>
         <source>&amp;Rename this list...</source>
-        <translation>&amp;Renomear esta lista...</translation>
+        <translation>重命名此列表(&amp;R)...</translation>
     </message>
     <message>
         <source>Re&amp;move this list</source>
-        <translation>Re&amp;mover esta lista</translation>
+        <translation>删除此列表(&amp;M)</translation>
     </message>
     <message>
         <source>Sound of the keys</source>
-        <translation>Som do teclado</translation>
+        <translation>键盘音色</translation>
     </message>
     <message>
         <source>Drums and mix</source>
-        <translation>Bateria e mixagem</translation>
+        <translation>鼓与混音</translation>
     </message>
     <message>
         <source>Previous</source>
-        <translation>Anterior</translation>
+        <translation>上一个</translation>
     </message>
     <message>
         <source>Next</source>
-        <translation>Próximo</translation>
+        <translation>下一个</translation>
     </message>
     <message>
         <source>Next family</source>
-        <translation>Próxima família</translation>
+        <translation>下一个类别</translation>
     </message>
     <message>
         <source>Previous sound (main encoder of the MiniLab turned left)</source>
-        <translation>Som anterior (encoder principal do MiniLab girado para a esquerda)</translation>
+        <translation>上一个音色（向左旋转 MiniLab 的主编码器）</translation>
     </message>
     <message>
         <source>Next sound (main encoder of the MiniLab turned right)</source>
-        <translation>Próximo som (encoder principal do MiniLab girado para a direita)</translation>
+        <translation>下一个音色（向右旋转 MiniLab 的主编码器）</translation>
     </message>
     <message>
         <source>First sound of the next family (main encoder of the MiniLab pressed)</source>
-        <translation>Primeiro som da próxima família (encoder principal do MiniLab pressionado)</translation>
+        <translation>下一个类别的第一个音色（按下 MiniLab 的主编码器）</translation>
     </message>
     <message>
         <source>Sounds</source>
-        <translation>Sons</translation>
+        <translation>音色</translation>
     </message>
     <message>
         <source>&amp;Show:</source>
-        <translation>&amp;Mostrar:</translation>
+        <translation>显示(&amp;S)：</translation>
     </message>
     <message>
         <source>New list, rename, remove</source>
-        <translation>Nova lista, renomear, remover</translation>
+        <translation>新建列表、重命名、删除</translation>
     </message>
     <message>
         <source>Add to a list</source>
-        <translation>Adicionar a uma lista</translation>
+        <translation>添加到列表</translation>
     </message>
     <message>
         <source>Puts this sound in one of your lists (favourites, a song...). When a list is shown, the encoder of the keyboard and Previous / Next go through its sounds only.</source>
-        <translation>Coloca este som em uma das suas listas (favoritos, uma música...). Quando uma lista é mostrada, o encoder do teclado e Anterior / Próximo passam só pelos sons dela.</translation>
+        <translation>把这个音色放入你的某个列表（收藏、某首曲子……）。显示列表时，键盘的旋钮和“上一个/下一个”只在其中的音色间切换。</translation>
     </message>
     <message>
         <source>Number or name of a sound</source>
-        <translation>Número ou nome de um som</translation>
+        <translation>音色编号或名称</translation>
     </message>
     <message>
         <source>Type a number (274) and the sound is chosen; or part of a name, then Enter.</source>
-        <translation>Digite um número (274) e o som é escolhido; ou parte de um nome, depois Enter.</translation>
+        <translation>输入编号（274）即可选中该音色；或输入名称的一部分，然后按回车。</translation>
     </message>
     <message>
         <source>Drum kit of the &amp;pads:</source>
-        <translation>Kit de bateria dos &amp;pads:</translation>
+        <translation>打击垫鼓组(&amp;P)：</translation>
     </message>
     <message>
         <source>Fader %1 of the MiniLab</source>
-        <translation>Fader %1 do MiniLab</translation>
+        <translation>MiniLab 推子 %1</translation>
     </message>
     <message>
         <source>Sound controls</source>
-        <translation>Controles do som</translation>
+        <translation>声音调节</translation>
     </message>
     <message>
         <source>Knob %1 of the MiniLab</source>
-        <translation>Knob %1 do MiniLab</translation>
+        <translation>MiniLab 旋钮 %1</translation>
     </message>
     <message>
         <source>Reset</source>
-        <translation>Redefinir</translation>
+        <translation>重置</translation>
     </message>
     <message>
         <source>Every sound control back to the sound as it is</source>
-        <translation>Todos os controles do som voltam ao som original</translation>
+        <translation>所有声音调节恢复为原始声音</translation>
     </message>
     <message>
         <source>All the sounds</source>
-        <translation>Todos os sons</translation>
+        <translation>全部音色</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
-        <translation>%1 (%2)</translation>
+        <translation>%1（%2）</translation>
     </message>
     <message>
         <source>No sound found</source>
-        <translation>Nenhum som encontrado</translation>
+        <translation>未找到音色</translation>
     </message>
     <message>
         <source>%1 (not available)</source>
-        <translation>%1 (indisponível)</translation>
+        <translation>%1（不可用）</translation>
     </message>
     <message>
         <source>This list is empty: right-click a sound of "All the sounds", or use "Add to a list".</source>
-        <translation>Esta lista está vazia: clique com o botão direito em um som de "Todos os sons" ou use "Adicionar a uma lista".</translation>
+        <translation>此列表为空：在“全部音色”中右键单击某个音色，或使用“添加到列表”。</translation>
     </message>
     <message>
         <source>New list...</source>
-        <translation>Nova lista...</translation>
+        <translation>新建列表...</translation>
     </message>
     <message>
         <source>Move up</source>
-        <translation>Mover para cima</translation>
+        <translation>上移</translation>
     </message>
     <message>
         <source>Move down</source>
-        <translation>Mover para baixo</translation>
+        <translation>下移</translation>
     </message>
     <message>
         <source>Remove from this list</source>
-        <translation>Retirar desta lista</translation>
+        <translation>从此列表中移除</translation>
     </message>
     <message>
         <source>New list</source>
-        <translation>Nova lista</translation>
+        <translation>新建列表</translation>
     </message>
     <message>
         <source>Name of the list (favourites, a song...):</source>
-        <translation>Nome da lista (favoritos, uma música...):</translation>
+        <translation>列表名称（收藏、某首曲子……）：</translation>
     </message>
     <message>
         <source>Favourites</source>
-        <translation>Favoritos</translation>
+        <translation>收藏</translation>
     </message>
     <message>
         <source>My sounds %1</source>
-        <translation>Meus sons %1</translation>
+        <translation>我的音色 %1</translation>
     </message>
     <message>
         <source>Rename the list</source>
-        <translation>Renomear a lista</translation>
+        <translation>重命名列表</translation>
     </message>
     <message>
         <source>Name of the list:</source>
-        <translation>Nome da lista:</translation>
+        <translation>列表名称：</translation>
     </message>
     <message>
         <source>Remove the list</source>
-        <translation>Remover a lista</translation>
+        <translation>删除列表</translation>
     </message>
     <message>
         <source>Remove the list "%1"? Its sounds stay in the bank.</source>
-        <translation>Remover a lista "%1"? Os sons continuam no banco.</translation>
+        <translation>删除列表“%1”？其中的音色仍保留在音色库中。</translation>
     </message>
     <message>
         <source>Remove</source>
-        <translation>Remover</translation>
+        <translation>删除</translation>
     </message>
     <message>
         <source>No sound</source>
-        <translation>Nenhum som</translation>
+        <translation>没有音色</translation>
     </message>
     <message>
         <source>%1 - sound %2 of %3</source>
-        <translation>%1 - som %2 de %3</translation>
+        <translation>%1 - 第 %2 个音色，共 %3 个</translation>
     </message>
     <message>
         <source>loading...</source>
-        <translation>carregando...</translation>
+        <translation>加载中...</translation>
     </message>
     <message>
         <source>could not be read</source>
-        <translation>não pôde ser lido</translation>
+        <translation>无法读取</translation>
     </message>
     <message>
         <source>Sound: starting...</source>
-        <translation>Som: iniciando...</translation>
+        <translation>声音：正在启动...</translation>
     </message>
     <message>
-        <source>No sound bank found: reinstall Ritournelle (or set the RITOURNELLE_SOUNDS variable to a folder of .sf2 files).</source>
-        <translation>Nenhum banco de sons encontrado: reinstale o Ritournelle (ou defina a variável RITOURNELLE_SOUNDS com uma pasta de arquivos .sf2).</translation>
+        <source>No sound bank found: reinstall SectorRig (or set the SECTORRIG_SOUNDS variable to a folder of .sf2 files).</source>
+        <translation>未找到音色库：请重新安装 SectorRig（或将 SECTORRIG_SOUNDS 变量设为包含 .sf2 文件的文件夹）。</translation>
     </message>
     <message>
         <source>The sound bank %1 cannot be read: %2</source>
-        <translation>Não é possível ler o banco de sons %1: %2</translation>
+        <translation>无法读取音色库 %1：%2</translation>
     </message>
     <message>
-        <source>No sound output found: plug in headphones or speakers. Ritournelle tries again every few seconds.</source>
-        <translation>Nenhuma saída de som encontrada: conecte fones de ouvido ou caixas de som. O Ritournelle tenta de novo a cada poucos segundos.</translation>
+        <source>No sound output found: plug in headphones or speakers. SectorRig tries again every few seconds.</source>
+        <translation>未找到声音输出：请连接耳机或扬声器。SectorRig 每隔几秒会重试一次。</translation>
     </message>
     <message>
-        <source>The sound output cannot be used (%1). Close the programs that may hold it; Ritournelle tries again every few seconds.</source>
-        <translation>Não é possível usar a saída de som (%1). Feche os programas que possam estar usando-a; o Ritournelle tenta de novo a cada poucos segundos.</translation>
+        <source>The sound output cannot be used (%1). Close the programs that may hold it; SectorRig tries again every few seconds.</source>
+        <translation>无法使用声音输出（%1）。请关闭可能占用它的程序；SectorRig 每隔几秒会重试一次。</translation>
     </message>
     <message>
         <source>Sound: %1 (%2), %3 kHz, latency about %4 ms.</source>
-        <translation>Som: %1 (%2), %3 kHz, latência de cerca de %4 ms.</translation>
+        <translation>声音：%1（%2），%3 kHz，延迟约 %4 毫秒。</translation>
     </message>
 </context>
 <context>
     <name>StaffView</name>
     <message>
         <source>Score</source>
-        <translation>Partitura</translation>
+        <translation>五线谱</translation>
     </message>
     <message>
         <source>Choose a piece in the list.</source>
-        <translation>Escolha uma peça na lista.</translation>
+        <translation>请在列表中选择一首曲子。</translation>
     </message>
 </context>
 <context>
     <name>SurfaceView</name>
     <message>
         <source>%1 view</source>
-        <translation>Vista do %1</translation>
+        <translation>%1 视图</translation>
     </message>
     <message>
         <source>Shows the knobs, faders, pads and keys of the %1 as you play them.</source>
-        <translation>Mostra os knobs, faders, pads e teclas do %1 enquanto você toca.</translation>
+        <translation>在你演奏时显示 %1 的旋钮、推子、打击垫和琴键。</translation>
     </message>
     <message>
         <source>C</source>
-        <translation>Do</translation>
+        <translation>C</translation>
     </message>
     <message>
         <source>C#</source>
-        <translation>Do#</translation>
+        <translation>C#</translation>
     </message>
     <message>
         <source>D</source>
-        <translation>Ré</translation>
+        <translation>D</translation>
     </message>
     <message>
         <source>D#</source>
-        <translation>Ré#</translation>
+        <translation>D#</translation>
     </message>
     <message>
         <source>E</source>
-        <translation>Mi</translation>
+        <translation>E</translation>
     </message>
     <message>
         <source>F</source>
-        <translation>Fa</translation>
+        <translation>F</translation>
     </message>
     <message>
         <source>F#</source>
-        <translation>Fa#</translation>
+        <translation>F#</translation>
     </message>
     <message>
         <source>G</source>
-        <translation>Sol</translation>
+        <translation>G</translation>
     </message>
     <message>
         <source>G#</source>
-        <translation>Sol#</translation>
+        <translation>G#</translation>
     </message>
     <message>
         <source>A</source>
-        <translation>La</translation>
+        <translation>A</translation>
     </message>
     <message>
         <source>A#</source>
-        <translation>La#</translation>
+        <translation>A#</translation>
     </message>
     <message>
         <source>B</source>
-        <translation>Si</translation>
+        <translation>B</translation>
     </message>
     <message>
         <source>Pitch</source>
-        <translation>Pitch</translation>
+        <translation>弯音</translation>
     </message>
     <message>
         <source>Mod</source>
-        <translation>Mod</translation>
+        <translation>调制</translation>
     </message>
     <message>
         <source>Sustain</source>
-        <translation>Sustain</translation>
+        <translation>延音</translation>
     </message>
     <message>
         <source>Plug in your keyboard</source>
-        <translation>Conecte seu teclado</translation>
+        <translation>请连接你的键盘</translation>
     </message>
     <message>
         <source>Pads - bank A (1-8)</source>
-        <translation>Pads - banco A (1-8)</translation>
+        <translation>打击垫 - A 组 (1-8)</translation>
     </message>
     <message>
         <source>Pads - bank B (9-16)</source>
-        <translation>Pads - banco B (9-16)</translation>
+        <translation>打击垫 - B 组 (9-16)</translation>
     </message>
     <message>
         <source>Pads</source>
-        <translation>Pads</translation>
+        <translation>打击垫</translation>
     </message>
 </context>
 <context>
     <name>TrackView</name>
     <message>
         <source>Loop layers</source>
-        <translation>Camadas do loop</translation>
+        <translation>循环的层</translation>
     </message>
     <message>
         <source>Drums</source>
-        <translation>Bateria</translation>
+        <translation>鼓</translation>
     </message>
     <message>
         <source>%1 + drums</source>
-        <translation>%1 + bateria</translation>
+        <translation>%1 + 鼓</translation>
     </message>
     <message>
         <source>(empty)</source>
-        <translation>(vazia)</translation>
+        <translation>（空）</translation>
     </message>
     <message>
         <source>The layers of the loop will appear here, one colour each.</source>
-        <translation>As camadas do loop aparecerão aqui, cada uma com sua cor.</translation>
+        <translation>循环的各层将显示在这里，每层一种颜色。</translation>
     </message>
     <message>
         <source>(muted)</source>
-        <translation>(muda)</translation>
+        <translation>（已静音）</translation>
     </message>
     <message>
         <source>REC</source>
@@ -2313,191 +2321,191 @@
     </message>
     <message>
         <source>Count-in...</source>
-        <translation>Contagem...</translation>
+        <translation>预备拍...</translation>
     </message>
     <message>
         <source>Cut the start up to here</source>
-        <translation>Cortar o início até aqui</translation>
+        <translation>裁掉开头到此处</translation>
     </message>
     <message>
         <source>Cut the end from here</source>
-        <translation>Cortar o fim a partir daqui</translation>
+        <translation>从此处裁掉结尾</translation>
     </message>
     <message>
         <source>Undo the cut</source>
-        <translation>Desfazer o corte</translation>
+        <translation>撤销裁剪</translation>
     </message>
     <message>
         <source>Duplicate this block...</source>
-        <translation>Duplicar este bloco...</translation>
+        <translation>复制多份此块...</translation>
     </message>
     <message>
         <source>Copy this block</source>
-        <translation>Copiar este bloco</translation>
+        <translation>复制此块</translation>
     </message>
     <message>
         <source>Paste after the copied block</source>
-        <translation>Colar depois do bloco copiado</translation>
+        <translation>粘贴到复制的块之后</translation>
     </message>
     <message>
         <source>Volume and pan...</source>
-        <translation>Volume e pan...</translation>
+        <translation>音量和声像...</translation>
     </message>
     <message>
         <source>Hear this layer</source>
-        <translation>Ouvir esta camada</translation>
+        <translation>播放此层</translation>
     </message>
     <message>
         <source>Mute this layer</source>
-        <translation>Silenciar esta camada</translation>
+        <translation>静音此层</translation>
     </message>
     <message>
         <source>Remove this block</source>
-        <translation>Remover este bloco</translation>
+        <translation>删除此块</translation>
     </message>
     <message>
         <source>Remove this layer</source>
-        <translation>Apagar esta camada</translation>
+        <translation>删除此层</translation>
     </message>
     <message>
         <source>%1. Drag a block to move it along the loop, or the yellow bars of the selected block to cut its start or end; double click: mute or hear the layer; right click: cut, duplicate, copy, volume...</source>
-        <translation>%1. Arraste um bloco para movê-lo no loop, ou as barras amarelas do bloco selecionado para cortar o início ou o fim; clique duplo: silenciar ou ouvir a camada; clique direito: cortar, duplicar, copiar, volume...</translation>
+        <translation>%1。拖动块可在循环中移动它，拖动所选块的黄色竖条可裁掉开头或结尾；双击：静音或开启该层；右键：裁剪、复制多份、复制、音量...</translation>
     </message>
 </context>
 <context>
     <name>Updater</name>
     <message>
         <source>no version has been published yet.</source>
-        <translation>nenhuma versão foi publicada ainda.</translation>
+        <translation>尚未发布任何版本。</translation>
     </message>
     <message>
         <source>Updates</source>
-        <translation>Atualizações</translation>
+        <translation>更新</translation>
     </message>
     <message>
         <source>Could not check for updates: %1</source>
-        <translation>Não foi possível procurar atualizações: %1</translation>
+        <translation>无法检查更新：%1</translation>
     </message>
     <message>
         <source>The server's answer could not be read: %1</source>
-        <translation>Não foi possível ler a resposta do servidor: %1</translation>
+        <translation>无法读取服务器的响应：%1</translation>
     </message>
     <message>
-        <source>Ritournelle is up to date (version %1).</source>
-        <translation>O Ritournelle está atualizado (versão %1).</translation>
+        <source>SectorRig is up to date (version %1).</source>
+        <translation>SectorRig 已是最新版本（%1）。</translation>
     </message>
     <message>
         <source>Update available</source>
-        <translation>Atualização disponível</translation>
+        <translation>有可用更新</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Ritournelle %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
-        <translation>&lt;b&gt;Ritournelle %1&lt;/b&gt; está disponível.&lt;br&gt;Você tem a versão %2.</translation>
+        <source>&lt;b&gt;SectorRig %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
+        <translation>&lt;b&gt;SectorRig %1&lt;/b&gt; 已发布。&lt;br&gt;您当前的版本为 %2。</translation>
     </message>
     <message>
         <source>What's new:</source>
-        <translation>Novidades:</translation>
+        <translation>新内容：</translation>
     </message>
     <message>
         <source>Open the download page?</source>
-        <translation>Abrir a página de download?</translation>
+        <translation>打开下载页面？</translation>
     </message>
     <message>
-        <source>Install now? Ritournelle will close and start again.</source>
-        <translation>Instalar agora? O Ritournelle será fechado e iniciado novamente.</translation>
+        <source>Install now? SectorRig will close and start again.</source>
+        <translation>现在安装吗？SectorRig 将关闭并重新启动。</translation>
     </message>
     <message>
         <source>Skip this version (do not offer it again at start-up)</source>
-        <translation>Pular esta versão (não oferecer de novo ao iniciar)</translation>
+        <translation>跳过此版本（启动时不再提示）</translation>
     </message>
     <message>
         <source>Open the page</source>
-        <translation>Abrir a página</translation>
+        <translation>打开页面</translation>
     </message>
     <message>
         <source>Install</source>
-        <translation>Instalar</translation>
+        <translation>安装</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation>Fechar</translation>
+        <translation>关闭</translation>
     </message>
     <message>
         <source>Later</source>
-        <translation>Mais tarde</translation>
+        <translation>稍后</translation>
     </message>
     <message>
         <source>Update</source>
-        <translation>Atualização</translation>
+        <translation>更新</translation>
     </message>
     <message>
-        <source>The folder of Ritournelle (%1) cannot be written to: download the new version from the page that will open.</source>
-        <translation>Não é possível gravar na pasta do Ritournelle (%1): baixe a nova versão na página que será aberta.</translation>
+        <source>The folder of SectorRig (%1) cannot be written to: download the new version from the page that will open.</source>
+        <translation>无法写入 SectorRig 的文件夹（%1）：请从即将打开的页面下载新版本。</translation>
     </message>
     <message>
-        <source>Downloading Ritournelle %1...</source>
-        <translation>Baixando o Ritournelle %1...</translation>
+        <source>Downloading SectorRig %1...</source>
+        <translation>正在下载 SectorRig %1...</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancelar</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <source>Could not write %1: %2</source>
-        <translation>Não foi possível gravar %1: %2</translation>
+        <translation>无法写入 %1：%2</translation>
     </message>
     <message>
         <source>Incomplete download (%1). Nothing was changed.</source>
-        <translation>Download incompleto (%1). Nada foi alterado.</translation>
+        <translation>下载不完整（%1）。未做任何更改。</translation>
     </message>
     <message>
         <source>%1 bytes received out of %2</source>
-        <translation>%1 bytes recebidos de %2</translation>
+        <translation>已接收 %1 / %2 字节</translation>
     </message>
     <message>
         <source>The download could not be saved.</source>
-        <translation>Não foi possível salvar o download.</translation>
+        <translation>无法保存下载的文件。</translation>
     </message>
     <message>
         <source>Could not rename the downloaded file to %1.</source>
-        <translation>Não foi possível renomear o arquivo baixado para %1.</translation>
+        <translation>无法将下载的文件重命名为 %1。</translation>
     </message>
     <message>
         <source>Installation postponed. The file is ready: %1</source>
-        <translation>Instalação adiada. O arquivo está pronto: %1</translation>
+        <translation>已推迟安装。文件已就绪：%1</translation>
     </message>
     <message>
         <source>New version downloaded: %1
 Open it from the Finder.</source>
-        <translation>Nova versão baixada: %1
-Abra-a pelo Finder.</translation>
+        <translation>新版本已下载：%1
+请在访达中打开。</translation>
     </message>
     <message>
-        <source>The disk image of Ritournelle %1 is open in the Finder.
+        <source>The disk image of SectorRig %1 is open in the Finder.
 
-Ritournelle will now close: drag the new Ritournelle onto the Applications folder (choose "Replace"), then start it again.</source>
-        <translation>A imagem de disco do Ritournelle %1 está aberta no Finder.
+SectorRig will now close: drag the new SectorRig onto the Applications folder (choose "Replace"), then start it again.</source>
+        <translation>SectorRig %1 的磁盘映像已在访达中打开。
 
-O Ritournelle será fechado: arraste o novo Ritournelle para a pasta Aplicativos (escolha "Substituir") e abra-o novamente.</translation>
+SectorRig 现在将关闭：请将新的 SectorRig 拖到“应用程序”文件夹（选择“替换”），然后重新启动。</translation>
     </message>
     <message>
         <source>Could not start the installer: %1</source>
-        <translation>Não foi possível iniciar o instalador: %1</translation>
+        <translation>无法启动安装程序：%1</translation>
     </message>
     <message>
         <source>New version downloaded but it could not be started: %1</source>
-        <translation>Nova versão baixada, mas não foi possível iniciá-la: %1</translation>
+        <translation>新版本已下载，但无法启动：%1</translation>
     </message>
 </context>
 <context>
     <name>VuMeter</name>
     <message>
         <source>Output level</source>
-        <translation>Nível de saída</translation>
+        <translation>输出电平</translation>
     </message>
     <message>
         <source>Output level, left and right (dB)</source>
-        <translation>Nível de saída, esquerda e direita (dB)</translation>
+        <translation>输出电平，左右声道（dB）</translation>
     </message>
 </context>
 </TS>

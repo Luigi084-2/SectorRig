@@ -81,7 +81,7 @@ public:
     // the audio thread measured since the last call (longest render, longest gap between two buffers).
     QString audioReport();
 
-    // Where Ritournelle looks for its sound bank, in order (environment RITOURNELLE_SOUNDS first).
+    // Where SectorRig looks for its sound bank, in order (environment SECTORRIG_SOUNDS first).
     static QStringList bankCandidates();
     static QString findBank();
     static QStringList compiledAudioSystems();
@@ -159,7 +159,7 @@ public:
     void loopRemove(int layer);
     // Projects: what is needed to go on later where one left off (sounds, levels, sound controls, the loop
     // with its blocks, the tempo, the last recording), as JSON. Loading waits for the sounds when they are
-    // not there yet. False with a reason (English) for a file that is not a Ritournelle project.
+    // not there yet. False with a reason (English) for a file that is not a SectorRig project.
     QJsonObject projectData() const;
     bool loadProject(const QJsonObject& data, QString& error);
     void newProject();                         // the loop and the last recording dropped, controls reset

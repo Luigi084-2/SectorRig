@@ -28,8 +28,8 @@
         <translation>&amp;Монопольный режим (Windows): самая короткая задержка, но звук других программ в это время не слышен</translation>
     </message>
     <message>
-        <source>Ritournelle alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
-        <translation>Ritournelle использует выход единолично (монопольный режим WASAPI). Если система отказывает, используется общий режим, и это окно сообщает об этом.</translation>
+        <source>SectorRig alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared mode is used and this window says so.</source>
+        <translation>SectorRig использует выход единолично (монопольный режим WASAPI). Если система отказывает, используется общий режим, и это окно сообщает об этом.</translation>
     </message>
     <message>
         <source>&amp;Apply</source>
@@ -123,8 +123,8 @@
         <translation>Все порты клавиатуры</translation>
     </message>
     <message>
-        <source>Also shows what the keyboard sends on its other MIDI ports, which Ritournelle does not use. For a test of a new keyboard.</source>
-        <translation>Показывает также, что клавиатура отправляет через другие свои MIDI-порты, которые Ritournelle не использует. Для проверки новой клавиатуры.</translation>
+        <source>Also shows what the keyboard sends on its other MIDI ports, which SectorRig does not use. For a test of a new keyboard.</source>
+        <translation>Показывает также, что клавиатура отправляет через другие свои MIDI-порты, которые SectorRig не использует. Для проверки новой клавиатуры.</translation>
     </message>
     <message>
         <source>Copy all</source>
@@ -733,8 +733,8 @@
         <translation>Открыть проект</translation>
     </message>
     <message>
-        <source>Ritournelle projects (*.rit *.ritournelle)</source>
-        <translation>Проекты Ritournelle (*.rit *.ritournelle)</translation>
+        <source>SectorRig and Ritournelle projects (*.srig *.rit *.ritournelle)</source>
+        <translation>Проекты SectorRig и Ritournelle (*.srig *.rit *.ritournelle)</translation>
     </message>
     <message>
         <source>%1 cannot be opened: %2</source>
@@ -747,6 +747,10 @@
     <message>
         <source>Save the project</source>
         <translation>Сохранить проект</translation>
+    </message>
+    <message>
+        <source>SectorRig projects (*.srig)</source>
+        <translation>Проекты SectorRig (*.srig)</translation>
     </message>
     <message>
         <source>%1 cannot be written: %2</source>
@@ -925,8 +929,8 @@
         <translation>Автоматически (язык системы)</translation>
     </message>
     <message>
-        <source>Help translate Ritournelle...</source>
-        <translation>Помочь перевести Ritournelle...</translation>
+        <source>Help translate SectorRig...</source>
+        <translation>Помочь перевести SectorRig...</translation>
     </message>
     <message>
         <source>&amp;Help</source>
@@ -937,8 +941,8 @@
         <translation>Проверить &amp;обновления...</translation>
     </message>
     <message>
-        <source>Ritournelle &amp;website (downloads)</source>
-        <translation>&amp;Сайт Ritournelle (загрузки)</translation>
+        <source>SectorRig &amp;website (downloads)</source>
+        <translation>&amp;Сайт SectorRig (загрузки)</translation>
     </message>
     <message>
         <source>Check for updates at start-up</source>
@@ -949,8 +953,8 @@
         <translation>&amp;Сообщить о проблеме...</translation>
     </message>
     <message>
-        <source>&amp;About Ritournelle</source>
-        <translation>&amp;О программе Ritournelle</translation>
+        <source>&amp;About SectorRig</source>
+        <translation>&amp;О программе SectorRig</translation>
     </message>
     <message>
         <source>&amp;Controller</source>
@@ -1061,16 +1065,20 @@
         <translation>Кнопка %1</translation>
     </message>
     <message>
-        <source>About Ritournelle</source>
-        <translation>О программе Ritournelle</translation>
+        <source>About SectorRig</source>
+        <translation>О программе SectorRig</translation>
     </message>
     <message>
         <source>&lt;p&gt;By %1. Download page: %2&lt;/p&gt;</source>
         <translation>&lt;p&gt;Автор: %1. Страница загрузки: %2&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; Ritournelle is not affiliated with Arturia.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Свободная программа для Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 и KeyLab mk3: звуки, лупер и запись.&lt;/p&gt;&lt;p&gt;Лицензия: GNU GPL версии 3 или более поздней. Исходный код и загрузки: %1&lt;/p&gt;&lt;p&gt;Использует Qt (LGPL), FluidSynth (LGPL), labsupport Саймона Питера (BSD-2-Clause), RtMidi Гэри П. Скавоне (лицензия типа MIT), miniaudio Дэвида Рида (общественное достояние), а также звуки GeneralUser GS С. Кристиана Коллинза. MiniLab и KeyLab — товарные знаки Arturia; Ritournelle не связан с Arturia.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Based on Ritournelle: %1&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Основано на Ritournelle: %1&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Свободная программа для Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 и KeyLab mk3: звуки, лупер и запись.&lt;/p&gt;&lt;p&gt;Лицензия: GNU GPL версии 3 или более поздней. Исходный код и загрузки: %1&lt;/p&gt;&lt;p&gt;Использует Qt (LGPL), FluidSynth (LGPL), labsupport Саймона Питера (BSD-2-Clause), RtMidi Гэри П. Скавоне (лицензия типа MIT), miniaudio Дэвида Рида (общественное достояние), а также звуки GeneralUser GS С. Кристиана Коллинза. MiniLab и KeyLab — товарные знаки Arturia; SectorRig не связан с Arturia.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
@@ -1124,8 +1132,8 @@
         <translation>&amp;Импорт пьесы...</translation>
     </message>
     <message>
-        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in Ritournelle, updates included.</source>
-        <translation>Файл MIDI (.mid) или MusicXML (.musicxml, .mxl). Его можно и перетащить на окно. Он остаётся в Ritournelle, в том числе после обновлений.</translation>
+        <source>A MIDI (.mid) or MusicXML (.musicxml, .mxl) file. You can also drop it on the window. It stays in SectorRig, updates included.</source>
+        <translation>Файл MIDI (.mid) или MusicXML (.musicxml, .mxl). Его можно и перетащить на окно. Он остаётся в SectorRig, в том числе после обновлений.</translation>
     </message>
     <message>
         <source>Import a &amp;folder...</source>
@@ -1248,8 +1256,8 @@
         <translation>моя пьеса</translation>
     </message>
     <message>
-        <source>Public domain, arranged for Ritournelle</source>
-        <translation>Общественное достояние, аранжировка для Ritournelle</translation>
+        <source>Public domain, arranged for SectorRig</source>
+        <translation>Общественное достояние, аранжировка для SectorRig</translation>
     </message>
     <message>
         <source>From %1 (%2)</source>
@@ -1409,8 +1417,8 @@
         <translation>&amp;Убрать</translation>
     </message>
     <message>
-        <source>Takes the instrument out of Ritournelle's list; its files stay where they are.</source>
-        <translation>Убирает инструмент из списка Ritournelle; его файлы остаются на месте.</translation>
+        <source>Takes the instrument out of SectorRig's list; its files stay where they are.</source>
+        <translation>Убирает инструмент из списка SectorRig; его файлы остаются на месте.</translation>
     </message>
     <message>
         <source>Free &amp;instruments...</source>
@@ -2163,20 +2171,20 @@
         <translation>Звук: запуск...</translation>
     </message>
     <message>
-        <source>No sound bank found: reinstall Ritournelle (or set the RITOURNELLE_SOUNDS variable to a folder of .sf2 files).</source>
-        <translation>Банк звуков не найден: переустановите Ritournelle (или укажите в переменной RITOURNELLE_SOUNDS папку с файлами .sf2).</translation>
+        <source>No sound bank found: reinstall SectorRig (or set the SECTORRIG_SOUNDS variable to a folder of .sf2 files).</source>
+        <translation>Банк звуков не найден: переустановите SectorRig (или укажите в переменной SECTORRIG_SOUNDS папку с файлами .sf2).</translation>
     </message>
     <message>
         <source>The sound bank %1 cannot be read: %2</source>
         <translation>Не удаётся прочитать банк звуков %1: %2</translation>
     </message>
     <message>
-        <source>No sound output found: plug in headphones or speakers. Ritournelle tries again every few seconds.</source>
-        <translation>Звуковой выход не найден: подключите наушники или колонки. Ritournelle пробует снова каждые несколько секунд.</translation>
+        <source>No sound output found: plug in headphones or speakers. SectorRig tries again every few seconds.</source>
+        <translation>Звуковой выход не найден: подключите наушники или колонки. SectorRig пробует снова каждые несколько секунд.</translation>
     </message>
     <message>
-        <source>The sound output cannot be used (%1). Close the programs that may hold it; Ritournelle tries again every few seconds.</source>
-        <translation>Звуковой выход недоступен (%1). Закройте программы, которые могут его занимать; Ritournelle пробует снова каждые несколько секунд.</translation>
+        <source>The sound output cannot be used (%1). Close the programs that may hold it; SectorRig tries again every few seconds.</source>
+        <translation>Звуковой выход недоступен (%1). Закройте программы, которые могут его занимать; SectorRig пробует снова каждые несколько секунд.</translation>
     </message>
     <message>
         <source>Sound: %1 (%2), %3 kHz, latency about %4 ms.</source>
@@ -2383,16 +2391,16 @@
         <translation>Не удалось прочитать ответ сервера: %1</translation>
     </message>
     <message>
-        <source>Ritournelle is up to date (version %1).</source>
-        <translation>Ritournelle обновлён (версия %1).</translation>
+        <source>SectorRig is up to date (version %1).</source>
+        <translation>SectorRig обновлён (версия %1).</translation>
     </message>
     <message>
         <source>Update available</source>
         <translation>Доступно обновление</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Ritournelle %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
-        <translation>Доступна &lt;b&gt;Ritournelle %1&lt;/b&gt;.&lt;br&gt;У вас версия %2.</translation>
+        <source>&lt;b&gt;SectorRig %1&lt;/b&gt; is available.&lt;br&gt;You have version %2.</source>
+        <translation>Доступна &lt;b&gt;SectorRig %1&lt;/b&gt;.&lt;br&gt;У вас версия %2.</translation>
     </message>
     <message>
         <source>What's new:</source>
@@ -2403,8 +2411,8 @@
         <translation>Открыть страницу загрузки?</translation>
     </message>
     <message>
-        <source>Install now? Ritournelle will close and start again.</source>
-        <translation>Установить сейчас? Ritournelle закроется и запустится снова.</translation>
+        <source>Install now? SectorRig will close and start again.</source>
+        <translation>Установить сейчас? SectorRig закроется и запустится снова.</translation>
     </message>
     <message>
         <source>Skip this version (do not offer it again at start-up)</source>
@@ -2431,12 +2439,12 @@
         <translation>Обновление</translation>
     </message>
     <message>
-        <source>The folder of Ritournelle (%1) cannot be written to: download the new version from the page that will open.</source>
-        <translation>Папка Ritournelle (%1) недоступна для записи: скачайте новую версию со страницы, которая откроется.</translation>
+        <source>The folder of SectorRig (%1) cannot be written to: download the new version from the page that will open.</source>
+        <translation>Папка SectorRig (%1) недоступна для записи: скачайте новую версию со страницы, которая откроется.</translation>
     </message>
     <message>
-        <source>Downloading Ritournelle %1...</source>
-        <translation>Загрузка Ritournelle %1...</translation>
+        <source>Downloading SectorRig %1...</source>
+        <translation>Загрузка SectorRig %1...</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2473,12 +2481,12 @@ Open it from the Finder.</source>
 Откройте её в Finder.</translation>
     </message>
     <message>
-        <source>The disk image of Ritournelle %1 is open in the Finder.
+        <source>The disk image of SectorRig %1 is open in the Finder.
 
-Ritournelle will now close: drag the new Ritournelle onto the Applications folder (choose "Replace"), then start it again.</source>
-        <translation>Образ диска Ritournelle %1 открыт в Finder.
+SectorRig will now close: drag the new SectorRig onto the Applications folder (choose "Replace"), then start it again.</source>
+        <translation>Образ диска SectorRig %1 открыт в Finder.
 
-Ritournelle сейчас закроется: перетащите новый Ritournelle в папку «Программы» (выберите «Заменить») и запустите его снова.</translation>
+SectorRig сейчас закроется: перетащите новый SectorRig в папку «Программы» (выберите «Заменить») и запустите его снова.</translation>
     </message>
     <message>
         <source>Could not start the installer: %1</source>

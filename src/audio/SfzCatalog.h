@@ -33,7 +33,7 @@ struct SfzCatalogEntry {
     QList<SfzProgram> programs;
 };
 
-// The catalogue: built in (:/data/sfz-catalog.json), or the file named by RITOURNELLE_SFZ_CATALOG (tests).
+// The catalogue: built in (:/data/sfz-catalog.json), or the file named by SECTORRIG_SFZ_CATALOG (tests).
 // Empty and ERROR set if it cannot be read.
 QList<SfzCatalogEntry> loadSfzCatalog(QString* error = nullptr);
 QList<SfzCatalogEntry> parseSfzCatalog(const QByteArray& json, QString* error = nullptr);
@@ -63,7 +63,7 @@ struct UnzipResult {
 UnzipResult unzipFolder(const QString& zip, const QString& root, const QString& dest,
                         const std::function<void(qint64)>& progress = {}, const std::atomic<bool>* cancel = nullptr);
 
-// The library folder: where instruments are installed ("SFZ" in Ritournelle's data folder unless changed).
+// The library folder: where instruments are installed ("SFZ" in SectorRig's data folder unless changed).
 QString sfzLibraryFolder();
 void setSfzLibraryFolder(const QString& folder);
 

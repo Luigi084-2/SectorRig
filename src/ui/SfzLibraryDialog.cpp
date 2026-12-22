@@ -387,7 +387,7 @@ void SfzLibraryDialog::next() {
         return;
     }
     QNetworkRequest rq{QUrl(e.url)};
-    rq.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Ritournelle/" RITOURNELLE_VERSION_STRING));
+    rq.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("SectorRig/" SECTORRIG_VERSION_STRING));
     rq.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     rq.setTransferTimeout(60000);   // a minute without anything received
     m_reply = m_net->get(rq);

@@ -1,19 +1,19 @@
 <!DOCTYPE RCC>
 <RCC version="1.0">
     <qresource prefix="/images">
-        <file alias="ritournelle.png">icons/ritournelle.png</file>
+        <file alias="sectorrig.png">icons/sectorrig.png</file>
         <file alias="splash.png">images/splash.png</file>
     </qresource>
     <!-- Translations: the .ts files themselves (read by TsTranslator, no lrelease step). -->
     <qresource prefix="/i18n">
-        <file alias="ritournelle_fr.ts">../../translations/ritournelle_fr.ts</file>
-        <file alias="ritournelle_de.ts">../../translations/ritournelle_de.ts</file>
-        <file alias="ritournelle_es.ts">../../translations/ritournelle_es.ts</file>
-        <file alias="ritournelle_it.ts">../../translations/ritournelle_it.ts</file>
-        <file alias="ritournelle_pt_BR.ts">../../translations/ritournelle_pt_BR.ts</file>
-        <file alias="ritournelle_ru.ts">../../translations/ritournelle_ru.ts</file>
-        <file alias="ritournelle_zh_CN.ts">../../translations/ritournelle_zh_CN.ts</file>
-        <file alias="ritournelle_ja.ts">../../translations/ritournelle_ja.ts</file>
+        <file alias="sectorrig_fr.ts">../../translations/sectorrig_fr.ts</file>
+        <file alias="sectorrig_de.ts">../../translations/sectorrig_de.ts</file>
+        <file alias="sectorrig_es.ts">../../translations/sectorrig_es.ts</file>
+        <file alias="sectorrig_it.ts">../../translations/sectorrig_it.ts</file>
+        <file alias="sectorrig_pt_BR.ts">../../translations/sectorrig_pt_BR.ts</file>
+        <file alias="sectorrig_ru.ts">../../translations/sectorrig_ru.ts</file>
+        <file alias="sectorrig_zh_CN.ts">../../translations/sectorrig_zh_CN.ts</file>
+        <file alias="sectorrig_ja.ts">../../translations/sectorrig_ja.ts</file>
     </qresource>
     <!-- The catalogue of free SFZ instruments (tools/sfz-catalog). -->
     <qresource prefix="/data">

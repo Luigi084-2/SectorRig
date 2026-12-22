@@ -3,6 +3,18 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## alpha 0.00 — 2026-12-22
+
+The base of SectorRig, a fork of Ritournelle 1.0 (commit 7a3fcfa). Not published as a release. / La base de
+SectorRig, fork de Ritournelle 1.0. Pas publiée comme version.
+
+- New name, provisional icon, own settings, installer and updates: SectorRig and Ritournelle live side by side. /
+  Nouveau nom, icône provisoire, réglages, installateur et mises à jour séparés de Ritournelle.
+- Projects are saved as `.srig`; those of Ritournelle (`.rit`) are imported, never overwritten by Save. / Projets
+  en `.srig` ; ceux de Ritournelle s'importent sans être écrasés.
+
+# Ritournelle, before the fork / avant le fork
+
 ## 1.0 — 2026-12-14
 
 The first finished version: playing, sounds (General MIDI, 80s synths, SFZ instruments and their free library),

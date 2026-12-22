@@ -116,7 +116,7 @@ static void files(const char* bank) {
     e.frame = 36000;
     take.events.push_back(e);
 
-    const auto dir = std::filesystem::temp_directory_path() / "ritournelle-test-export";
+    const auto dir = std::filesystem::temp_directory_path() / "sectorrig-test-export";
     std::filesystem::create_directories(dir);
     struct Case {
         ExportOptions::Format f;

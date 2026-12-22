@@ -122,7 +122,7 @@ void DiagnosticDialog::retranslate() {
     m_mark->setText(tr("Mark %1").arg(m_marks + 1));
     m_mark->setToolTip(tr("Adds a numbered line to the list, to tell the steps of a test apart."));
     m_listenAll->setText(tr("All the keyboard's ports"));
-    m_listenAll->setToolTip(tr("Also shows what the keyboard sends on its other MIDI ports, which Ritournelle does not use. "
+    m_listenAll->setToolTip(tr("Also shows what the keyboard sends on its other MIDI ports, which SectorRig does not use. "
                                "For a test of a new keyboard."));
     m_copy->setText(tr("Copy all"));
     m_save->setText(tr("Save..."));
@@ -132,8 +132,8 @@ void DiagnosticDialog::retranslate() {
 
 QString DiagnosticDialog::header() const {
     QString h;
-    h += QStringLiteral("Ritournelle %1 (%2) - %3 %4\n")
-             .arg(QStringLiteral(RITOURNELLE_VERSION_LABEL), QStringLiteral(RITOURNELLE_VERSION_STRING),
+    h += QStringLiteral("SectorRig %1 (%2) - %3 %4\n")
+             .arg(QStringLiteral(SECTORRIG_VERSION_LABEL), QStringLiteral(SECTORRIG_VERSION_STRING),
                   QSysInfo::prettyProductName(), QSysInfo::currentCpuArchitecture());
     h += QStringLiteral("MIDI: %1\n").arg(rt::device::MiniLabDevice::compiledBackends().join(QStringLiteral(", ")));
     if (!m_audioLine.isEmpty()) h += m_audioLine + QLatin1Char('\n');
@@ -180,7 +180,7 @@ void DiagnosticDialog::save() {
     QString dir = QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
     if (dir.isEmpty()) dir = QDir::homePath();
     const QString suggested = QDir(dir).filePath(
-        QStringLiteral("ritournelle-midi-%1.txt").arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"))));
+        QStringLiteral("sectorrig-midi-%1.txt").arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss"))));
     const QString file = QFileDialog::getSaveFileName(this, tr("Save the MIDI diagnostic"), suggested, tr("Text files (*.txt)"));
     if (file.isEmpty()) return;
     QFile f(file);

@@ -324,7 +324,7 @@ static void catalogueTests(const QString& realCatalogue) {
     CHECK(parseSfzCatalog("not json", &err).isEmpty());
 
     if (realCatalogue.isEmpty()) return;
-    qputenv("RITOURNELLE_SFZ_CATALOG", realCatalogue.toLocal8Bit());
+    qputenv("SECTORRIG_SFZ_CATALOG", realCatalogue.toLocal8Bit());
     const auto real = loadSfzCatalog(&err);
     CHECK(real.size() >= 50);
     int light = 0, programs = 0, kits = 0;

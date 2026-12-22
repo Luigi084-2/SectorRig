@@ -76,8 +76,8 @@ QList<SfzCatalogEntry> parseSfzCatalog(const QByteArray& json, QString* error) {
 }
 
 QList<SfzCatalogEntry> loadSfzCatalog(QString* error) {
-    const QString path = qEnvironmentVariableIsSet("RITOURNELLE_SFZ_CATALOG")
-                             ? qEnvironmentVariable("RITOURNELLE_SFZ_CATALOG")
+    const QString path = qEnvironmentVariableIsSet("SECTORRIG_SFZ_CATALOG")
+                             ? qEnvironmentVariable("SECTORRIG_SFZ_CATALOG")
                              : QStringLiteral(":/data/sfz-catalog.json");
     QFile f(path);
     if (!f.open(QIODevice::ReadOnly)) {
@@ -408,7 +408,7 @@ QString sfzLibraryFolder() {
 void setSfzLibraryFolder(const QString& folder) { QSettings().setValue(QStringLiteral("sfzLibrary/folder"), folder); }
 
 namespace {
-const QString kNote = QStringLiteral("ritournelle-installed.json");   // beside the instrument's files
+const QString kNote = QStringLiteral("sectorrig-installed.json");   // beside the instrument's files
 }
 
 SfzInstalled sfzInstalled(const QString& folder) {

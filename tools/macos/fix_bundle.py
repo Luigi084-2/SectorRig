@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rend une Ritournelle.app autonome et cohérente après macdeployqt (Qt de vcpkg en bibliothèques .dylib).
+"""Rend une SectorRig.app autonome et cohérente après macdeployqt (Qt de vcpkg en bibliothèques .dylib).
 
-Usage : fix_bundle.py <Ritournelle.app> <dossier lib vcpkg> [<autre dossier lib> ...]
+Usage : fix_bundle.py <SectorRig.app> <dossier lib vcpkg> [<autre dossier lib> ...]
 
 Pourquoi : vcpkg fournit Qt en .dylib (libQt6Core.6.dylib -> libQt6Core.6.12.0.dylib) et non en frameworks ;
 macdeployqt copie alors les bibliothèques sous un nom et laisse les plugins (Cocoa, styles, images) pointer vers

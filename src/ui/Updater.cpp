@@ -43,14 +43,14 @@ Platform currentPlatform() {
 }
 
 QUrl releaseUrl() {
-    const QByteArray env = qgetenv("RITOURNELLE_UPDATE_URL");
+    const QByteArray env = qgetenv("SECTORRIG_UPDATE_URL");
     if (!env.isEmpty()) return QUrl(QString::fromUtf8(env));
     return QUrl(QStringLiteral("https://api.github.com/repos/%1/releases/latest").arg(QLatin1String(rt::core::kRepository)));
 }
 
 QNetworkRequest request(const QUrl& url) {
     QNetworkRequest rq(url);
-    rq.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("Ritournelle/" RITOURNELLE_VERSION_STRING));
+    rq.setHeader(QNetworkRequest::UserAgentHeader, QStringLiteral("SectorRig/" SECTORRIG_VERSION_STRING));
     rq.setRawHeader("Accept", "application/vnd.github+json");
     rq.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
     rq.setTransferTimeout(30000);
@@ -112,11 +112,11 @@ void Updater::onRelease(const QByteArray& data, bool silent) {
         if (!silent) Dialogs::warning(m_window, tr("Updates"), tr("The server's answer could not be read: %1").arg(err));
         return;
     }
-    const rt::core::Version local = rt::core::parseVersion(QStringLiteral(RITOURNELLE_VERSION_STRING));
+    const rt::core::Version local = rt::core::parseVersion(QStringLiteral(SECTORRIG_VERSION_STRING));
     if (!rt::core::isNewer(r.version, local)) {
         if (!silent)
             Dialogs::information(m_window, tr("Updates"),
-                                 tr("Ritournelle is up to date (version %1).").arg(QStringLiteral(RITOURNELLE_VERSION_LABEL)));
+                                 tr("SectorRig is up to date (version %1).").arg(QStringLiteral(SECTORRIG_VERSION_LABEL)));
         return;
     }
     QSettings settings;
@@ -127,8 +127,8 @@ void Updater::onRelease(const QByteArray& data, bool silent) {
     dlg.setWindowTitle(tr("Update available"));
     dlg.setMinimumWidth(520);
     auto* lay = new QVBoxLayout(&dlg);
-    lay->addWidget(new QLabel(tr("<b>Ritournelle %1</b> is available.<br>You have version %2.")
-                                  .arg(label(r.version), QStringLiteral(RITOURNELLE_VERSION_LABEL))));
+    lay->addWidget(new QLabel(tr("<b>SectorRig %1</b> is available.<br>You have version %2.")
+                                  .arg(label(r.version), QStringLiteral(SECTORRIG_VERSION_LABEL))));
     if (!r.notes.isEmpty()) {
         lay->addWidget(new QLabel(tr("What's new:")));
         auto* notes = new QTextBrowser;
@@ -138,7 +138,7 @@ void Updater::onRelease(const QByteArray& data, bool silent) {
         lay->addWidget(notes, 1);
     }
     lay->addWidget(new QLabel(r.assetUrl.isEmpty() ? tr("Open the download page?")
-                                                   : tr("Install now? Ritournelle will close and start again.")));
+                                                   : tr("Install now? SectorRig will close and start again.")));
     auto* skip = new QCheckBox(tr("Skip this version (do not offer it again at start-up)"));
     skip->setChecked(skipped);
     lay->addWidget(skip);
@@ -175,7 +175,7 @@ void Updater::install(const ReleaseInfo& r) {
         target = cur.dir().filePath(r.assetName);
         if (!QFileInfo(cur.absolutePath()).isWritable()) {
             Dialogs::warning(m_window, tr("Update"),
-                             tr("The folder of Ritournelle (%1) cannot be written to: download the new version from the page that will open.")
+                             tr("The folder of SectorRig (%1) cannot be written to: download the new version from the page that will open.")
                                  .arg(QDir::toNativeSeparators(cur.absolutePath())));
             QDesktopServices::openUrl(QUrl(r.pageUrl));
             return;
@@ -188,7 +188,7 @@ void Updater::install(const ReleaseInfo& r) {
         target = QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation)).filePath(r.assetName);
     }
 
-    auto* progress = new QProgressDialog(tr("Downloading Ritournelle %1...").arg(label(r.version)), tr("Cancel"), 0, 100, m_window);
+    auto* progress = new QProgressDialog(tr("Downloading SectorRig %1...").arg(label(r.version)), tr("Cancel"), 0, 100, m_window);
     progress->setWindowTitle(tr("Update"));
     progress->setWindowModality(Qt::WindowModal);
     progress->setMinimumDuration(0);
@@ -247,14 +247,14 @@ void Updater::finishDownload(const ReleaseInfo& r, const QString& file) {
         return;
     }
     if (currentPlatform() == Platform::MacOS) {
-        // The Finder mounts the disk image; the user drags Ritournelle onto Applications (replace).
+        // The Finder mounts the disk image; the user drags SectorRig onto Applications (replace).
         if (!QDesktopServices::openUrl(QUrl::fromLocalFile(file))) {
             Dialogs::warning(m_window, tr("Update"), tr("New version downloaded: %1\nOpen it from the Finder.").arg(file));
             return;
         }
         Dialogs::information(m_window, tr("Update"),
-                             tr("The disk image of Ritournelle %1 is open in the Finder.\n\nRitournelle will now close: drag the new "
-                                "Ritournelle onto the Applications folder (choose \"Replace\"), then start it again.")
+                             tr("The disk image of SectorRig %1 is open in the Finder.\n\nSectorRig will now close: drag the new "
+                                "SectorRig onto the Applications folder (choose \"Replace\"), then start it again.")
                                  .arg(label(r.version)));
         QApplication::quit();
         return;

@@ -1,13 +1,13 @@
-# Publier une nouvelle version de Ritournelle
+# Publier une nouvelle version de SectorRig
 
 Même fonctionnement que VLCAD. Les versions sont compilées et publiées par GitHub Actions
-(`.github/workflows/build.yml`). Ritournelle installé chez les utilisateurs vérifie la dernière version publiée
-(`https://api.github.com/repos/Luigi084/Ritournelle/releases/latest`) et propose la mise à jour.
+(`.github/workflows/build.yml`). SectorRig installé chez les utilisateurs vérifie la dernière version publiée
+(`https://api.github.com/repos/Luigi084-2/SectorRig/releases/latest`) et propose la mise à jour.
 
 ## À chaque version
 
 **Règle : toute évolution poussée sur `main` avec un nouveau numéro de version devient une mise à jour**
-proposée à tous ceux qui ont Ritournelle installé. Aucune étiquette à créer à la main.
+proposée à tous ceux qui ont SectorRig installé. Aucune étiquette à créer à la main.
 
 1. Numéro de version dans `CMakeLists.txt`, **les deux lignes du haut** (c'est le seul endroit : l'icône Windows,
    l'application macOS et l'installateur le reprennent).
@@ -19,11 +19,14 @@ proposée à tous ceux qui ont Ritournelle installé. Aucune étiquette à crée
 4. Envoyer le code : `git add -A`, `git commit -m "alpha 0.02"`, `git push`.
 5. GitHub Actions voit que la version `v0.0.2` n'existe pas encore : il compile Windows, Linux et macOS, lance
    tous les tests et l'auto-test des paquets, puis crée l'étiquette `v0.0.2` sur ce commit et publie la version
-   avec `Ritournelle-Setup-alpha-0.02.exe`, le zip portable, `Ritournelle-alpha-0.02-x86_64.AppImage` et
-   `Ritournelle-0.0.2-macos-universal.dmg`. Si seul macOS échoue, la version est publiée sans .dmg.
+   avec `SectorRig-Setup-alpha-0.02.exe`, le zip portable, `SectorRig-alpha-0.02-x86_64.AppImage` et
+   `SectorRig-0.0.2-macos-universal.dmg`. Si seul macOS échoue, la version est publiée sans .dmg.
    Suivi : onglet **Actions** du dépôt. Si un test échoue, rien n'est publié.
 
 Un push **sans changement de numéro** ne fait que compiler et tester sous Linux : les utilisateurs ne voient rien.
+
+**Exception : la version `0.0.0` (base du fork) n'est jamais publiée**, elle est seulement compilée et testée.
+La première version publiée sera `alpha 0.01` = `0.0.1`.
 
 ## Durées
 
@@ -35,7 +38,7 @@ Un push **sans changement de numéro** ne fait que compiler et tester sous Linux
 
 ## Essayer sans publier
 
-Onglet **Actions** > « Ritournelle » > **Run workflow** : installateur, AppImage et dmg en artefacts
+Onglet **Actions** > « SectorRig » > **Run workflow** : installateur, AppImage et dmg en artefacts
 téléchargeables, sans créer de version.
 
 ## Points d'attention

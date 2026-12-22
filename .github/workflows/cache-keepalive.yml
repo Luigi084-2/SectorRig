@@ -26,11 +26,11 @@ jobs:
           - name: macOS arm64
             runner: macos-15
             sep: '/'
-            prefix: "vcpkg-arm64-osx-ritournelle-"
+            prefix: "vcpkg-arm64-osx-sectorrig-"
           - name: macOS x86_64
             runner: macos-15-intel
             sep: '/'
-            prefix: "vcpkg-x64-osx-ritournelle-"
+            prefix: "vcpkg-x64-osx-sectorrig-"
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5

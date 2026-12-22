@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableDelayedExpansion
-rem Builds Ritournelle on Windows with Visual Studio 2022 and vcpkg (Qt 6), then runs the tests.
+rem Builds SectorRig on Windows with Visual Studio 2022 and vcpkg (Qt 6), then runs the tests.
 where cmake >nul 2>nul || (echo [ERROR] CMake not found in PATH. & exit /b 1)
 if "%VCPKG_ROOT%"=="" (echo [ERROR] VCPKG_ROOT is not set. Install vcpkg and set VCPKG_ROOT. & exit /b 1)
 if not exist "%VCPKG_ROOT%\vcpkg.exe" (echo [ERROR] vcpkg.exe not found in %VCPKG_ROOT%. & exit /b 1)
@@ -26,5 +26,5 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [OK] Program: build\windows\Release\ritournelle.exe
+echo [OK] Program: build\windows\Release\sectorrig.exe
 endlocal

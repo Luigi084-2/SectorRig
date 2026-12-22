@@ -34,7 +34,7 @@ struct Score {
     void sort();
 };
 
-// Ritournelle's own text for the pieces it ships (.rsc), one line per field:
+// SectorRig's own text for the pieces it ships (.rsc), one line per field:
 //   title: Au clair de la lune        composer: ...        level: 1        tempo: 100        genre: Folk
 //   time: 4/4                          key: 0  (sharps > 0, flats < 0)
 //   right: c5/4 c5 c5 d5 | e5/2 d5 |   (several "right:" lines follow each other; also "left:")

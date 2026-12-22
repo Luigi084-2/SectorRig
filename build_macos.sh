@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Builds Ritournelle on macOS (one architecture) with vcpkg (Qt 6), then runs the tests.
+# Builds SectorRig on macOS (one architecture) with vcpkg (Qt 6), then runs the tests.
 # Usage: VCPKG_ROOT=~/vcpkg ./build_macos.sh [arm64|x86_64]      (default: the machine's architecture)
-# Result: build/macos-<arch>/Ritournelle.app (not standalone: see package_macos.sh for the application to ship).
+# Result: build/macos-<arch>/SectorRig.app (not standalone: see package_macos.sh for the application to ship).
 #
-# Qt is built by vcpkg for macOS 14.4 at least (triplets/<arch>-osx-ritournelle.cmake): the first build takes
+# Qt is built by vcpkg for macOS 14.4 at least (triplets/<arch>-osx-sectorrig.cmake): the first build takes
 # about an hour, then vcpkg's binary cache is reused.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -13,8 +13,8 @@ info() { echo "[INFO] $*"; }
 
 ARCH="${1:-$(uname -m)}"
 case "$ARCH" in
-    arm64) TRIPLET=arm64-osx-ritournelle ;;
-    x86_64) TRIPLET=x64-osx-ritournelle ;;
+    arm64) TRIPLET=arm64-osx-sectorrig ;;
+    x86_64) TRIPLET=x64-osx-sectorrig ;;
     *) err "Unknown architecture: $ARCH (arm64 or x86_64)" ;;
 esac
 [[ "$(uname -s)" == "Darwin" ]] || err "This script is for macOS."
@@ -42,6 +42,6 @@ cmake --build "$BUILD_DIR" --parallel || err "Build failed."
 info "Tests"
 QT_QPA_PLATFORM=offscreen ctest --test-dir "$BUILD_DIR" --output-on-failure || err "Some tests failed."
 
-[[ -x "$BUILD_DIR/Ritournelle.app/Contents/MacOS/Ritournelle" ]] || err "Ritournelle.app not found in $BUILD_DIR."
-file "$BUILD_DIR/Ritournelle.app/Contents/MacOS/Ritournelle"
-info "Built and tested: $BUILD_DIR/Ritournelle.app ($ARCH)"
+[[ -x "$BUILD_DIR/SectorRig.app/Contents/MacOS/SectorRig" ]] || err "SectorRig.app not found in $BUILD_DIR."
+file "$BUILD_DIR/SectorRig.app/Contents/MacOS/SectorRig"
+info "Built and tested: $BUILD_DIR/SectorRig.app ($ARCH)"

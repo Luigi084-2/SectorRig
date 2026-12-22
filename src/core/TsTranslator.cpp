@@ -49,7 +49,7 @@ bool TsTranslator::loadTs(QIODevice* device, QString* error) {
             } else if (inMessage && name == QLatin1String("translation")) {
                 const QString type = xml.attributes().value(QLatin1String("type")).toString();
                 usable = type.isEmpty();
-                // Plural forms: the first one is taken (no message of Ritournelle uses plurals yet).
+                // Plural forms: the first one is taken (no message of SectorRig uses plurals yet).
                 QString text;
                 bool numerus = false;
                 while (!(xml.isEndElement() && xml.name() == QLatin1String("translation")) && !xml.atEnd()) {

@@ -52,7 +52,7 @@ AudioOutputDialog::AudioOutputDialog(Engine* engine, QWidget* parent) : QDialog(
     m_buffer = new QComboBox;
     form->addRow(tr("&Buffer:"), m_buffer);
     m_exclusive = new QCheckBox(tr("&Exclusive mode (Windows): the shortest delay, but no sound from other programs meanwhile"));
-    m_exclusive->setToolTip(tr("Ritournelle alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared "
+    m_exclusive->setToolTip(tr("SectorRig alone uses the output (WASAPI exclusive mode). If the system refuses it, the shared "
                                "mode is used and this window says so."));
 #ifdef Q_OS_WIN
     form->addRow(QString(), m_exclusive);

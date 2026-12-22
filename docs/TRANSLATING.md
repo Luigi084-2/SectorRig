@@ -1,9 +1,9 @@
-# Translating Ritournelle / Traduire Ritournelle
+# Translating SectorRig / Traduire SectorRig
 
 *[Français plus bas](#français).*
 
-Every text of Ritournelle is in one file per language: `translations/ritournelle_<language>.ts`
-(the Qt Linguist format, also read by [Weblate](https://weblate.org)). Ritournelle reads these files directly:
+Every text of SectorRig is in one file per language: `translations/sectorrig_<language>.ts`
+(the Qt Linguist format, also read by [Weblate](https://weblate.org)). SectorRig reads these files directly:
 no tool to run, a corrected file is used as it is.
 
 Languages today: `fr` Français, `de` Deutsch, `es` Español, `it` Italiano, `pt_BR` Português (Brasil),
@@ -12,18 +12,18 @@ The first translations were written for the first version: **native speakers, pl
 
 ## Correct a translation
 
-1. Open `translations/ritournelle_<language>.ts` in [Qt Linguist](https://doc.qt.io/qt-6/linguist-translators.html)
+1. Open `translations/sectorrig_<language>.ts` in [Qt Linguist](https://doc.qt.io/qt-6/linguist-translators.html)
    or in any text editor (it is XML: `<source>` is the English text, `<translation>` yours).
 2. Keep `%1`, `%2`... (replaced by numbers or names), the tags such as `<b>` or `<br>`, and one `&` in menu
    names (the letter after it is the keyboard shortcut; Chinese and Japanese write it as `(&F)` at the end).
-3. Send the file in an [issue](https://github.com/Luigi084/Ritournelle/issues) or a pull request.
+3. Send the file in an [issue](https://github.com/Luigi084-2/SectorRig/issues) or a pull request.
 
 `python3 tools/i18n/ts_tool.py check` says how much of each language is translated and refuses a translation
 that lost a `%1` or a tag.
 
 ## Texts shown on the keyboard's display
 
-The MiniLab 3 display shows Latin letters only (ASCII). Ritournelle writes accents without them (é -> e) and
+The MiniLab 3 display shows Latin letters only (ASCII). SectorRig writes accents without them (é -> e) and
 Cyrillic in Latin letters (Пэд -> Ped). When a translation cannot be written in Latin letters (Chinese, Japanese),
 the display shows the English text. Keep these texts short (about 16 characters): *Ready to play, Pad %1,
 Velocity %1, Knob %1, Fader %1, Play, Stop, Record, Loop, Tap tempo, Sound library: soon*.
@@ -43,8 +43,8 @@ file is not in step with the code.
 
 ## Français
 
-Tous les textes de Ritournelle sont dans un fichier par langue : `translations/ritournelle_<langue>.ts`
-(format Qt Linguist, lu aussi par Weblate). Ritournelle lit ces fichiers directement : un fichier corrigé est
+Tous les textes de SectorRig sont dans un fichier par langue : `translations/sectorrig_<langue>.ts`
+(format Qt Linguist, lu aussi par Weblate). SectorRig lit ces fichiers directement : un fichier corrigé est
 utilisé tel quel.
 
 **Corriger une traduction** : ouvrez le fichier dans Qt Linguist ou un éditeur de texte (`<source>` = anglais,

@@ -14,7 +14,7 @@ namespace {
 
 constexpr int kScanMs = 1500;
 constexpr int kRefreshMs = 10000;     // display written again after this long without activity
-constexpr const char* kClientName = "Ritournelle";
+constexpr const char* kClientName = "SectorRig";
 
 QString noteName(int n) {
     static const char* names[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
@@ -265,7 +265,7 @@ void MiniLabDevice::takeDisplay() {
     if (!m_out || !m_model) return;
     uint8_t buf[CS_SYSEX_MAX];
     const size_t n = cs_connect(m_model, buf, sizeof buf);
-    if (n) send(buf, n, QStringLiteral("Display taken by Ritournelle"));
+    if (n) send(buf, n, QStringLiteral("Display taken by SectorRig"));
     if (!m_line1.isEmpty() || !m_line2.isEmpty()) showText(m_line1, m_line2);
     for (int i = 0; i < static_cast<int>(m_pads.size()); ++i)
         if (m_pads[i].isValid()) setPadColor(i, m_pads[i]);

@@ -78,7 +78,7 @@ struct Callbacks {
 
     static void notification(const ma_device_notification* n) {
         auto* self = static_cast<AudioOutput*>(n->pDevice->pUserData);
-        // A stop that Ritournelle did not ask for: the device went away.
+        // A stop that SectorRig did not ask for: the device went away.
         if (n->type == ma_device_notification_type_stopped && !self->m_closing.load() && self->m_problem)
             self->m_problem("The sound output stopped (device unplugged or taken by another program)");
     }

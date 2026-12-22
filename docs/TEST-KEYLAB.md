@@ -1,18 +1,18 @@
-# Tester Ritournelle avec un KeyLab Essential mk3, un KeyLab mk3 ou une MiniLab 37
+# Tester SectorRig avec un KeyLab Essential mk3, un KeyLab mk3 ou une MiniLab 37
 
 Pour une MiniLab 37 : mettez-la en mode DAW (Shift + le pad Prog) avant de commencer ; à l'étape 10, utilisez la
 banque de pads « Transport ».
 
-Ce test sert à vérifier ce que le clavier envoie vraiment, commande par commande, pour que Ritournelle le prenne en
+Ce test sert à vérifier ce que le clavier envoie vraiment, commande par commande, pour que SectorRig le prenne en
 charge précisément. Il dure environ 15 minutes. Il suffit de suivre les étapes dans l'ordre et d'envoyer le
 fichier obtenu à la fin, avec quelques notes sur ce que vous avez vu.
 
 ## Avant de commencer
 
-1. Installez Ritournelle beta 0.5 ou plus récente : <https://ritournelle.arden-hifi.fr/>.
+1. Installez SectorRig beta 0.5 ou plus récente : <https://github.com/Luigi084-2/SectorRig/releases>.
 2. Fermez tous les autres logiciels de musique : Analog Lab, Arturia MIDI Control Center, votre logiciel de
    musique (DAW), etc. Ils bloquent le clavier.
-3. Branchez le KeyLab en USB, puis lancez Ritournelle.
+3. Branchez le KeyLab en USB, puis lancez SectorRig.
 4. **À noter :** ce qu'affiche la ligne d'état en haut de la fenêtre (elle devrait dire par exemple « KeyLab Essential 49 mk3
    connecté ») et ce qu'affiche l'écran du KeyLab.
 
@@ -37,19 +37,19 @@ fichier obtenu à la fin, avec quelques notes sur ce que vous avez vu.
 | 10 | Les boutons de transport, un par un, dans l'ordre où ils sont sur le clavier, de gauche à droite. |
 | 11 | Les boutons Back (s'il y en a un), Save, Quantize, Undo, Redo, Metro (métronome), Tap, un par un. |
 | 12 | Tous les autres boutons restants (Shift, Chord, Scale, Arp, Bank, Part, Prog...), un par un, **en notant sur un papier l'ordre dans lequel vous les avez pressés**. |
-| 13 | Choisir un autre programme sur le KeyLab (avec son bouton de programme), jouer deux touches, puis cliquer sur **Reconnecter** dans Ritournelle et jouer de nouveau deux touches. |
+| 13 | Choisir un autre programme sur le KeyLab (avec son bouton de programme), jouer deux touches, puis cliquer sur **Reconnecter** dans SectorRig et jouer de nouveau deux touches. |
 
-4. Cliquez sur **Enregistrer...** : un fichier `ritournelle-midi-....txt` est proposé dans Téléchargements.
+4. Cliquez sur **Enregistrer...** : un fichier `sectorrig-midi-....txt` est proposé dans Téléchargements.
 
 ## À envoyer
 
-- Le fichier `ritournelle-midi-....txt`.
+- Le fichier `sectorrig-midi-....txt`.
 - La liste des boutons de l'étape 12, dans l'ordre.
 - Ce que vous avez vu, même brièvement :
   - l'écran du KeyLab : montre-t-il le nom du son quand vous tournez le grand encodeur ?
   - les pads : sont-ils allumés en couleurs ? et après le changement de banque ?
   - un son a-t-il été joué par un bouton ou un pad qui n'aurait pas dû en faire ?
-  - le dessin du clavier dans Ritournelle a-t-il suivi vos gestes ?
+  - le dessin du clavier dans SectorRig a-t-il suivi vos gestes ?
 
 ## Depuis la beta 0.7 : les voyants et les boutons sous l'écran
 

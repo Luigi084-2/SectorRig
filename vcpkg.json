@@ -1,5 +1,5 @@
 {
-  "name": "ritournelle",
+  "name": "sectorrig",
   "dependencies": [
     { "name": "qtbase", "features": ["widgets", "network"] },
     { "name": "fluidsynth", "platform": "windows | osx" },
