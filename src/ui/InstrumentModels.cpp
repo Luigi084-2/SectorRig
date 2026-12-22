@@ -3,6 +3,7 @@
 
 #include <QPainter>
 #include <QPointF>
+#include <QQuaternion>
 #include <algorithm>
 #include <cmath>
 #include <functional>
