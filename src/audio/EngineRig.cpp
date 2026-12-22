@@ -55,9 +55,13 @@ void Engine::onInput(const float* in, unsigned frames) {
     float cur = m_inputPeak.load(std::memory_order_relaxed);
     while (peak > cur && !m_inputPeak.compare_exchange_weak(cur, peak, std::memory_order_relaxed)) {}
     m_tunerRing.write(m_dry.data(), frames);   // full when nobody reads it: these samples are dropped
-    m_rig.process(m_dry.data(), m_wet.data(), frames);
+    const int live = m_rigLive.load(std::memory_order_acquire);
+    if (live < 0) return;
+    m_rigs[static_cast<size_t>(live)].process(m_dry.data(), m_wet.data(), frames);
     m_wetFrames = frames;
     if (m_rigRec.load(std::memory_order_acquire)) {
+        qint64 none = -1;
+        m_recordedAt.compare_exchange_strong(none, m_arrange.position());   // the first buffer: where it goes
         float block[3 * 64];
         for (unsigned at = 0; at < frames; at += 64) {
             const unsigned n = std::min(64u, frames - at);
@@ -71,9 +75,12 @@ void Engine::onInput(const float* in, unsigned frames) {
     }
 }
 
-QJsonObject Engine::rigData() const {
+void Engine::playRig(int i) { m_rigLive.store(i, std::memory_order_release); }
+
+QJsonObject Engine::rigData(rig::Instrument who) const {
+    const rig::Rig& r = m_rigs[static_cast<size_t>(who)];
     QJsonArray blocks, cables;
-    for (const auto& [id, n] : m_rig.nodes()) {
+    for (const auto& [id, n] : r.nodes()) {
         QJsonObject b{{QStringLiteral("id"), id}, {QStringLiteral("x"), std::round(n.x)}, {QStringLiteral("y"), std::round(n.y)}};
         if (n.block) {
             b.insert(QStringLiteral("block"), QString::fromLatin1(n.block->spec().id));
@@ -86,27 +93,28 @@ QJsonObject Engine::rigData() const {
         }
         blocks.append(b);
     }
-    for (const rig::Rig::Cable& c : m_rig.cables()) cables.append(QJsonArray{c.from, c.to, c.port});
+    for (const rig::Rig::Cable& c : r.cables()) cables.append(QJsonArray{c.from, c.to, c.port});
     return {{QStringLiteral("blocks"), blocks}, {QStringLiteral("cables"), cables}};
 }
 
-void Engine::loadRig(const QJsonObject& o, QStringList* missing) {
-    m_rig.beginChanges();
-    m_rig.clear();
+void Engine::loadRig(rig::Instrument who, const QJsonObject& o, QStringList* missing) {
+    rig::Rig& r = rig(who);
+    r.beginChanges();
+    r.clear();
     for (const QJsonValue& v : o.value(QStringLiteral("blocks")).toArray()) {
         const QJsonObject b = v.toObject();
         const int id = b.value(QStringLiteral("id")).toInt();
         const float x = static_cast<float>(b.value(QStringLiteral("x")).toDouble()), y = static_cast<float>(b.value(QStringLiteral("y")).toDouble());
-        if (id == rig::Rig::kInput || id == rig::Rig::kOutput) { m_rig.move(id, x, y); continue; }
+        if (id == rig::Rig::kInput || id == rig::Rig::kOutput) { r.move(id, x, y); continue; }
         const QString spec = b.value(QStringLiteral("block")).toString();
-        if (!m_rig.restore(id, spec.toStdString(), x, y)) {   // a block of a newer version
+        if (!r.restore(id, spec.toStdString(), x, y)) {   // a block of a newer version
             if (missing) *missing << spec;
             continue;
         }
         const QString file = b.value(QStringLiteral("file")).toString();
         std::string error;
-        if (!file.isEmpty() && !m_rig.loadFile(id, file.toStdString(), error) && missing) *missing << QDir::toNativeSeparators(file);
-        rig::Block& block = *m_rig.nodes().at(id).block;
+        if (!file.isEmpty() && !r.loadFile(id, file.toStdString(), error) && missing) *missing << QDir::toNativeSeparators(file);
+        rig::Block& block = *r.nodes().at(id).block;
         const QJsonObject knobs = b.value(QStringLiteral("knobs")).toObject();
         for (auto it = knobs.begin(); it != knobs.end(); ++it) {
             const int i = block.indexOf(it.key().toStdString());
@@ -114,9 +122,9 @@ void Engine::loadRig(const QJsonObject& o, QStringList* missing) {
         }
         block.bypass.store(b.value(QStringLiteral("off")).toBool());
     }
-    for (const QJsonValue& v : o.value(QStringLiteral("cables")).toArray()) m_rig.connect(v[0].toInt(), v[1].toInt(), v[2].toInt());
-    m_rig.endChanges();
-    emit rigLoaded();
+    for (const QJsonValue& v : o.value(QStringLiteral("cables")).toArray()) r.connect(v[0].toInt(), v[1].toInt(), v[2].toInt());
+    r.endChanges();
+    emit rigLoaded(static_cast<int>(who));
 }
 
 bool Engine::startRigRecording(const QString& wet, const QString& dry, QString& error) {
@@ -142,6 +150,7 @@ bool Engine::startRigRecording(const QString& wet, const QString& dry, QString& 
     std::vector<float> old(4096);
     while (m_rigRing.read(old.data(), old.size())) {}
     m_rigLost.store(false);
+    m_recordedAt.store(-1);
     m_rigFile = std::move(f);
     m_rigDrain.setInterval(50);
     m_rigDrain.disconnect(this);

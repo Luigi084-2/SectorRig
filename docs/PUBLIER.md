@@ -16,11 +16,14 @@ proposée à tous ceux qui ont SectorRig installé. Aucune étiquette à créer 
 2. Section `## alpha 0.02 — date` en tête de `CHANGELOG.md` : elle devient le texte de la version sur GitHub
    et dans la fenêtre « Mise à jour disponible ».
 3. Si des textes de l'interface ont changé : `python3 tools/i18n/ts_tool.py update` (sinon les tests échouent).
+   Et les liens de téléchargement du `README.md` (nom de la version, en anglais et en français) : le test `readme` échoue
+   s'ils sont restés à la version d'avant.
 4. Envoyer le code : `git add -A`, `git commit -m "alpha 0.02"`, `git push`.
 5. GitHub Actions voit que la version `v0.0.2` n'existe pas encore : il compile Windows, Linux et macOS, lance
    tous les tests et l'auto-test des paquets, puis crée l'étiquette `v0.0.2` sur ce commit et publie la version
    avec `SectorRig-Setup-alpha-0.02.exe`, le zip portable, `SectorRig-alpha-0.02-x86_64.AppImage` et
-   `SectorRig-0.0.2-macos-universal.dmg`. Si seul macOS échoue, la version est publiée sans .dmg.
+   `SectorRig-0.0.2-macos-universal.dmg`. La publication n'attend pas macOS : le .dmg est ajouté à la
+   version quand il est prêt (les machines macOS de GitHub se font parfois attendre des heures).
    Suivi : onglet **Actions** du dépôt. Si un test échoue, rien n'est publié.
 
 Un push **sans changement de numéro** ne fait que compiler et tester sous Linux : les utilisateurs ne voient rien.

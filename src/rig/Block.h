@@ -73,5 +73,11 @@ std::unique_ptr<Block> makeCab(const Spec&);
 void addAmps(std::vector<Spec>& out);
 void addCabs(std::vector<Spec>& out);
 void addPedals(std::vector<Spec>& out);         // Pedals.cpp
+void addVoice(std::vector<Spec>& out);          // Voice.cpp
+
+// Each instrument has its own equipment.
+enum class Instrument { Guitar, Bass, Voice };
+constexpr int kInstruments = 3;
+bool fits(const Spec& s, Instrument i);
 
 } // namespace rt::rig

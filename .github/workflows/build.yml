@@ -260,8 +260,8 @@ jobs:
 
   release:
     name: Publication
-    needs: [version, linux, windows, macos-universal]
-    # Linux et Windows obligatoires ; si macOS échoue, la version sort quand même (sans .dmg, avec un avertissement).
+    needs: [version, linux, windows]
+    # macOS n'est pas attendu : son .dmg est ajouté ensuite (release-macos).
     if: ${{ always() && needs.version.outputs.publish == 'true' && needs.linux.result == 'success' && needs.windows.result == 'success' }}
     runs-on: ubuntu-24.04
     steps:
@@ -274,9 +274,6 @@ jobs:
         # Les deux applications macOS mono-architecture servent seulement à fabriquer l'universelle.
         run: |
           rm -f artefacts/SectorRig-arm64.app.tar.gz artefacts/SectorRig-x86_64.app.tar.gz
-          if ! ls artefacts/*-macos-universal.dmg >/dev/null 2>&1; then
-            echo "::warning title=Pas de version macOS::La compilation macOS a échoué : cette version est publiée sans .dmg (voir les jobs macOS)."
-          fi
       - name: Liste
         run: ls -l artefacts
       - name: Publier la version
@@ -298,3 +295,20 @@ jobs:
             gh release create "$TAG" artefacts/* --target "$GITHUB_SHA" \
               --title "SectorRig $LABEL" --notes-file notes.md --latest
           fi
+
+  release-macos:
+    name: Publication (macOS)
+    needs: [version, macos-universal, release]
+    if: ${{ always() && needs.release.result == 'success' && needs.macos-universal.result == 'success' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: sectorrig-macos
+          path: artefacts
+      - name: Ajouter le .dmg à la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: gh release upload "$TAG" artefacts/*.dmg --clobber

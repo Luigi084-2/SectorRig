@@ -2,6 +2,335 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="pt_BR" sourcelanguage="en">
 <context>
+    <name>ArrangePanel</name>
+    <message>
+        <source>Arrangements</source>
+        <translation>Arranjos</translation>
+    </message>
+    <message>
+        <source>&amp;Arrangement</source>
+        <translation>&amp;Arranjo</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ Início</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>Andamento:</translation>
+    </message>
+    <message>
+        <source>Tempo (beats per minute)</source>
+        <translation>Andamento (batidas por minuto)</translation>
+    </message>
+    <message>
+        <source> beats/bar</source>
+        <translation> tempos/compasso</translation>
+    </message>
+    <message>
+        <source>Beats in a bar</source>
+        <translation>Tempos por compasso</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>Metrônomo</translation>
+    </message>
+    <message>
+        <source>Snap</source>
+        <translation>Encaixar</translation>
+    </message>
+    <message>
+        <source>Clips and the playhead go to the nearest beat (hold Alt: they do not).</source>
+        <translation>Os clipes e o cursor vão para o tempo mais próximo (com Alt pressionado, não).</translation>
+    </message>
+    <message>
+        <source>Repeat</source>
+        <translation>Repetir</translation>
+    </message>
+    <message>
+        <source>Plays the part chosen again and again: drag along the ruler to choose it. Nothing chosen: everything.</source>
+        <translation>Repete sem fim a parte escolhida: arraste na régua para escolher. Nada escolhido: tudo.</translation>
+    </message>
+    <message>
+        <source>Zoom in (Ctrl + wheel)</source>
+        <translation>Ampliar (Ctrl + roda)</translation>
+    </message>
+    <message>
+        <source>Zoom out (Ctrl + wheel)</source>
+        <translation>Reduzir (Ctrl + roda)</translation>
+    </message>
+    <message>
+        <source>Show everything</source>
+        <translation>Mostrar tudo</translation>
+    </message>
+    <message>
+        <source>Export the mix...</source>
+        <translation>Exportar a mixagem...</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>Voltar ao &amp;início</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>&amp;Desfazer</translation>
+    </message>
+    <message>
+        <source>&amp;Redo</source>
+        <translation>&amp;Refazer</translation>
+    </message>
+    <message>
+        <source>Spli&amp;t at the playhead</source>
+        <translation>Di&amp;vidir no cursor</translation>
+    </message>
+    <message>
+        <source>&amp;Duplicate the clip</source>
+        <translation>D&amp;uplicar o clipe</translation>
+    </message>
+    <message>
+        <source>Remove the &amp;clip</source>
+        <translation>Remover o &amp;clipe</translation>
+    </message>
+    <message>
+        <source>&amp;Import sound files...</source>
+        <translation>I&amp;mportar arquivos de som...</translation>
+    </message>
+    <message>
+        <source>&amp;Export the mix...</source>
+        <translation>&amp;Exportar a mixagem...</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Graves</translation>
+    </message>
+    <message>
+        <source>Low sounds of the whole mix</source>
+        <translation>Os graves de toda a mixagem</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Agudos</translation>
+    </message>
+    <message>
+        <source>High sounds of the whole mix</source>
+        <translation>Os agudos de toda a mixagem</translation>
+    </message>
+    <message>
+        <source>Glue</source>
+        <translation>Cola</translation>
+    </message>
+    <message>
+        <source>A gentle compressor on the whole mix: the tracks hold together</source>
+        <translation>Um compressor suave em toda a mixagem: as pistas ficam unidas</translation>
+    </message>
+    <message>
+        <source>Loudness</source>
+        <translation>Intensidade</translation>
+    </message>
+    <message>
+        <source>Pushes the mix into the limiter: louder, never over the maximum</source>
+        <translation>Empurra a mixagem para o limitador: mais alto, nunca acima do máximo</translation>
+    </message>
+    <message>
+        <source>Echo time</source>
+        <translation>T. do eco</translation>
+    </message>
+    <message>
+        <source>Time of the echo the tracks send to</source>
+        <translation>Tempo do eco para onde as pistas enviam</translation>
+    </message>
+    <message>
+        <source>Master volume</source>
+        <translation>Volume do master</translation>
+    </message>
+    <message>
+        <source>Loudness of the last three seconds. Streaming sites play at about -14 LUFS.
+Limiter: how much it is holding back now.</source>
+        <translation>Intensidade dos últimos três segundos. Os sites de streaming tocam a cerca de -14 LUFS.
+Limitador: quanto ele segura agora.</translation>
+    </message>
+    <message>
+        <source>High sounds</source>
+        <translation>Os agudos</translation>
+    </message>
+    <message>
+        <source>Comp</source>
+        <translation>Comp</translation>
+    </message>
+    <message>
+        <source>Compressor: evens out the loud and the quiet</source>
+        <translation>Compressor: equilibra o forte e o fraco</translation>
+    </message>
+    <message>
+        <source>Mid</source>
+        <translation>Médios</translation>
+    </message>
+    <message>
+        <source>Middle sounds</source>
+        <translation>Os médios</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>Reverb</translation>
+    </message>
+    <message>
+        <source>How much goes to the reverb</source>
+        <translation>Quanto vai para a reverberação</translation>
+    </message>
+    <message>
+        <source>Low sounds</source>
+        <translation>Os graves</translation>
+    </message>
+    <message>
+        <source>Echo</source>
+        <translation>Eco</translation>
+    </message>
+    <message>
+        <source>How much goes to the echo</source>
+        <translation>Quanto vai para o eco</translation>
+    </message>
+    <message>
+        <source>Pan</source>
+        <translation>Pan</translation>
+    </message>
+    <message>
+        <source>Left or right</source>
+        <translation>Esquerda ou direita</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>Silenciar</translation>
+    </message>
+    <message>
+        <source>Solo: only this track is heard</source>
+        <translation>Solo: só se ouve esta pista</translation>
+    </message>
+    <message>
+        <source>Solo</source>
+        <translation>Solo</translation>
+    </message>
+    <message>
+        <source>Volume of %1</source>
+        <translation>Volume de %1</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Parar</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Tocar</translation>
+    </message>
+    <message>
+        <source>&amp;Stop</source>
+        <translation>&amp;Parar</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>&amp;Tocar</translation>
+    </message>
+    <message>
+        <source>%1 LUFS
+Limiter %2 dB</source>
+        <translation>%1 LUFS
+Limitador %2 dB</translation>
+    </message>
+    <message>
+        <source>Rename the track...</source>
+        <translation>Renomear a pista...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Import sound files</source>
+        <translation>Importar arquivos de som</translation>
+    </message>
+    <message>
+        <source>Sound files (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</source>
+        <translation>Arquivos de som (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
+    </message>
+    <message>
+        <source>Export the mix</source>
+        <translation>Exportar a mixagem</translation>
+    </message>
+    <message>
+        <source>There is nothing in the arrangement yet.</source>
+        <translation>Ainda não há nada no arranjo.</translation>
+    </message>
+    <message>
+        <source>FLAC, 24 bits (no loss)</source>
+        <translation>FLAC, 24 bits (sem perda)</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits (no loss)</source>
+        <translation>WAV, 24 bits (sem perda)</translation>
+    </message>
+    <message>
+        <source>MP3, 320 kbit/s</source>
+        <translation>MP3, 320 kbit/s</translation>
+    </message>
+    <message>
+        <source>Ogg Opus</source>
+        <translation>Ogg Opus</translation>
+    </message>
+    <message>
+        <source>As it is mixed</source>
+        <translation>Como está mixado</translation>
+    </message>
+    <message>
+        <source>For streaming sites (-14 LUFS)</source>
+        <translation>Para sites de streaming (-14 LUFS)</translation>
+    </message>
+    <message>
+        <source>Loud, for a disc or a party (-9 LUFS)</source>
+        <translation>Alto, para um disco ou uma festa (-9 LUFS)</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>Formato:</translation>
+    </message>
+    <message>
+        <source>Loudness:</source>
+        <translation>Intensidade:</translation>
+    </message>
+    <message>
+        <source>Choose the file...</source>
+        <translation>Escolher o arquivo...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Mix %1</source>
+        <translation>Mixagem %1</translation>
+    </message>
+    <message>
+        <source>Mixing...</source>
+        <translation>Mixando...</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Não foi possível gravar o arquivo: %1</translation>
+    </message>
+    <message>
+        <source>Saved: %1
+Loudness: %2 LUFS</source>
+        <translation>Salvo: %1
+Intensidade: %2 LUFS</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>
@@ -372,6 +701,58 @@
     </message>
 </context>
 <context>
+    <name>HomeView</name>
+    <message>
+        <source>Guitar</source>
+        <translation>Guitarra</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <comment>the instrument</comment>
+        <translation>Baixo</translation>
+    </message>
+    <message>
+        <source>Vocals</source>
+        <translation>Voz</translation>
+    </message>
+    <message>
+        <source>Keyboard</source>
+        <translation>Teclado</translation>
+    </message>
+    <message>
+        <source>Arrangements</source>
+        <translation>Arranjos</translation>
+    </message>
+    <message>
+        <source>Amplifiers, cabinets and pedals to wire as you like, tuner, recording</source>
+        <translation>Amplificadores, caixas e pedais para ligar como quiser, afinador, gravação</translation>
+    </message>
+    <message>
+        <source>Its own amplifiers, cabinets and pedals, tuner, recording</source>
+        <translation>Amplificadores, caixas e pedais próprios, afinador, gravação</translation>
+    </message>
+    <message>
+        <source>Microphone preamps, de-esser, compressor, doubler, reverbs, recording</source>
+        <translation>Pré-amplificadores de microfone, de-esser, compressor, dobrador, reverberações, gravação</translation>
+    </message>
+    <message>
+        <source>The sounds, the loops and the scores, with your MIDI keyboard</source>
+        <translation>Os sons, os loops e as partituras, com o seu teclado MIDI</translation>
+    </message>
+    <message>
+        <source>The tracks you recorded, the mixing desk and the final master</source>
+        <translation>As pistas gravadas, a mesa de mixagem e o master final</translation>
+    </message>
+    <message>
+        <source>What are you playing?</source>
+        <translation>O que você vai tocar?</translation>
+    </message>
+    <message>
+        <source>◀ ▶ or the wheel: choose     Enter or click: go in</source>
+        <translation>◀ ▶ ou a roda: escolher     Enter ou clique: entrar</translation>
+    </message>
+</context>
+<context>
     <name>LoopPanel</name>
     <message>
         <source>Loop</source>
@@ -721,12 +1102,36 @@
         <translation>Projeto salvo</translation>
     </message>
     <message>
+        <source>■ Stop the tracks</source>
+        <translation>■ Parar as pistas</translation>
+    </message>
+    <message>
+        <source>▶ Play the tracks</source>
+        <translation>▶ Tocar as pistas</translation>
+    </message>
+    <message>
+        <source>Writing it for the arrangement...</source>
+        <translation>Gravando para o arranjo...</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>O loop no arranjo</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>Quantas vezes seguidas?</translation>
+    </message>
+    <message>
+        <source>The loop cannot be exported now (a recording is running?).</source>
+        <translation>O loop não pode ser exportado agora (há uma gravação em andamento?).</translation>
+    </message>
+    <message>
         <source>New project</source>
         <translation>Novo projeto</translation>
     </message>
     <message>
-        <source>The loop and the last recording will be cleared (the projects you saved stay in their files). Start a new project?</source>
-        <translation>O loop e a última gravação serão apagados (os projetos que você salvou continuam em seus arquivos). Começar um novo projeto?</translation>
+        <source>The arrangement, the loop and the last recording will be cleared (the projects you saved and the sound files stay). Start a new project?</source>
+        <translation>O arranjo, o loop e a última gravação serão apagados (os projetos salvos e os arquivos de som ficam). Começar um novo projeto?</translation>
     </message>
     <message>
         <source>Open a project</source>
@@ -775,6 +1180,50 @@
     <message>
         <source>MIDI files (*.mid)</source>
         <translation>Arquivos MIDI (*.mid)</translation>
+    </message>
+    <message>
+        <source>MIDI keyboard</source>
+        <translation>Teclado MIDI</translation>
+    </message>
+    <message>
+        <source>◀ Instruments</source>
+        <translation>◀ Instrumentos</translation>
+    </message>
+    <message>
+        <source>Back to the choice of the instrument (Esc)</source>
+        <translation>Voltar à escolha do instrumento (Esc)</translation>
+    </message>
+    <message>
+        <source>Arrangements ▶</source>
+        <translation>Arranjos ▶</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>Loop → arranjo</translation>
+    </message>
+    <message>
+        <source>Puts the loop, played as many times as you say, on a track of the arrangement.</source>
+        <translation>Coloca o loop, tocado quantas vezes quiser, numa pista do arranjo.</translation>
+    </message>
+    <message>
+        <source>Recording → arrangement</source>
+        <translation>Gravação → arranjo</translation>
+    </message>
+    <message>
+        <source>Puts the last recording on a track of the arrangement.</source>
+        <translation>Coloca a última gravação numa pista do arranjo.</translation>
+    </message>
+    <message>
+        <source>■ Stop the loop</source>
+        <translation>■ Parar o loop</translation>
+    </message>
+    <message>
+        <source>&amp;Instruments</source>
+        <translation>&amp;Instrumentos</translation>
+    </message>
+    <message>
+        <source>&amp;Choose an instrument</source>
+        <translation>&amp;Escolher um instrumento</translation>
     </message>
     <message>
         <source>Reconnect</source>
@@ -831,10 +1280,6 @@
     <message>
         <source>Scores</source>
         <translation>Partituras</translation>
-    </message>
-    <message>
-        <source>Guitar / bass</source>
-        <translation>Guitarra / baixo</translation>
     </message>
     <message>
         <source>Sound o&amp;utput and latency...</source>
@@ -1081,8 +1526,8 @@
         <translation>&lt;p&gt;Baseado no Ritournelle: %1&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;Software livre para Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 e KeyLab mk3: sons, looper e gravação.&lt;/p&gt;&lt;p&gt;Licença: GNU GPL versão 3 ou posterior. Código-fonte e downloads: %1&lt;/p&gt;&lt;p&gt;Usa Qt (LGPL), FluidSynth (LGPL), labsupport de Simon Peter (BSD-2-Clause), RtMidi de Gary P. Scavone (licença do tipo MIT), miniaudio de David Reid (domínio público) e os sons GeneralUser GS de S. Christian Collins. MiniLab e KeyLab são marcas da Arturia; o SectorRig não é afiliado à Arturia.&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Free software for guitar, bass, voice and keyboard: amplifiers and pedals, sounds, loops, mixing desk and master.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;Software livre para guitarra, baixo, voz e teclado: amplificadores e pedais, sons, loops, mesa de mixagem e master.&lt;/p&gt;&lt;p&gt;Licença: GNU GPL versão 3 ou posterior. Código-fonte e downloads: %1&lt;/p&gt;&lt;p&gt;Usa Qt (LGPL), FluidSynth (LGPL), labsupport de Simon Peter (BSD-2-Clause), RtMidi de Gary P. Scavone (licença do tipo MIT), miniaudio de David Reid (domínio público) e os sons GeneralUser GS de S. Christian Collins. MiniLab e KeyLab são marcas da Arturia; o SectorRig não é afiliado à Arturia.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
@@ -1132,12 +1577,93 @@
         <translation>Ambiente</translation>
     </message>
     <message>
+        <source>Surf</source>
+        <translation>Surf</translation>
+    </message>
+    <message>
+        <source>Funk</source>
+        <translation>Funk</translation>
+    </message>
+    <message>
         <source>Round bass</source>
         <translation>Baixo redondo</translation>
     </message>
     <message>
         <source>Slap bass</source>
         <translation>Baixo slap</translation>
+    </message>
+    <message>
+        <source>Motown</source>
+        <translation>Motown</translation>
+    </message>
+    <message>
+        <source>Picked rock</source>
+        <translation>Rock com palheta</translation>
+    </message>
+    <message>
+        <source>Dirty metal</source>
+        <translation>Metal sujo</translation>
+    </message>
+    <message>
+        <source>Fretless</source>
+        <translation>Fretless</translation>
+    </message>
+    <message>
+        <source>Direct, two ways</source>
+        <translation>Direto, duas vias</translation>
+    </message>
+    <message>
+        <source>Synth bass</source>
+        <translation>Baixo synth</translation>
+    </message>
+    <message>
+        <source>Natural voice</source>
+        <translation>Voz natural</translation>
+    </message>
+    <message>
+        <source>Warm lead</source>
+        <translation>Voz principal quente</translation>
+    </message>
+    <message>
+        <source>Pop, wide</source>
+        <translation>Pop, ampla</translation>
+    </message>
+    <message>
+        <source>Rock voice</source>
+        <translation>Voz rock</translation>
+    </message>
+    <message>
+        <source>Ballad</source>
+        <translation>Balada</translation>
+    </message>
+    <message>
+        <source>Rap</source>
+        <translation>Rap</translation>
+    </message>
+    <message>
+        <source>Choir effect</source>
+        <translation>Efeito coral</translation>
+    </message>
+    <message>
+        <source>Telephone</source>
+        <translation>Telefone</translation>
+    </message>
+    <message>
+        <source>Spoken voice</source>
+        <translation>Voz falada</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <comment>the instrument</comment>
+        <translation>Baixo</translation>
+    </message>
+    <message>
+        <source>Vocals</source>
+        <translation>Voz</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Guitarra</translation>
     </message>
     <message>
         <source>Recording stopped: the sound output changed.</source>
@@ -1180,12 +1706,16 @@
         <translation>Ganho de entrada</translation>
     </message>
     <message>
-        <source>First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet.</source>
-        <translation>Ajuste primeiro o ganho da placa para nunca acender em vermelho, depois este se a guitarra estiver baixa.</translation>
+        <source>First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet.</source>
+        <translation>Primeiro ajuste o ganho da placa de som para que nunca fique vermelho, depois este, se o instrumento estiver baixo demais.</translation>
     </message>
     <message>
         <source>Level of the input. Play hard: the bar must not reach the end.</source>
         <translation>Nível de entrada. Toque forte: a barra não deve chegar ao fim.</translation>
+    </message>
+    <message>
+        <source>The note you sing.</source>
+        <translation>A nota que você canta.</translation>
     </message>
     <message>
         <source>Tuner: play one string.</source>
@@ -1204,6 +1734,14 @@
         <translation>Coloca as caixas na ordem do som.</translation>
     </message>
     <message>
+        <source>&amp;With the arrangement</source>
+        <translation>&amp;Com o arranjo</translation>
+    </message>
+    <message>
+        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead.</source>
+        <translation>As pistas já gravadas (e o metrônomo, se ligado) tocam enquanto você grava. A gravação vai sempre para a sua própria pista, no cursor.</translation>
+    </message>
+    <message>
         <source>&amp;Preset:</source>
         <translation>&amp;Preset:</translation>
     </message>
@@ -1218,6 +1756,10 @@
     <message>
         <source>Default input of the system</source>
         <translation>Entrada padrão do sistema</translation>
+    </message>
+    <message>
+        <source>Microphone preamps</source>
+        <translation>Pré-amplificadores de microfone</translation>
     </message>
     <message>
         <source>Amplifiers</source>
@@ -1288,8 +1830,12 @@
         <translation>A entrada não está aberta. %1</translation>
     </message>
     <message>
-        <source>Recorded, %1 s, in %2</source>
-        <translation>Gravado, %1 s, em %2</translation>
+        <source>Recorded, %1 s: it is in the arrangement.</source>
+        <translation>Gravado, %1 s: está no arranjo.</translation>
+    </message>
+    <message>
+        <source>Recorded, but %1 cannot be read: %2</source>
+        <translation>Gravado, mas %1 não pode ser lido: %2</translation>
     </message>
     <message>
         <source>Recording</source>
@@ -1365,6 +1911,210 @@
     <message>
         <source>Replace with</source>
         <translation>Substituir por</translation>
+    </message>
+    <message>
+        <source>1.6 kHz</source>
+        <translation>1.6 kHz</translation>
+    </message>
+    <message>
+        <source>100 Hz</source>
+        <translation>100 Hz</translation>
+    </message>
+    <message>
+        <source>1x12 bass combo</source>
+        <translation>Combo de baixo 1x12</translation>
+    </message>
+    <message>
+        <source>200 Hz</source>
+        <translation>200 Hz</translation>
+    </message>
+    <message>
+        <source>2x10 bass</source>
+        <translation>2x10 baixo</translation>
+    </message>
+    <message>
+        <source>3.2 kHz</source>
+        <translation>3.2 kHz</translation>
+    </message>
+    <message>
+        <source>400 Hz</source>
+        <translation>400 Hz</translation>
+    </message>
+    <message>
+        <source>6.4 kHz</source>
+        <translation>6.4 kHz</translation>
+    </message>
+    <message>
+        <source>800 Hz</source>
+        <translation>800 Hz</translation>
+    </message>
+    <message>
+        <source>Air</source>
+        <translation>Ar</translation>
+    </message>
+    <message>
+        <source>As if sung twice, one on each side</source>
+        <translation>Como cantado duas vezes, uma de cada lado</translation>
+    </message>
+    <message>
+        <source>Bass UK 200 W</source>
+        <translation>Baixo UK 200 W</translation>
+    </message>
+    <message>
+        <source>Bass combo 60s 30 W</source>
+        <translation>Combo de baixo anos 60 30 W</translation>
+    </message>
+    <message>
+        <source>Bass drive</source>
+        <translation>Drive de baixo</translation>
+    </message>
+    <message>
+        <source>Bass high gain 400 W</source>
+        <translation>Baixo high gain 400 W</translation>
+    </message>
+    <message>
+        <source>Bass preamp</source>
+        <translation>Pré-amplificador de baixo</translation>
+    </message>
+    <message>
+        <source>Blend</source>
+        <translation>Mistura</translation>
+    </message>
+    <message>
+        <source>Body</source>
+        <translation>Corpo</translation>
+    </message>
+    <message>
+        <source>British head: mids that cut, saturates like a guitar</source>
+        <translation>Cabeçote britânico: médios que cortam, satura como uma guitarra</translation>
+    </message>
+    <message>
+        <source>Clean mic preamp</source>
+        <translation>Pré de microfone limpo</translation>
+    </message>
+    <message>
+        <source>Compact and warm</source>
+        <translation>Compacto e quente</translation>
+    </message>
+    <message>
+        <source>Console preamp</source>
+        <translation>Pré de console</translation>
+    </message>
+    <message>
+        <source>De-esser</source>
+        <translation>De-esser</translation>
+    </message>
+    <message>
+        <source>Dense and bright, made for the voice</source>
+        <translation>Densa e brilhante, feita para a voz</translation>
+    </message>
+    <message>
+        <source>Detune</source>
+        <translation>Desafinação</translation>
+    </message>
+    <message>
+        <source>Doubler</source>
+        <translation>Dobrador</translation>
+    </message>
+    <message>
+        <source>Four bands and punch, straight into the desk</source>
+        <translation>Quatro bandas e punch, direto na mesa</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frequência</translation>
+    </message>
+    <message>
+        <source>Grinding and saturated, for the pick</source>
+        <translation>Rasgado e saturado, para a palheta</translation>
+    </message>
+    <message>
+        <source>Grit</source>
+        <translation>Sujeira</translation>
+    </message>
+    <message>
+        <source>High cut</source>
+        <translation>Corte alto</translation>
+    </message>
+    <message>
+        <source>High mids</source>
+        <translation>Méd-agudo</translation>
+    </message>
+    <message>
+        <source>Keep under</source>
+        <translation>Manter abaixo</translation>
+    </message>
+    <message>
+        <source>Low cut</source>
+        <translation>Corte baixo</translation>
+    </message>
+    <message>
+        <source>Low mid freq</source>
+        <translation>Freq. méd-grave</translation>
+    </message>
+    <message>
+        <source>Low mids</source>
+        <translation>Méd-grave</translation>
+    </message>
+    <message>
+        <source>Plate reverb</source>
+        <translation>Reverberação de placa</translation>
+    </message>
+    <message>
+        <source>Punch</source>
+        <translation>Punch</translation>
+    </message>
+    <message>
+        <source>Quick, forward mids</source>
+        <translation>Médios rápidos e à frente</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádio</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>Faixa</translation>
+    </message>
+    <message>
+        <source>Saturates the top, keeps the low end</source>
+        <translation>Satura os agudos, mantém os graves</translation>
+    </message>
+    <message>
+        <source>Softens the S sounds</source>
+        <translation>Suaviza os sons de S</translation>
+    </message>
+    <message>
+        <source>Telephone, megaphone, old wireless</source>
+        <translation>Telefone, megafone, rádio antigo</translation>
+    </message>
+    <message>
+        <source>The studio combo of the 1960s: warm, short, fits in any mix</source>
+        <translation>O combo de estúdio dos anos 60: quente, curto, cabe em qualquer mixagem</translation>
+    </message>
+    <message>
+        <source>The transformers of an old mixing desk: dense and forward</source>
+        <translation>Os transformadores de uma mesa antiga: denso e à frente</translation>
+    </message>
+    <message>
+        <source>The voice as it is</source>
+        <translation>A voz como ela é</translation>
+    </message>
+    <message>
+        <source>Tube mic preamp</source>
+        <translation>Pré de microfone valvulado</translation>
+    </message>
+    <message>
+        <source>Warm and close, a little silk</source>
+        <translation>Quente e próximo, um pouco sedoso</translation>
+    </message>
+    <message>
+        <source>Warmth</source>
+        <translation>Calor</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation>Largura</translation>
     </message>
     <message>
         <source>Clean US 65</source>
@@ -3133,6 +3883,49 @@
     <message>
         <source>Pads</source>
         <translation>Pads</translation>
+    </message>
+</context>
+<context>
+    <name>TimelineView</name>
+    <message>
+        <source>Tracks</source>
+        <translation>Pistas</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. What you record with an instrument comes here by itself, on its own track; you can also drop sound files here.</source>
+        <translation>Nada aqui ainda. O que você grava com um instrumento vem para cá sozinho, na sua própria pista; também pode soltar arquivos de som.</translation>
+    </message>
+    <message>
+        <source>Split at the playhead</source>
+        <translation>Dividir no cursor</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>Duplicar</translation>
+    </message>
+    <message>
+        <source>Volume of the clip: %1 dB</source>
+        <translation>Volume do clipe: %1 dB</translation>
+    </message>
+    <message>
+        <source>Remove the clip</source>
+        <translation>Remover o clipe</translation>
+    </message>
+    <message>
+        <source>Rename the track...</source>
+        <translation>Renomear a pista...</translation>
+    </message>
+    <message>
+        <source>Move the track up</source>
+        <translation>Mover a pista para cima</translation>
+    </message>
+    <message>
+        <source>Move the track down</source>
+        <translation>Mover a pista para baixo</translation>
+    </message>
+    <message>
+        <source>Remove the track</source>
+        <translation>Remover a pista</translation>
     </message>
 </context>
 <context>

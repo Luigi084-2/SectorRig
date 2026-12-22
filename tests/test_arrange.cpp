@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The mixing desk: clips where they were put, cut and faded, the knobs, the limiter, the loudness measure against its
+// reference, files at other rates, the transport, and changes made while it plays.
+#include <atomic>
+#include <cmath>
+#include <cstdio>
+#include <filesystem>
+#include <thread>
+
+#include <sndfile.h>
+
+#include "arrange/Arrange.h"
+
+using namespace rt::arrange;
+static int failures = 0;
+#define CHECK(c) do { if (!(c)) { std::printf("FAILED line %d: %s\n", __LINE__, #c); ++failures; } } while (0)
+static std::shared_ptr<const Wave> tone(double hz, double seconds, float level, int channels = 1) {
+    std::vector<float> x;
+    for (int i = 0; i < seconds * kRate; ++i) for (int c = 0; c < channels; ++c) x.push_back(level * static_cast<float>(std::sin(2 * 3.14159265358979 * hz * i / kRate)));
+    return Wave::make(x, channels, "");
+}
+static double rms(const std::vector<float>& x, double from, double to, int c) {
+    double s = 0; int n = 0;
+    for (auto i = static_cast<size_t>(from * kRate); i < static_cast<size_t>(to * kRate) && 2 * i + 1 < x.size(); ++i, ++n) s += x[2 * i + static_cast<size_t>(c)] * x[2 * i + static_cast<size_t>(c)];
+    return 20 * std::log10(std::sqrt(s / std::max(1, n)) + 1e-9);
+}
+
+int main() {
+    double lufs = 0;
+    {   // EBU Tech 3341: 1 kHz at -23 dBFS on both sides is -23 LUFS.
+        std::vector<float> x;
+        for (int i = 0; i < 20 * kRate; ++i) { const float v = std::pow(10.0f, -23 / 20.0f) * static_cast<float>(std::sin(2 * 3.14159265358979 * 1000 * i / kRate)); x.push_back(v); x.push_back(v); }
+        lufs = Arrange::loudness(x);
+        std::printf("reference -23 LUFS: %.2f\n", lufs);
+        CHECK(std::fabs(lufs + 23) < .1);
+    }
+    Arrange a;
+    a.master().knob[Master::Glue].store(0);
+    const int t1 = a.addTrack("One", Source::Guitar);
+    const int c1 = a.addClip(t1, tone(440, 1, .1f), kRate);
+    auto out = a.mixdown(0, lufs, nullptr, nullptr);
+    CHECK(rms(out, 0, .98, 0) < -100);
+    CHECK(std::fabs(rms(out, 1.1, 1.9, 0) - (-23.01)) < .1);           // as it is: 0.1 is -23 dB rms
+    CHECK(rms(out, 2.1, 2.3, 0) < -80);
+    a.tracks()[0].strip->knob[Strip::Pan].store(100);
+    out = a.mixdown(0, lufs, nullptr, nullptr);
+    CHECK(rms(out, 1.1, 1.9, 0) < -90 && rms(out, 1.1, 1.9, 1) > -21);
+    a.tracks()[0].strip->knob[Strip::Pan].store(0);
+    a.tracks()[0].strip->knob[Strip::Volume].store(-6);
+    CHECK(std::fabs(rms(a.mixdown(0, lufs, nullptr, nullptr), 1.1, 1.9, 0) + 29.01) < .1);
+    a.tracks()[0].strip->knob[Strip::Volume].store(0);
+    a.tracks()[0].strip->knob[Strip::Reverb].store(100);
+    CHECK(rms(a.mixdown(0, lufs, nullptr, nullptr), 2.1, 2.4, 0) > -60);   // a tail
+    a.tracks()[0].strip->knob[Strip::Reverb].store(0);
+    // Cut in two, the second half moved: silence between.
+    a.remember();
+    const int c2 = a.splitClip(t1, c1, kRate * 3 / 2);
+    CHECK(c2 && a.tracks()[0].clips.size() == 2 && !a.splitClip(t1, c1, kRate * 9));
+    out = a.mixdown(0, lufs, nullptr, nullptr);
+    CHECK(std::fabs(rms(out, 1.1, 1.45, 0) + 23.01) < .1 && std::fabs(rms(out, 1.55, 1.9, 0) + 23.01) < .1);
+    Clip c = a.tracks()[0].clips[1];
+    c.start = kRate * 3;
+    c.fadeOut = kRate / 2;
+    a.setClip(t1, c);
+    out = a.mixdown(0, lufs, nullptr, nullptr);
+    CHECK(rms(out, 1.6, 2.9, 0) < -80 && rms(out, 3.0, 3.1, 0) > -26 && rms(out, 3.4, 3.49, 0) < -36);
+    CHECK(a.undo() && a.tracks()[0].clips.size() == 1 && a.redo() && a.tracks()[0].clips.size() == 2 && !a.redo());
+    // Recordings: on the same track when there is room, else another.
+    CHECK(a.trackFor(Source::Guitar, "Guitar", kRate * 10, kRate) == t1);
+    const int other = a.trackFor(Source::Guitar, "Guitar", kRate, kRate);
+    CHECK(other != t1 && a.tracks().size() == 2 && a.tracks()[1].name == "Guitar 2");
+    a.addClip(other, tone(1000, 1, .1f, 2), kRate);
+    a.tracks()[1].strip->solo.store(true);
+    a.tracks()[1].strip->mute.store(true);
+    CHECK(rms(a.mixdown(0, lufs, nullptr, nullptr), 1.1, 1.4, 0) < -90);
+    a.tracks()[1].strip->solo.store(false);
+    // The limiter holds, whatever comes in; a loudness asked for is reached.
+    a.tracks()[0].strip->knob[Strip::Volume].store(12);
+    a.master().knob[Master::Loudness].store(18);
+    out = a.mixdown(0, lufs, nullptr, nullptr);
+    float peak = 0;
+    for (float v : out) peak = std::max(peak, std::fabs(v));
+    std::printf("limiter: peak %.3f\n", peak);
+    CHECK(peak < .8915f && peak > .8f);
+    a.tracks()[0].strip->knob[Strip::Volume].store(0);
+    a.master().knob[Master::Loudness].store(0);
+    out = a.mixdown(-14, lufs, nullptr, nullptr);
+    std::printf("asked for -14 LUFS: %.2f\n", lufs);
+    CHECK(std::fabs(lufs + 14) < .5);
+    {   // A file at 44.1 kHz comes in at the right pitch and level; written and read again the same.
+        const auto p = std::filesystem::temp_directory_path() / u8"sectorrig-é.wav";
+        const auto u = p.u8string();
+        const std::string path(u.begin(), u.end());
+        SF_INFO i{};
+        i.samplerate = 44100; i.channels = 1; i.format = SF_FORMAT_WAV | SF_FORMAT_FLOAT;
+#ifdef _WIN32
+        SNDFILE* f = sf_open((std::filesystem::temp_directory_path() / "sectorrig-w.wav").string().c_str(), SFM_WRITE, &i);
+#else
+        SNDFILE* f = sf_open(p.c_str(), SFM_WRITE, &i);
+#endif
+        std::vector<float> x(44100);
+        for (size_t k = 0; k < x.size(); ++k) x[k] = .5f * static_cast<float>(std::sin(2 * 3.14159265358979 * 1000 * static_cast<double>(k) / 44100));
+        sf_writef_float(f, x.data(), 44100);
+        sf_close(f);
+#ifdef _WIN32
+        std::filesystem::rename(std::filesystem::temp_directory_path() / "sectorrig-w.wav", p);
+#endif
+        std::string error;
+        const auto w = Wave::load(path, error);
+        CHECK(w && std::llabs(w->frames - 48000) <= 1);
+        double worst = 0;
+        if (w) for (int k = 2000; k < 46000; ++k) worst = std::max(worst, std::fabs(w->at(k, 0) - .5 * std::sin(2 * 3.14159265358979 * 1000 * k / 48000.0)));
+        std::printf("44.1 to 48 kHz: error %.1f dB\n", 20 * std::log10(worst / .5 + 1e-12));
+        CHECK(worst < 5e-4);
+        CHECK(saveStereo(path.substr(0, path.size() - 3) + "flac", out, error));
+        const auto r = Wave::load(path.substr(0, path.size() - 3) + "flac", error);
+        CHECK(r && r->channels == 2 && r->frames == static_cast<int64_t>(out.size() / 2) && std::fabs(r->at(60000, 1) - out[120001]) < 1e-5);
+        CHECK(!Wave::load("/nowhere.wav", error) && !error.empty());
+        std::filesystem::remove(p);
+        std::filesystem::remove(std::filesystem::path(p).replace_extension(".flac"));
+    }
+    {   // The transport: plays from where it is put, goes round, and stands changes while it plays.
+        std::vector<float> o(960);
+        a.seek(kRate);
+        a.play();
+        for (int i = 0; i < 20; ++i) a.render(o.data(), 480);
+        CHECK(std::llabs(a.position() - (kRate + 9600)) <= 128);
+        CHECK(std::fabs(o[100]) + std::fabs(o[200]) + std::fabs(o[300]) > .01);
+        a.setCycle(true, kRate, kRate * 5 / 4);
+        for (int i = 0; i < 200; ++i) a.render(o.data(), 480);
+        CHECK(a.position() >= kRate && a.position() <= kRate * 5 / 4 + 512);
+        a.setCycle(false, 0, 0);
+        std::atomic<bool> done{false};
+        bool ok = true;
+        std::thread audio([&] { std::vector<float> b(512); while (!done) { a.render(b.data(), 256); for (float v : b) ok = ok && std::isfinite(v) && std::fabs(v) < 1.3f; } });
+        for (int i = 0; i < 300; ++i) {
+            const int t = a.addTrack("x", Source::File);
+            a.addClip(t, tone(300, .2, .2f), i * 1000);
+            a.seek(i * 700);
+            a.setClick(i % 2, 120, 4);
+            if (i % 3) a.removeTrack(t);
+            if (i % 50 == 0) a.stop(); else a.play();
+        }
+        done = true;
+        audio.join();
+        CHECK(ok);
+        a.stop();
+        for (int i = 0; i < 20; ++i) a.render(o.data(), 480);
+        const auto p = a.position();
+        a.render(o.data(), 480);
+        CHECK(a.position() == p && !a.playing());
+        a.clear();
+        CHECK(a.tracks().empty() && a.length() == 0);
+    }
+    std::printf(failures ? "%d FAILED\n" : "all good\n", failures);
+    return failures ? 1 : 0;
+}

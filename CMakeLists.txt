@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.1.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.2.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "beta 0.1")
+set(SECTORRIG_VERSION_LABEL "beta 0.2")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -23,7 +23,7 @@ option(SECTORRIG_DUMMY_AUDIO "Add miniaudio's silent \"null\" output (tests only
 # The sound bank GeneralUser GS is downloaded when the project is configured (see below).
 option(SECTORRIG_DOWNLOAD_SOUNDS "Download the GeneralUser GS sound bank (32 MB) when configuring" ON)
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Network Test)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets OpenGL OpenGLWidgets Network Test)
 find_package(Threads REQUIRED)
 
 # --- Third-party code kept in the repository (see THIRD_PARTY.md) ---
@@ -198,7 +198,7 @@ target_include_directories(nam SYSTEM PUBLIC third_party/nam third_party/nam/nlo
 target_include_directories(nam SYSTEM PRIVATE third_party/nam/NAM)
 target_compile_definitions(nam PUBLIC NAM_ENABLE_A2_FAST EIGEN_MPL2_ONLY)
 set_target_properties(nam PROPERTIES AUTOMOC OFF)
-add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
+add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Voice.cpp src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
 target_include_directories(rt_rig PUBLIC src)
 # Whole: its architectures register themselves, the linker would drop them.
 target_link_libraries(rt_rig PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,nam>")
@@ -214,15 +214,23 @@ else()
     target_compile_options(rt_rig PRIVATE $<$<CONFIG:Release>:-O3> -fno-math-errno)
 endif()
 
+# --- The arrangement: tracks, clips, mixing desk, master (C++ only) ---
+add_library(rt_arrange STATIC src/arrange/Arrange.cpp src/arrange/Arrange.h src/arrange/Wave.cpp src/arrange/Wave.h)
+target_include_directories(rt_arrange PUBLIC src)
+target_link_libraries(rt_arrange PUBLIC rt_rig PRIVATE ${SECTORRIG_SNDFILE})
+if(NOT MSVC)
+    target_compile_options(rt_arrange PRIVATE $<$<CONFIG:Release>:-O3> -fno-math-errno)
+endif()
+
 # --- The instrument seen by the application (Qt Core) ---
 # --- Scores: the notes and how they are written (no Qt), then files read with Qt (MusicXML, .mxl with zlib) ---
 add_library(rt_score STATIC src/score/Score.cpp src/score/Score.h)
 target_link_libraries(rt_score PUBLIC rt_audio_core)
 
-add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/EngineProject.cpp src/audio/EngineLists.cpp src/audio/EngineRig.cpp
+add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/EngineProject.cpp src/audio/EngineLists.cpp src/audio/EngineRig.cpp src/audio/EngineArrange.cpp
     src/audio/SfzCatalog.cpp src/audio/SfzCatalog.h
     src/score/ScoreFiles.cpp src/score/ScoreFiles.h src/score/Mutopia.cpp src/score/Mutopia.h)
-target_link_libraries(rt_audio PUBLIC rt_audio_core rt_score rt_rig Qt6::Core ZLIB::ZLIB)
+target_link_libraries(rt_audio PUBLIC rt_audio_core rt_score rt_rig rt_arrange Qt6::Core ZLIB::ZLIB)
 
 # --- Application ---
 add_executable(sectorrig WIN32 MACOSX_BUNDLE
@@ -236,6 +244,11 @@ add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/ui/ScorePanel.cpp src/ui/ScorePanel.h
     src/ui/RigPanel.cpp src/ui/RigPanel.h
     src/ui/RigView.cpp src/ui/RigView.h
+    src/ui/HomeView.cpp src/ui/HomeView.h
+    src/ui/InstrumentModels.cpp src/ui/InstrumentModels.h
+    src/ui/ArrangePanel.cpp src/ui/ArrangePanel.h
+    src/ui/TimelineView.cpp src/ui/TimelineView.h
+    src/ui/Knob.cpp src/ui/Knob.h
     src/ui/StaffView.cpp src/ui/StaffView.h
     src/ui/FallingView.cpp src/ui/FallingView.h
     src/ui/FreeLibraryDialog.cpp src/ui/FreeLibraryDialog.h
@@ -270,7 +283,7 @@ if(APPLE)
         MACOSX_BUNDLE_INFO_STRING "SectorRig ${SECTORRIG_VERSION_LABEL}"
         MACOSX_BUNDLE_COPYRIGHT "Copyright (c) 2026 Luigi LAPLACE and contributors - GPL-3.0-or-later")
 endif()
-target_link_libraries(sectorrig PRIVATE rt_core rt_device rt_audio Qt6::Widgets Qt6::Network)
+target_link_libraries(sectorrig PRIVATE rt_core rt_device rt_audio Qt6::Widgets Qt6::OpenGLWidgets Qt6::Network)
 
 # The sound bank where the executable looks for it: sounds/ next to it (Windows, Linux build folder), or
 # Contents/Resources/sounds in the macOS application.
@@ -326,6 +339,10 @@ if(SECTORRIG_DUMMY_AUDIO)
     add_test(NAME test_project COMMAND test_project ${GUGS_FILE} ${SYNTH80_FILE} ${CMAKE_SOURCE_DIR}/data/sfz-catalog.json)
 endif()
 
+add_executable(test_arrangement tests/test_arrangement.cpp)
+target_link_libraries(test_arrangement PRIVATE rt_audio Qt6::Core)
+add_test(NAME test_arrangement COMMAND test_arrangement ${GUGS_FILE})
+
 add_executable(test_scores tests/test_scores.cpp)
 target_link_libraries(test_scores PRIVATE rt_audio Qt6::Core ZLIB::ZLIB)
 add_test(NAME test_scores COMMAND test_scores ${CMAKE_SOURCE_DIR}/src/resources/scores)
@@ -350,6 +367,10 @@ add_executable(test_rig tests/test_rig.cpp)
 target_link_libraries(test_rig PRIVATE rt_rig ${SECTORRIG_SNDFILE})
 add_test(NAME test_rig COMMAND test_rig ${CMAKE_SOURCE_DIR}/tests/data/example.nam)
 
+add_executable(test_arrange tests/test_arrange.cpp)
+target_link_libraries(test_arrange PRIVATE rt_arrange ${SECTORRIG_SNDFILE} Threads::Threads)
+add_test(NAME test_arrange COMMAND test_arrange)
+
 # labsupport's own test vectors (every byte of every message, checked against the device's measurements).
 add_executable(test_labsupport third_party/labsupport/tests/test_labsupport.c)
 target_link_libraries(test_labsupport PRIVATE labsupport)
@@ -361,4 +382,6 @@ add_test(NAME test_labsupport_transport COMMAND test_labsupport ${CMAKE_SOURCE_D
 find_package(Python3 COMPONENTS Interpreter QUIET)
 if(Python3_Interpreter_FOUND)
     add_test(NAME translations COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/i18n/ts_tool.py check)
+    # The download links of the README are those of this version.
+    add_test(NAME readme COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check_readme.py)
 endif()

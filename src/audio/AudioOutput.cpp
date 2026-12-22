@@ -200,7 +200,7 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
     // Attempts: as chosen; shared mode if exclusive is refused; 48 kHz if the device's own rate is unusable.
     bool exclusive = exclusiveWanted;
     bool input = choice.input;
-    unsigned rate = input ? 48000 : 0;
+    unsigned rate = 48000;   // of the rigs, their captures and the arrangement: converted for the device if need be
     for (int attempt = 0; attempt < 5; ++attempt) {
         ma_device_config cfg = ma_device_config_init(input ? ma_device_type_duplex : ma_device_type_playback);
         cfg.capture.format = ma_format_f32;
@@ -230,7 +230,6 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
             }
             if (input) {       // no microphone or interface: the output alone
                 input = false;
-                rate = 0;
                 notes += std::string("The input could not be opened (") + ma_result_description(r) + "). ";
                 continue;
             }

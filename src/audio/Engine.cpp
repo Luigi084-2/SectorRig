@@ -98,6 +98,8 @@ Engine::Engine(QObject* parent) : QObject(parent) {
 
 Engine::~Engine() {
     stopRigRecording();
+    m_renderCancel.store(true);
+    if (m_renderer.joinable()) m_renderer.join();
     // The audio thread stops before the synthesizer it reads goes away.
     m_live.store(nullptr);
     m_output.reset();
@@ -216,6 +218,13 @@ void Engine::openOutput() {
                     }
                 }
                 m_wetFrames = 0;
+                if (2 * frames <= m_tracks.size()) {
+                    m_arrange.render(m_tracks.data(), frames);
+                    for (unsigned i = 0; i < 2 * frames; ++i) {
+                        const float x = out[i] + m_tracks[i], a = std::fabs(x);
+                        out[i] = a <= .9f ? x : std::copysign(.9f + .1f * std::tanh((a - .9f) / .1f), x);
+                    }
+                }
                 // Peaks for the meter (the GUI takes them, see takePeaks).
                 float l = 0.0f, r = 0.0f;
                 for (unsigned i = 0; i < frames; ++i) {
@@ -235,8 +244,8 @@ void Engine::openOutput() {
     }
     m_dry.resize(8192);
     m_wet.resize(2 * m_dry.size());
+    m_tracks.resize(2 * m_dry.size());
     m_wetFrames = 0;
-    if (m_inputChoice.on) m_rig.setRate(48000);   // before the audio thread starts (AudioOutput opens an input at 48 kHz)
     std::string error, notes;
     const bool opened = m_output->open(error, m_choice, notes);
     m_outputNotes = QString::fromStdString(notes).trimmed();

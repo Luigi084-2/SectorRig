@@ -64,7 +64,7 @@ int main(int argc, char** argv) {
     for (const Spec& s : catalogue()) {
         auto b = s.make(s);
         b->prepare(rate);
-        const bool amp = s.kind == Kind::Amp && !s.file, bassy = std::strstr(s.id, "bass-") != nullptr;
+        const bool amp = s.kind == Kind::Amp && !s.file && std::strncmp(s.id, "voice.", 6) != 0, bassy = std::strstr(s.id, "bass-") != nullptr;
         const auto t0 = std::chrono::steady_clock::now();
         const auto out = through(*b, bassy ? bass : guitar);
         const double cpu = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() / 2 * 100;
@@ -122,7 +122,7 @@ int main(int argc, char** argv) {
     // Distortion of a 220 Hz note at gain 1, as set at first, and 10: clean amplifiers clean, the others not.
     std::printf("%-26s %6s %6s %6s\n", "distortion %", "1", "set", "10");
     for (const Spec& s : catalogue()) {
-        if (s.kind != Kind::Amp || s.file) continue;
+        if (s.kind != Kind::Amp || s.file || !std::strncmp(s.id, "voice.", 6)) continue;
         double thd[3];
         for (int g = 0; g < 3; ++g) {
             auto b = s.make(s);
@@ -162,6 +162,15 @@ int main(int argc, char** argv) {
         if (!(std::fabs(cents) < 1)) { std::printf("FAILED: tuner at %.2f Hz: %.2f cents\n", hz, cents); ++failures; }
     }
     CHECK(pitch(std::vector<float>(8192), rate) == 0);
+    // Each instrument has its own equipment, and enough of it.
+    for (int w = 0; w < kInstruments; ++w) {
+        int count[3]{};
+        for (const Spec& s : catalogue()) if (fits(s, static_cast<Instrument>(w))) ++count[s.kind == Kind::Amp ? 0 : s.kind == Kind::Cab ? 1 : 2];
+        std::printf("instrument %d: %d amplifiers, %d cabinets, %d pedals\n", w, count[0], count[1], count[2]);
+        CHECK(count[0] >= 4 && count[2] >= 10);
+    }
+    for (const Spec& s : catalogue()) CHECK(fits(s, Instrument::Guitar) || fits(s, Instrument::Bass) || fits(s, Instrument::Voice));
+    CHECK(!fits(*findSpec("amp.uk-82"), Instrument::Bass) && !fits(*findSpec("amp.bass-tube"), Instrument::Guitar) && !fits(*findSpec("voice.tube"), Instrument::Guitar));
     Rig rig;
     std::vector<float> out(2 * guitar.size());
     const auto play = [&] { for (size_t at = 0; at + 100 <= guitar.size(); at += 100) rig.process(&guitar[at], &out[2 * at], 100); };

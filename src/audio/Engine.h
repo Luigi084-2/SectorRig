@@ -6,10 +6,13 @@
 #include <QString>
 #include <QTimer>
 #include <QtGlobal>
+#include <array>
 #include <atomic>
 #include <memory>
+#include <thread>
 #include <vector>
 
+#include "arrange/Arrange.h"
 #include "audio/AudioOutput.h"
 #include "audio/Looper.h"
 #include "audio/Performance.h"
@@ -80,17 +83,27 @@ public:
     const InputChoice& inputChoice() const { return m_inputChoice; }
     bool inputOpen() const;
     QString inputName() const;
-    rig::Rig& rig() { return m_rig; }
+    // Each instrument has its rig. The input goes through one of them, or none (keyboard, mixing desk, home).
+    rig::Rig& rig(rig::Instrument i) { return m_rigs[static_cast<size_t>(i)]; }
+    void playRig(int instrument);                          // -1: none
+    // The arrangement: what the instruments recorded, its mixing desk.
+    arrange::Arrange& arrange() { return m_arrange; }
+    // Writes a take or the loop (keyboard) as a sound file, then puts it in the arrangement at its playhead.
+    void takeToArrangement(const Performance& p, uint64_t skip, const QString& trackName);
+    bool rendering() const { return m_rendering; }
+    static QString recordingsFolder();
+    bool addFile(const QString& path, arrange::Source source, const QString& trackName, qint64 at, QString& error);
     // The rig as JSON (projects, presets): blocks, knobs, files, cables. Loading one gives back what could not
     // be found (captures, impulse responses), in FILES.
-    QJsonObject rigData() const;
-    void loadRig(const QJsonObject& o, QStringList* missing = nullptr);
+    QJsonObject rigData(rig::Instrument i) const;
+    void loadRig(rig::Instrument i, const QJsonObject& o, QStringList* missing = nullptr);
     float takeInputPeak() { return m_inputPeak.exchange(0.0f); }          // since the last call, 0..1
     // The last samples of the input, before the rig (tuner): copies up to max, returns how many.
     size_t readInput(float* to, size_t max);
     // Records the rig (stereo) and the guitar alone (mono, to change the amplifier later) as 24-bit FLAC.
     bool startRigRecording(const QString& wet, const QString& dry, QString& error);
     double stopRigRecording();                                            // its length (s); 0: nothing or an error
+    qint64 rigRecordedAt() const { return m_recordedAt.load(); }          // where it began in the arrangement (frames)
     bool rigRecording() const { return m_rigFile != nullptr; }
     double rigSeconds() const;
     QString outputNotes() const { return m_outputNotes; }   // what could not be granted, last time (English)
@@ -230,7 +243,9 @@ public:
     void takePeaks(float& left, float& right);
 
 signals:
-    void rigLoaded();                                      // another rig: a project, a preset
+    void arrangementChanged();                             // tracks or clips
+    void arrangementProblem(const QString& text);
+    void rigLoaded(int instrument);                                      // another rig: a project, a preset
     void rigRecordingStopped(const QString& error);        // by itself: the output changed, disk full
     void takeChanged();                                    // a take started or stopped
     void stateChanged(State state);
@@ -292,7 +307,16 @@ private:
     void onInput(const float* in, unsigned frames);        // audio thread
     void drainRig();
     struct RigFile;
-    rig::Rig m_rig;
+    std::array<rig::Rig, rig::kInstruments> m_rigs;
+    std::atomic<int> m_rigLive{-1};
+    arrange::Arrange m_arrange;
+    std::vector<float> m_tracks;                           // audio thread: what the arrangement gives
+    std::atomic<qint64> m_recordedAt{-1};
+    bool m_rendering = false;
+    std::thread m_renderer;
+    std::atomic<bool> m_renderCancel{false};
+    QJsonObject arrangeData() const;
+    void loadArrange(const QJsonObject& o);
     InputChoice m_inputChoice;
     std::atomic<int> m_inputChannel{0};
     std::atomic<float> m_inputGain{1.0f}, m_inputPeak{0.0f};

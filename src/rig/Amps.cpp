@@ -64,6 +64,12 @@ const std::vector<AmpDef>& amps() {
          {{.35f, 0, 10, 19000}}, 1, kUs, .3f, 0, 0, 21.3f},
         {"amp.bass-tube", "Bass tubes 300 W", "The big bass head: round, deep, growls with gain", 0x24364a, 18, 3, 900,
          {{2.2f, .14f, 10, 7500}, {2.6f, .14f, 12, 7000}}, 1, kBass, 1.5f, .05f, .3f, -10.3f},
+        {"amp.bass-combo", "Bass combo 60s 30 W", "The studio combo of the 1960s: warm, short, fits in any mix", 0x6b5a44, 30, 2, 900,
+         {{2.6f, .16f, 22, 5200}, {2.8f, .16f, 25, 5000}}, 1, kBass, 2.0f, .15f, .5f, -11.7f},
+        {"amp.bass-uk", "Bass UK 200 W", "British head: mids that cut, saturates like a guitar", 0x9a7b2f, 35, 4, 1300,
+         {{3.6f, .14f, 28, 9000}, {4.0f, .16f, 32, 8500}}, 2, kUkOld, 2.0f, .05f, .3f, -15.4f},
+        {"amp.bass-metal", "Bass high gain 400 W", "Grinding and saturated, for the pick", 0x33363c, 45, 4, 1500,
+         {{4.5f, .14f, 45, 10000}, {5.5f, .22f, 60, 9000}, {3.0f, .12f, 28, 9500}}, 3, kHigh, 1.5f, .05f, .15f, -17.8f},
         {"amp.bass-modern", "Bass modern 500 W", "Clean, fast and tight, for slap and fingers", 0x2f4a45, 20, 5, 1500,
          {{.7f, .04f, 10, 15000}}, 1, kBass, .5f, 0, .03f, 6.5f},
     };
@@ -182,6 +188,8 @@ const std::vector<CabDef>& cabs() {
         {"cab.4x12-v", "4x12 modern 60 W", "Forward upper mids, made for high gain", 78, 1.2f, {{115, 1.3f, 4.5f}, {420, .9f, -3.5f}, {1500, 1.5f, 2}, {2400, 1.8f, 5.5f}}, 5000, 1.0f, 0},
         {"cab.4x12-over", "4x12 oversized", "Deep and scooped, heavy rhythm", 62, 1.3f, {{92, 1.3f, 5.5f}, {480, .8f, -5}, {2500, 1.6f, 5}}, 5000, 1.0f, 0},
         {"cab.1x15", "1x15 bass", "Old school, round bass", 48, 1.0f, {{85, 1, 4}, {500, .9f, -2}, {1500, 1.2f, 1.5f}}, 2800, .8f, 0},
+        {"cab.1x12-bass", "1x12 bass combo", "Compact and warm", 62, 1.0f, {{105, 1, 3}, {420, .9f, -1.5f}, {1300, 1.2f, 2}}, 3400, .8f, 0},
+        {"cab.2x10-bass", "2x10 bass", "Quick, forward mids", 65, 1.0f, {{105, 1, 2.5f}, {600, .9f, 1}, {2400, 1.1f, 3}}, 5200, .8f, 0},
         {"cab.4x10-bass", "4x10 bass with tweeter", "Tight and detailed bass", 55, .9f, {{95, 1, 2.5f}, {450, .9f, -2.5f}, {2200, 1, 2}}, 9000, .7f, 0},
         {"cab.8x10", "8x10 bass", "The bass fridge: punch in the low mids", 58, 1.1f, {{110, 1, 3.5f}, {380, .8f, -1.5f}, {900, 1.2f, 2}, {2300, 1.3f, 3}}, 4300, .8f, 0},
     };

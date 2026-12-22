@@ -18,7 +18,15 @@ src/rig/          C++ pur, sans Qt, testé par tests/test_rig.cpp
                   atomique ; les plans remplacés reviennent au fil de l'interface, qui les détruit
   Tuner           accordeur (YIN)
 src/audio/EngineRig.cpp   entrée -> rack -> mélange avec les sons ; enregistrement par un anneau sans attente
-src/ui/RigPanel, RigView  l'onglet et le dessin du rack
+src/ui/RigPanel, RigView  la page d'un instrument (guitare, basse, chant : trois racks) et le dessin du rack
+                  rig::fits() (Rig.cpp) dit quel boîtier va à quel instrument
+src/arrange/      C++ pur, testé par tests/test_arrange.cpp
+  Wave            un son en mémoire (24 bits, 48 kHz) et son dessin ; lecture et écriture par libsndfile
+  Arrange         pistes, blocs, transport, annulation ; la console (Mixdown) sert en direct et à l'export
+src/audio/EngineArrange.cpp   prises et boucles du clavier -> piste ; l'arrangement dans les projets
+src/ui/ArrangePanel, TimelineView, Knob   la page des arrangements
+src/ui/HomeView, InstrumentModels   l'accueil : instruments construits par le code, rendus en OpenGL 2 (shade() existe
+                  en C++ et en GLSL : à garder identiques) ; sans OpenGL, les mêmes cartes en images
 ```
 
 Une entrée ouverte met la carte à 48 kHz, la fréquence des captures. `AudioOutput` ouvre alors un flux double

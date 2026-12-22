@@ -2,6 +2,335 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en">
 <context>
+    <name>ArrangePanel</name>
+    <message>
+        <source>Arrangements</source>
+        <translation>编曲</translation>
+    </message>
+    <message>
+        <source>&amp;Arrangement</source>
+        <translation>编曲(&amp;A)</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ 开头</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>速度：</translation>
+    </message>
+    <message>
+        <source>Tempo (beats per minute)</source>
+        <translation>速度（每分钟拍数）</translation>
+    </message>
+    <message>
+        <source> beats/bar</source>
+        <translation> 拍/小节</translation>
+    </message>
+    <message>
+        <source>Beats in a bar</source>
+        <translation>每小节拍数</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>节拍器</translation>
+    </message>
+    <message>
+        <source>Snap</source>
+        <translation>吸附</translation>
+    </message>
+    <message>
+        <source>Clips and the playhead go to the nearest beat (hold Alt: they do not).</source>
+        <translation>片段和播放头会对齐到最近的拍（按住 Alt 则不对齐）。</translation>
+    </message>
+    <message>
+        <source>Repeat</source>
+        <translation>循环</translation>
+    </message>
+    <message>
+        <source>Plays the part chosen again and again: drag along the ruler to choose it. Nothing chosen: everything.</source>
+        <translation>反复播放所选部分：在标尺上拖动来选择。未选择时播放全部。</translation>
+    </message>
+    <message>
+        <source>Zoom in (Ctrl + wheel)</source>
+        <translation>放大（Ctrl + 滚轮）</translation>
+    </message>
+    <message>
+        <source>Zoom out (Ctrl + wheel)</source>
+        <translation>缩小（Ctrl + 滚轮）</translation>
+    </message>
+    <message>
+        <source>Show everything</source>
+        <translation>显示全部</translation>
+    </message>
+    <message>
+        <source>Export the mix...</source>
+        <translation>导出混音...</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>回到开头(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>撤销(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Redo</source>
+        <translation>重做(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Spli&amp;t at the playhead</source>
+        <translation>在播放头处分割(&amp;T)</translation>
+    </message>
+    <message>
+        <source>&amp;Duplicate the clip</source>
+        <translation>复制片段(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Remove the &amp;clip</source>
+        <translation>删除片段(&amp;C)</translation>
+    </message>
+    <message>
+        <source>&amp;Import sound files...</source>
+        <translation>导入声音文件(&amp;I)...</translation>
+    </message>
+    <message>
+        <source>&amp;Export the mix...</source>
+        <translation>导出混音(&amp;E)...</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低音</translation>
+    </message>
+    <message>
+        <source>Low sounds of the whole mix</source>
+        <translation>整个混音的低音</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高音</translation>
+    </message>
+    <message>
+        <source>High sounds of the whole mix</source>
+        <translation>整个混音的高音</translation>
+    </message>
+    <message>
+        <source>Glue</source>
+        <translation>粘合</translation>
+    </message>
+    <message>
+        <source>A gentle compressor on the whole mix: the tracks hold together</source>
+        <translation>对整个混音的轻柔压缩：让各轨融为一体</translation>
+    </message>
+    <message>
+        <source>Loudness</source>
+        <translation>响度</translation>
+    </message>
+    <message>
+        <source>Pushes the mix into the limiter: louder, never over the maximum</source>
+        <translation>把混音推入限制器：更响，但绝不超过最大值</translation>
+    </message>
+    <message>
+        <source>Echo time</source>
+        <translation>回声时间</translation>
+    </message>
+    <message>
+        <source>Time of the echo the tracks send to</source>
+        <translation>各轨发送到的回声的时间</translation>
+    </message>
+    <message>
+        <source>Master volume</source>
+        <translation>总音量</translation>
+    </message>
+    <message>
+        <source>Loudness of the last three seconds. Streaming sites play at about -14 LUFS.
+Limiter: how much it is holding back now.</source>
+        <translation>最近三秒的响度。流媒体网站的播放响度约为 -14 LUFS。
+限制器：当前压低了多少。</translation>
+    </message>
+    <message>
+        <source>High sounds</source>
+        <translation>高频</translation>
+    </message>
+    <message>
+        <source>Comp</source>
+        <translation>压缩</translation>
+    </message>
+    <message>
+        <source>Compressor: evens out the loud and the quiet</source>
+        <translation>压缩器：平衡强弱</translation>
+    </message>
+    <message>
+        <source>Mid</source>
+        <translation>中音</translation>
+    </message>
+    <message>
+        <source>Middle sounds</source>
+        <translation>中频</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>混响</translation>
+    </message>
+    <message>
+        <source>How much goes to the reverb</source>
+        <translation>送往混响的量</translation>
+    </message>
+    <message>
+        <source>Low sounds</source>
+        <translation>低频</translation>
+    </message>
+    <message>
+        <source>Echo</source>
+        <translation>回声</translation>
+    </message>
+    <message>
+        <source>How much goes to the echo</source>
+        <translation>送往回声的量</translation>
+    </message>
+    <message>
+        <source>Pan</source>
+        <translation>声像</translation>
+    </message>
+    <message>
+        <source>Left or right</source>
+        <translation>左或右</translation>
+    </message>
+    <message>
+        <source>Mute</source>
+        <translation>静音</translation>
+    </message>
+    <message>
+        <source>Solo: only this track is heard</source>
+        <translation>独奏：只听到这一轨</translation>
+    </message>
+    <message>
+        <source>Solo</source>
+        <translation>独奏</translation>
+    </message>
+    <message>
+        <source>Volume of %1</source>
+        <translation>%1 的音量</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 播放</translation>
+    </message>
+    <message>
+        <source>&amp;Stop</source>
+        <translation>停止(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>播放(&amp;P)</translation>
+    </message>
+    <message>
+        <source>%1 LUFS
+Limiter %2 dB</source>
+        <translation>%1 LUFS
+限制器 %2 dB</translation>
+    </message>
+    <message>
+        <source>Rename the track...</source>
+        <translation>重命名音轨...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Import sound files</source>
+        <translation>导入声音文件</translation>
+    </message>
+    <message>
+        <source>Sound files (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</source>
+        <translation>声音文件 (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
+    </message>
+    <message>
+        <source>Export the mix</source>
+        <translation>导出混音</translation>
+    </message>
+    <message>
+        <source>There is nothing in the arrangement yet.</source>
+        <translation>编曲中还没有内容。</translation>
+    </message>
+    <message>
+        <source>FLAC, 24 bits (no loss)</source>
+        <translation>FLAC，24 位（无损）</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits (no loss)</source>
+        <translation>WAV，24 位（无损）</translation>
+    </message>
+    <message>
+        <source>MP3, 320 kbit/s</source>
+        <translation>MP3，320 kbit/s</translation>
+    </message>
+    <message>
+        <source>Ogg Opus</source>
+        <translation>Ogg Opus</translation>
+    </message>
+    <message>
+        <source>As it is mixed</source>
+        <translation>按当前混音</translation>
+    </message>
+    <message>
+        <source>For streaming sites (-14 LUFS)</source>
+        <translation>用于流媒体网站（-14 LUFS）</translation>
+    </message>
+    <message>
+        <source>Loud, for a disc or a party (-9 LUFS)</source>
+        <translation>响亮，用于唱片或派对（-9 LUFS）</translation>
+    </message>
+    <message>
+        <source>Format:</source>
+        <translation>格式：</translation>
+    </message>
+    <message>
+        <source>Loudness:</source>
+        <translation>响度：</translation>
+    </message>
+    <message>
+        <source>Choose the file...</source>
+        <translation>选择文件...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Mix %1</source>
+        <translation>混音 %1</translation>
+    </message>
+    <message>
+        <source>Mixing...</source>
+        <translation>正在混音...</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>无法写入文件：%1</translation>
+    </message>
+    <message>
+        <source>Saved: %1
+Loudness: %2 LUFS</source>
+        <translation>已保存：%1
+响度：%2 LUFS</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>
@@ -372,6 +701,58 @@
     </message>
 </context>
 <context>
+    <name>HomeView</name>
+    <message>
+        <source>Guitar</source>
+        <translation>吉他</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <comment>the instrument</comment>
+        <translation>贝斯</translation>
+    </message>
+    <message>
+        <source>Vocals</source>
+        <translation>人声</translation>
+    </message>
+    <message>
+        <source>Keyboard</source>
+        <translation>键盘</translation>
+    </message>
+    <message>
+        <source>Arrangements</source>
+        <translation>编曲</translation>
+    </message>
+    <message>
+        <source>Amplifiers, cabinets and pedals to wire as you like, tuner, recording</source>
+        <translation>音箱头、箱体和踏板任意连接，调音器，录音</translation>
+    </message>
+    <message>
+        <source>Its own amplifiers, cabinets and pedals, tuner, recording</source>
+        <translation>专用的音箱头、箱体和踏板，调音器，录音</translation>
+    </message>
+    <message>
+        <source>Microphone preamps, de-esser, compressor, doubler, reverbs, recording</source>
+        <translation>话筒前级、去齿音、压缩、叠唱、混响、录音</translation>
+    </message>
+    <message>
+        <source>The sounds, the loops and the scores, with your MIDI keyboard</source>
+        <translation>音色、循环和乐谱，配合您的 MIDI 键盘</translation>
+    </message>
+    <message>
+        <source>The tracks you recorded, the mixing desk and the final master</source>
+        <translation>您录制的音轨、调音台和最终母带</translation>
+    </message>
+    <message>
+        <source>What are you playing?</source>
+        <translation>您演奏什么？</translation>
+    </message>
+    <message>
+        <source>◀ ▶ or the wheel: choose     Enter or click: go in</source>
+        <translation>◀ ▶ 或滚轮：选择     回车或单击：进入</translation>
+    </message>
+</context>
+<context>
     <name>LoopPanel</name>
     <message>
         <source>Loop</source>
@@ -721,12 +1102,36 @@
         <translation>项目已保存</translation>
     </message>
     <message>
+        <source>■ Stop the tracks</source>
+        <translation>■ 停止音轨</translation>
+    </message>
+    <message>
+        <source>▶ Play the tracks</source>
+        <translation>▶ 播放音轨</translation>
+    </message>
+    <message>
+        <source>Writing it for the arrangement...</source>
+        <translation>正在写入编曲...</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>将循环放入编曲</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>连续几次？</translation>
+    </message>
+    <message>
+        <source>The loop cannot be exported now (a recording is running?).</source>
+        <translation>现在无法导出循环（是否正在录音？）。</translation>
+    </message>
+    <message>
         <source>New project</source>
         <translation>新项目</translation>
     </message>
     <message>
-        <source>The loop and the last recording will be cleared (the projects you saved stay in their files). Start a new project?</source>
-        <translation>循环和最近一次录音将被清除（你保存的项目仍保留在各自的文件中）。要开始新项目吗？</translation>
+        <source>The arrangement, the loop and the last recording will be cleared (the projects you saved and the sound files stay). Start a new project?</source>
+        <translation>编曲、循环和最近的录音将被清除（已保存的项目和声音文件会保留）。开始新项目吗？</translation>
     </message>
     <message>
         <source>Open a project</source>
@@ -775,6 +1180,50 @@
     <message>
         <source>MIDI files (*.mid)</source>
         <translation>MIDI 文件 (*.mid)</translation>
+    </message>
+    <message>
+        <source>MIDI keyboard</source>
+        <translation>MIDI 键盘</translation>
+    </message>
+    <message>
+        <source>◀ Instruments</source>
+        <translation>◀ 乐器</translation>
+    </message>
+    <message>
+        <source>Back to the choice of the instrument (Esc)</source>
+        <translation>返回乐器选择（Esc）</translation>
+    </message>
+    <message>
+        <source>Arrangements ▶</source>
+        <translation>编曲 ▶</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>循环 → 编曲</translation>
+    </message>
+    <message>
+        <source>Puts the loop, played as many times as you say, on a track of the arrangement.</source>
+        <translation>把循环按您指定的次数放到编曲的一轨上。</translation>
+    </message>
+    <message>
+        <source>Recording → arrangement</source>
+        <translation>录音 → 编曲</translation>
+    </message>
+    <message>
+        <source>Puts the last recording on a track of the arrangement.</source>
+        <translation>把最近的录音放到编曲的一轨上。</translation>
+    </message>
+    <message>
+        <source>■ Stop the loop</source>
+        <translation>■ 停止循环</translation>
+    </message>
+    <message>
+        <source>&amp;Instruments</source>
+        <translation>乐器(&amp;I)</translation>
+    </message>
+    <message>
+        <source>&amp;Choose an instrument</source>
+        <translation>选择乐器(&amp;C)</translation>
     </message>
     <message>
         <source>Reconnect</source>
@@ -831,10 +1280,6 @@
     <message>
         <source>Scores</source>
         <translation>乐谱</translation>
-    </message>
-    <message>
-        <source>Guitar / bass</source>
-        <translation>吉他 / 贝斯</translation>
     </message>
     <message>
         <source>Sound o&amp;utput and latency...</source>
@@ -1081,8 +1526,8 @@
         <translation>&lt;p&gt;基于 Ritournelle：%1&lt;/p&gt;</translation>
     </message>
     <message>
-        <source>&lt;p&gt;Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;适用于 Arturia MiniLab 3、MiniLab 37、KeyLab Essential mk3 和 KeyLab mk3 的自由软件：音色、循环器和录音。&lt;/p&gt;&lt;p&gt;许可证：GNU GPL 第 3 版或更高版本。源代码和下载：%1&lt;/p&gt;&lt;p&gt;使用 Qt（LGPL）、FluidSynth（LGPL）、Simon Peter 的 labsupport（BSD-2-Clause）、Gary P. Scavone 的 RtMidi（类 MIT 许可证）、David Reid 的 miniaudio（公有领域），以及 S. Christian Collins 的 GeneralUser GS 音色。MiniLab 和 KeyLab 是 Arturia 的商标；SectorRig 与 Arturia 无关联。&lt;/p&gt;</translation>
+        <source>&lt;p&gt;Free software for guitar, bass, voice and keyboard: amplifiers and pedals, sounds, loops, mixing desk and master.&lt;/p&gt;&lt;p&gt;Licence: GNU GPL version 3 or later. Source code and downloads: %1&lt;/p&gt;&lt;p&gt;Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone (MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by S. Christian Collins. MiniLab and KeyLab are trademarks of Arturia; SectorRig is not affiliated with Arturia.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;用于吉他、贝斯、人声和键盘的自由软件：音箱与踏板、音色、循环、调音台和母带。&lt;/p&gt;&lt;p&gt;许可证：GNU GPL 第 3 版或更高版本。源代码和下载：%1&lt;/p&gt;&lt;p&gt;使用 Qt（LGPL）、FluidSynth（LGPL）、Simon Peter 的 labsupport（BSD-2-Clause）、Gary P. Scavone 的 RtMidi（类 MIT 许可证）、David Reid 的 miniaudio（公有领域），以及 S. Christian Collins 的 GeneralUser GS 音色。MiniLab 和 KeyLab 是 Arturia 的商标；SectorRig 与 Arturia 无关联。&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Close</source>
@@ -1132,12 +1577,93 @@
         <translation>氛围</translation>
     </message>
     <message>
+        <source>Surf</source>
+        <translation>冲浪</translation>
+    </message>
+    <message>
+        <source>Funk</source>
+        <translation>放克</translation>
+    </message>
+    <message>
         <source>Round bass</source>
         <translation>圆润贝斯</translation>
     </message>
     <message>
         <source>Slap bass</source>
         <translation>击勾贝斯</translation>
+    </message>
+    <message>
+        <source>Motown</source>
+        <translation>摩城</translation>
+    </message>
+    <message>
+        <source>Picked rock</source>
+        <translation>拨片摇滚</translation>
+    </message>
+    <message>
+        <source>Dirty metal</source>
+        <translation>脏金属</translation>
+    </message>
+    <message>
+        <source>Fretless</source>
+        <translation>无品</translation>
+    </message>
+    <message>
+        <source>Direct, two ways</source>
+        <translation>直录双路</translation>
+    </message>
+    <message>
+        <source>Synth bass</source>
+        <translation>合成贝斯</translation>
+    </message>
+    <message>
+        <source>Natural voice</source>
+        <translation>自然人声</translation>
+    </message>
+    <message>
+        <source>Warm lead</source>
+        <translation>温暖主唱</translation>
+    </message>
+    <message>
+        <source>Pop, wide</source>
+        <translation>流行，宽阔</translation>
+    </message>
+    <message>
+        <source>Rock voice</source>
+        <translation>摇滚人声</translation>
+    </message>
+    <message>
+        <source>Ballad</source>
+        <translation>抒情</translation>
+    </message>
+    <message>
+        <source>Rap</source>
+        <translation>说唱</translation>
+    </message>
+    <message>
+        <source>Choir effect</source>
+        <translation>合唱效果</translation>
+    </message>
+    <message>
+        <source>Telephone</source>
+        <translation>电话</translation>
+    </message>
+    <message>
+        <source>Spoken voice</source>
+        <translation>讲话</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <comment>the instrument</comment>
+        <translation>贝斯</translation>
+    </message>
+    <message>
+        <source>Vocals</source>
+        <translation>人声</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>吉他</translation>
     </message>
     <message>
         <source>Recording stopped: the sound output changed.</source>
@@ -1180,12 +1706,16 @@
         <translation>输入增益</translation>
     </message>
     <message>
-        <source>First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet.</source>
-        <translation>先调节声卡增益使其不亮红灯；若吉他声音太小，再调节此项。</translation>
+        <source>First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet.</source>
+        <translation>先调声卡增益，使其从不亮红灯；若乐器仍太轻，再调这里。</translation>
     </message>
     <message>
         <source>Level of the input. Play hard: the bar must not reach the end.</source>
         <translation>输入电平。用力弹奏：指示条不应到头。</translation>
+    </message>
+    <message>
+        <source>The note you sing.</source>
+        <translation>您唱的音。</translation>
     </message>
     <message>
         <source>Tuner: play one string.</source>
@@ -1204,6 +1734,14 @@
         <translation>按信号顺序排列各单元。</translation>
     </message>
     <message>
+        <source>&amp;With the arrangement</source>
+        <translation>与编曲一起(&amp;W)</translation>
+    </message>
+    <message>
+        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead.</source>
+        <translation>录音时会播放已录好的音轨（以及开启的节拍器）。录音总是放到自己的音轨上，从播放头开始。</translation>
+    </message>
+    <message>
         <source>&amp;Preset:</source>
         <translation>预设(&amp;P)：</translation>
     </message>
@@ -1218,6 +1756,10 @@
     <message>
         <source>Default input of the system</source>
         <translation>系统默认输入</translation>
+    </message>
+    <message>
+        <source>Microphone preamps</source>
+        <translation>话筒前级</translation>
     </message>
     <message>
         <source>Amplifiers</source>
@@ -1288,8 +1830,12 @@
         <translation>输入未打开。%1</translation>
     </message>
     <message>
-        <source>Recorded, %1 s, in %2</source>
-        <translation>已录制 %1 秒，位于 %2</translation>
+        <source>Recorded, %1 s: it is in the arrangement.</source>
+        <translation>已录制 %1 秒：已放入编曲。</translation>
+    </message>
+    <message>
+        <source>Recorded, but %1 cannot be read: %2</source>
+        <translation>已录制，但无法读取 %1：%2</translation>
     </message>
     <message>
         <source>Recording</source>
@@ -1365,6 +1911,210 @@
     <message>
         <source>Replace with</source>
         <translation>替换为</translation>
+    </message>
+    <message>
+        <source>1.6 kHz</source>
+        <translation>1.6 kHz</translation>
+    </message>
+    <message>
+        <source>100 Hz</source>
+        <translation>100 Hz</translation>
+    </message>
+    <message>
+        <source>1x12 bass combo</source>
+        <translation>1x12 贝斯一体箱</translation>
+    </message>
+    <message>
+        <source>200 Hz</source>
+        <translation>200 Hz</translation>
+    </message>
+    <message>
+        <source>2x10 bass</source>
+        <translation>2x10 贝斯</translation>
+    </message>
+    <message>
+        <source>3.2 kHz</source>
+        <translation>3.2 kHz</translation>
+    </message>
+    <message>
+        <source>400 Hz</source>
+        <translation>400 Hz</translation>
+    </message>
+    <message>
+        <source>6.4 kHz</source>
+        <translation>6.4 kHz</translation>
+    </message>
+    <message>
+        <source>800 Hz</source>
+        <translation>800 Hz</translation>
+    </message>
+    <message>
+        <source>Air</source>
+        <translation>空气感</translation>
+    </message>
+    <message>
+        <source>As if sung twice, one on each side</source>
+        <translation>像唱了两遍，左右各一</translation>
+    </message>
+    <message>
+        <source>Bass UK 200 W</source>
+        <translation>贝斯 UK 200 W</translation>
+    </message>
+    <message>
+        <source>Bass combo 60s 30 W</source>
+        <translation>60 年代贝斯一体箱 30 W</translation>
+    </message>
+    <message>
+        <source>Bass drive</source>
+        <translation>贝斯过载</translation>
+    </message>
+    <message>
+        <source>Bass high gain 400 W</source>
+        <translation>贝斯高增益 400 W</translation>
+    </message>
+    <message>
+        <source>Bass preamp</source>
+        <translation>贝斯前级</translation>
+    </message>
+    <message>
+        <source>Blend</source>
+        <translation>混合</translation>
+    </message>
+    <message>
+        <source>Body</source>
+        <translation>厚度</translation>
+    </message>
+    <message>
+        <source>British head: mids that cut, saturates like a guitar</source>
+        <translation>英式箱头：中频穿透，像吉他一样饱和</translation>
+    </message>
+    <message>
+        <source>Clean mic preamp</source>
+        <translation>干净话筒前级</translation>
+    </message>
+    <message>
+        <source>Compact and warm</source>
+        <translation>紧凑而温暖</translation>
+    </message>
+    <message>
+        <source>Console preamp</source>
+        <translation>调音台前级</translation>
+    </message>
+    <message>
+        <source>De-esser</source>
+        <translation>去齿音</translation>
+    </message>
+    <message>
+        <source>Dense and bright, made for the voice</source>
+        <translation>浓密明亮，为人声而设</translation>
+    </message>
+    <message>
+        <source>Detune</source>
+        <translation>失谐</translation>
+    </message>
+    <message>
+        <source>Doubler</source>
+        <translation>叠唱</translation>
+    </message>
+    <message>
+        <source>Four bands and punch, straight into the desk</source>
+        <translation>四段均衡加冲击力，直入调音台</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>频率</translation>
+    </message>
+    <message>
+        <source>Grinding and saturated, for the pick</source>
+        <translation>粗砺饱和，适合拨片</translation>
+    </message>
+    <message>
+        <source>Grit</source>
+        <translation>颗粒</translation>
+    </message>
+    <message>
+        <source>High cut</source>
+        <translation>高切</translation>
+    </message>
+    <message>
+        <source>High mids</source>
+        <translation>中高频</translation>
+    </message>
+    <message>
+        <source>Keep under</source>
+        <translation>保留低于</translation>
+    </message>
+    <message>
+        <source>Low cut</source>
+        <translation>低切</translation>
+    </message>
+    <message>
+        <source>Low mid freq</source>
+        <translation>中低频率</translation>
+    </message>
+    <message>
+        <source>Low mids</source>
+        <translation>中低频</translation>
+    </message>
+    <message>
+        <source>Plate reverb</source>
+        <translation>板式混响</translation>
+    </message>
+    <message>
+        <source>Punch</source>
+        <translation>冲击</translation>
+    </message>
+    <message>
+        <source>Quick, forward mids</source>
+        <translation>快速、靠前的中频</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>收音机</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>范围</translation>
+    </message>
+    <message>
+        <source>Saturates the top, keeps the low end</source>
+        <translation>饱和高频，保留低频</translation>
+    </message>
+    <message>
+        <source>Softens the S sounds</source>
+        <translation>柔化齿音</translation>
+    </message>
+    <message>
+        <source>Telephone, megaphone, old wireless</source>
+        <translation>电话、扩音器、老式收音机</translation>
+    </message>
+    <message>
+        <source>The studio combo of the 1960s: warm, short, fits in any mix</source>
+        <translation>60 年代的录音室一体箱：温暖、短促，适合任何混音</translation>
+    </message>
+    <message>
+        <source>The transformers of an old mixing desk: dense and forward</source>
+        <translation>老调音台的变压器：浓密而靠前</translation>
+    </message>
+    <message>
+        <source>The voice as it is</source>
+        <translation>原本的人声</translation>
+    </message>
+    <message>
+        <source>Tube mic preamp</source>
+        <translation>电子管话筒前级</translation>
+    </message>
+    <message>
+        <source>Warm and close, a little silk</source>
+        <translation>温暖贴近，略带丝滑</translation>
+    </message>
+    <message>
+        <source>Warmth</source>
+        <translation>温暖</translation>
+    </message>
+    <message>
+        <source>Width</source>
+        <translation>宽度</translation>
     </message>
     <message>
         <source>Clean US 65</source>
@@ -3133,6 +3883,49 @@
     <message>
         <source>Pads</source>
         <translation>打击垫</translation>
+    </message>
+</context>
+<context>
+    <name>TimelineView</name>
+    <message>
+        <source>Tracks</source>
+        <translation>音轨</translation>
+    </message>
+    <message>
+        <source>Nothing here yet. What you record with an instrument comes here by itself, on its own track; you can also drop sound files here.</source>
+        <translation>这里还没有内容。您用乐器录制的内容会自动来到这里，各占一轨；也可以把声音文件拖到这里。</translation>
+    </message>
+    <message>
+        <source>Split at the playhead</source>
+        <translation>在播放头处分割</translation>
+    </message>
+    <message>
+        <source>Duplicate</source>
+        <translation>复制多份</translation>
+    </message>
+    <message>
+        <source>Volume of the clip: %1 dB</source>
+        <translation>片段音量：%1 dB</translation>
+    </message>
+    <message>
+        <source>Remove the clip</source>
+        <translation>删除片段</translation>
+    </message>
+    <message>
+        <source>Rename the track...</source>
+        <translation>重命名音轨...</translation>
+    </message>
+    <message>
+        <source>Move the track up</source>
+        <translation>音轨上移</translation>
+    </message>
+    <message>
+        <source>Move the track down</source>
+        <translation>音轨下移</translation>
+    </message>
+    <message>
+        <source>Remove the track</source>
+        <translation>删除音轨</translation>
     </message>
 </context>
 <context>

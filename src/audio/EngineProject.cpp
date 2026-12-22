@@ -184,7 +184,11 @@ QJsonObject Engine::projectData() const {
     loop.insert(QStringLiteral("layers"), layers);
     o.insert(QStringLiteral("loop"), loop);
 
-    o.insert(QStringLiteral("rig"), rigData());
+    QJsonObject rigs;
+    static const char* names[rig::kInstruments] = {"guitar", "bass", "voice"};
+    for (int i = 0; i < rig::kInstruments; ++i) rigs.insert(QString::fromLatin1(names[i]), rigData(static_cast<rig::Instrument>(i)));
+    o.insert(QStringLiteral("rigs"), rigs);
+    o.insert(QStringLiteral("arrangement"), arrangeData());
 
     if (!m_lastTake.empty()) {
         QJsonObject t;
@@ -211,7 +215,13 @@ bool Engine::loadProject(const QJsonObject& data, QString& error) {
         return false;
     }
     if (m_recorder.recording()) stopTake();
-    if (data.contains(QStringLiteral("rig"))) loadRig(data.value(QStringLiteral("rig")).toObject());   // no sound bank needed
+    // The rigs and the arrangement need no sound bank. "rig": the only one, in beta 0.1.
+    if (data.contains(QStringLiteral("rig"))) loadRig(rig::Instrument::Guitar, data.value(QStringLiteral("rig")).toObject());
+    const QJsonObject rigs = data.value(QStringLiteral("rigs")).toObject();
+    static const char* names[rig::kInstruments] = {"guitar", "bass", "voice"};
+    for (int i = 0; i < rig::kInstruments; ++i)
+        if (rigs.contains(QString::fromLatin1(names[i]))) loadRig(static_cast<rig::Instrument>(i), rigs.value(QString::fromLatin1(names[i])).toObject());
+    loadArrange(data.value(QStringLiteral("arrangement")).toObject());
     if (!m_synth) {   // the sounds are not loaded yet: as soon as they are
         m_pendingProject = data;
         return true;
@@ -321,6 +331,8 @@ void Engine::applyProject(const QJsonObject& o) {
 void Engine::newProject() {
     if (m_recorder.recording()) stopTake();
     m_looper.clear();
+    m_arrange.clear();
+    emit arrangementChanged();
     m_lastTake = Performance();
     resetSoundControls();
     emit loopChanged();

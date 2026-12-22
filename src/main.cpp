@@ -8,6 +8,7 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QPainter>
+#include <QPalette>
 #include <QPixmap>
 #include <QScreen>
 #include <QSettings>
@@ -240,6 +241,28 @@ int main(int argc, char* argv[]) {
     QApplication::setApplicationVersion(QStringLiteral(SECTORRIG_VERSION_STRING));
     QApplication::setWindowIcon(QIcon(QStringLiteral(":/images/sectorrig.png")));
     QGuiApplication::setDesktopFileName(QStringLiteral("sectorrig"));
+
+    // SectorRig has its own look, dark like the gear it draws, the same on every system.
+    QApplication::setStyle(QStringLiteral("Fusion"));
+    {
+        QPalette p;
+        const QColor text(0xe9, 0xea, 0xee), window(0x1f, 0x22, 0x29), base(0x17, 0x19, 0x1f), button(0x33, 0x38, 0x43), accent(0xff, 0x8a, 0x1f);
+        for (auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText, QPalette::ToolTipText}) p.setColor(role, text);
+        p.setColor(QPalette::Window, window);
+        p.setColor(QPalette::Base, base);
+        p.setColor(QPalette::AlternateBase, QColor(0x25, 0x28, 0x30));
+        p.setColor(QPalette::Button, button);
+        p.setColor(QPalette::ToolTipBase, QColor(0x2c, 0x30, 0x3a));
+        p.setColor(QPalette::Highlight, accent);
+        p.setColor(QPalette::HighlightedText, QColor(0x14, 0x14, 0x14));
+        p.setColor(QPalette::Link, QColor(0x6f, 0xb1, 0xff));
+        p.setColor(QPalette::LinkVisited, QColor(0xb6, 0x9c, 0xff));
+        p.setColor(QPalette::PlaceholderText, QColor(0x8d, 0x95, 0xa3));
+        p.setColor(QPalette::BrightText, Qt::white);
+        for (auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) p.setColor(QPalette::Disabled, role, QColor(0x76, 0x7d, 0x8a));
+        p.setColor(QPalette::Disabled, QPalette::Highlight, QColor(0x4a, 0x50, 0x5c));
+        QApplication::setPalette(p);
+    }
 
     Translation::apply(rt::core::resolveLanguage(Translation::setting()));
 

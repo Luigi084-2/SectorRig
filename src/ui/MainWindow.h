@@ -23,8 +23,9 @@ class Updater;
 namespace rt::audio { class Engine; }
 namespace rt::device { class MiniLabDevice; }
 
-// Main window: the state of the keyboard (connected, mode to choose...), the MiniLab drawn live, and the
-// menus (language, MIDI diagnostic, updates). Everything written here is translated (tr) and written again
+// Main window: the home screen (HomeView), then a page for each instrument: guitar, bass and voice (RigPanel), the
+// MIDI keyboard (its state, the sounds, the loop, the scores, the MiniLab drawn live) and the arrangements
+// (ArrangePanel); and the menus (language, MIDI diagnostic, updates). Everything written here is translated (tr) and written again
 // when the language changes.
 class SfzLibraryDialog;
 class MainWindow : public QMainWindow {
@@ -80,8 +81,20 @@ private:
     LoopPanel* m_loop = nullptr;
     class ScorePanel* m_scores = nullptr;
     class QTabWidget* m_tabs = nullptr;
-    class RigPanel* m_rig = nullptr;
-    void showTab();               // the guitar has no use for the sounds of the keys: the room goes to the rig
+    // The pages. PAGE: a Place (InstrumentModels.h), or -1 for the home screen.
+    void goTo(int page);
+    void tickHeader();
+    void sendToArrangement(bool loop);
+    int m_page = -1;
+    class HomeView* m_homeView = nullptr;
+    class QStackedWidget* m_pages = nullptr;
+    class QWidget* m_header = nullptr;
+    std::array<class RigPanel*, 3> m_rigs{};
+    class ArrangePanel* m_arrangePanel = nullptr;
+    QPushButton *m_back = nullptr, *m_toArrange = nullptr, *m_loopToArrange = nullptr, *m_takeToArrange = nullptr, *m_stopLoop = nullptr, *m_playTracks = nullptr;
+    QLabel *m_pageIcon = nullptr, *m_pageName = nullptr, *m_pageInfo = nullptr;
+    QMenu* m_placesMenu = nullptr;
+    std::array<QAction*, 6> m_places{};
     QAction* m_importPiece = nullptr;
     QAction* m_importFolder = nullptr;
     QAction* m_exportMidi = nullptr;
@@ -97,7 +110,6 @@ private:
     QPointer<DiagnosticDialog> m_diagnostic;
     QTimer* m_home = nullptr;
 
-    QLabel* m_logo = nullptr;
     QLabel* m_title = nullptr;
     QLabel* m_status = nullptr;
     QLabel* m_hint = nullptr;

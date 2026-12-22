@@ -36,7 +36,7 @@ namespace {
 // The presets shipped: blocks from the guitar to the output, "block knob=value ...", joined in order by "|".
 // "before/one way~another/after": two ways side by side, joined again by a mixer.
 struct Preset { const char* name; const char* chain; };
-const Preset kPresets[] = {
+const std::vector<Preset> kGuitar = {
     {QT_TR_NOOP("Clean with chorus"), "comp threshold=-32 ratio=3|amp.us-clean gain=3.5 treble=6|cab.2x12-open|chorus depth=3 mix=35|spring mix=20"},
     {QT_TR_NOOP("Edge of breakup"), "boost gain=4|amp.us-tweed gain=3|cab.1x12-open|spring mix=18"},
     {QT_TR_NOOP("British chime"), "amp.uk-chime gain=4.5 treble=6|cab.2x12-blue|delay time=330 mix=22|reverb mix=15 decay=3.5"},
@@ -47,14 +47,46 @@ const Preset kPresets[] = {
     {QT_TR_NOOP("Fuzz and phaser"), "drive.fuzz drive=6 level=5|phaser rate=.35|amp.us-bassman gain=4|cab.4x10|tape time=300 mix=22"},
     {QT_TR_NOOP("Two amplifiers"), "gate threshold=-60/amp.us-clean gain=4|cab.2x12-open~drive.mid drive=2|amp.uk-82 gain=5.5|cab.4x12-green/reverb mix=14"},
     {QT_TR_NOOP("Ambient"), "comp|amp.jazz gain=4|cab.2x12-open|delay time=560 feedback=52 mix=38 pingpong=70|reverb decay=8 mix=48 size=8 predelay=40"},
+    {QT_TR_NOOP("Surf"), "amp.us-clean gain=4 treble=6.5|cab.2x12-open|tremolo rate=5.5 depth=4|spring mix=42 drip=8"},
+    {QT_TR_NOOP("Funk"), "wah touch=7 position=4|comp threshold=-30 ratio=5 attack=3|amp.us-clean gain=3.5 bass=4|cab.2x12-open|phaser rate=.4 depth=5"},
+};
+const std::vector<Preset> kBass = {
     {QT_TR_NOOP("Round bass"), "comp threshold=-26 ratio=4 attack=20|amp.bass-tube gain=4|cab.8x10"},
     {QT_TR_NOOP("Slap bass"), "comp threshold=-24 ratio=5 attack=4|amp.bass-modern bass=6 mid=3.5 treble=6.5|cab.4x10-bass"},
+    {QT_TR_NOOP("Motown"), "bass.pre bass=4 high=-4 treble=-8 punch=5|amp.bass-combo gain=3.5 treble=4|cab.1x15"},
+    {QT_TR_NOOP("Picked rock"), "comp threshold=-26 ratio=4|bass.drive drive=4 blend=50|amp.bass-uk gain=5 mid=6|cab.4x10-bass"},
+    {QT_TR_NOOP("Dirty metal"), "gate|bass.drive drive=7 blend=70 keep=140|amp.bass-metal gain=5|cab.8x10"},
+    {QT_TR_NOOP("Fretless"), "comp threshold=-28 ratio=3|bass.pre mid=3 midfreq=700 treble=-3|amp.bass-combo gain=3|cab.1x12-bass|chorus depth=4 mix=35|reverb mix=12"},
+    {QT_TR_NOOP("Direct, two ways"), "comp threshold=-26 ratio=4/bass.pre bass=3 treble=2~amp.bass-tube gain=6|cab.8x10/eq"},
+    {QT_TR_NOOP("Synth bass"), "octaver dry=4 oct1=8|drive.fuzz drive=4|wah touch=8 position=2 peak=7|amp.bass-modern|cab.2x10-bass"},
 };
-constexpr int kFactory = static_cast<int>(std::size(kPresets));
+const std::vector<Preset> kVoice = {
+    {QT_TR_NOOP("Natural voice"), "voice.clean gain=6|voice.deesser|comp threshold=-28 ratio=3 attack=8 release=120|voice.plate mix=14"},
+    {QT_TR_NOOP("Warm lead"), "gate threshold=-60 release=150|voice.tube gain=8 warmth=5 air=4|voice.deesser|comp threshold=-30 ratio=4 attack=5 release=110|delay time=280 mix=10 feedback=20|voice.plate mix=20"},
+    {QT_TR_NOOP("Pop, wide"), "voice.console gain=8 air=5|voice.deesser|comp threshold=-32 ratio=5 attack=3 release=90|voice.double mix=40|delay time=375 mix=14 pingpong=80|voice.plate mix=20"},
+    {QT_TR_NOOP("Rock voice"), "gate threshold=-55|voice.console gain=12 warmth=8 body=2|comp threshold=-34 ratio=8 attack=2 release=80|voice.deesser|tape time=120 mix=18 feedback=15"},
+    {QT_TR_NOOP("Ballad"), "voice.tube gain=7 warmth=3 air=4|voice.deesser|comp threshold=-28 ratio=3|reverb decay=6.5 size=7 mix=30 predelay=45"},
+    {QT_TR_NOOP("Rap"), "gate threshold=-52|voice.console gain=9 lowcut=110 air=4|comp threshold=-34 ratio=6 attack=2 release=60|voice.deesser|voice.double mix=22 width=60"},
+    {QT_TR_NOOP("Choir effect"), "voice.clean gain=6|comp|voice.double mix=70 detune=8 time=34|chorus mix=30|reverb decay=7.5 size=9 mix=42"},
+    {QT_TR_NOOP("Telephone"), "voice.radio grit=5|comp threshold=-30 ratio=6|voice.plate mix=8"},
+    {QT_TR_NOOP("Spoken voice"), "gate threshold=-55 release=200|voice.clean gain=8 lowcut=90 air=3|voice.deesser|comp threshold=-30 ratio=4 release=200"},
+};
+const std::vector<Preset>& presets(rt::rig::Instrument i) {
+    return i == rt::rig::Instrument::Bass ? kBass : i == rt::rig::Instrument::Voice ? kVoice : kGuitar;
+}
 
 } // namespace
 
-RigPanel::RigPanel(Engine* engine, QWidget* parent) : QWidget(parent), m_engine(engine), m_tune(8192) {
+QString RigPanel::instrumentName(rt::rig::Instrument i) {
+    return i == rt::rig::Instrument::Bass ? tr("Bass", "the instrument") : i == rt::rig::Instrument::Voice ? tr("Vocals") : tr("Guitar");
+}
+int RigPanel::factoryPresets(rt::rig::Instrument i) { return static_cast<int>(presets(i).size()); }
+QString RigPanel::key(const char* name) const {
+    static const char* who[] = {"", "-bass", "-voice"};
+    return QStringLiteral("rig/") + QLatin1String(name) + QLatin1String(who[static_cast<int>(m_instrument)]);
+}
+
+RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* parent) : QWidget(parent), m_engine(engine), m_instrument(instrument), m_tune(8192) {
     auto* lay = new QVBoxLayout(this);
     lay->setContentsMargins(8, 8, 8, 8);
     lay->setSpacing(6);
@@ -107,6 +139,9 @@ RigPanel::RigPanel(Engine* engine, QWidget* parent) : QWidget(parent), m_engine(
     m_delete = menu->addAction(QString(), this, &RigPanel::removePreset);
     m_save->setMenu(menu);
     m_record = new QPushButton;
+    m_along = new QCheckBox;
+    m_along->setChecked(QSettings().value(QStringLiteral("rig/along"), true).toBool());
+    connect(m_along, &QCheckBox::toggled, this, [](bool on) { QSettings().setValue(QStringLiteral("rig/along"), on); });
     m_state = new QLabel;
     m_state->setTextInteractionFlags(Qt::TextSelectableByMouse);
     bar->addWidget(m_add);
@@ -117,29 +152,17 @@ RigPanel::RigPanel(Engine* engine, QWidget* parent) : QWidget(parent), m_engine(
     bar->addWidget(m_save);
     bar->addSpacing(12);
     bar->addWidget(m_record);
+    bar->addWidget(m_along);
     bar->addWidget(m_state, 1);
     lay->addLayout(bar);
 
-    m_view = new RigView(m_engine->rig());
+    m_view = new RigView(m_engine->rig(m_instrument));
     m_scroll = new QScrollArea;
     m_scroll->setWidget(m_view);
     m_scroll->setWidgetResizable(true);
     lay->addWidget(m_scroll, 1);
 
-    // The input as it was left, not opened by itself the first time (a microphone must never be a surprise).
-    QSettings s;
-    s.beginGroup(QStringLiteral("rig"));
-    Engine::InputChoice c;
-    c.on = s.value(QStringLiteral("input"), false).toBool();
-    c.deviceId = s.value(QStringLiteral("device")).toString().toStdString();
-    c.channel = std::clamp(s.value(QStringLiteral("channel"), 0).toInt(), 0, 2);
-    c.gainDb = static_cast<float>(std::clamp(s.value(QStringLiteral("gain"), 0).toInt(), -20, 40));
-    m_engine->setInputChoice(c);
-    m_on->setChecked(c.on);
-    m_gain->setValue(static_cast<int>(c.gainDb));
     retranslate();
-    m_channel->setCurrentIndex(c.channel);
-
     connect(m_on, &QCheckBox::toggled, this, &RigPanel::applyInput);
     connect(m_device, &QComboBox::activated, this, &RigPanel::applyInput);
     connect(m_channel, &QComboBox::activated, this, &RigPanel::applyInput);
@@ -148,33 +171,51 @@ RigPanel::RigPanel(Engine* engine, QWidget* parent) : QWidget(parent), m_engine(
     connect(m_presets, &QComboBox::activated, this, &RigPanel::openPreset);
     connect(m_record, &QPushButton::clicked, this, &RigPanel::toggleRecording);
     connect(m_view, &RigView::changed, this, [this] { m_presets->setCurrentIndex(-1); emit changed(); });
-    connect(m_engine, &Engine::rigLoaded, this, [this] {
+    connect(m_engine, &Engine::rigLoaded, this, [this](int who) {
+        if (who != static_cast<int>(m_instrument)) return;
         m_first = false;                       // laid out as it was saved
         m_presets->setCurrentIndex(-1);
         m_view->refresh();
     });
     connect(m_engine, &Engine::stateChanged, this, &RigPanel::showState);
     connect(m_engine, &Engine::rigRecordingStopped, this, [this](const QString& error) {
+        if (!m_mine) return;
+        m_mine = false;
         m_message = error.isEmpty() ? tr("Recording stopped: the sound output changed.") : tr("Recording stopped: %1").arg(error);
         showState();
     });
     m_timer.setInterval(40);
     connect(&m_timer, &QTimer::timeout, this, &RigPanel::tick);
     m_timer.start();
-    if (m_engine->rig().nodes().size() == 2) loadPreset(3);
+    if (m_engine->rig(m_instrument).nodes().size() == 2) loadPreset(m_instrument == rt::rig::Instrument::Guitar ? 3 : 0);
 }
+
+// The input as it was left, not opened by itself the first time (a microphone must never be a surprise). On or off,
+// and the device, are shared by the instruments; the jack and the gain belong to each.
+void RigPanel::activate() {
+    const QSettings s;
+    m_filling = true;
+    m_on->setChecked(s.value(QStringLiteral("rig/input"), false).toBool());
+    m_channel->setCurrentIndex(std::clamp(s.value(key("channel"), 0).toInt(), 0, 2));
+    m_gain->setValue(std::clamp(s.value(key("gain"), 0).toInt(), -20, 40));
+    fillInputs();
+    m_filling = false;
+    applyInput();
+    m_engine->playRig(static_cast<int>(m_instrument));
+}
+
+void RigPanel::stopRecording() { if (recording()) toggleRecording(); }
 
 void RigPanel::changeEvent(QEvent* e) {
     if (e->type() == QEvent::LanguageChange) retranslate();
     QWidget::changeEvent(e);
 }
 
-void RigPanel::resizeEvent(QResizeEvent* e) {
-    QWidget::resizeEvent(e);
-    if (m_first && isVisible()) {   // the size is known: the preset put at the start is laid out for it
-        m_first = false;
-        QTimer::singleShot(0, this, [this] { if (m_presets->currentIndex() >= 0) m_view->arrange(m_scroll->viewport()->width()); });
-    }
+void RigPanel::showEvent(QShowEvent* e) {
+    QWidget::showEvent(e);
+    if (!m_first) return;       // the size is known: the preset put at the start is laid out for it
+    m_first = false;
+    QTimer::singleShot(0, this, [this] { if (m_presets->currentIndex() >= 0) m_view->arrange(m_scroll->viewport()->width()); });
 }
 
 void RigPanel::retranslate() {
@@ -187,12 +228,14 @@ void RigPanel::retranslate() {
     m_channel->setCurrentIndex(channel);
     m_gainLabel->setText(tr("Gain %1 dB").arg(m_gain->value()));
     m_gain->setAccessibleName(tr("Input gain"));
-    m_gain->setToolTip(tr("First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet."));
+    m_gain->setToolTip(tr("First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet."));
     m_level->setToolTip(tr("Level of the input. Play hard: the bar must not reach the end."));
-    m_note->setToolTip(tr("Tuner: play one string."));
+    m_note->setToolTip(m_instrument == rt::rig::Instrument::Voice ? tr("The note you sing.") : tr("Tuner: play one string."));
     m_add->setText(tr("&Add") + QStringLiteral(" "));
     m_arrange->setText(tr("A&rrange"));
     m_arrange->setToolTip(tr("Puts the boxes in the order of the sound."));
+    m_along->setText(tr("&With the arrangement"));
+    m_along->setToolTip(tr("The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead."));
     m_presetLabel->setText(tr("&Preset:"));
     m_saveAs->setText(tr("Save this rig as a preset..."));
     m_delete->setText(tr("Delete this preset"));
@@ -206,7 +249,7 @@ void RigPanel::retranslate() {
 void RigPanel::fillInputs() {
     m_device->clear();
     m_device->addItem(tr("Default input of the system"));
-    const std::string wanted = m_engine->inputChoice().deviceId;
+    const std::string wanted = QSettings().value(QStringLiteral("rig/device")).toString().toStdString();
     for (const auto& d : rt::audio::AudioOutput::inputs()) {
         m_device->addItem(QString::fromStdString(d.name), QString::fromStdString(d.id));
         if (d.id == wanted) m_device->setCurrentIndex(m_device->count() - 1);
@@ -216,13 +259,15 @@ void RigPanel::fillInputs() {
 void RigPanel::fillAddMenu() {
     m_addMenu->clear();
     const std::pair<QString, std::vector<Kind>> groups[] = {
-        {tr("Amplifiers"), {Kind::Amp}}, {tr("Cabinets"), {Kind::Cab}}, {tr("Drive pedals"), {Kind::Drive}}, {tr("Dynamics and filters"), {Kind::Dynamics, Kind::Filter}},
+        {m_instrument == rt::rig::Instrument::Voice ? tr("Microphone preamps") : tr("Amplifiers"), {Kind::Amp}}, {tr("Cabinets"), {Kind::Cab}}, {tr("Drive pedals"), {Kind::Drive}}, {tr("Dynamics and filters"), {Kind::Dynamics, Kind::Filter}},
         {tr("Modulation"), {Kind::Modulation}}, {tr("Echo and reverb"), {Kind::Time}}, {tr("Tools"), {Kind::Tool}}};
+    const auto mine = [this](const rt::rig::Spec& s) { return rt::rig::fits(s, m_instrument); };
     for (const auto& [title, kinds] : groups) {
+        if (std::none_of(rt::rig::catalogue().begin(), rt::rig::catalogue().end(), [&](const auto& s) { return mine(s) && std::find(kinds.begin(), kinds.end(), s.kind) != kinds.end(); })) continue;
         QMenu* m = m_addMenu->addMenu(title);
         m->setToolTipsVisible(true);
         for (const auto& s : rt::rig::catalogue())
-            if (std::find(kinds.begin(), kinds.end(), s.kind) != kinds.end()) {
+            if (mine(s) && std::find(kinds.begin(), kinds.end(), s.kind) != kinds.end()) {
                 const QString id = QString::fromLatin1(s.id);
                 QAction* a = m->addAction(RigView::text(s.name), this, [this, id] {
                     m_view->addBlock(id);
@@ -235,12 +280,12 @@ void RigPanel::fillAddMenu() {
     }
 }
 
-QString RigPanel::presetsFolder() const { return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(QStringLiteral("rigs")); }
+QString RigPanel::presetsFolder() const { return QDir(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)).filePath(m_instrument == rt::rig::Instrument::Bass ? QStringLiteral("rigs/bass") : m_instrument == rt::rig::Instrument::Voice ? QStringLiteral("rigs/voice") : QStringLiteral("rigs")); }
 
 void RigPanel::fillPresets() {
     const QString before = m_presets->currentData().toString();
     m_presets->clear();
-    for (int i = 0; i < kFactory; ++i) m_presets->addItem(tr(kPresets[i].name), QStringLiteral("#%1").arg(i));
+    for (int i = 0; i < factoryPresets(m_instrument); ++i) m_presets->addItem(tr(presets(m_instrument)[static_cast<size_t>(i)].name), QStringLiteral("#%1").arg(i));
     const QStringList own = QDir(presetsFolder()).entryList({QStringLiteral("*.json")}, QDir::Files, QDir::Name | QDir::IgnoreCase);
     if (!own.isEmpty()) m_presets->insertSeparator(m_presets->count());
     for (const QString& f : own) m_presets->addItem(QFileInfo(f).completeBaseName(), f);
@@ -248,8 +293,8 @@ void RigPanel::fillPresets() {
 }
 
 void RigPanel::loadPreset(int index) {
-    if (index < 0 || index >= kFactory) return;
-    Rig& rig = m_engine->rig();
+    if (index < 0 || index >= factoryPresets(m_instrument)) return;
+    Rig& rig = m_engine->rig(m_instrument);
     rig.beginChanges();
     rig.clear();
     const auto chain = [&rig](int last, const QString& blocks) {
@@ -268,7 +313,7 @@ void RigPanel::loadPreset(int index) {
         }
         return last;
     };
-    const QStringList parts = QString::fromLatin1(kPresets[index].chain).split(QLatin1Char('/'));
+    const QStringList parts = QString::fromLatin1(presets(m_instrument)[static_cast<size_t>(index)].chain).split(QLatin1Char('/'));
     int last = chain(Rig::kInput, parts[0]);
     if (parts.size() == 3) {
         const int a = chain(last, parts[1].section(QLatin1Char('~'), 0, 0)), b = chain(last, parts[1].section(QLatin1Char('~'), 1));
@@ -293,7 +338,7 @@ void RigPanel::openPreset(int index) {
         const QJsonObject o = f.open(QIODevice::ReadOnly) ? QJsonDocument::fromJson(f.readAll()).object() : QJsonObject();
         if (o.value(QStringLiteral("blocks")).toArray().isEmpty()) return Dialogs::warning(this, tr("Presets"), tr("%1 cannot be read.").arg(QDir::toNativeSeparators(f.fileName())));
         QStringList missing;
-        m_engine->loadRig(o, &missing);
+        m_engine->loadRig(m_instrument, o, &missing);
         m_presets->setCurrentIndex(index);
         if (!missing.isEmpty()) Dialogs::warning(this, tr("Presets"), tr("Not found: %1").arg(missing.join(QStringLiteral(", "))));
     }
@@ -307,7 +352,7 @@ void RigPanel::savePreset() {
     if (!ok || name.isEmpty() || name.startsWith(QLatin1Char('.'))) return;
     QDir().mkpath(presetsFolder());
     QSaveFile f(QDir(presetsFolder()).filePath(name + QStringLiteral(".json")));
-    if (!f.open(QIODevice::WriteOnly) || f.write(QJsonDocument(m_engine->rigData()).toJson()) < 0 || !f.commit())
+    if (!f.open(QIODevice::WriteOnly) || f.write(QJsonDocument(m_engine->rigData(m_instrument)).toJson()) < 0 || !f.commit())
         return Dialogs::warning(this, tr("Presets"), f.errorString());
     fillPresets();
     m_presets->setCurrentIndex(m_presets->findData(name + QStringLiteral(".json")));
@@ -322,6 +367,7 @@ void RigPanel::removePreset() {
 }
 
 void RigPanel::applyInput() {
+    if (m_filling) return;
     Engine::InputChoice c;
     c.on = m_on->isChecked();
     c.deviceId = m_device->currentData().toString().toStdString();
@@ -331,18 +377,19 @@ void RigPanel::applyInput() {
     QSettings s;
     s.setValue(QStringLiteral("rig/input"), c.on);
     s.setValue(QStringLiteral("rig/device"), QString::fromStdString(c.deviceId));
-    s.setValue(QStringLiteral("rig/channel"), c.channel);
-    s.setValue(QStringLiteral("rig/gain"), m_gain->value());
+    s.setValue(key("channel"), c.channel);
+    s.setValue(key("gain"), m_gain->value());
     m_engine->setInputChoice(c);
     m_message.clear();
     showState();
 }
 
 void RigPanel::showState() {
-    m_record->setText(m_engine->rigRecording() ? tr("&Stop") : tr("Re&cord"));
+    m_record->setText(recording() ? tr("&Stop") : tr("Re&cord"));
     m_record->setEnabled(m_engine->inputOpen());
     QString t = m_message;
-    if (m_engine->rigRecording()) {
+    m_along->setEnabled(!recording());
+    if (recording()) {
         const int s = static_cast<int>(m_engine->rigSeconds());
         t = tr("Recording %1").arg(QStringLiteral("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0')));
     } else if (t.isEmpty() && m_on->isChecked())
@@ -352,23 +399,44 @@ void RigPanel::showState() {
 }
 
 void RigPanel::toggleRecording() {
-    if (m_engine->rigRecording()) {
-        const double s = m_engine->stopRigRecording();
-        if (s > 0) m_message = tr("Recorded, %1 s, in %2").arg(s, 0, 'f', 1).arg(QDir::toNativeSeparators(QSettings().value(QStringLiteral("rig/lastFolder")).toString()));
+    auto& arrangement = m_engine->arrange();
+    if (recording()) {
+        const double length = m_engine->stopRigRecording();
+        m_mine = false;
+        const bool along = arrangement.playing();
+        arrangement.stop();
+        if (length <= 0) return showState();
+        // What was heard left the computer one buffer later, and what was played came in one buffer later still.
+        const qint64 began = m_engine->rigRecordedAt();
+        const qint64 at = along ? began - static_cast<qint64>(2 * m_engine->latencyMs() * rt::arrange::kRate / 1000) : began;
+        QString error;
+        static const rt::arrange::Source sources[] = {rt::arrange::Source::Guitar, rt::arrange::Source::Bass, rt::arrange::Source::Voice};
+        if (m_engine->addFile(m_file, sources[static_cast<int>(m_instrument)], instrumentName(m_instrument), at, error)) {
+            m_message = tr("Recorded, %1 s: it is in the arrangement.").arg(length, 0, 'f', 1);
+            emit recorded();
+        } else m_message = tr("Recorded, but %1 cannot be read: %2").arg(QDir::toNativeSeparators(m_file), error);
+        arrangement.seek(m_startedAt);
+        emit changed();
         return showState();
     }
-    QString music = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
-    if (music.isEmpty()) music = QDir::homePath();
-    const QString folder = QDir(music).filePath(QStringLiteral("SectorRig")), when = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss"));
+    const QString folder = Engine::recordingsFolder(), when = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss"));
+    static const char* names[] = {"guitar", "bass", "voice"};
+    const QString base = QDir(folder).filePath(when + QLatin1Char(' ') + QLatin1String(names[static_cast<int>(m_instrument)]));
     QString error;
     m_message.clear();
-    if (!m_engine->startRigRecording(QDir(folder).filePath(when + QStringLiteral(" rig.flac")), QDir(folder).filePath(when + QStringLiteral(" dry.flac")), error))
+    m_file = base + QStringLiteral(".flac");
+    m_startedAt = arrangement.position();
+    if (m_along->isChecked()) arrangement.play(); else arrangement.stop();
+    if (!m_engine->startRigRecording(m_file, base + QStringLiteral(" dry.flac"), error)) {
+        arrangement.stop();
         return Dialogs::warning(this, tr("Recording"), tr("The recording cannot start: %1").arg(error));
-    QSettings().setValue(QStringLiteral("rig/lastFolder"), folder);
+    }
+    m_mine = true;
     showState();
 }
 
 void RigPanel::tick() {
+    if (!isVisible()) return;   // the input belongs to the page shown
     if (!m_engine->inputOpen()) {
         m_level->setValue(0);
         if (!m_note->text().isEmpty()) m_note->clear();
@@ -383,7 +451,7 @@ void RigPanel::tick() {
         std::copy_n(fresh, n, m_tune.end() - static_cast<long>(n));
     }
     if (++m_ticks % 3 == 0) {
-        const double hz = isVisible() ? rt::rig::pitch(m_tune, m_engine->sampleRate()) : 0;
+        const double hz = rt::rig::pitch(m_tune, m_engine->sampleRate());
         QString t;
         if (hz > 0) {
             static const char* names[] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"};
@@ -393,6 +461,6 @@ void RigPanel::tick() {
             m_note->setStyleSheet(std::abs(cents) <= 4 ? QStringLiteral("color:#1f9d55") : QStringLiteral("color:#c2571a"));
         }
         m_note->setText(t);
-        if (m_engine->rigRecording()) showState();
+        if (recording()) showState();
     }
 }

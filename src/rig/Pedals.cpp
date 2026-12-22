@@ -418,6 +418,9 @@ void addPedals(std::vector<Spec>& out) {
     out.push_back({"reverb", "Reverb", "From the small room to the cathedral", Kind::Time, 0x39406b, 1,
                    {{"decay", "Decay", 0, 10, 4.5f, ""}, {"tone", "Tone", 0, 10, 6, ""}, {"size", "Size", 0, 10, 5, ""}, {"mix", "Mix", 0, 100, 25, "%"},
                     {"predelay", "Pre-delay", 0, 150, 15, "ms"}}, &make<Reverb<false>>});
+    out.push_back({"voice.plate", "Plate reverb", "Dense and bright, made for the voice", Kind::Time, 0x8f979f, 1,
+                   {{"decay", "Decay", 0, 10, 4, ""}, {"tone", "Tone", 0, 10, 8, ""}, {"size", "Size", 0, 10, 2, ""}, {"mix", "Mix", 0, 100, 22, "%"},
+                    {"predelay", "Pre-delay", 0, 150, 28, "ms"}}, &make<Reverb<false>>});
     out.push_back({"mixer", "Mixer", "Joins two paths: two amplifiers, a clean and a dirty sound...", Kind::Tool, 0x9aa1a9, 2,
                    {{"a", "Level A", -40, 12, -3, "dB"}, {"apan", "Pan A", -100, 100, 0, "%"}, {"b", "Level B", -40, 12, -3, "dB"}, {"bpan", "Pan B", -100, 100, 0, "%"}}, &make<Mixer>});
 }

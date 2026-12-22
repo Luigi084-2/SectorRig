@@ -12,9 +12,25 @@ const std::vector<Spec>& catalogue() {
         addAmps(l);
         addCabs(l);
         addPedals(l);
+        addVoice(l);
         return l;
     }();
     return list;
+}
+
+bool fits(const Spec& s, Instrument who) {
+    const std::string id = s.id;
+    const auto in = [&id](std::initializer_list<const char*> l) { return std::any_of(l.begin(), l.end(), [&id](const char* x) { return id == x; }); };
+    const bool bassOnly = id.rfind("bass.", 0) == 0 || id.rfind("amp.bass-", 0) == 0 || (s.kind == Kind::Cab && id.find("bass") != std::string::npos) || in({"cab.1x15", "cab.8x10"});
+    const bool voiceOnly = id.rfind("voice.", 0) == 0;
+    switch (who) {
+    case Instrument::Guitar: return !bassOnly && !voiceOnly;
+    case Instrument::Bass:
+        return bassOnly || in({"nam", "ir", "gate", "comp", "eq", "drive.fuzz", "wah", "octaver", "chorus", "flanger", "phaser", "delay", "reverb", "mixer"});
+    case Instrument::Voice:
+        return voiceOnly || in({"nam", "gate", "comp", "eq", "chorus", "delay", "tape", "reverb", "mixer"});
+    }
+    return false;
 }
 
 const Spec* findSpec(const std::string& id) {

@@ -35,6 +35,7 @@
 #include <QDropEvent>
 #include <QMimeData>
 #include <QSplitter>
+#include <QStackedWidget>
 #include <QTabWidget>
 #include <QStandardPaths>
 #include <QTimer>
@@ -45,6 +46,8 @@
 #include "Dialogs.h"
 #include "LoopPanel.h"
 #include "TrackView.h"
+#include "ArrangePanel.h"
+#include "HomeView.h"
 #include "RigPanel.h"
 #include "ScorePanel.h"
 #include "SoundPanel.h"
@@ -90,23 +93,61 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_home->setInterval(2500);
     connect(m_home, &QTimer::timeout, this, &MainWindow::showHome);
 
-    auto* central = new QWidget;
+    auto* whole = new QWidget;
+    auto* all = new QVBoxLayout(whole);
+    all->setContentsMargins(0, 0, 0, 0);
+    all->setSpacing(0);
+    // The head of the pages: back to the instruments, which one it is, what plays.
+    m_header = new QWidget;
+    auto* hl = new QHBoxLayout(m_header);
+    hl->setContentsMargins(14, 8, 14, 4);
+    m_back = new QPushButton;
+    m_pageIcon = new QLabel;
+    m_pageName = new QLabel;
+    QFont pf = m_pageName->font();
+    if (pf.pointSizeF() > 0) pf.setPointSizeF(pf.pointSizeF() * 1.5);
+    pf.setBold(true);
+    m_pageName->setFont(pf);
+    m_pageInfo = new QLabel;
+    m_stopLoop = new QPushButton;
+    m_loopToArrange = new QPushButton;
+    m_takeToArrange = new QPushButton;
+    m_playTracks = new QPushButton;
+    m_toArrange = new QPushButton;
+    hl->addWidget(m_back);
+    hl->addSpacing(8);
+    hl->addWidget(m_pageIcon);
+    hl->addWidget(m_pageName);
+    hl->addSpacing(8);
+    hl->addWidget(m_pageInfo, 1);
+    for (QPushButton* b : {m_stopLoop, m_loopToArrange, m_takeToArrange, m_playTracks, m_toArrange}) hl->addWidget(b);
+    all->addWidget(m_header);
+    m_pages = new QStackedWidget;
+    all->addWidget(m_pages, 1);
+    m_homeView = new HomeView;
+    m_homeView->setCurrent(std::clamp(QSettings().value(QStringLiteral("window/place"), 0).toInt(), 0, kPlaces - 1));
+    m_pages->addWidget(m_homeView);
+    connect(m_homeView, &HomeView::chosen, this, &MainWindow::goTo);
+    for (int i = 0; i < 3; ++i) {
+        auto& rig = m_rigs[static_cast<size_t>(i)];
+        rig = new RigPanel(m_engine, static_cast<rt::rig::Instrument>(i));
+        connect(rig, &RigPanel::changed, this, [this] { projectEdited(); });
+        m_pages->addWidget(rig);
+    }
+
+    auto* central = new QWidget;   // the page of the keyboard
     auto* lay = new QVBoxLayout(central);
-    lay->setContentsMargins(16, 12, 16, 12);
+    lay->setContentsMargins(16, 6, 16, 12);
     lay->setSpacing(10);
 
-    // Banner: logo, name, state of the keyboard, "Reconnect"
+    // Banner: state of the keyboard, "Reconnect"
     auto* banner = new QFrame;
     banner->setFrameShape(QFrame::StyledPanel);
     auto* bl = new QHBoxLayout(banner);
-    bl->setContentsMargins(12, 8, 12, 8);
-    m_logo = new QLabel;
-    m_logo->setPixmap(QIcon(QStringLiteral(":/images/sectorrig.png")).pixmap(48, 48));
-    bl->addWidget(m_logo);
+    bl->setContentsMargins(12, 6, 12, 6);
     auto* texts = new QVBoxLayout;
     m_title = new QLabel;
     QFont tf = m_title->font();
-    if (tf.pointSizeF() > 0) tf.setPointSizeF(tf.pointSizeF() * 1.35);
     tf.setBold(true);
     m_title->setFont(tf);
     m_status = new QLabel;
@@ -129,14 +170,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_tabs = new QTabWidget;
     m_tabs->addTab(m_loop, QString());
     m_tabs->addTab(m_scores, QString());
-    m_rig = new RigPanel(m_engine);
-    connect(m_rig, &RigPanel::changed, this, [this] { projectEdited(); });
-    m_tabs->addTab(m_rig, QString());
-    m_tabs->setCurrentIndex(std::clamp(QSettings().value(QStringLiteral("window/tab"), 0).toInt(), 0, 2));
-    connect(m_tabs, &QTabWidget::currentChanged, this, [this](int i) {
-        QSettings().setValue(QStringLiteral("window/tab"), i);
-        showTab();
-    });
+    m_tabs->setCurrentIndex(std::clamp(QSettings().value(QStringLiteral("window/tab"), 0).toInt(), 0, 1));
+    connect(m_tabs, &QTabWidget::currentChanged, this, [](int i) { QSettings().setValue(QStringLiteral("window/tab"), i); });
     m_surface = new SurfaceView;
     {   // drawn as the keyboard plugged in last
         QSettings s;
@@ -163,10 +198,29 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_hint->setWordWrap(true);
     m_hint->setAlignment(Qt::AlignCenter);
     lay->addWidget(m_hint);
-    setCentralWidget(central);
-    showTab();
+    m_pages->addWidget(central);
+    m_arrangePanel = new ArrangePanel(m_engine);
+    m_arrangePanel->setContentsMargins(14, 4, 14, 10);
+    connect(m_arrangePanel, &ArrangePanel::changed, this, [this] { projectEdited(); });
+    connect(m_engine, &Engine::arrangementChanged, this, &MainWindow::projectEdited);
+    m_pages->addWidget(m_arrangePanel);
+    setCentralWidget(whole);
 
     buildMenus();
+    connect(m_back, &QPushButton::clicked, this, [this] { goTo(-1); });
+    connect(m_toArrange, &QPushButton::clicked, this, [this] { goTo(static_cast<int>(Place::Arrange)); });
+    connect(m_loopToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(true); });
+    connect(m_takeToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(false); });
+    connect(m_stopLoop, &QPushButton::clicked, m_engine, &Engine::loopStop);
+    connect(m_playTracks, &QPushButton::clicked, this, [this] {
+        auto& a = m_engine->arrange();
+        a.playing() ? a.stop() : a.play();
+        tickHeader();
+    });
+    auto* head = new QTimer(this);
+    head->setInterval(200);
+    connect(head, &QTimer::timeout, this, &MainWindow::tickHeader);
+    head->start();
 
     // Keyboard -> view, display and lights
     connect(m_reconnect, &QPushButton::clicked, m_device, &MiniLabDevice::rescan);
@@ -432,7 +486,73 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(m_engine, &Engine::takeChanged, this, &MainWindow::projectEdited);
 
     retranslate();
-    resize(1120, 880);
+    goTo(-1);
+    resize(1180, 900);
+}
+
+void MainWindow::goTo(int page) {
+    if (m_page >= 0 && m_page < 3) m_rigs[static_cast<size_t>(m_page)]->stopRecording();   // it goes to the arrangement
+    m_page = page;
+    if (page >= 0) {
+        QSettings().setValue(QStringLiteral("window/place"), page);
+        m_homeView->setCurrent(page);
+    }
+    if (page >= 0 && page < 3) m_rigs[static_cast<size_t>(page)]->activate();
+    else m_engine->playRig(-1);   // the input is heard on the pages of its instruments only
+    m_header->setVisible(page >= 0);
+    m_pages->setCurrentIndex(page + 1);
+    const bool keys = page == static_cast<int>(Place::Keys), arrange = page == static_cast<int>(Place::Arrange);
+    if (page >= 0) {
+        const QSize icon(38, 46);
+        static std::array<QPixmap, kPlaces> icons;
+        QPixmap& p = icons[static_cast<size_t>(page)];
+        if (p.isNull()) p = QPixmap::fromImage(models::picture(static_cast<Place>(page), icon * 2));
+        p.setDevicePixelRatio(2);
+        m_pageIcon->setPixmap(p);
+        m_pageName->setText(HomeView::placeName(page));
+        m_pageInfo->setText(QString());
+    }
+    // The menus and the shortcuts belong to the page shown.
+    m_loopMenu->menuAction()->setVisible(keys);
+    m_keyboardMenu->menuAction()->setVisible(keys);
+    m_arrangePanel->menu()->menuAction()->setVisible(arrange);
+    for (QAction* a : m_loopMenu->actions()) a->setEnabled(keys);
+    for (QAction* a : m_arrangePanel->menu()->actions()) a->setEnabled(arrange);
+    for (QAction* a : {m_takeAction, m_exportTake, m_exportLoop, m_exportMidi, m_importPiece, m_importFolder, m_sfzInstruments, m_sfzLibraryAction}) {
+        a->setVisible(keys);
+        a->setEnabled(keys);
+    }
+    for (int i = -1; i < kPlaces; ++i) m_places[static_cast<size_t>(i + 1)]->setChecked(i == page);
+    if (page < 0) m_homeView->setFocus();
+    else m_pages->currentWidget()->setFocus();
+    tickHeader();
+}
+
+void MainWindow::tickHeader() {
+    if (m_page < 0) return;
+    using State = rt::audio::Looper::State;
+    const bool keys = m_page == static_cast<int>(Place::Keys), arrange = m_page == static_cast<int>(Place::Arrange);
+    const auto& a = m_engine->arrange();
+    m_stopLoop->setVisible(!keys && m_engine->looper().state() == State::Playing);
+    m_loopToArrange->setVisible(keys);
+    m_takeToArrange->setVisible(keys);
+    m_loopToArrange->setEnabled(!m_engine->rendering() && !m_engine->looper().layers().empty());
+    m_takeToArrange->setEnabled(!m_engine->rendering() && !m_engine->takeRecording() && !m_engine->lastTake().empty());
+    m_playTracks->setVisible(!arrange && a.length() > 0);
+    const QString text = a.playing() ? tr("■ Stop the tracks") : tr("▶ Play the tracks");
+    if (m_playTracks->text() != text) m_playTracks->setText(text);
+    m_toArrange->setVisible(!arrange);
+    if (keys) m_pageInfo->setText(m_engine->rendering() ? tr("Writing it for the arrangement...") : QString());
+}
+
+void MainWindow::sendToArrangement(bool loop) {
+    if (!loop) return m_engine->takeToArrangement(m_engine->lastTake(), 0, HomeView::placeName(static_cast<int>(Place::Keys)));
+    int turns = 4;
+    if (!Dialogs::askNumber(this, tr("The loop in the arrangement"), tr("How many times in a row?"), turns, 1, 64)) return;
+    uint64_t skip = 0;
+    const auto take = m_engine->loopTake(turns, skip);
+    if (take.empty()) return Dialogs::warning(this, tr("The loop in the arrangement"), tr("The loop cannot be exported now (a recording is running?)."));
+    m_engine->takeToArrangement(take, skip, HomeView::placeName(static_cast<int>(Place::Keys)));
 }
 
 namespace {
@@ -513,10 +633,10 @@ void MainWindow::showTitle() {
 }
 
 void MainWindow::newProject() {
-    const bool something = !m_engine->looper().layers().empty() || !m_engine->lastTake().empty();
+    const bool something = !m_engine->looper().layers().empty() || !m_engine->lastTake().empty() || !m_engine->arrange().tracks().empty();
     if (something && !Dialogs::confirm(this, tr("New project"),
-                                       tr("The loop and the last recording will be cleared (the projects you saved stay in "
-                                          "their files). Start a new project?"),
+                                       tr("The arrangement, the loop and the last recording will be cleared (the projects you saved and the "
+                                          "sound files stay). Start a new project?"),
                                        tr("New project")))
         return;
     m_engine->newProject();
@@ -582,8 +702,9 @@ MainWindow::~MainWindow() {
     m_engine->disconnect(m_sounds);
     delete m_loop;          // its timer reads the loop
     m_loop = nullptr;
-    delete m_rig;           // its timer reads the input
-    m_rig = nullptr;
+    for (auto& rig : m_rigs) { delete rig; rig = nullptr; }   // their timers read the input
+    delete m_arrangePanel;  // its timer reads the arrangement
+    m_arrangePanel = nullptr;
     delete m_scores;        // its timer reads the score being played
     m_scores = nullptr;
     delete m_sfzLibrary;    // stops what it was installing (it adds to the engine's list)
@@ -636,11 +757,13 @@ void MainWindow::buildMenus() {
     });
     m_fileMenu->addSeparator();
     m_importPiece = m_fileMenu->addAction(QString(), this, [this] {
+        goTo(static_cast<int>(Place::Keys));
         m_tabs->setCurrentWidget(m_scores);
         m_scores->askImport();
     });
     m_importPiece->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_I));
     m_importFolder = m_fileMenu->addAction(QString(), this, [this] {
+        goTo(static_cast<int>(Place::Keys));
         m_tabs->setCurrentWidget(m_scores);
         m_scores->askImportFolder();
     });
@@ -662,6 +785,16 @@ void MainWindow::buildMenus() {
     m_quit->setShortcut(QKeySequence::Quit);
     m_quit->setMenuRole(QAction::QuitRole);
 
+    m_placesMenu = menuBar()->addMenu(QString());
+    auto* places = new QActionGroup(this);
+    for (int i = -1; i < kPlaces; ++i) {
+        QAction* a = m_placesMenu->addAction(QString(), this, [this, i] { goTo(i); });
+        a->setCheckable(true);
+        a->setShortcut(i < 0 ? QKeySequence(Qt::Key_Escape) : QKeySequence(static_cast<int>(Qt::CTRL) | (static_cast<int>(Qt::Key_1) + i)));
+        places->addAction(a);
+        m_places[static_cast<size_t>(i + 1)] = a;
+        if (i < 0) m_placesMenu->addSeparator();
+    }
     m_keyboardMenu = menuBar()->addMenu(QString());
     m_reconnectAction = m_keyboardMenu->addAction(QString(), m_device, &MiniLabDevice::rescan);
     m_diagnosticAction = m_keyboardMenu->addAction(QString(), this, &MainWindow::openDiagnostic);
@@ -736,6 +869,8 @@ void MainWindow::buildMenus() {
     m_loopRemoveBlock = m_loopMenu->addAction(QString(), this, [this] { m_loop->removeSelection(); });
     m_loopRemoveBlock->setShortcut(QKeySequence::Delete);
 
+    menuBar()->addMenu(m_arrangePanel->menu());
+
     // Language: "Automatic" (the system's) then every language in its own name.
     m_languageMenu = menuBar()->addMenu(QString());
     m_languages = new QActionGroup(this);
@@ -776,16 +911,22 @@ void MainWindow::changeEvent(QEvent* e) {
     QMainWindow::changeEvent(e);
 }
 
-void MainWindow::showTab() {
-    const bool keys = m_tabs->currentWidget() != m_rig;
-    m_sounds->setVisible(keys);
-    m_surface->setVisible(keys);
-    m_hint->setVisible(keys);
-}
-
 void MainWindow::retranslate() {
     showTitle();
-    m_title->setText(QStringLiteral("SectorRig"));
+    m_title->setText(tr("MIDI keyboard"));
+    m_back->setText(tr("◀ Instruments"));
+    m_back->setToolTip(tr("Back to the choice of the instrument (Esc)"));
+    m_toArrange->setText(tr("Arrangements ▶"));
+    m_loopToArrange->setText(tr("Loop → arrangement"));
+    m_loopToArrange->setToolTip(tr("Puts the loop, played as many times as you say, on a track of the arrangement."));
+    m_takeToArrange->setText(tr("Recording → arrangement"));
+    m_takeToArrange->setToolTip(tr("Puts the last recording on a track of the arrangement."));
+    m_stopLoop->setText(tr("■ Stop the loop"));
+    m_placesMenu->setTitle(tr("&Instruments"));
+    m_places[0]->setText(tr("&Choose an instrument"));
+    for (int i = 0; i < kPlaces; ++i) m_places[static_cast<size_t>(i + 1)]->setText(HomeView::placeName(i));
+    if (m_page >= 0) m_pageName->setText(HomeView::placeName(m_page));
+    tickHeader();
     m_reconnect->setText(tr("Reconnect"));
     m_reconnect->setToolTip(tr("Closes the connection to the keyboard and searches for it again."));
     refreshHint();
@@ -802,7 +943,6 @@ void MainWindow::retranslate() {
     m_importFolder->setText(tr("Import a &folder of pieces..."));
     m_tabs->setTabText(0, tr("Loop"));
     m_tabs->setTabText(1, tr("Scores"));
-    m_tabs->setTabText(2, tr("Guitar / bass"));
     m_audioOutput->setText(tr("Sound o&utput and latency..."));
     m_sfzInstruments->setText(tr("SF&Z instruments..."));
     m_sfzLibraryAction->setText(tr("Free SFZ instruments (li&brary)..."));
@@ -1102,7 +1242,7 @@ void MainWindow::about() {
                 tr("<p>By %1. Download page: %2</p>")
                     .arg(QStringLiteral("Luigi LAPLACE"), QStringLiteral("<a href=\"%1\">%1</a>").arg(QString::fromLatin1(kSite))) +
                 tr("<p>Based on Ritournelle: %1</p>").arg(QStringLiteral("<a href=\"%1\">%1</a>").arg(QStringLiteral("https://github.com/Luigi084/Ritournelle"))) +
-                tr("<p>Free software for the Arturia MiniLab 3, MiniLab 37, KeyLab Essential mk3 and KeyLab mk3: sounds, looper and recording.</p>"
+                tr("<p>Free software for guitar, bass, voice and keyboard: amplifiers and pedals, sounds, loops, mixing desk and master.</p>"
                    "<p>Licence: GNU GPL version 3 or later. Source code and downloads: %1</p>"
                    "<p>Uses Qt (LGPL), FluidSynth (LGPL), labsupport by Simon Peter (BSD-2-Clause), RtMidi by Gary P. Scavone "
                    "(MIT-like licence), miniaudio by David Reid (public domain), and the GeneralUser GS sounds by "
@@ -1118,20 +1258,29 @@ void MainWindow::about() {
 void MainWindow::dragEnterEvent(QDragEnterEvent* e) {
     if (!e->mimeData()->hasUrls()) return;
     for (const QUrl& u : e->mimeData()->urls())
-        if (u.isLocalFile() && ScorePanel::canImport(u.toLocalFile())) {
+        if (u.isLocalFile() && (ScorePanel::canImport(u.toLocalFile()) || ArrangePanel::canImport(u.toLocalFile()))) {
             e->acceptProposedAction();
             return;
         }
 }
 
 void MainWindow::dropEvent(QDropEvent* e) {
-    QStringList files;
-    for (const QUrl& u : e->mimeData()->urls())
-        if (u.isLocalFile() && ScorePanel::canImport(u.toLocalFile())) files << u.toLocalFile();
-    if (files.isEmpty()) return;
+    QStringList scores, sounds;
+    for (const QUrl& u : e->mimeData()->urls()) {
+        if (!u.isLocalFile()) continue;
+        if (ScorePanel::canImport(u.toLocalFile())) scores << u.toLocalFile();
+        else if (ArrangePanel::canImport(u.toLocalFile())) sounds << u.toLocalFile();
+    }
+    if (scores.isEmpty() && sounds.isEmpty()) return;
     e->acceptProposedAction();
+    if (!sounds.isEmpty()) {
+        goTo(static_cast<int>(Place::Arrange));
+        m_arrangePanel->importFiles(sounds);
+        return;
+    }
+    goTo(static_cast<int>(Place::Keys));
     m_tabs->setCurrentWidget(m_scores);
-    m_scores->importFiles(files);
+    m_scores->importFiles(scores);
 }
 
 void MainWindow::showSfzLibrary() {

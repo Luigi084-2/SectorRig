@@ -8,19 +8,26 @@
 
 class RigView;
 
-// The Guitar / bass tab: the input of the sound card, the tuner, the rig (RigView), its presets, its recording.
+// The page of an instrument that is plugged in or sung (guitar, bass, voice): the input of the sound card, the tuner,
+// its own rig (RigView) with only the equipment made for it, its presets, its recording.
 class RigPanel : public QWidget {
     Q_OBJECT
 public:
-    explicit RigPanel(rt::audio::Engine* engine, QWidget* parent = nullptr);
+    RigPanel(rt::audio::Engine* engine, rt::rig::Instrument instrument, QWidget* parent = nullptr);
+    void activate();                        // its page is shown: the input goes through its rig
+    void stopRecording();
+    bool recording() const { return m_mine && m_engine->rigRecording(); }
+    static QString instrumentName(rt::rig::Instrument i);
+    static int factoryPresets(rt::rig::Instrument i);
     void loadPreset(int factory);
 
 signals:
+    void recorded();                        // a recording was put in the arrangement
     void changed();                         // something a project keeps
 
 protected:
     void changeEvent(QEvent* e) override;
-    void resizeEvent(QResizeEvent* e) override;
+    void showEvent(QShowEvent* e) override;
 
 private:
     void retranslate();
@@ -35,11 +42,14 @@ private:
     void openPreset(int index);
     void tick();
     QString presetsFolder() const;
+    QString key(const char* name) const;    // of a setting of this instrument
 
     rt::audio::Engine* m_engine;
+    rt::rig::Instrument m_instrument;
+    bool m_mine = false;                    // the recording under way was started here
     RigView* m_view;
     class QScrollArea* m_scroll;
-    class QCheckBox* m_on;
+    class QCheckBox *m_on, *m_along;
     class QComboBox *m_device, *m_channel, *m_presets;
     class QSlider* m_gain;
     class QLabel *m_gainLabel, *m_state, *m_note, *m_presetLabel;
@@ -52,6 +62,7 @@ private:
     std::vector<float> m_tune;
     int m_ticks = 0;
     double m_shownLevel = 0;
-    QString m_message;
+    QString m_message, m_file;
+    qint64 m_startedAt = 0;
     bool m_first = true, m_filling = false;
 };

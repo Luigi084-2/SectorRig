@@ -3,6 +3,30 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.2 — 2026-12-22
+
+SectorRig becomes a program of its own: you first choose your instrument, and each one has its page. / SectorRig devient un
+logiciel à part entière : on choisit d'abord son instrument, et chacun a sa page.
+
+- Home screen: a ring of cards in 3D (OpenGL), an instrument on each; left and right or the wheel to choose, Enter or a
+  click to go in, Esc to come back. / Accueil : un carrousel de cartes en 3D, un instrument sur chacune.
+- Guitar and bass apart: the guitar has 13 amplifiers, 8 cabinets and 21 pedals; the bass its own 5 amplifiers (3 new),
+  5 cabinets (2 new) and 13 pedals, with a drive that keeps the low end and a preamp. / Guitare et basse séparées, chacune avec
+  son matériel.
+- Vocals: 3 microphone preamps, de-esser, doubler, plate reverb, radio, 9 presets. / Le chant, avec son matériel.
+- Arrangements: recordings come there by themselves, each on its track; move, cut, fade, duplicate, undo; sound files;
+  metronome; a part repeated; the loop and the recordings of the keyboard too. / Arrangements : les enregistrements y arrivent
+  tout seuls, chacun sur sa piste ; boucle et enregistrements du clavier aussi.
+- Record while the other tracks play. / Enregistrer pendant que les autres pistes jouent.
+- Mixing desk (volume, pan, EQ, compressor, reverb, echo) and master (EQ, compressor, limiter, LUFS); export to FLAC, WAV,
+  MP3 or Opus. / Table de mixage et master ; export en FLAC, WAV, MP3 ou Opus.
+- A dark look of its own. The rig of a beta 0.1 project goes to the guitar. / Une apparence sombre à lui. Le rack d'un projet
+  bêta 0.1 va à la guitare.
+- Known limits: no ASIO on Windows yet; the loop does not record guitar, bass or voice yet; a recording made over other
+  tracks can be a few milliseconds off, depending on the sound card (move its clip with the Alt key held). / Limites connues :
+  pas encore d'ASIO ; la boucle n'enregistre pas encore guitare, basse et chant ; une prise jouée sur d'autres pistes peut
+  être décalée de quelques millisecondes selon la carte son (déplacez son bloc, touche Alt maintenue).
+
 ## beta 0.1 — 2026-12-22
 
 The first published version of SectorRig: what Ritournelle 1.0 does for keyboards, and a new Guitar / bass tab. It is

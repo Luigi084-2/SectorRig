@@ -547,7 +547,19 @@ void RigView::arrange(int width) {
 // The texts of the rig (src/rig, which knows nothing of Qt), marked here for the translations.
 QString RigView::text(const char* english) {
     [[maybe_unused]] static const char* const all[] = {
-        QT_TR_NOOP("Clean US 65"),
+        QT_TR_NOOP("1.6 kHz"), QT_TR_NOOP("100 Hz"), QT_TR_NOOP("1x12 bass combo"), QT_TR_NOOP("200 Hz"), 
+        QT_TR_NOOP("2x10 bass"), QT_TR_NOOP("3.2 kHz"), QT_TR_NOOP("400 Hz"), QT_TR_NOOP("6.4 kHz"), 
+        QT_TR_NOOP("800 Hz"), QT_TR_NOOP("Air"), QT_TR_NOOP("As if sung twice, one on each side"), QT_TR_NOOP("Bass UK 200 W"), 
+        QT_TR_NOOP("Bass combo 60s 30 W"), QT_TR_NOOP("Bass drive"), QT_TR_NOOP("Bass high gain 400 W"), QT_TR_NOOP("Bass preamp"), 
+        QT_TR_NOOP("Blend"), QT_TR_NOOP("Body"), QT_TR_NOOP("British head: mids that cut, saturates like a guitar"), QT_TR_NOOP("Clean mic preamp"), 
+        QT_TR_NOOP("Compact and warm"), QT_TR_NOOP("Console preamp"), QT_TR_NOOP("De-esser"), QT_TR_NOOP("Dense and bright, made for the voice"), 
+        QT_TR_NOOP("Detune"), QT_TR_NOOP("Doubler"), QT_TR_NOOP("Four bands and punch, straight into the desk"), QT_TR_NOOP("Frequency"), 
+        QT_TR_NOOP("Grinding and saturated, for the pick"), QT_TR_NOOP("Grit"), QT_TR_NOOP("High cut"), QT_TR_NOOP("High mids"), 
+        QT_TR_NOOP("Keep under"), QT_TR_NOOP("Low cut"), QT_TR_NOOP("Low mid freq"), QT_TR_NOOP("Low mids"), 
+        QT_TR_NOOP("Plate reverb"), QT_TR_NOOP("Punch"), QT_TR_NOOP("Quick, forward mids"), QT_TR_NOOP("Radio"), 
+        QT_TR_NOOP("Range"), QT_TR_NOOP("Saturates the top, keeps the low end"), QT_TR_NOOP("Softens the S sounds"), QT_TR_NOOP("Telephone, megaphone, old wireless"), 
+        QT_TR_NOOP("The studio combo of the 1960s: warm, short, fits in any mix"), QT_TR_NOOP("The transformers of an old mixing desk: dense and forward"), QT_TR_NOOP("The voice as it is"), QT_TR_NOOP("Tube mic preamp"), 
+        QT_TR_NOOP("Warm and close, a little silk"), QT_TR_NOOP("Warmth"), QT_TR_NOOP("Width"), QT_TR_NOOP("Clean US 65"),
         QT_TR_NOOP("Two channels of American clean: scooped, sparkling, loads of headroom"),
         QT_TR_NOOP("Tweed 5 W"),
         QT_TR_NOOP("A tiny single-ended combo: breaks up early, warm and compressed"),
