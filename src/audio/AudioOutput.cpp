@@ -60,7 +60,7 @@ bool idFromText(const std::string& s, ma_device_id& id) {
 } // namespace
 
 struct Callbacks {
-    static void data(ma_device* d, void* out, const void*, ma_uint32 frames) {
+    static void data(ma_device* d, void* out, const void* in, ma_uint32 frames) {
         auto* self = static_cast<AudioOutput*>(d->pUserData);
         const long long start = nowNs();
         if (self->m_lastStart) {
@@ -70,6 +70,7 @@ struct Callbacks {
             self->m_meanGap.store(mean == 0 ? gap : mean * 0.98 + gap * 0.02, std::memory_order_relaxed);   // smoothed
         }
         self->m_lastStart = start;
+        if (in && self->m_input) self->m_input(static_cast<const float*>(in), frames);
         self->m_render(static_cast<float*>(out), frames);
         raise(self->m_maxRender, (nowNs() - start) / 1e6);
         self->m_lastFrames.store(frames, std::memory_order_relaxed);
@@ -110,15 +111,16 @@ double AudioOutput::latencyMs() const {
 unsigned AudioOutput::periodFrames() const { return isOpen() ? m_dev->device.playback.internalPeriodSizeInFrames : 0; }
 unsigned AudioOutput::periods() const { return isOpen() ? m_dev->device.playback.internalPeriods : 0; }
 
-std::vector<AudioOutput::DeviceInfo> AudioOutput::devices() {
-    std::vector<DeviceInfo> out;
+static std::vector<AudioOutput::DeviceInfo> listDevices(bool capture) {
+    std::vector<AudioOutput::DeviceInfo> out;
     ma_context ctx;
     if (ma_context_init(nullptr, 0, nullptr, &ctx) != MA_SUCCESS) return out;
     ma_device_info* list = nullptr;
     ma_uint32 count = 0;
-    if (ma_context_get_devices(&ctx, &list, &count, nullptr, nullptr) == MA_SUCCESS) {
+    if (ma_context_get_devices(&ctx, capture ? nullptr : &list, capture ? nullptr : &count, capture ? &list : nullptr,
+                               capture ? &count : nullptr) == MA_SUCCESS) {
         for (ma_uint32 i = 0; i < count; ++i) {
-            DeviceInfo d;
+            AudioOutput::DeviceInfo d;
             d.id = idText(list[i].id);
             d.name = list[i].name;
             d.isDefault = list[i].isDefault != 0;
@@ -128,6 +130,9 @@ std::vector<AudioOutput::DeviceInfo> AudioOutput::devices() {
     ma_context_uninit(&ctx);
     return out;
 }
+
+std::vector<AudioOutput::DeviceInfo> AudioOutput::devices() { return listDevices(false); }
+std::vector<AudioOutput::DeviceInfo> AudioOutput::inputs() { return listDevices(true); }
 
 AudioOutput::Stats AudioOutput::stats() const {
     Stats s;
@@ -156,6 +161,8 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
     notes.clear();
     m_noDevice = false;
     m_exclusive = false;
+    m_inputOpen = false;
+    m_inputName.clear();
     m_buffers.store(0);
     m_meanGap.store(0);
     resetStats();
@@ -177,15 +184,29 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
             for (ma_uint32 i = 0; i < count && !useWanted; ++i) useWanted = idText(list[i].id) == choice.deviceId;
         if (!useWanted) notes += "The chosen output is not there: the default one is used. ";
     }
+    ma_device_id wantedInput{};
+    bool useInput = false;
+    if (choice.input && !choice.inputId.empty() && idFromText(choice.inputId, wantedInput)) {
+        ma_device_info* list = nullptr;
+        ma_uint32 count = 0;
+        if (ma_context_get_devices(&dev->context, nullptr, nullptr, &list, &count) == MA_SUCCESS)
+            for (ma_uint32 i = 0; i < count && !useInput; ++i) useInput = idText(list[i].id) == choice.inputId;
+        if (!useInput) notes += "The chosen input is not there: the default one is used. ";
+    }
     const bool exclusiveWanted = choice.exclusive && dev->context.backend == ma_backend_wasapi;
     if (choice.exclusive && !exclusiveWanted) notes += "Exclusive mode exists with WASAPI only: shared mode used. ";
     const unsigned frames = choice.bufferFrames ? choice.bufferFrames : automaticFrames(exclusiveWanted);
 
     // Attempts: as chosen; shared mode if exclusive is refused; 48 kHz if the device's own rate is unusable.
     bool exclusive = exclusiveWanted;
-    unsigned rate = 0;
-    for (int attempt = 0; attempt < 4; ++attempt) {
-        ma_device_config cfg = ma_device_config_init(ma_device_type_playback);
+    bool input = choice.input;
+    unsigned rate = input ? 48000 : 0;
+    for (int attempt = 0; attempt < 5; ++attempt) {
+        ma_device_config cfg = ma_device_config_init(input ? ma_device_type_duplex : ma_device_type_playback);
+        cfg.capture.format = ma_format_f32;
+        cfg.capture.channels = 2;                        // a mono input comes on both
+        cfg.capture.pDeviceID = useInput ? &wantedInput : nullptr;
+        cfg.capture.shareMode = exclusive ? ma_share_mode_exclusive : ma_share_mode_shared;
         cfg.playback.format = ma_format_f32;
         cfg.playback.channels = 2;                       // miniaudio adapts to mono or surround devices
         cfg.playback.pDeviceID = useWanted ? &wanted : nullptr;
@@ -207,6 +228,12 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
                 notes += std::string("Exclusive mode refused (") + ma_result_description(r) + "): shared mode used. ";
                 continue;
             }
+            if (input) {       // no microphone or interface: the output alone
+                input = false;
+                rate = 0;
+                notes += std::string("The input could not be opened (") + ma_result_description(r) + "). ";
+                continue;
+            }
             m_noDevice = r == MA_NO_DEVICE || r == MA_DEVICE_NOT_INITIALIZED;
             error = m_noDevice ? std::string("No audio output device") : std::string(ma_result_description(r));
             return false;
@@ -223,6 +250,8 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
         return false;
     }
     m_exclusive = exclusive;
+    m_inputOpen = input;
+    if (input) m_inputName = dev->device.capture.name;
     m_rate = dev->device.sampleRate;
     m_api = ma_get_backend_name(dev->device.pContext->backend);
     ma_device_info info{};

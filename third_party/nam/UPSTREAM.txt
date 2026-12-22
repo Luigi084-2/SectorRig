@@ -1,0 +1,3 @@
+NeuralAmpModelerCore by Steven Atkinson, MIT (LICENSE).
+https://github.com/sdatkinson/NeuralAmpModelerCore commit 98e6836298529c130241c3a54fc990a2c841f3ec
+NAM/ and nlohmann/ (nlohmann/json, MIT) only, unchanged.

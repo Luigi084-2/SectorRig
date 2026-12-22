@@ -184,6 +184,8 @@ QJsonObject Engine::projectData() const {
     loop.insert(QStringLiteral("layers"), layers);
     o.insert(QStringLiteral("loop"), loop);
 
+    o.insert(QStringLiteral("rig"), rigData());
+
     if (!m_lastTake.empty()) {
         QJsonObject t;
         t.insert(QStringLiteral("rate"), m_lastTake.rate);
@@ -209,6 +211,7 @@ bool Engine::loadProject(const QJsonObject& data, QString& error) {
         return false;
     }
     if (m_recorder.recording()) stopTake();
+    if (data.contains(QStringLiteral("rig"))) loadRig(data.value(QStringLiteral("rig")).toObject());   // no sound bank needed
     if (!m_synth) {   // the sounds are not loaded yet: as soon as they are
         m_pendingProject = data;
         return true;

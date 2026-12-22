@@ -833,6 +833,10 @@
         <translation>Ноты</translation>
     </message>
     <message>
+        <source>Guitar / bass</source>
+        <translation>Гитара / бас</translation>
+    </message>
+    <message>
         <source>Sound o&amp;utput and latency...</source>
         <translation>Аудиовыход и &amp;задержка...</translation>
     </message>
@@ -1083,6 +1087,848 @@
     <message>
         <source>Close</source>
         <translation>Закрыть</translation>
+    </message>
+</context>
+<context>
+    <name>RigPanel</name>
+    <message>
+        <source>Clean with chorus</source>
+        <translation>Чистый с хорусом</translation>
+    </message>
+    <message>
+        <source>Edge of breakup</source>
+        <translation>На грани перегруза</translation>
+    </message>
+    <message>
+        <source>British chime</source>
+        <translation>Британский звон</translation>
+    </message>
+    <message>
+        <source>Classic rock</source>
+        <translation>Классический рок</translation>
+    </message>
+    <message>
+        <source>Hard rock 80s</source>
+        <translation>Хард-рок 80-х</translation>
+    </message>
+    <message>
+        <source>Singing lead</source>
+        <translation>Поющее соло</translation>
+    </message>
+    <message>
+        <source>Modern metal</source>
+        <translation>Современный метал</translation>
+    </message>
+    <message>
+        <source>Fuzz and phaser</source>
+        <translation>Фузз и фейзер</translation>
+    </message>
+    <message>
+        <source>Two amplifiers</source>
+        <translation>Два усилителя</translation>
+    </message>
+    <message>
+        <source>Ambient</source>
+        <translation>Эмбиент</translation>
+    </message>
+    <message>
+        <source>Round bass</source>
+        <translation>Округлый бас</translation>
+    </message>
+    <message>
+        <source>Slap bass</source>
+        <translation>Слэп-бас</translation>
+    </message>
+    <message>
+        <source>Recording stopped: the sound output changed.</source>
+        <translation>Запись остановлена: звуковой выход изменился.</translation>
+    </message>
+    <message>
+        <source>Recording stopped: %1</source>
+        <translation>Запись остановлена: %1</translation>
+    </message>
+    <message>
+        <source>&amp;Input</source>
+        <translation>&amp;Вход</translation>
+    </message>
+    <message>
+        <source>Opens the input of the sound card. With a microphone, use headphones: the loudspeakers would feed back.</source>
+        <translation>Открывает вход звуковой карты. С микрофоном используйте наушники: колонки вызовут обратную связь.</translation>
+    </message>
+    <message>
+        <source>Input device</source>
+        <translation>Устройство ввода</translation>
+    </message>
+    <message>
+        <source>Jack 1 (left)</source>
+        <translation>Гнездо 1 (левое)</translation>
+    </message>
+    <message>
+        <source>Jack 2 (right)</source>
+        <translation>Гнездо 2 (правое)</translation>
+    </message>
+    <message>
+        <source>Both together</source>
+        <translation>Оба вместе</translation>
+    </message>
+    <message>
+        <source>Gain %1 dB</source>
+        <translation>Усиление %1 дБ</translation>
+    </message>
+    <message>
+        <source>Input gain</source>
+        <translation>Усиление входа</translation>
+    </message>
+    <message>
+        <source>First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet.</source>
+        <translation>Сначала настройте усиление звуковой карты, чтобы индикатор не краснел, затем это, если гитара слишком тихая.</translation>
+    </message>
+    <message>
+        <source>Level of the input. Play hard: the bar must not reach the end.</source>
+        <translation>Уровень входа. Играйте сильно: полоса не должна доходить до конца.</translation>
+    </message>
+    <message>
+        <source>Tuner: play one string.</source>
+        <translation>Тюнер: сыграйте одну струну.</translation>
+    </message>
+    <message>
+        <source>&amp;Add</source>
+        <translation>&amp;Добавить</translation>
+    </message>
+    <message>
+        <source>A&amp;rrange</source>
+        <translation>&amp;Упорядочить</translation>
+    </message>
+    <message>
+        <source>Puts the boxes in the order of the sound.</source>
+        <translation>Располагает блоки по ходу сигнала.</translation>
+    </message>
+    <message>
+        <source>&amp;Preset:</source>
+        <translation>&amp;Пресет:</translation>
+    </message>
+    <message>
+        <source>Save this rig as a preset...</source>
+        <translation>Сохранить как пресет...</translation>
+    </message>
+    <message>
+        <source>Delete this preset</source>
+        <translation>Удалить этот пресет</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>Вход системы по умолчанию</translation>
+    </message>
+    <message>
+        <source>Amplifiers</source>
+        <translation>Усилители</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>Кабинеты</translation>
+    </message>
+    <message>
+        <source>Drive pedals</source>
+        <translation>Педали перегруза</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>Динамика и фильтры</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>Модуляция</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>Эхо и реверберация</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Инструменты</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Пресеты</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read.</source>
+        <translation>Не удаётся прочитать %1.</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Не найдено: %1</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
+        <source>Choose one of your own presets first.</source>
+        <translation>Сначала выберите свой пресет.</translation>
+    </message>
+    <message>
+        <source>&amp;Stop</source>
+        <translation>&amp;Стоп</translation>
+    </message>
+    <message>
+        <source>Re&amp;cord</source>
+        <translation>&amp;Запись</translation>
+    </message>
+    <message>
+        <source>Recording %1</source>
+        <translation>Запись %1</translation>
+    </message>
+    <message>
+        <source>%1, buffer %2 ms</source>
+        <translation>%1, буфер %2 мс</translation>
+    </message>
+    <message>
+        <source>The input is not open. %1</source>
+        <translation>Вход не открыт. %1</translation>
+    </message>
+    <message>
+        <source>Recorded, %1 s, in %2</source>
+        <translation>Записано %1 с в %2</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>Запись</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>Не удаётся начать запись: %1</translation>
+    </message>
+</context>
+<context>
+    <name>RigView</name>
+    <message>
+        <source>Amplifiers and pedals</source>
+        <translation>Усилители и педали</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>Выход</translation>
+    </message>
+    <message>
+        <source>Choose a file...</source>
+        <translation>Выбрать файл...</translation>
+    </message>
+    <message>
+        <source>Nothing is heard: no cable goes from the input to the output.</source>
+        <translation>Звука нет: ни один кабель не идёт от входа к выходу.</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>Импульсная характеристика кабинета</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>Снимок NAM</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>Импульсные характеристики (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>Снимки NAM (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>Нельзя использовать %1: %2</translation>
+    </message>
+    <message>
+        <source>Unplug this cable</source>
+        <translation>Отключить этот кабель</translation>
+    </message>
+    <message>
+        <source>Take out (the cables are joined)</source>
+        <translation>Убрать (кабели соединятся)</translation>
+    </message>
+    <message>
+        <source>Remove with its cables</source>
+        <translation>Удалить вместе с кабелями</translation>
+    </message>
+    <message>
+        <source>Knobs as at first</source>
+        <translation>Исходные настройки</translation>
+    </message>
+    <message>
+        <source>Replace with</source>
+        <translation>Заменить на</translation>
+    </message>
+    <message>
+        <source>Clean US 65</source>
+        <translation>Clean US 65</translation>
+    </message>
+    <message>
+        <source>Two channels of American clean: scooped, sparkling, loads of headroom</source>
+        <translation>Американский чистый звук: искристый, с провалом середины и большим запасом</translation>
+    </message>
+    <message>
+        <source>Tweed 5 W</source>
+        <translation>Tweed 5 W</translation>
+    </message>
+    <message>
+        <source>A tiny single-ended combo: breaks up early, warm and compressed</source>
+        <translation>Крошечный однотактный комбо: рано перегружается, тёплый и компрессированный</translation>
+    </message>
+    <message>
+        <source>Tweed 4x10 45 W</source>
+        <translation>Tweed 4x10 45 W</translation>
+    </message>
+    <message>
+        <source>The end of the 1950s: round, punchy, growls when pushed</source>
+        <translation>Конец 1950-х: округлый, плотный, рычит под нагрузкой</translation>
+    </message>
+    <message>
+        <source>Chime UK 30 W</source>
+        <translation>Chime UK 30 W</translation>
+    </message>
+    <message>
+        <source>British chime: bright, jangling, compresses softly</source>
+        <translation>Британский звон: яркий, звенящий, мягко сжимает</translation>
+    </message>
+    <message>
+        <source>Crunch UK 68</source>
+        <translation>Crunch UK 68</translation>
+    </message>
+    <message>
+        <source>British rock at full volume: open crunch that follows the picking</source>
+        <translation>Британский рок на полной громкости: открытый кранч, послушный атаке</translation>
+    </message>
+    <message>
+        <source>Lead UK 82</source>
+        <translation>Lead UK 82</translation>
+    </message>
+    <message>
+        <source>One more cascaded stage: the hard rock of the 1980s, biting mids</source>
+        <translation>Ещё один каскад: хард-рок 80-х, кусачая середина</translation>
+    </message>
+    <message>
+        <source>Rock UK 100 W</source>
+        <translation>Rock UK 100 W</translation>
+    </message>
+    <message>
+        <source>A hotter British head, thick low mids</source>
+        <translation>Более горячая британская голова, плотная нижняя середина</translation>
+    </message>
+    <message>
+        <source>Lead California 85</source>
+        <translation>Lead California 85</translation>
+    </message>
+    <message>
+        <source>Tone stack before the gain: singing sustain, liquid leads</source>
+        <translation>Темброблок до усиления: поющий сустейн, текучие соло</translation>
+    </message>
+    <message>
+        <source>High gain US 92</source>
+        <translation>High gain US 92</translation>
+    </message>
+    <message>
+        <source>Huge low end and saturated wall of sound</source>
+        <translation>Огромный низ и стена насыщенного звука</translation>
+    </message>
+    <message>
+        <source>High gain US 91</source>
+        <translation>High gain US 91</translation>
+    </message>
+    <message>
+        <source>Tight, aggressive, very saturated: metal rhythm</source>
+        <translation>Плотный, агрессивный, очень насыщенный: метал-ритм</translation>
+    </message>
+    <message>
+        <source>High gain DE 97</source>
+        <translation>High gain DE 97</translation>
+    </message>
+    <message>
+        <source>German precision: dry, tight, clear under heavy saturation</source>
+        <translation>Немецкая точность: сухой, плотный, разборчивый при сильном насыщении</translation>
+    </message>
+    <message>
+        <source>Boutique 50 W</source>
+        <translation>Boutique 50 W</translation>
+    </message>
+    <message>
+        <source>Between clean and lead, very sensitive to the guitar's volume</source>
+        <translation>Между чистым и лидом, очень чуткий к громкости гитары</translation>
+    </message>
+    <message>
+        <source>Clean transistor 120 W</source>
+        <translation>Clean транзистор 120 Вт</translation>
+    </message>
+    <message>
+        <source>No tube at all: perfectly clean at any level</source>
+        <translation>Без ламп: идеально чистый на любом уровне</translation>
+    </message>
+    <message>
+        <source>Bass tubes 300 W</source>
+        <translation>Бас лампы 300 Вт</translation>
+    </message>
+    <message>
+        <source>The big bass head: round, deep, growls with gain</source>
+        <translation>Большая басовая голова: округлая, глубокая, рычит с гейном</translation>
+    </message>
+    <message>
+        <source>Bass modern 500 W</source>
+        <translation>Бас современный 500 Вт</translation>
+    </message>
+    <message>
+        <source>Clean, fast and tight, for slap and fingers</source>
+        <translation>Чистый, быстрый и плотный, для слэпа и пальцев</translation>
+    </message>
+    <message>
+        <source>1x8 small combo</source>
+        <translation>1x8 малый комбо</translation>
+    </message>
+    <message>
+        <source>Boxy and mid-forward</source>
+        <translation>Коробочный, с выпяченной серединой</translation>
+    </message>
+    <message>
+        <source>1x12 open back</source>
+        <translation>1x12 открытый</translation>
+    </message>
+    <message>
+        <source>American combo, airy</source>
+        <translation>Американский комбо, воздушный</translation>
+    </message>
+    <message>
+        <source>2x12 open back</source>
+        <translation>2x12 открытый</translation>
+    </message>
+    <message>
+        <source>Wide and clear clean sounds</source>
+        <translation>Широкий и ясный чистый звук</translation>
+    </message>
+    <message>
+        <source>2x12 British chime</source>
+        <translation>2x12 британский</translation>
+    </message>
+    <message>
+        <source>Bell-like upper mids</source>
+        <translation>Колокольная верхняя середина</translation>
+    </message>
+    <message>
+        <source>4x10 tweed</source>
+        <translation>4x10 tweed</translation>
+    </message>
+    <message>
+        <source>Fast, punchy, bright</source>
+        <translation>Быстрый, плотный, яркий</translation>
+    </message>
+    <message>
+        <source>4x12 vintage 25 W</source>
+        <translation>4x12 винтаж 25 Вт</translation>
+    </message>
+    <message>
+        <source>The British stack: warm, rounded top</source>
+        <translation>Британский стек: тёплый, скруглённый верх</translation>
+    </message>
+    <message>
+        <source>4x12 modern 60 W</source>
+        <translation>4x12 современный 60 Вт</translation>
+    </message>
+    <message>
+        <source>Forward upper mids, made for high gain</source>
+        <translation>Выраженная верхняя середина, для хай-гейна</translation>
+    </message>
+    <message>
+        <source>4x12 oversized</source>
+        <translation>4x12 увеличенный</translation>
+    </message>
+    <message>
+        <source>Deep and scooped, heavy rhythm</source>
+        <translation>Глубокий, с провалом середины, тяжёлый ритм</translation>
+    </message>
+    <message>
+        <source>1x15 bass</source>
+        <translation>1x15 бас</translation>
+    </message>
+    <message>
+        <source>Old school, round bass</source>
+        <translation>Округлый бас старой школы</translation>
+    </message>
+    <message>
+        <source>4x10 bass with tweeter</source>
+        <translation>4x10 бас с твитером</translation>
+    </message>
+    <message>
+        <source>Tight and detailed bass</source>
+        <translation>Плотный и детальный бас</translation>
+    </message>
+    <message>
+        <source>8x10 bass</source>
+        <translation>8x10 бас</translation>
+    </message>
+    <message>
+        <source>The bass fridge: punch in the low mids</source>
+        <translation>Басовый «холодильник»: удар в нижней середине</translation>
+    </message>
+    <message>
+        <source>A real amplifier or pedal, captured with Neural Amp Modeler (.nam file)</source>
+        <translation>Настоящий усилитель или педаль, снятые Neural Amp Modeler (файл .nam)</translation>
+    </message>
+    <message>
+        <source>Impulse response</source>
+        <translation>Импульс (IR)</translation>
+    </message>
+    <message>
+        <source>A real cabinet, from its impulse response (.wav file)</source>
+        <translation>Настоящий кабинет по его импульсной характеристике (файл .wav)</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Гейн</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Низкие</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation>Средние</translation>
+    </message>
+    <message>
+        <source>Treble</source>
+        <translation>Высокие</translation>
+    </message>
+    <message>
+        <source>Presence</source>
+        <translation>Присутств.</translation>
+    </message>
+    <message>
+        <source>Resonance</source>
+        <translation>Резонанс</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>Sag</source>
+        <translation>Sag</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Уровень</translation>
+    </message>
+    <message>
+        <source>Mic position</source>
+        <translation>Позиция</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Дистанция</translation>
+    </message>
+    <message>
+        <source>Room</source>
+        <translation>Комната</translation>
+    </message>
+    <message>
+        <source>Noise gate</source>
+        <translation>Нойз-гейт</translation>
+    </message>
+    <message>
+        <source>Silence between the notes</source>
+        <translation>Тишина между нотами</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>Компрессор</translation>
+    </message>
+    <message>
+        <source>Evens out the playing, longer notes</source>
+        <translation>Выравнивает игру, удлиняет ноты</translation>
+    </message>
+    <message>
+        <source>Boost</source>
+        <translation>Boost</translation>
+    </message>
+    <message>
+        <source>Pushes the amplifier; tightens the bass on demand</source>
+        <translation>Раскачивает усилитель; при желании подтягивает низ</translation>
+    </message>
+    <message>
+        <source>Graphic EQ</source>
+        <translation>Графический EQ</translation>
+    </message>
+    <message>
+        <source>Seven bands</source>
+        <translation>Семь полос</translation>
+    </message>
+    <message>
+        <source>Wah</source>
+        <translation>Wah</translation>
+    </message>
+    <message>
+        <source>By hand, automatic, or following the picking</source>
+        <translation>Вручную, автоматически или по атаке</translation>
+    </message>
+    <message>
+        <source>Octaver</source>
+        <translation>Octaver</translation>
+    </message>
+    <message>
+        <source>One and two octaves below, one note at a time</source>
+        <translation>На одну и две октавы ниже, по одной ноте</translation>
+    </message>
+    <message>
+        <source>Chorus</source>
+        <translation>Хорус</translation>
+    </message>
+    <message>
+        <source>Wide and shimmering</source>
+        <translation>Широкий и мерцающий</translation>
+    </message>
+    <message>
+        <source>Flanger</source>
+        <translation>Фленджер</translation>
+    </message>
+    <message>
+        <source>The jet plane</source>
+        <translation>Реактивный самолёт</translation>
+    </message>
+    <message>
+        <source>Phaser</source>
+        <translation>Фейзер</translation>
+    </message>
+    <message>
+        <source>Six stages, slow or bubbling</source>
+        <translation>Шесть ступеней, медленный или булькающий</translation>
+    </message>
+    <message>
+        <source>Vibrato</source>
+        <translation>Вибрато</translation>
+    </message>
+    <message>
+        <source>The pitch wavers</source>
+        <translation>Высота тона колеблется</translation>
+    </message>
+    <message>
+        <source>Tremolo</source>
+        <translation>Тремоло</translation>
+    </message>
+    <message>
+        <source>The volume wavers, across both sides on demand</source>
+        <translation>Громкость колеблется, при желании между сторонами</translation>
+    </message>
+    <message>
+        <source>Digital delay</source>
+        <translation>Цифровой дилэй</translation>
+    </message>
+    <message>
+        <source>Clean echoes, ping-pong on demand</source>
+        <translation>Чистые повторы, при желании пинг-понг</translation>
+    </message>
+    <message>
+        <source>Tape echo</source>
+        <translation>Ленточное эхо</translation>
+    </message>
+    <message>
+        <source>Echoes that darken, saturate and drift</source>
+        <translation>Повторы темнеют, насыщаются и плывут</translation>
+    </message>
+    <message>
+        <source>Spring reverb</source>
+        <translation>Пружинный ревер</translation>
+    </message>
+    <message>
+        <source>The springs of old combos</source>
+        <translation>Пружины старых комбо</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>Реверб</translation>
+    </message>
+    <message>
+        <source>From the small room to the cathedral</source>
+        <translation>От маленькой комнаты до собора</translation>
+    </message>
+    <message>
+        <source>Mixer</source>
+        <translation>Микшер</translation>
+    </message>
+    <message>
+        <source>Joins two paths: two amplifiers, a clean and a dirty sound...</source>
+        <translation>Соединяет два пути: два усилителя, чистый и грязный звук...</translation>
+    </message>
+    <message>
+        <source>Soft drive</source>
+        <translation>Мягкий драйв</translation>
+    </message>
+    <message>
+        <source>Transparent, close to the guitar</source>
+        <translation>Прозрачный, близкий к гитаре</translation>
+    </message>
+    <message>
+        <source>Mid drive</source>
+        <translation>Средний драйв</translation>
+    </message>
+    <message>
+        <source>Mids forward, tightens a pushed amplifier</source>
+        <translation>Середина вперёд, собирает раскачанный усилитель</translation>
+    </message>
+    <message>
+        <source>Distortion</source>
+        <translation>Дисторшн</translation>
+    </message>
+    <message>
+        <source>The hard-edged rock distortion</source>
+        <translation>Жёсткий рок-дисторшн</translation>
+    </message>
+    <message>
+        <source>Metal distortion</source>
+        <translation>Метал-дисторшн</translation>
+    </message>
+    <message>
+        <source>Two stages, very saturated</source>
+        <translation>Два каскада, очень насыщенный</translation>
+    </message>
+    <message>
+        <source>Fuzz</source>
+        <translation>Fuzz</translation>
+    </message>
+    <message>
+        <source>Woolly and unruly, cleans up with the guitar's volume</source>
+        <translation>Мохнатый и непокорный, очищается громкостью гитары</translation>
+    </message>
+    <message>
+        <source>Octave fuzz</source>
+        <translation>Октавный фузз</translation>
+    </message>
+    <message>
+        <source>Fuzz with the octave above</source>
+        <translation>Фузз с октавой выше</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Драйв</translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation>Тон</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>Порог</translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation>Спад</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Степень</translation>
+    </message>
+    <message>
+        <source>Attack</source>
+        <translation>Атака</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>Микс</translation>
+    </message>
+    <message>
+        <source>Tight</source>
+        <translation>Плотность</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Позиция</translation>
+    </message>
+    <message>
+        <source>Touch</source>
+        <translation>Касание</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Волна</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>Скорость</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>Пик</translation>
+    </message>
+    <message>
+        <source>Dry</source>
+        <translation>Прямой</translation>
+    </message>
+    <message>
+        <source>Octave 1</source>
+        <translation>Октава 1</translation>
+    </message>
+    <message>
+        <source>Octave 2</source>
+        <translation>Октава 2</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Глубина</translation>
+    </message>
+    <message>
+        <source>Feedback</source>
+        <translation>Обр. связь</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Форма</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Стерео</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Время</translation>
+    </message>
+    <message>
+        <source>Ping-pong</source>
+        <translation>Пинг-понг</translation>
+    </message>
+    <message>
+        <source>Decay</source>
+        <translation>Затухание</translation>
+    </message>
+    <message>
+        <source>Drip</source>
+        <translation>Пружина</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Размер</translation>
+    </message>
+    <message>
+        <source>Pre-delay</source>
+        <translation>Предзадерж.</translation>
+    </message>
+    <message>
+        <source>Level A</source>
+        <translation>Уровень A</translation>
+    </message>
+    <message>
+        <source>Pan A</source>
+        <translation>Панорама A</translation>
+    </message>
+    <message>
+        <source>Level B</source>
+        <translation>Уровень B</translation>
+    </message>
+    <message>
+        <source>Pan B</source>
+        <translation>Панорама B</translation>
     </message>
 </context>
 <context>

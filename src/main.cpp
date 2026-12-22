@@ -48,12 +48,12 @@ QPixmap splashPixmap() {
     QPainter p(&pix);
     p.setRenderHint(QPainter::TextAntialiasing);
     QFont f = p.font();
-    f.setPixelSize(qMax(14, pix.height() / 22));
+    f.setPixelSize(qMax(14, pix.height() / 34));
     p.setFont(f);
-    p.setPen(QColor(0x5a, 0x63, 0x70));
-    const int m = pix.height() / 20;
+    p.setPen(QColor(0xa8, 0xb0, 0xba));
+    const int m = pix.height() / 40;
     p.drawText(pix.rect().adjusted(m, m, -m, -m), Qt::AlignRight | Qt::AlignBottom,
-               QStringLiteral("%1  -  GPL-3.0").arg(QStringLiteral(SECTORRIG_VERSION_LABEL)));
+               QStringLiteral(SECTORRIG_VERSION_LABEL));   // the licence is on the logo
     return pix;
 }
 
@@ -250,8 +250,9 @@ int main(int argc, char* argv[]) {
         QPixmap pix = splashPixmap();
         if (!pix.isNull()) {
             const QScreen* screen = QGuiApplication::primaryScreen();
-            const int avail = screen ? screen->availableGeometry().width() : 1280;
-            const qreal target = qMin(760.0, avail * 0.55);
+            const QSize avail = screen ? screen->availableGeometry().size() : QSize(1280, 800);
+            // The logo is about square: held by the height of the screen too.
+            const qreal target = qMin(520.0, qMin(avail.width() * 0.55, avail.height() * 0.65 * pix.width() / pix.height()));
             pix.setDevicePixelRatio(qMax<qreal>(1.0, pix.width() / target));
             splash = std::make_unique<QSplashScreen>(pix, Qt::WindowStaysOnTopHint | Qt::FramelessWindowHint);
             splash->show();

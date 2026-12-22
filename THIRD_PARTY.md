@@ -18,6 +18,8 @@ It uses the following software, each under its own licence.
 | [Opus](https://opus-codec.org) and [libvorbis](https://xiph.org/vorbis/) | vcpkg (Windows and macOS) | BSD-3-Clause | linked dynamically (through libsndfile) | Ogg Opus files |
 | [LAME](https://lame.sourceforge.io) | vcpkg (Windows and macOS) | LGPL-2.0-or-later | linked dynamically (through libsndfile) | MP3 files |
 | [mpg123](https://www.mpg123.de) | vcpkg (Windows and macOS) | LGPL-2.1 | linked dynamically (through libsndfile) | MP3 reading (part of libsndfile's MP3 support) |
+| [NeuralAmpModelerCore](https://github.com/sdatkinson/NeuralAmpModelerCore) by Steven Atkinson, with [nlohmann/json](https://github.com/nlohmann/json) | commit `98e6836` | MIT, MIT | `third_party/nam/` (unchanged) | amplifier captures (.nam) and impulse responses in the rig |
+| [Eigen](https://eigen.tuxfamily.org) | 3.4.0 (headers) | MPL-2.0 (some files BSD; `third_party/eigen/COPYRIGHT`) | `third_party/eigen/` (unchanged) | matrix computation of NeuralAmpModelerCore |
 | [zlib](https://zlib.net) | vcpkg (Windows and macOS); the distribution's on Linux | Zlib | linked dynamically | reading compressed MusicXML (.mxl) |
 | [Mutopia Project](https://www.mutopiaproject.org) pieces | received on request (Scores > Free libraries), not shipped | public domain or Creative Commons (as each piece says; shown with it) | downloaded into the user's folder with their source and licence | free library of pieces |
 | Pieces in `src/resources/scores` | works in the public domain (Beethoven, Bach, Pachelbel, Gruber, Pierpont, traditional songs) | arrangements: GPL-3.0-or-later | compiled into SectorRig | the Scores tab |

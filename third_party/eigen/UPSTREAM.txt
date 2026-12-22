@@ -1,0 +1,2 @@
+Eigen 3.4.0 (headers only), MPL-2.0 (some files BSD; see COPYRIGHT).
+Folders Eigen/ and unsupported/Eigen/{FFT,src/FFT} of the Debian package libeigen3-dev 3.4.0-4build0.1, unchanged.

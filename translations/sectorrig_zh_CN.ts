@@ -833,6 +833,10 @@
         <translation>乐谱</translation>
     </message>
     <message>
+        <source>Guitar / bass</source>
+        <translation>吉他 / 贝斯</translation>
+    </message>
+    <message>
         <source>Sound o&amp;utput and latency...</source>
         <translation>声音输出与延迟(&amp;U)...</translation>
     </message>
@@ -1083,6 +1087,848 @@
     <message>
         <source>Close</source>
         <translation>关闭</translation>
+    </message>
+</context>
+<context>
+    <name>RigPanel</name>
+    <message>
+        <source>Clean with chorus</source>
+        <translation>清音加合唱</translation>
+    </message>
+    <message>
+        <source>Edge of breakup</source>
+        <translation>临界过载</translation>
+    </message>
+    <message>
+        <source>British chime</source>
+        <translation>英式清亮</translation>
+    </message>
+    <message>
+        <source>Classic rock</source>
+        <translation>经典摇滚</translation>
+    </message>
+    <message>
+        <source>Hard rock 80s</source>
+        <translation>80 年代硬摇滚</translation>
+    </message>
+    <message>
+        <source>Singing lead</source>
+        <translation>歌唱般主音</translation>
+    </message>
+    <message>
+        <source>Modern metal</source>
+        <translation>现代金属</translation>
+    </message>
+    <message>
+        <source>Fuzz and phaser</source>
+        <translation>法兹加移相</translation>
+    </message>
+    <message>
+        <source>Two amplifiers</source>
+        <translation>两台音箱</translation>
+    </message>
+    <message>
+        <source>Ambient</source>
+        <translation>氛围</translation>
+    </message>
+    <message>
+        <source>Round bass</source>
+        <translation>圆润贝斯</translation>
+    </message>
+    <message>
+        <source>Slap bass</source>
+        <translation>击勾贝斯</translation>
+    </message>
+    <message>
+        <source>Recording stopped: the sound output changed.</source>
+        <translation>录音已停止：声音输出已更改。</translation>
+    </message>
+    <message>
+        <source>Recording stopped: %1</source>
+        <translation>录音已停止：%1</translation>
+    </message>
+    <message>
+        <source>&amp;Input</source>
+        <translation>输入(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Opens the input of the sound card. With a microphone, use headphones: the loudspeakers would feed back.</source>
+        <translation>打开声卡输入。使用麦克风时请戴耳机：扬声器会产生啸叫。</translation>
+    </message>
+    <message>
+        <source>Input device</source>
+        <translation>输入设备</translation>
+    </message>
+    <message>
+        <source>Jack 1 (left)</source>
+        <translation>插孔 1（左）</translation>
+    </message>
+    <message>
+        <source>Jack 2 (right)</source>
+        <translation>插孔 2（右）</translation>
+    </message>
+    <message>
+        <source>Both together</source>
+        <translation>两者合并</translation>
+    </message>
+    <message>
+        <source>Gain %1 dB</source>
+        <translation>增益 %1 dB</translation>
+    </message>
+    <message>
+        <source>Input gain</source>
+        <translation>输入增益</translation>
+    </message>
+    <message>
+        <source>First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet.</source>
+        <translation>先调节声卡增益使其不亮红灯；若吉他声音太小，再调节此项。</translation>
+    </message>
+    <message>
+        <source>Level of the input. Play hard: the bar must not reach the end.</source>
+        <translation>输入电平。用力弹奏：指示条不应到头。</translation>
+    </message>
+    <message>
+        <source>Tuner: play one string.</source>
+        <translation>调音器：弹一根弦。</translation>
+    </message>
+    <message>
+        <source>&amp;Add</source>
+        <translation>添加(&amp;A)</translation>
+    </message>
+    <message>
+        <source>A&amp;rrange</source>
+        <translation>排列(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Puts the boxes in the order of the sound.</source>
+        <translation>按信号顺序排列各单元。</translation>
+    </message>
+    <message>
+        <source>&amp;Preset:</source>
+        <translation>预设(&amp;P)：</translation>
+    </message>
+    <message>
+        <source>Save this rig as a preset...</source>
+        <translation>将此机架存为预设...</translation>
+    </message>
+    <message>
+        <source>Delete this preset</source>
+        <translation>删除此预设</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>系统默认输入</translation>
+    </message>
+    <message>
+        <source>Amplifiers</source>
+        <translation>音箱头</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>箱体</translation>
+    </message>
+    <message>
+        <source>Drive pedals</source>
+        <translation>过载效果器</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>动态与滤波</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>调制</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>回声与混响</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read.</source>
+        <translation>无法读取 %1。</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>未找到：%1</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Choose one of your own presets first.</source>
+        <translation>请先选择您自己的预设。</translation>
+    </message>
+    <message>
+        <source>&amp;Stop</source>
+        <translation>停止(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Re&amp;cord</source>
+        <translation>录音(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Recording %1</source>
+        <translation>正在录音 %1</translation>
+    </message>
+    <message>
+        <source>%1, buffer %2 ms</source>
+        <translation>%1，缓冲 %2 ms</translation>
+    </message>
+    <message>
+        <source>The input is not open. %1</source>
+        <translation>输入未打开。%1</translation>
+    </message>
+    <message>
+        <source>Recorded, %1 s, in %2</source>
+        <translation>已录制 %1 秒，位于 %2</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>录音</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>无法开始录音：%1</translation>
+    </message>
+</context>
+<context>
+    <name>RigView</name>
+    <message>
+        <source>Amplifiers and pedals</source>
+        <translation>音箱与效果器</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>输出</translation>
+    </message>
+    <message>
+        <source>Choose a file...</source>
+        <translation>选择文件...</translation>
+    </message>
+    <message>
+        <source>Nothing is heard: no cable goes from the input to the output.</source>
+        <translation>没有声音：没有连线从输入通向输出。</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>箱体脉冲响应</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>NAM 采样</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>脉冲响应 (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>NAM 采样 (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>无法使用 %1：%2</translation>
+    </message>
+    <message>
+        <source>Unplug this cable</source>
+        <translation>拔下此连线</translation>
+    </message>
+    <message>
+        <source>Take out (the cables are joined)</source>
+        <translation>取出（自动接好连线）</translation>
+    </message>
+    <message>
+        <source>Remove with its cables</source>
+        <translation>连同连线一起删除</translation>
+    </message>
+    <message>
+        <source>Knobs as at first</source>
+        <translation>恢复旋钮初始值</translation>
+    </message>
+    <message>
+        <source>Replace with</source>
+        <translation>替换为</translation>
+    </message>
+    <message>
+        <source>Clean US 65</source>
+        <translation>Clean US 65</translation>
+    </message>
+    <message>
+        <source>Two channels of American clean: scooped, sparkling, loads of headroom</source>
+        <translation>美式清音：中频凹陷、晶莹、余量充足</translation>
+    </message>
+    <message>
+        <source>Tweed 5 W</source>
+        <translation>Tweed 5 W</translation>
+    </message>
+    <message>
+        <source>A tiny single-ended combo: breaks up early, warm and compressed</source>
+        <translation>小型单端一体箱：很早过载，温暖且压缩感强</translation>
+    </message>
+    <message>
+        <source>Tweed 4x10 45 W</source>
+        <translation>Tweed 4x10 45 W</translation>
+    </message>
+    <message>
+        <source>The end of the 1950s: round, punchy, growls when pushed</source>
+        <translation>五十年代末：圆润有力，推大时低吼</translation>
+    </message>
+    <message>
+        <source>Chime UK 30 W</source>
+        <translation>Chime UK 30 W</translation>
+    </message>
+    <message>
+        <source>British chime: bright, jangling, compresses softly</source>
+        <translation>英式清亮：明亮、叮当，柔和压缩</translation>
+    </message>
+    <message>
+        <source>Crunch UK 68</source>
+        <translation>Crunch UK 68</translation>
+    </message>
+    <message>
+        <source>British rock at full volume: open crunch that follows the picking</source>
+        <translation>全音量英式摇滚：开放的 Crunch，随拨弦变化</translation>
+    </message>
+    <message>
+        <source>Lead UK 82</source>
+        <translation>Lead UK 82</translation>
+    </message>
+    <message>
+        <source>One more cascaded stage: the hard rock of the 1980s, biting mids</source>
+        <translation>多一级增益：八十年代硬摇滚，中频凌厉</translation>
+    </message>
+    <message>
+        <source>Rock UK 100 W</source>
+        <translation>Rock UK 100 W</translation>
+    </message>
+    <message>
+        <source>A hotter British head, thick low mids</source>
+        <translation>更火热的英式箱头，低中频厚实</translation>
+    </message>
+    <message>
+        <source>Lead California 85</source>
+        <translation>加州主音 85</translation>
+    </message>
+    <message>
+        <source>Tone stack before the gain: singing sustain, liquid leads</source>
+        <translation>音调在增益之前：歌唱般延音，流畅主音</translation>
+    </message>
+    <message>
+        <source>High gain US 92</source>
+        <translation>High gain US 92</translation>
+    </message>
+    <message>
+        <source>Huge low end and saturated wall of sound</source>
+        <translation>巨大低频，饱和音墙</translation>
+    </message>
+    <message>
+        <source>High gain US 91</source>
+        <translation>High gain US 91</translation>
+    </message>
+    <message>
+        <source>Tight, aggressive, very saturated: metal rhythm</source>
+        <translation>紧实、凶猛、高度饱和：金属节奏</translation>
+    </message>
+    <message>
+        <source>High gain DE 97</source>
+        <translation>High gain DE 97</translation>
+    </message>
+    <message>
+        <source>German precision: dry, tight, clear under heavy saturation</source>
+        <translation>德式精准：干、紧，重度饱和仍清晰</translation>
+    </message>
+    <message>
+        <source>Boutique 50 W</source>
+        <translation>Boutique 50 W</translation>
+    </message>
+    <message>
+        <source>Between clean and lead, very sensitive to the guitar's volume</source>
+        <translation>介于清音与主音之间，对吉他音量极敏感</translation>
+    </message>
+    <message>
+        <source>Clean transistor 120 W</source>
+        <translation>晶体管清音 120 W</translation>
+    </message>
+    <message>
+        <source>No tube at all: perfectly clean at any level</source>
+        <translation>无电子管：任何音量都完全干净</translation>
+    </message>
+    <message>
+        <source>Bass tubes 300 W</source>
+        <translation>贝斯电子管 300 W</translation>
+    </message>
+    <message>
+        <source>The big bass head: round, deep, growls with gain</source>
+        <translation>大型贝斯箱头：圆润、深沉，加增益时低吼</translation>
+    </message>
+    <message>
+        <source>Bass modern 500 W</source>
+        <translation>现代贝斯 500 W</translation>
+    </message>
+    <message>
+        <source>Clean, fast and tight, for slap and fingers</source>
+        <translation>干净、迅捷、紧实，适合击勾与指弹</translation>
+    </message>
+    <message>
+        <source>1x8 small combo</source>
+        <translation>1x8 小型一体箱</translation>
+    </message>
+    <message>
+        <source>Boxy and mid-forward</source>
+        <translation>箱感强，中频突出</translation>
+    </message>
+    <message>
+        <source>1x12 open back</source>
+        <translation>1x12 后开式</translation>
+    </message>
+    <message>
+        <source>American combo, airy</source>
+        <translation>美式一体箱，通透</translation>
+    </message>
+    <message>
+        <source>2x12 open back</source>
+        <translation>2x12 后开式</translation>
+    </message>
+    <message>
+        <source>Wide and clear clean sounds</source>
+        <translation>宽阔清晰的清音</translation>
+    </message>
+    <message>
+        <source>2x12 British chime</source>
+        <translation>2x12 英式清亮</translation>
+    </message>
+    <message>
+        <source>Bell-like upper mids</source>
+        <translation>钟鸣般的中高频</translation>
+    </message>
+    <message>
+        <source>4x10 tweed</source>
+        <translation>4x10 tweed</translation>
+    </message>
+    <message>
+        <source>Fast, punchy, bright</source>
+        <translation>快速、有力、明亮</translation>
+    </message>
+    <message>
+        <source>4x12 vintage 25 W</source>
+        <translation>4x12 复古 25 W</translation>
+    </message>
+    <message>
+        <source>The British stack: warm, rounded top</source>
+        <translation>英式箱墙：温暖，高频圆润</translation>
+    </message>
+    <message>
+        <source>4x12 modern 60 W</source>
+        <translation>4x12 现代 60 W</translation>
+    </message>
+    <message>
+        <source>Forward upper mids, made for high gain</source>
+        <translation>中高频突出，专为高增益</translation>
+    </message>
+    <message>
+        <source>4x12 oversized</source>
+        <translation>4x12 加大型</translation>
+    </message>
+    <message>
+        <source>Deep and scooped, heavy rhythm</source>
+        <translation>深沉、中频凹陷，重型节奏</translation>
+    </message>
+    <message>
+        <source>1x15 bass</source>
+        <translation>1x15 贝斯</translation>
+    </message>
+    <message>
+        <source>Old school, round bass</source>
+        <translation>老派圆润贝斯</translation>
+    </message>
+    <message>
+        <source>4x10 bass with tweeter</source>
+        <translation>4x10 贝斯带高音头</translation>
+    </message>
+    <message>
+        <source>Tight and detailed bass</source>
+        <translation>紧实细腻的贝斯</translation>
+    </message>
+    <message>
+        <source>8x10 bass</source>
+        <translation>8x10 贝斯</translation>
+    </message>
+    <message>
+        <source>The bass fridge: punch in the low mids</source>
+        <translation>贝斯“冰箱”：低中频冲击力</translation>
+    </message>
+    <message>
+        <source>A real amplifier or pedal, captured with Neural Amp Modeler (.nam file)</source>
+        <translation>用 Neural Amp Modeler 采样的真实音箱或效果器（.nam 文件）</translation>
+    </message>
+    <message>
+        <source>Impulse response</source>
+        <translation>脉冲响应</translation>
+    </message>
+    <message>
+        <source>A real cabinet, from its impulse response (.wav file)</source>
+        <translation>来自脉冲响应的真实箱体（.wav 文件）</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>增益</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>低频</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation>中频</translation>
+    </message>
+    <message>
+        <source>Treble</source>
+        <translation>高频</translation>
+    </message>
+    <message>
+        <source>Presence</source>
+        <translation>临场感</translation>
+    </message>
+    <message>
+        <source>Resonance</source>
+        <translation>共振</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>Sag</source>
+        <translation>Sag</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>电平</translation>
+    </message>
+    <message>
+        <source>Mic position</source>
+        <translation>话筒位置</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>距离</translation>
+    </message>
+    <message>
+        <source>Room</source>
+        <translation>房间</translation>
+    </message>
+    <message>
+        <source>Noise gate</source>
+        <translation>噪声门</translation>
+    </message>
+    <message>
+        <source>Silence between the notes</source>
+        <translation>音符之间保持安静</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>压缩器</translation>
+    </message>
+    <message>
+        <source>Evens out the playing, longer notes</source>
+        <translation>平衡力度，延长音符</translation>
+    </message>
+    <message>
+        <source>Boost</source>
+        <translation>Boost</translation>
+    </message>
+    <message>
+        <source>Pushes the amplifier; tightens the bass on demand</source>
+        <translation>推动音箱；可收紧低频</translation>
+    </message>
+    <message>
+        <source>Graphic EQ</source>
+        <translation>图示均衡器</translation>
+    </message>
+    <message>
+        <source>Seven bands</source>
+        <translation>七段</translation>
+    </message>
+    <message>
+        <source>Wah</source>
+        <translation>Wah</translation>
+    </message>
+    <message>
+        <source>By hand, automatic, or following the picking</source>
+        <translation>手动、自动或跟随拨弦</translation>
+    </message>
+    <message>
+        <source>Octaver</source>
+        <translation>Octaver</translation>
+    </message>
+    <message>
+        <source>One and two octaves below, one note at a time</source>
+        <translation>低一个和两个八度，一次一个音</translation>
+    </message>
+    <message>
+        <source>Chorus</source>
+        <translation>合唱</translation>
+    </message>
+    <message>
+        <source>Wide and shimmering</source>
+        <translation>宽阔而闪烁</translation>
+    </message>
+    <message>
+        <source>Flanger</source>
+        <translation>镶边</translation>
+    </message>
+    <message>
+        <source>The jet plane</source>
+        <translation>喷气机声</translation>
+    </message>
+    <message>
+        <source>Phaser</source>
+        <translation>移相</translation>
+    </message>
+    <message>
+        <source>Six stages, slow or bubbling</source>
+        <translation>六级，缓慢或冒泡般</translation>
+    </message>
+    <message>
+        <source>Vibrato</source>
+        <translation>颤音</translation>
+    </message>
+    <message>
+        <source>The pitch wavers</source>
+        <translation>音高起伏</translation>
+    </message>
+    <message>
+        <source>Tremolo</source>
+        <translation>震音</translation>
+    </message>
+    <message>
+        <source>The volume wavers, across both sides on demand</source>
+        <translation>音量起伏，可左右摆动</translation>
+    </message>
+    <message>
+        <source>Digital delay</source>
+        <translation>数字延迟</translation>
+    </message>
+    <message>
+        <source>Clean echoes, ping-pong on demand</source>
+        <translation>干净的回声，可选乒乓</translation>
+    </message>
+    <message>
+        <source>Tape echo</source>
+        <translation>磁带回声</translation>
+    </message>
+    <message>
+        <source>Echoes that darken, saturate and drift</source>
+        <translation>回声逐渐变暗、饱和并漂移</translation>
+    </message>
+    <message>
+        <source>Spring reverb</source>
+        <translation>弹簧混响</translation>
+    </message>
+    <message>
+        <source>The springs of old combos</source>
+        <translation>老式一体箱的弹簧</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>混响</translation>
+    </message>
+    <message>
+        <source>From the small room to the cathedral</source>
+        <translation>从小房间到大教堂</translation>
+    </message>
+    <message>
+        <source>Mixer</source>
+        <translation>混音器</translation>
+    </message>
+    <message>
+        <source>Joins two paths: two amplifiers, a clean and a dirty sound...</source>
+        <translation>合并两路：两台音箱、清音与失真...</translation>
+    </message>
+    <message>
+        <source>Soft drive</source>
+        <translation>柔和过载</translation>
+    </message>
+    <message>
+        <source>Transparent, close to the guitar</source>
+        <translation>通透，贴近吉他原声</translation>
+    </message>
+    <message>
+        <source>Mid drive</source>
+        <translation>中频过载</translation>
+    </message>
+    <message>
+        <source>Mids forward, tightens a pushed amplifier</source>
+        <translation>中频突出，收紧过载音箱</translation>
+    </message>
+    <message>
+        <source>Distortion</source>
+        <translation>失真</translation>
+    </message>
+    <message>
+        <source>The hard-edged rock distortion</source>
+        <translation>棱角分明的摇滚失真</translation>
+    </message>
+    <message>
+        <source>Metal distortion</source>
+        <translation>金属失真</translation>
+    </message>
+    <message>
+        <source>Two stages, very saturated</source>
+        <translation>两级，高度饱和</translation>
+    </message>
+    <message>
+        <source>Fuzz</source>
+        <translation>Fuzz</translation>
+    </message>
+    <message>
+        <source>Woolly and unruly, cleans up with the guitar's volume</source>
+        <translation>毛茸茸而不羁，降低吉他音量即变干净</translation>
+    </message>
+    <message>
+        <source>Octave fuzz</source>
+        <translation>八度法兹</translation>
+    </message>
+    <message>
+        <source>Fuzz with the octave above</source>
+        <translation>带高八度的法兹</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>过载</translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation>音色</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>阈值</translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation>释放</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>比率</translation>
+    </message>
+    <message>
+        <source>Attack</source>
+        <translation>起音</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>混合</translation>
+    </message>
+    <message>
+        <source>Tight</source>
+        <translation>收紧</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Touch</source>
+        <translation>触感</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>波形</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>速率</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>峰值</translation>
+    </message>
+    <message>
+        <source>Dry</source>
+        <translation>干声</translation>
+    </message>
+    <message>
+        <source>Octave 1</source>
+        <translation>八度 1</translation>
+    </message>
+    <message>
+        <source>Octave 2</source>
+        <translation>八度 2</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <source>Feedback</source>
+        <translation>反馈</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>形状</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>立体声</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Ping-pong</source>
+        <translation>乒乓</translation>
+    </message>
+    <message>
+        <source>Decay</source>
+        <translation>衰减</translation>
+    </message>
+    <message>
+        <source>Drip</source>
+        <translation>弹簧感</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Pre-delay</source>
+        <translation>预延迟</translation>
+    </message>
+    <message>
+        <source>Level A</source>
+        <translation>电平 A</translation>
+    </message>
+    <message>
+        <source>Pan A</source>
+        <translation>声像 A</translation>
+    </message>
+    <message>
+        <source>Level B</source>
+        <translation>电平 B</translation>
+    </message>
+    <message>
+        <source>Pan B</source>
+        <translation>声像 B</translation>
     </message>
 </context>
 <context>

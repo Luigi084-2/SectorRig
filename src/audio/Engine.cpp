@@ -97,6 +97,7 @@ Engine::Engine(QObject* parent) : QObject(parent) {
 }
 
 Engine::~Engine() {
+    stopRigRecording();
     // The audio thread stops before the synthesizer it reads goes away.
     m_live.store(nullptr);
     m_output.reset();
@@ -147,7 +148,10 @@ bool Engine::exclusiveOutput() const { return m_output && m_output->isOpen() && 
 double Engine::measuredPeriodMs() const { return m_output && m_output->isOpen() ? m_output->stats().meanGapMs : 0.0; }
 
 void Engine::setOutputChoice(const AudioOutput::Choice& c) {
+    if (rigRecording()) emit rigRecordingStopped(stopRigRecording() > 0 ? QString() : QStringLiteral("no sound"));
     m_choice = c;
+    m_choice.input = m_inputChoice.on;       // chosen in the rig, not with the output
+    m_choice.inputId = m_inputChoice.deviceId;
     // Opened again now if the sound was started (or tried); otherwise at start.
     if (m_state != State::Off && m_state != State::NoBank && m_state != State::BankError && !m_bankPath.isEmpty()) openOutput();
 }
@@ -190,6 +194,7 @@ void Engine::start() {
 void Engine::openOutput() {
     // No stream runs here (first start, or after a failure that closed it): the audio thread will see no
     // synthesizer until the end, so the synthesizer can be made again safely.
+    if (rigRecording()) emit rigRecordingStopped(stopRigRecording() > 0 ? QString() : QStringLiteral("no sound"));
     stopTake();   // a take is made on one output, at one rate
     if (m_output) m_output->close();
     m_live.store(nullptr, std::memory_order_release);
@@ -204,6 +209,13 @@ void Engine::openOutput() {
                     std::memset(out, 0, sizeof(float) * frames * 2);
                     m_tap.render(nullptr, frames);         // the clock goes on
                 }
+                if (m_wetFrames == frames) {   // the rig over the rest, held under full scale without a hard edge
+                    for (unsigned i = 0; i < 2 * frames; ++i) {
+                        const float x = out[i] + m_wet[i], a = std::fabs(x);
+                        out[i] = a <= .8f ? x : std::copysign(.8f + .2f * std::tanh((a - .8f) / .2f), x);
+                    }
+                }
+                m_wetFrames = 0;
                 // Peaks for the meter (the GUI takes them, see takePeaks).
                 float l = 0.0f, r = 0.0f;
                 for (unsigned i = 0; i < frames; ++i) {
@@ -219,7 +231,12 @@ void Engine::openOutput() {
                 const QString t = QString::fromStdString(text);
                 QMetaObject::invokeMethod(this, [this, t] { streamProblem(t); }, Qt::QueuedConnection);
             });
+        m_output->setInput([this](const float* in, unsigned frames) { onInput(in, frames); });
     }
+    m_dry.resize(8192);
+    m_wet.resize(2 * m_dry.size());
+    m_wetFrames = 0;
+    if (m_inputChoice.on) m_rig.setRate(48000);   // before the audio thread starts (AudioOutput opens an input at 48 kHz)
     std::string error, notes;
     const bool opened = m_output->open(error, m_choice, notes);
     m_outputNotes = QString::fromStdString(notes).trimmed();

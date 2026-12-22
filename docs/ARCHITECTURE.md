@@ -2,8 +2,27 @@
 
 > **Fork de Ritournelle 1.0** (2026-12-22). Tout ce document décrit la base héritée ; les étapes alpha, bêta et 1.0
 > citées plus bas sont celles de Ritournelle. Le plan de SectorRig (entrée audio, amplis, boucles audio, timeline,
-> mixage, master) est dans le README. Aujourd'hui le moteur est entièrement MIDI : `AudioOutput` n'ouvre que la
-> sortie, `Looper` et `Performance` gardent des notes, pas de son.
+> mixage, master) est dans le README. `Looper` et `Performance` gardent des notes, pas de son : les boucles audio
+> sont la prochaine étape.
+
+## Le rack (SectorRig)
+
+```
+src/rig/          C++ pur, sans Qt, testé par tests/test_rig.cpp
+  Dsp.h           filtres, suréchantillonnage ×4, correction passive (circuit de Yeh et Smith), lignes de retard
+  Block.h         un boîtier : description (Spec), boutons atomiques, process() sans attente ; le catalogue
+  Amps.cpp        amplis (étages triode, correction, étage de puissance, sag) et baffles (filtres, micro, pièce)
+  Pedals.cpp      pédales
+  Nam.cpp         captures .nam et réponses impulsionnelles, par NeuralAmpModelerCore
+  Rig             boîtiers et câbles ; chaque changement fabrique un plan, échangé avec le fil audio par un pointeur
+                  atomique ; les plans remplacés reviennent au fil de l'interface, qui les détruit
+  Tuner           accordeur (YIN)
+src/audio/EngineRig.cpp   entrée -> rack -> mélange avec les sons ; enregistrement par un anneau sans attente
+src/ui/RigPanel, RigView  l'onglet et le dessin du rack
+```
+
+Une entrée ouverte met la carte à 48 kHz, la fréquence des captures. `AudioOutput` ouvre alors un flux double
+(miniaudio). Suite : ASIO sous Windows, boucles audio, réampliquer la prise brute.
 
 Objectif : exploiter 100 % des claviers Arturia, de 25 à 88 touches (MiniLab 3 et 37, KeyLab Essential mk3, KeyLab mk3) (sons choisis depuis le clavier, jeu, boucles, enregistrement
 haute qualité) sous Windows 10/11, Linux (Fedora KDE en tête) et macOS (application universelle), en logiciel

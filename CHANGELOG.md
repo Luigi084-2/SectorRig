@@ -3,13 +3,26 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## alpha 0.01 — in preparation / en préparation
+
+The Guitar / bass tab. / L'onglet Guitare / basse.
+
+- Input of the sound card (one jack or both), gain, level, tuner. / Entrée de la carte son, gain, niveau, accordeur.
+- A rig wired by hand: 15 amplifiers with up to 9 knobs, 11 cabinets, 21 pedals, a mixer to join two ways; cables pulled
+  from jack to jack, boxes dropped on a cable, one switch each. / Un rack câblé à la main : 15 amplis, 11 baffles,
+  21 pédales, un mélangeur.
+- Neural Amp Modeler captures (.nam) and impulse responses (.wav). / Captures NAM et réponses impulsionnelles.
+- 12 presets, and your own; the rig is kept in projects. / 12 presets, plus les vôtres ; le rack est gardé dans les projets.
+- Recording to 24-bit FLAC, the sound of the rig and the guitar alone. / Enregistrement en FLAC 24 bits, le son du
+  rack et la guitare seule.
+
 ## alpha 0.00 — 2026-12-22
 
 The base of SectorRig, a fork of Ritournelle 1.0 (commit 7a3fcfa). Not published as a release. / La base de
 SectorRig, fork de Ritournelle 1.0. Pas publiée comme version.
 
-- New name, provisional icon, own settings, installer and updates: SectorRig and Ritournelle live side by side. /
-  Nouveau nom, icône provisoire, réglages, installateur et mises à jour séparés de Ritournelle.
+- New name, new logo, own settings, installer and updates: SectorRig and Ritournelle live side by side. /
+  Nouveau nom, nouveau logo, réglages, installateur et mises à jour séparés de Ritournelle.
 - Projects are saved as `.srig`; those of Ritournelle (`.rit`) are imported, never overwritten by Save. / Projets
   en `.srig` ; ceux de Ritournelle s'importent sans être écrasés.
 

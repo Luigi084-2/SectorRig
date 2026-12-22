@@ -1,90 +1,55 @@
 #!/usr/bin/env python3
-"""Icons and splash screen of SectorRig (provisional logo).
+"""Icons and splash screen of SectorRig, from the logo drawn by its author (docs/logo/sectorrig-logo.jpg).
 
-    python3 tools/icons/make_icons.py      (needs rsvg-convert: librsvg2-tools / librsvg2-bin, Pillow, and the
-                                            Montserrat font for the name on the splash screen)
+    python3 tools/icons/make_icons.py      (needs Pillow)
 
-The symbol is a ring cut in five sectors, one per instrument (guitar, bass, voice, keys, drums), around a sound
-wave. Drawn here as vector shapes, so that every size is sharp. Produces, in src/resources/:
-    icons/sectorrig-symbol.svg   symbol alone (transparent)
-    icons/sectorrig.svg          application icon (symbol on its dark rounded square)
-    icons/sectorrig.png          256 x 256 (window icon, AppImage, Linux menus)
-    icons/sectorrig.ico          Windows (16 to 256)
-    icons/sectorrig.icns         macOS (16 to 1024)
-    images/splash.png            splash screen: the icon and the name
+The right half of the logo is the application icon (cut along its metal frame, transparent outside), the left half
+the splash screen. Produces, in src/resources/:
+    icons/sectorrig.png     256 x 256 (window icon, AppImage, Linux menus)
+    icons/sectorrig.ico     Windows (16 to 256); under 48 pixels the frame is left out, to keep the drawing readable
+    icons/sectorrig.icns    macOS (16 to 1024)
+    images/splash.png       splash screen
 """
-import io
-import math
 import os
-import subprocess
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ICONS = os.path.join(ROOT, "src", "resources", "icons")
 IMAGES = os.path.join(ROOT, "src", "resources", "images")
+LOGO = os.path.join(ROOT, "docs", "logo", "sectorrig-logo.jpg")
 
-TILE = "#14202b"
-PAPER = "#f4f6f5"
-SECTORS = ["#ff7a45", "#f5b83d", "#e5557a", "#3fb8a5", "#5b8def"]   # guitar, bass, voice, keys, drums
-
-
-def sector(a0, a1, r0, r1, c=256):
-    """A piece of ring between two angles (degrees, clockwise from the top) and two radii."""
-    def p(r, a):
-        a = math.radians(a)
-        return f"{c + r * math.sin(a):.2f} {c - r * math.cos(a):.2f}"
-    return f"M{p(r1, a0)} A{r1} {r1} 0 0 1 {p(r1, a1)} L{p(r0, a1)} A{r0} {r0} 0 0 0 {p(r0, a0)} Z"
+# In the logo, 1344 pixels wide.
+FRAME = (796, 167, 1219, 589)      # the metal frame of the icon
+RADIUS = 82
+INSIDE = (826, 196, 1190, 560)     # the drawing within it
+SPLASH = (30, 50, 645, 735)
 
 
-def symbol_body():
-    gap, step = 9, 72
-    out = [f'<path d="{sector(i * step + gap / 2, (i + 1) * step - gap / 2, 140, 204)}" fill="{color}"/>'
-           for i, color in enumerate(SECTORS)]
-    for x, h in ((-76, 44), (-38, 112), (0, 176), (38, 92), (76, 36)):
-        out.append(f'<rect x="{256 + x - 11}" y="{256 - h / 2}" width="22" height="{h}" rx="11" fill="WAVE"/>')
-    return "\n  ".join(out)
-
-
-def symbol_svg():
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">\n  '
-            + symbol_body().replace("WAVE", TILE) + "\n</svg>\n")
-
-
-def icon_svg():
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">\n'
-            f'  <rect x="16" y="16" width="480" height="480" rx="108" fill="{TILE}"/>\n  '
-            + symbol_body().replace("WAVE", PAPER) + "\n</svg>\n")
-
-
-def splash_svg():
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 650" width="1580" height="650">\n'
-            f'  <rect width="1580" height="650" fill="{PAPER}"/>\n'
-            f'  <g transform="translate(110 115) scale(0.82)">{symbol_body().replace("WAVE", TILE)}</g>\n'
-            f'  <text x="580" y="372" font-family="Montserrat" font-weight="800" font-size="150" fill="{TILE}">SectorRig</text>\n'
-            "</svg>\n")
-
-
-def render(svg, width, height):
-    png = subprocess.run(["rsvg-convert", "-w", str(width), "-h", str(height)], input=svg.encode(), check=True,
-                         capture_output=True).stdout
-    return Image.open(io.BytesIO(png)).convert("RGBA")
+def cut(logo, box, radius):
+    """A rounded square of the logo, transparent outside."""
+    k = logo.width / 1344
+    img = logo.crop(tuple(round(v * k) for v in box)).resize((1024, 1024), Image.LANCZOS).convert("RGBA")
+    mask = Image.new("L", (4096, 4096))
+    ImageDraw.Draw(mask).rounded_rectangle((6, 6, 4089, 4089), radius=radius / (box[2] - box[0]) * 4096, fill=255)
+    img.putalpha(mask.resize((1024, 1024), Image.LANCZOS))
+    return img
 
 
 def main():
-    os.makedirs(ICONS, exist_ok=True)
-    os.makedirs(IMAGES, exist_ok=True)
-    for name, svg in (("sectorrig-symbol.svg", symbol_svg()), ("sectorrig.svg", icon_svg())):
-        with open(os.path.join(ICONS, name), "w", encoding="utf-8", newline="\n") as f:
-            f.write(svg)
-    icon = icon_svg()
-    big = render(icon, 256, 256)
-    big.save(os.path.join(ICONS, "sectorrig.png"))
+    logo = Image.open(LOGO).convert("RGB")
+    full, small = cut(logo, FRAME, RADIUS), cut(logo, INSIDE, 56)
+
+    def at(size):
+        return (small if size < 48 else full).resize((size, size), Image.LANCZOS)
+
+    at(256).save(os.path.join(ICONS, "sectorrig.png"), optimize=True)
     sizes = [16, 24, 32, 48, 64, 128, 256]
-    big.save(os.path.join(ICONS, "sectorrig.ico"), sizes=[(s, s) for s in sizes],
-             append_images=[render(icon, s, s) for s in sizes[:-1]])
-    render(icon, 1024, 1024).save(os.path.join(ICONS, "sectorrig.icns"))
-    render(splash_svg(), 1580, 650).convert("RGB").save(os.path.join(IMAGES, "splash.png"), optimize=True)
+    at(256).save(os.path.join(ICONS, "sectorrig.ico"), sizes=[(s, s) for s in sizes], append_images=[at(s) for s in sizes[:-1]])
+    full.save(os.path.join(ICONS, "sectorrig.icns"))
+    k = logo.width / 1344
+    splash = logo.crop(tuple(round(v * k) for v in SPLASH))
+    splash.resize((1000, round(1000 * splash.height / splash.width)), Image.LANCZOS).save(os.path.join(IMAGES, "splash.png"), optimize=True)
     print("[OK] icons and splash screen written in src/resources/")
 
 

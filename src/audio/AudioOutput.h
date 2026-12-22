@@ -18,6 +18,9 @@ class AudioOutput {
 public:
     using RenderFn = std::function<void(float* interleaved, unsigned frames)>;
     // The stream stopped by itself (device unplugged, driver error...): called on any thread.
+    // What comes in (guitar, microphone), given on the audio thread just before render(), as many frames: stereo,
+    // interleaved. Only when Choice::input is on.
+    using InputFn = std::function<void(const float* interleaved, unsigned frames)>;
     using ProblemFn = std::function<void(const std::string& text)>;
 
     // An output device: id is miniaudio's identifier written as text (kept in the settings, the same from one
@@ -27,6 +30,7 @@ public:
         bool isDefault = false;
     };
     static std::vector<DeviceInfo> devices();
+    static std::vector<DeviceInfo> inputs();
 
     // What the user chose: a device (empty: the system's default), the frames of a buffer (0: automatic),
     // the exclusive mode (WASAPI only: the device for SectorRig alone, the shortest delay).
@@ -34,11 +38,16 @@ public:
         std::string deviceId;
         unsigned bufferFrames = 0;
         bool exclusive = false;
+        bool input = false;         // also opens an input (then everything runs at 48 kHz, the rate of amp captures)
+        std::string inputId;        // empty: the system's default input
     };
     static unsigned automaticFrames(bool exclusive) { return exclusive ? 128 : 256; }
 
     AudioOutput(RenderFn render, ProblemFn problem);
     ~AudioOutput();
+    void setInput(InputFn f) { m_input = std::move(f); }   // before open()
+    bool inputOpen() const { return m_inputOpen; }
+    const std::string& inputName() const { return m_inputName; }
     AudioOutput(const AudioOutput&) = delete;
     AudioOutput& operator=(const AudioOutput&) = delete;
 
@@ -82,6 +91,9 @@ private:
     friend struct Callbacks;
     RenderFn m_render;
     ProblemFn m_problem;
+    InputFn m_input;
+    bool m_inputOpen = false;
+    std::string m_inputName;
     std::unique_ptr<Device> m_dev;
     unsigned m_rate = 0;
     std::string m_device;

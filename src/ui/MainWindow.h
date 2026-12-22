@@ -80,6 +80,8 @@ private:
     LoopPanel* m_loop = nullptr;
     class ScorePanel* m_scores = nullptr;
     class QTabWidget* m_tabs = nullptr;
+    class RigPanel* m_rig = nullptr;
+    void showTab();               // the guitar has no use for the sounds of the keys: the room goes to the rig
     QAction* m_importPiece = nullptr;
     QAction* m_importFolder = nullptr;
     QAction* m_exportMidi = nullptr;

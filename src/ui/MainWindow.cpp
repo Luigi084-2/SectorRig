@@ -45,6 +45,7 @@
 #include "Dialogs.h"
 #include "LoopPanel.h"
 #include "TrackView.h"
+#include "RigPanel.h"
 #include "ScorePanel.h"
 #include "SoundPanel.h"
 #include "SurfaceView.h"
@@ -128,8 +129,14 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_tabs = new QTabWidget;
     m_tabs->addTab(m_loop, QString());
     m_tabs->addTab(m_scores, QString());
-    m_tabs->setCurrentIndex(std::clamp(QSettings().value(QStringLiteral("window/tab"), 0).toInt(), 0, 1));
-    connect(m_tabs, &QTabWidget::currentChanged, this, [](int i) { QSettings().setValue(QStringLiteral("window/tab"), i); });
+    m_rig = new RigPanel(m_engine);
+    connect(m_rig, &RigPanel::changed, this, [this] { projectEdited(); });
+    m_tabs->addTab(m_rig, QString());
+    m_tabs->setCurrentIndex(std::clamp(QSettings().value(QStringLiteral("window/tab"), 0).toInt(), 0, 2));
+    connect(m_tabs, &QTabWidget::currentChanged, this, [this](int i) {
+        QSettings().setValue(QStringLiteral("window/tab"), i);
+        showTab();
+    });
     m_surface = new SurfaceView;
     {   // drawn as the keyboard plugged in last
         QSettings s;
@@ -157,6 +164,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_hint->setAlignment(Qt::AlignCenter);
     lay->addWidget(m_hint);
     setCentralWidget(central);
+    showTab();
 
     buildMenus();
 
@@ -574,6 +582,8 @@ MainWindow::~MainWindow() {
     m_engine->disconnect(m_sounds);
     delete m_loop;          // its timer reads the loop
     m_loop = nullptr;
+    delete m_rig;           // its timer reads the input
+    m_rig = nullptr;
     delete m_scores;        // its timer reads the score being played
     m_scores = nullptr;
     delete m_sfzLibrary;    // stops what it was installing (it adds to the engine's list)
@@ -766,6 +776,13 @@ void MainWindow::changeEvent(QEvent* e) {
     QMainWindow::changeEvent(e);
 }
 
+void MainWindow::showTab() {
+    const bool keys = m_tabs->currentWidget() != m_rig;
+    m_sounds->setVisible(keys);
+    m_surface->setVisible(keys);
+    m_hint->setVisible(keys);
+}
+
 void MainWindow::retranslate() {
     showTitle();
     m_title->setText(QStringLiteral("SectorRig"));
@@ -785,6 +802,7 @@ void MainWindow::retranslate() {
     m_importFolder->setText(tr("Import a &folder of pieces..."));
     m_tabs->setTabText(0, tr("Loop"));
     m_tabs->setTabText(1, tr("Scores"));
+    m_tabs->setTabText(2, tr("Guitar / bass"));
     m_audioOutput->setText(tr("Sound o&utput and latency..."));
     m_sfzInstruments->setText(tr("SF&Z instruments..."));
     m_sfzLibraryAction->setText(tr("Free SFZ instruments (li&brary)..."));

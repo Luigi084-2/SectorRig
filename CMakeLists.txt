@@ -190,15 +190,39 @@ target_include_directories(rt_audio_core PUBLIC src)
 target_link_libraries(rt_audio_core PUBLIC miniaudio ${SECTORRIG_FLUIDSYNTH} ${SECTORRIG_SNDFILE})
 target_link_libraries(rt_audio_core PRIVATE sfizz::sfizz)   # SfzSynth
 
+# --- The rig: amplifiers, cabinets, pedals and their cables (C++ only, tested without a sound card) ---
+# NeuralAmpModelerCore (MIT) with Eigen 3.4 (MPL-2.0) and nlohmann/json (MIT): captures (.nam), impulse responses.
+file(GLOB_RECURSE NAM_SOURCES CONFIGURE_DEPENDS third_party/nam/NAM/*.cpp third_party/nam/NAM/*.c)
+add_library(nam STATIC ${NAM_SOURCES})
+target_include_directories(nam SYSTEM PUBLIC third_party/nam third_party/nam/nlohmann third_party/eigen)
+target_include_directories(nam SYSTEM PRIVATE third_party/nam/NAM)
+target_compile_definitions(nam PUBLIC NAM_ENABLE_A2_FAST EIGEN_MPL2_ONLY)
+set_target_properties(nam PROPERTIES AUTOMOC OFF)
+add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
+target_include_directories(rt_rig PUBLIC src)
+# Whole: its architectures register themselves, the linker would drop them.
+target_link_libraries(rt_rig PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,nam>")
+if(WIN32)
+    target_compile_definitions(nam PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN _USE_MATH_DEFINES)
+endif()
+if(MSVC)
+    target_compile_options(nam PRIVATE $<$<CONFIG:Release>:/O2> /fp:fast)
+    target_compile_options(rt_rig PRIVATE $<$<CONFIG:Release>:/O2>)
+else()
+    # Not -ffast-math for the rig itself: it checks for NaN (a broken capture must not reach the speakers).
+    target_compile_options(nam PRIVATE $<$<CONFIG:Release>:-O3> -fno-math-errno -w)
+    target_compile_options(rt_rig PRIVATE $<$<CONFIG:Release>:-O3> -fno-math-errno)
+endif()
+
 # --- The instrument seen by the application (Qt Core) ---
 # --- Scores: the notes and how they are written (no Qt), then files read with Qt (MusicXML, .mxl with zlib) ---
 add_library(rt_score STATIC src/score/Score.cpp src/score/Score.h)
 target_link_libraries(rt_score PUBLIC rt_audio_core)
 
-add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/EngineProject.cpp src/audio/EngineLists.cpp
+add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/EngineProject.cpp src/audio/EngineLists.cpp src/audio/EngineRig.cpp
     src/audio/SfzCatalog.cpp src/audio/SfzCatalog.h
     src/score/ScoreFiles.cpp src/score/ScoreFiles.h src/score/Mutopia.cpp src/score/Mutopia.h)
-target_link_libraries(rt_audio PUBLIC rt_audio_core rt_score Qt6::Core ZLIB::ZLIB)
+target_link_libraries(rt_audio PUBLIC rt_audio_core rt_score rt_rig Qt6::Core ZLIB::ZLIB)
 
 # --- Application ---
 add_executable(sectorrig WIN32 MACOSX_BUNDLE
@@ -210,6 +234,8 @@ add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/ui/ExportDialog.cpp src/ui/ExportDialog.h
     src/ui/TrackView.cpp src/ui/TrackView.h
     src/ui/ScorePanel.cpp src/ui/ScorePanel.h
+    src/ui/RigPanel.cpp src/ui/RigPanel.h
+    src/ui/RigView.cpp src/ui/RigView.h
     src/ui/StaffView.cpp src/ui/StaffView.h
     src/ui/FallingView.cpp src/ui/FallingView.h
     src/ui/FreeLibraryDialog.cpp src/ui/FreeLibraryDialog.h
@@ -319,6 +345,10 @@ add_test(NAME test_sfz COMMAND test_sfz ${GUGS_FILE})
 add_executable(test_sfzcatalog tests/test_sfzcatalog.cpp)
 target_link_libraries(test_sfzcatalog PRIVATE rt_audio Qt6::Core ZLIB::ZLIB)
 add_test(NAME test_sfzcatalog COMMAND test_sfzcatalog ${CMAKE_SOURCE_DIR}/data/sfz-catalog.json)
+
+add_executable(test_rig tests/test_rig.cpp)
+target_link_libraries(test_rig PRIVATE rt_rig ${SECTORRIG_SNDFILE})
+add_test(NAME test_rig COMMAND test_rig ${CMAKE_SOURCE_DIR}/tests/data/example.nam)
 
 # labsupport's own test vectors (every byte of every message, checked against the device's measurements).
 add_executable(test_labsupport third_party/labsupport/tests/test_labsupport.c)

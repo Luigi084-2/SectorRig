@@ -833,6 +833,10 @@
         <translation>楽譜</translation>
     </message>
     <message>
+        <source>Guitar / bass</source>
+        <translation>ギター / ベース</translation>
+    </message>
+    <message>
         <source>Sound o&amp;utput and latency...</source>
         <translation>サウンド出力とレイテンシー(&amp;U)...</translation>
     </message>
@@ -1083,6 +1087,848 @@
     <message>
         <source>Close</source>
         <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>RigPanel</name>
+    <message>
+        <source>Clean with chorus</source>
+        <translation>クリーン＋コーラス</translation>
+    </message>
+    <message>
+        <source>Edge of breakup</source>
+        <translation>クランチ寸前</translation>
+    </message>
+    <message>
+        <source>British chime</source>
+        <translation>ブリティッシュ・チャイム</translation>
+    </message>
+    <message>
+        <source>Classic rock</source>
+        <translation>クラシックロック</translation>
+    </message>
+    <message>
+        <source>Hard rock 80s</source>
+        <translation>80年代ハードロック</translation>
+    </message>
+    <message>
+        <source>Singing lead</source>
+        <translation>歌うリード</translation>
+    </message>
+    <message>
+        <source>Modern metal</source>
+        <translation>モダンメタル</translation>
+    </message>
+    <message>
+        <source>Fuzz and phaser</source>
+        <translation>ファズ＋フェイザー</translation>
+    </message>
+    <message>
+        <source>Two amplifiers</source>
+        <translation>アンプ2台</translation>
+    </message>
+    <message>
+        <source>Ambient</source>
+        <translation>アンビエント</translation>
+    </message>
+    <message>
+        <source>Round bass</source>
+        <translation>丸いベース</translation>
+    </message>
+    <message>
+        <source>Slap bass</source>
+        <translation>スラップベース</translation>
+    </message>
+    <message>
+        <source>Recording stopped: the sound output changed.</source>
+        <translation>録音を停止しました：音声出力が変わりました。</translation>
+    </message>
+    <message>
+        <source>Recording stopped: %1</source>
+        <translation>録音を停止しました：%1</translation>
+    </message>
+    <message>
+        <source>&amp;Input</source>
+        <translation>入力(&amp;I)</translation>
+    </message>
+    <message>
+        <source>Opens the input of the sound card. With a microphone, use headphones: the loudspeakers would feed back.</source>
+        <translation>サウンドカードの入力を開きます。マイク使用時はヘッドホンを使ってください。スピーカーではハウリングします。</translation>
+    </message>
+    <message>
+        <source>Input device</source>
+        <translation>入力デバイス</translation>
+    </message>
+    <message>
+        <source>Jack 1 (left)</source>
+        <translation>ジャック1（左）</translation>
+    </message>
+    <message>
+        <source>Jack 2 (right)</source>
+        <translation>ジャック2（右）</translation>
+    </message>
+    <message>
+        <source>Both together</source>
+        <translation>両方</translation>
+    </message>
+    <message>
+        <source>Gain %1 dB</source>
+        <translation>ゲイン %1 dB</translation>
+    </message>
+    <message>
+        <source>Input gain</source>
+        <translation>入力ゲイン</translation>
+    </message>
+    <message>
+        <source>First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet.</source>
+        <translation>まずサウンドカードのゲインを赤く点灯しないように設定し、ギターが小さければここで上げます。</translation>
+    </message>
+    <message>
+        <source>Level of the input. Play hard: the bar must not reach the end.</source>
+        <translation>入力レベル。強く弾いてもバーが端に届かないようにします。</translation>
+    </message>
+    <message>
+        <source>Tuner: play one string.</source>
+        <translation>チューナー：弦を1本だけ弾いてください。</translation>
+    </message>
+    <message>
+        <source>&amp;Add</source>
+        <translation>追加(&amp;A)</translation>
+    </message>
+    <message>
+        <source>A&amp;rrange</source>
+        <translation>整列(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Puts the boxes in the order of the sound.</source>
+        <translation>音の流れの順に並べます。</translation>
+    </message>
+    <message>
+        <source>&amp;Preset:</source>
+        <translation>プリセット(&amp;P)：</translation>
+    </message>
+    <message>
+        <source>Save this rig as a preset...</source>
+        <translation>このリグをプリセットに保存...</translation>
+    </message>
+    <message>
+        <source>Delete this preset</source>
+        <translation>このプリセットを削除</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>システムの既定の入力</translation>
+    </message>
+    <message>
+        <source>Amplifiers</source>
+        <translation>アンプ</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>キャビネット</translation>
+    </message>
+    <message>
+        <source>Drive pedals</source>
+        <translation>歪みペダル</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>ダイナミクスとフィルター</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>モジュレーション</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>エコーとリバーブ</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ツール</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>プリセット</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read.</source>
+        <translation>%1 を読み込めません。</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>見つかりません：%1</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前：</translation>
+    </message>
+    <message>
+        <source>Choose one of your own presets first.</source>
+        <translation>先に自分のプリセットを選んでください。</translation>
+    </message>
+    <message>
+        <source>&amp;Stop</source>
+        <translation>停止(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Re&amp;cord</source>
+        <translation>録音(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Recording %1</source>
+        <translation>録音中 %1</translation>
+    </message>
+    <message>
+        <source>%1, buffer %2 ms</source>
+        <translation>%1、バッファ %2 ms</translation>
+    </message>
+    <message>
+        <source>The input is not open. %1</source>
+        <translation>入力が開いていません。%1</translation>
+    </message>
+    <message>
+        <source>Recorded, %1 s, in %2</source>
+        <translation>録音しました（%1 秒）：%2</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>録音</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>録音を開始できません：%1</translation>
+    </message>
+</context>
+<context>
+    <name>RigView</name>
+    <message>
+        <source>Amplifiers and pedals</source>
+        <translation>アンプとペダル</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>入力</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>出力</translation>
+    </message>
+    <message>
+        <source>Choose a file...</source>
+        <translation>ファイルを選択...</translation>
+    </message>
+    <message>
+        <source>Nothing is heard: no cable goes from the input to the output.</source>
+        <translation>音が出ません：入力から出力へのケーブルがありません。</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>キャビネットのインパルス応答</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>NAM キャプチャー</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>インパルス応答 (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>NAM キャプチャー (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>ファイルを選択</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 は使用できません：%2</translation>
+    </message>
+    <message>
+        <source>Unplug this cable</source>
+        <translation>このケーブルを抜く</translation>
+    </message>
+    <message>
+        <source>Take out (the cables are joined)</source>
+        <translation>取り外す（ケーブルはつなぎ直す）</translation>
+    </message>
+    <message>
+        <source>Remove with its cables</source>
+        <translation>ケーブルごと削除</translation>
+    </message>
+    <message>
+        <source>Knobs as at first</source>
+        <translation>つまみを初期値に戻す</translation>
+    </message>
+    <message>
+        <source>Replace with</source>
+        <translation>置き換える</translation>
+    </message>
+    <message>
+        <source>Clean US 65</source>
+        <translation>Clean US 65</translation>
+    </message>
+    <message>
+        <source>Two channels of American clean: scooped, sparkling, loads of headroom</source>
+        <translation>アメリカン・クリーン：中域控えめ、きらびやか、余裕たっぷり</translation>
+    </message>
+    <message>
+        <source>Tweed 5 W</source>
+        <translation>Tweed 5 W</translation>
+    </message>
+    <message>
+        <source>A tiny single-ended combo: breaks up early, warm and compressed</source>
+        <translation>小さなシングルエンド・コンボ：早めに歪み、暖かく圧縮感あり</translation>
+    </message>
+    <message>
+        <source>Tweed 4x10 45 W</source>
+        <translation>Tweed 4x10 45 W</translation>
+    </message>
+    <message>
+        <source>The end of the 1950s: round, punchy, growls when pushed</source>
+        <translation>1950年代末：丸くパンチがあり、押すと唸る</translation>
+    </message>
+    <message>
+        <source>Chime UK 30 W</source>
+        <translation>Chime UK 30 W</translation>
+    </message>
+    <message>
+        <source>British chime: bright, jangling, compresses softly</source>
+        <translation>ブリティッシュ・チャイム：明るく鈴鳴り、柔らかく圧縮</translation>
+    </message>
+    <message>
+        <source>Crunch UK 68</source>
+        <translation>Crunch UK 68</translation>
+    </message>
+    <message>
+        <source>British rock at full volume: open crunch that follows the picking</source>
+        <translation>フルボリュームの英国ロック：ピッキングに追従するクランチ</translation>
+    </message>
+    <message>
+        <source>Lead UK 82</source>
+        <translation>Lead UK 82</translation>
+    </message>
+    <message>
+        <source>One more cascaded stage: the hard rock of the 1980s, biting mids</source>
+        <translation>ゲイン段を追加：80年代ハードロック、噛みつく中域</translation>
+    </message>
+    <message>
+        <source>Rock UK 100 W</source>
+        <translation>Rock UK 100 W</translation>
+    </message>
+    <message>
+        <source>A hotter British head, thick low mids</source>
+        <translation>より熱い英国ヘッド、厚い低中域</translation>
+    </message>
+    <message>
+        <source>Lead California 85</source>
+        <translation>リード・カリフォルニア 85</translation>
+    </message>
+    <message>
+        <source>Tone stack before the gain: singing sustain, liquid leads</source>
+        <translation>ゲイン前のトーン回路：歌うサステイン、滑らかなリード</translation>
+    </message>
+    <message>
+        <source>High gain US 92</source>
+        <translation>High gain US 92</translation>
+    </message>
+    <message>
+        <source>Huge low end and saturated wall of sound</source>
+        <translation>巨大な低域と飽和した音の壁</translation>
+    </message>
+    <message>
+        <source>High gain US 91</source>
+        <translation>High gain US 91</translation>
+    </message>
+    <message>
+        <source>Tight, aggressive, very saturated: metal rhythm</source>
+        <translation>タイトで攻撃的、強い飽和：メタルリズム</translation>
+    </message>
+    <message>
+        <source>High gain DE 97</source>
+        <translation>High gain DE 97</translation>
+    </message>
+    <message>
+        <source>German precision: dry, tight, clear under heavy saturation</source>
+        <translation>ドイツの精密さ：ドライでタイト、深い歪みでも明瞭</translation>
+    </message>
+    <message>
+        <source>Boutique 50 W</source>
+        <translation>Boutique 50 W</translation>
+    </message>
+    <message>
+        <source>Between clean and lead, very sensitive to the guitar's volume</source>
+        <translation>クリーンとリードの中間、ギターの音量に敏感</translation>
+    </message>
+    <message>
+        <source>Clean transistor 120 W</source>
+        <translation>クリーン・トランジスタ 120 W</translation>
+    </message>
+    <message>
+        <source>No tube at all: perfectly clean at any level</source>
+        <translation>真空管なし：どの音量でも完全にクリーン</translation>
+    </message>
+    <message>
+        <source>Bass tubes 300 W</source>
+        <translation>ベース真空管 300 W</translation>
+    </message>
+    <message>
+        <source>The big bass head: round, deep, growls with gain</source>
+        <translation>大型ベースヘッド：丸く深く、ゲインで唸る</translation>
+    </message>
+    <message>
+        <source>Bass modern 500 W</source>
+        <translation>モダンベース 500 W</translation>
+    </message>
+    <message>
+        <source>Clean, fast and tight, for slap and fingers</source>
+        <translation>クリーンで速くタイト、スラップと指弾きに</translation>
+    </message>
+    <message>
+        <source>1x8 small combo</source>
+        <translation>1x8 小型コンボ</translation>
+    </message>
+    <message>
+        <source>Boxy and mid-forward</source>
+        <translation>箱鳴り、中域が前に出る</translation>
+    </message>
+    <message>
+        <source>1x12 open back</source>
+        <translation>1x12 オープンバック</translation>
+    </message>
+    <message>
+        <source>American combo, airy</source>
+        <translation>アメリカン・コンボ、空気感</translation>
+    </message>
+    <message>
+        <source>2x12 open back</source>
+        <translation>2x12 オープンバック</translation>
+    </message>
+    <message>
+        <source>Wide and clear clean sounds</source>
+        <translation>広く澄んだクリーン</translation>
+    </message>
+    <message>
+        <source>2x12 British chime</source>
+        <translation>2x12 ブリティッシュ</translation>
+    </message>
+    <message>
+        <source>Bell-like upper mids</source>
+        <translation>鐘のような高中域</translation>
+    </message>
+    <message>
+        <source>4x10 tweed</source>
+        <translation>4x10 tweed</translation>
+    </message>
+    <message>
+        <source>Fast, punchy, bright</source>
+        <translation>速く、パンチがあり、明るい</translation>
+    </message>
+    <message>
+        <source>4x12 vintage 25 W</source>
+        <translation>4x12 ビンテージ 25 W</translation>
+    </message>
+    <message>
+        <source>The British stack: warm, rounded top</source>
+        <translation>英国スタック：暖かく、丸い高域</translation>
+    </message>
+    <message>
+        <source>4x12 modern 60 W</source>
+        <translation>4x12 モダン 60 W</translation>
+    </message>
+    <message>
+        <source>Forward upper mids, made for high gain</source>
+        <translation>前に出る高中域、ハイゲイン向け</translation>
+    </message>
+    <message>
+        <source>4x12 oversized</source>
+        <translation>4x12 大型</translation>
+    </message>
+    <message>
+        <source>Deep and scooped, heavy rhythm</source>
+        <translation>深くスクープ、ヘビーなリズム</translation>
+    </message>
+    <message>
+        <source>1x15 bass</source>
+        <translation>1x15 ベース</translation>
+    </message>
+    <message>
+        <source>Old school, round bass</source>
+        <translation>昔ながらの丸いベース</translation>
+    </message>
+    <message>
+        <source>4x10 bass with tweeter</source>
+        <translation>4x10 ベース（ツイーター付）</translation>
+    </message>
+    <message>
+        <source>Tight and detailed bass</source>
+        <translation>タイトで細やかなベース</translation>
+    </message>
+    <message>
+        <source>8x10 bass</source>
+        <translation>8x10 ベース</translation>
+    </message>
+    <message>
+        <source>The bass fridge: punch in the low mids</source>
+        <translation>ベースの「冷蔵庫」：低中域のパンチ</translation>
+    </message>
+    <message>
+        <source>A real amplifier or pedal, captured with Neural Amp Modeler (.nam file)</source>
+        <translation>Neural Amp Modeler で取り込んだ実機のアンプやペダル（.nam ファイル）</translation>
+    </message>
+    <message>
+        <source>Impulse response</source>
+        <translation>インパルス応答</translation>
+    </message>
+    <message>
+        <source>A real cabinet, from its impulse response (.wav file)</source>
+        <translation>インパルス応答による実機キャビネット（.wav ファイル）</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>ゲイン</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>低音</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation>中音</translation>
+    </message>
+    <message>
+        <source>Treble</source>
+        <translation>高音</translation>
+    </message>
+    <message>
+        <source>Presence</source>
+        <translation>プレゼンス</translation>
+    </message>
+    <message>
+        <source>Resonance</source>
+        <translation>レゾナンス</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>Sag</source>
+        <translation>Sag</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>レベル</translation>
+    </message>
+    <message>
+        <source>Mic position</source>
+        <translation>マイク位置</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>距離</translation>
+    </message>
+    <message>
+        <source>Room</source>
+        <translation>ルーム</translation>
+    </message>
+    <message>
+        <source>Noise gate</source>
+        <translation>ノイズゲート</translation>
+    </message>
+    <message>
+        <source>Silence between the notes</source>
+        <translation>音と音の間を無音に</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>コンプレッサー</translation>
+    </message>
+    <message>
+        <source>Evens out the playing, longer notes</source>
+        <translation>演奏を均し、音を伸ばす</translation>
+    </message>
+    <message>
+        <source>Boost</source>
+        <translation>Boost</translation>
+    </message>
+    <message>
+        <source>Pushes the amplifier; tightens the bass on demand</source>
+        <translation>アンプを押し、必要なら低域を締める</translation>
+    </message>
+    <message>
+        <source>Graphic EQ</source>
+        <translation>グラフィックEQ</translation>
+    </message>
+    <message>
+        <source>Seven bands</source>
+        <translation>7バンド</translation>
+    </message>
+    <message>
+        <source>Wah</source>
+        <translation>Wah</translation>
+    </message>
+    <message>
+        <source>By hand, automatic, or following the picking</source>
+        <translation>手動、自動、またはピッキング追従</translation>
+    </message>
+    <message>
+        <source>Octaver</source>
+        <translation>Octaver</translation>
+    </message>
+    <message>
+        <source>One and two octaves below, one note at a time</source>
+        <translation>1・2オクターブ下、単音のみ</translation>
+    </message>
+    <message>
+        <source>Chorus</source>
+        <translation>コーラス</translation>
+    </message>
+    <message>
+        <source>Wide and shimmering</source>
+        <translation>広くきらめく</translation>
+    </message>
+    <message>
+        <source>Flanger</source>
+        <translation>フランジャー</translation>
+    </message>
+    <message>
+        <source>The jet plane</source>
+        <translation>ジェット機</translation>
+    </message>
+    <message>
+        <source>Phaser</source>
+        <translation>フェイザー</translation>
+    </message>
+    <message>
+        <source>Six stages, slow or bubbling</source>
+        <translation>6ステージ、ゆったりから泡立ちまで</translation>
+    </message>
+    <message>
+        <source>Vibrato</source>
+        <translation>ビブラート</translation>
+    </message>
+    <message>
+        <source>The pitch wavers</source>
+        <translation>音程が揺れる</translation>
+    </message>
+    <message>
+        <source>Tremolo</source>
+        <translation>トレモロ</translation>
+    </message>
+    <message>
+        <source>The volume wavers, across both sides on demand</source>
+        <translation>音量が揺れる（左右への移動も可）</translation>
+    </message>
+    <message>
+        <source>Digital delay</source>
+        <translation>デジタルディレイ</translation>
+    </message>
+    <message>
+        <source>Clean echoes, ping-pong on demand</source>
+        <translation>澄んだエコー、ピンポンも可</translation>
+    </message>
+    <message>
+        <source>Tape echo</source>
+        <translation>テープエコー</translation>
+    </message>
+    <message>
+        <source>Echoes that darken, saturate and drift</source>
+        <translation>暗くなり、飽和し、揺れるエコー</translation>
+    </message>
+    <message>
+        <source>Spring reverb</source>
+        <translation>スプリングリバーブ</translation>
+    </message>
+    <message>
+        <source>The springs of old combos</source>
+        <translation>古いコンボのスプリング</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>リバーブ</translation>
+    </message>
+    <message>
+        <source>From the small room to the cathedral</source>
+        <translation>小部屋から大聖堂まで</translation>
+    </message>
+    <message>
+        <source>Mixer</source>
+        <translation>ミキサー</translation>
+    </message>
+    <message>
+        <source>Joins two paths: two amplifiers, a clean and a dirty sound...</source>
+        <translation>2系統を合流：アンプ2台、クリーンと歪みなど</translation>
+    </message>
+    <message>
+        <source>Soft drive</source>
+        <translation>ソフトドライブ</translation>
+    </message>
+    <message>
+        <source>Transparent, close to the guitar</source>
+        <translation>透明で、ギターに忠実</translation>
+    </message>
+    <message>
+        <source>Mid drive</source>
+        <translation>ミッドドライブ</translation>
+    </message>
+    <message>
+        <source>Mids forward, tightens a pushed amplifier</source>
+        <translation>中域を前に、押したアンプを引き締める</translation>
+    </message>
+    <message>
+        <source>Distortion</source>
+        <translation>ディストーション</translation>
+    </message>
+    <message>
+        <source>The hard-edged rock distortion</source>
+        <translation>輪郭の鋭いロック・ディストーション</translation>
+    </message>
+    <message>
+        <source>Metal distortion</source>
+        <translation>メタルディストーション</translation>
+    </message>
+    <message>
+        <source>Two stages, very saturated</source>
+        <translation>2段、強い飽和</translation>
+    </message>
+    <message>
+        <source>Fuzz</source>
+        <translation>Fuzz</translation>
+    </message>
+    <message>
+        <source>Woolly and unruly, cleans up with the guitar's volume</source>
+        <translation>毛羽立って荒々しく、ギターの音量で澄む</translation>
+    </message>
+    <message>
+        <source>Octave fuzz</source>
+        <translation>オクターブファズ</translation>
+    </message>
+    <message>
+        <source>Fuzz with the octave above</source>
+        <translation>1オクターブ上を加えたファズ</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>ドライブ</translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation>トーン</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>しきい値</translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation>リリース</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>レシオ</translation>
+    </message>
+    <message>
+        <source>Attack</source>
+        <translation>アタック</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>ミックス</translation>
+    </message>
+    <message>
+        <source>Tight</source>
+        <translation>タイト</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Touch</source>
+        <translation>タッチ</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>ウェーブ</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>レート</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>ピーク</translation>
+    </message>
+    <message>
+        <source>Dry</source>
+        <translation>ドライ</translation>
+    </message>
+    <message>
+        <source>Octave 1</source>
+        <translation>オクターブ1</translation>
+    </message>
+    <message>
+        <source>Octave 2</source>
+        <translation>オクターブ2</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>深さ</translation>
+    </message>
+    <message>
+        <source>Feedback</source>
+        <translation>フィードバック</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>形</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>ステレオ</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>タイム</translation>
+    </message>
+    <message>
+        <source>Ping-pong</source>
+        <translation>ピンポン</translation>
+    </message>
+    <message>
+        <source>Decay</source>
+        <translation>長さ</translation>
+    </message>
+    <message>
+        <source>Drip</source>
+        <translation>ドリップ</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>サイズ</translation>
+    </message>
+    <message>
+        <source>Pre-delay</source>
+        <translation>プリディレイ</translation>
+    </message>
+    <message>
+        <source>Level A</source>
+        <translation>レベルA</translation>
+    </message>
+    <message>
+        <source>Pan A</source>
+        <translation>パンA</translation>
+    </message>
+    <message>
+        <source>Level B</source>
+        <translation>レベルB</translation>
+    </message>
+    <message>
+        <source>Pan B</source>
+        <translation>パンB</translation>
     </message>
 </context>
 <context>

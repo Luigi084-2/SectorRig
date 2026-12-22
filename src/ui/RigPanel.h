@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include <QTimer>
+#include <QWidget>
+#include <vector>
+
+#include "audio/Engine.h"
+
+class RigView;
+
+// The Guitar / bass tab: the input of the sound card, the tuner, the rig (RigView), its presets, its recording.
+class RigPanel : public QWidget {
+    Q_OBJECT
+public:
+    explicit RigPanel(rt::audio::Engine* engine, QWidget* parent = nullptr);
+    void loadPreset(int factory);
+
+signals:
+    void changed();                         // something a project keeps
+
+protected:
+    void changeEvent(QEvent* e) override;
+    void resizeEvent(QResizeEvent* e) override;
+
+private:
+    void retranslate();
+    void fillInputs();
+    void fillPresets();
+    void fillAddMenu();
+    void applyInput();
+    void showState();
+    void toggleRecording();
+    void savePreset();
+    void removePreset();
+    void openPreset(int index);
+    void tick();
+    QString presetsFolder() const;
+
+    rt::audio::Engine* m_engine;
+    RigView* m_view;
+    class QScrollArea* m_scroll;
+    class QCheckBox* m_on;
+    class QComboBox *m_device, *m_channel, *m_presets;
+    class QSlider* m_gain;
+    class QLabel *m_gainLabel, *m_state, *m_note, *m_presetLabel;
+    class QProgressBar* m_level;
+    class QToolButton *m_add, *m_save;
+    class QPushButton *m_arrange, *m_record;
+    class QMenu* m_addMenu;
+    class QAction *m_saveAs, *m_delete;
+    QTimer m_timer;
+    std::vector<float> m_tune;
+    int m_ticks = 0;
+    double m_shownLevel = 0;
+    QString m_message;
+    bool m_first = true, m_filling = false;
+};

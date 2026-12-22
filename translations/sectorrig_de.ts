@@ -833,6 +833,10 @@
         <translation>Noten</translation>
     </message>
     <message>
+        <source>Guitar / bass</source>
+        <translation>Gitarre / Bass</translation>
+    </message>
+    <message>
         <source>Sound o&amp;utput and latency...</source>
         <translation>Audioausgabe und &amp;Latenz...</translation>
     </message>
@@ -1083,6 +1087,848 @@
     <message>
         <source>Close</source>
         <translation>Schließen</translation>
+    </message>
+</context>
+<context>
+    <name>RigPanel</name>
+    <message>
+        <source>Clean with chorus</source>
+        <translation>Clean mit Chorus</translation>
+    </message>
+    <message>
+        <source>Edge of breakup</source>
+        <translation>Kurz vor der Verzerrung</translation>
+    </message>
+    <message>
+        <source>British chime</source>
+        <translation>Britisches Glockenspiel</translation>
+    </message>
+    <message>
+        <source>Classic rock</source>
+        <translation>Classic Rock</translation>
+    </message>
+    <message>
+        <source>Hard rock 80s</source>
+        <translation>Hardrock 80er</translation>
+    </message>
+    <message>
+        <source>Singing lead</source>
+        <translation>Singendes Solo</translation>
+    </message>
+    <message>
+        <source>Modern metal</source>
+        <translation>Moderner Metal</translation>
+    </message>
+    <message>
+        <source>Fuzz and phaser</source>
+        <translation>Fuzz und Phaser</translation>
+    </message>
+    <message>
+        <source>Two amplifiers</source>
+        <translation>Zwei Verstärker</translation>
+    </message>
+    <message>
+        <source>Ambient</source>
+        <translation>Ambient</translation>
+    </message>
+    <message>
+        <source>Round bass</source>
+        <translation>Runder Bass</translation>
+    </message>
+    <message>
+        <source>Slap bass</source>
+        <translation>Slap-Bass</translation>
+    </message>
+    <message>
+        <source>Recording stopped: the sound output changed.</source>
+        <translation>Aufnahme beendet: Die Tonausgabe hat sich geändert.</translation>
+    </message>
+    <message>
+        <source>Recording stopped: %1</source>
+        <translation>Aufnahme beendet: %1</translation>
+    </message>
+    <message>
+        <source>&amp;Input</source>
+        <translation>&amp;Eingang</translation>
+    </message>
+    <message>
+        <source>Opens the input of the sound card. With a microphone, use headphones: the loudspeakers would feed back.</source>
+        <translation>Öffnet den Eingang der Soundkarte. Mit Mikrofon Kopfhörer benutzen: Lautsprecher würden rückkoppeln.</translation>
+    </message>
+    <message>
+        <source>Input device</source>
+        <translation>Eingabegerät</translation>
+    </message>
+    <message>
+        <source>Jack 1 (left)</source>
+        <translation>Buchse 1 (links)</translation>
+    </message>
+    <message>
+        <source>Jack 2 (right)</source>
+        <translation>Buchse 2 (rechts)</translation>
+    </message>
+    <message>
+        <source>Both together</source>
+        <translation>Beide zusammen</translation>
+    </message>
+    <message>
+        <source>Gain %1 dB</source>
+        <translation>Gain %1 dB</translation>
+    </message>
+    <message>
+        <source>Input gain</source>
+        <translation>Eingangsverstärkung</translation>
+    </message>
+    <message>
+        <source>First set the gain of the sound card so that it never lights red, then this one if the guitar is too quiet.</source>
+        <translation>Zuerst den Gain der Soundkarte so einstellen, dass er nie rot leuchtet, dann diesen, wenn die Gitarre zu leise ist.</translation>
+    </message>
+    <message>
+        <source>Level of the input. Play hard: the bar must not reach the end.</source>
+        <translation>Eingangspegel. Kräftig spielen: Der Balken darf das Ende nicht erreichen.</translation>
+    </message>
+    <message>
+        <source>Tuner: play one string.</source>
+        <translation>Stimmgerät: eine Saite spielen.</translation>
+    </message>
+    <message>
+        <source>&amp;Add</source>
+        <translation>&amp;Hinzufügen</translation>
+    </message>
+    <message>
+        <source>A&amp;rrange</source>
+        <translation>&amp;Anordnen</translation>
+    </message>
+    <message>
+        <source>Puts the boxes in the order of the sound.</source>
+        <translation>Ordnet die Geräte in der Reihenfolge des Klangs.</translation>
+    </message>
+    <message>
+        <source>&amp;Preset:</source>
+        <translation>&amp;Preset:</translation>
+    </message>
+    <message>
+        <source>Save this rig as a preset...</source>
+        <translation>Dieses Rig als Preset speichern...</translation>
+    </message>
+    <message>
+        <source>Delete this preset</source>
+        <translation>Dieses Preset löschen</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>Standardeingang des Systems</translation>
+    </message>
+    <message>
+        <source>Amplifiers</source>
+        <translation>Verstärker</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>Boxen</translation>
+    </message>
+    <message>
+        <source>Drive pedals</source>
+        <translation>Verzerrerpedale</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>Dynamik und Filter</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>Modulation</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>Echo und Hall</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Werkzeuge</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Presets</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read.</source>
+        <translation>%1 kann nicht gelesen werden.</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Nicht gefunden: %1</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
+        <source>Choose one of your own presets first.</source>
+        <translation>Zuerst ein eigenes Preset auswählen.</translation>
+    </message>
+    <message>
+        <source>&amp;Stop</source>
+        <translation>&amp;Stopp</translation>
+    </message>
+    <message>
+        <source>Re&amp;cord</source>
+        <translation>Auf&amp;nehmen</translation>
+    </message>
+    <message>
+        <source>Recording %1</source>
+        <translation>Aufnahme %1</translation>
+    </message>
+    <message>
+        <source>%1, buffer %2 ms</source>
+        <translation>%1, Puffer %2 ms</translation>
+    </message>
+    <message>
+        <source>The input is not open. %1</source>
+        <translation>Der Eingang ist nicht geöffnet. %1</translation>
+    </message>
+    <message>
+        <source>Recorded, %1 s, in %2</source>
+        <translation>Aufgenommen, %1 s, in %2</translation>
+    </message>
+    <message>
+        <source>Recording</source>
+        <translation>Aufnahme</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>Die Aufnahme kann nicht starten: %1</translation>
+    </message>
+</context>
+<context>
+    <name>RigView</name>
+    <message>
+        <source>Amplifiers and pedals</source>
+        <translation>Verstärker und Pedale</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Eingang</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>Ausgang</translation>
+    </message>
+    <message>
+        <source>Choose a file...</source>
+        <translation>Datei wählen...</translation>
+    </message>
+    <message>
+        <source>Nothing is heard: no cable goes from the input to the output.</source>
+        <translation>Nichts zu hören: Kein Kabel führt vom Eingang zum Ausgang.</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>Impulsantwort einer Box</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>NAM-Capture</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>Impulsantworten (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>NAM-Captures (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>Datei wählen</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 ist nicht verwendbar: %2</translation>
+    </message>
+    <message>
+        <source>Unplug this cable</source>
+        <translation>Dieses Kabel ziehen</translation>
+    </message>
+    <message>
+        <source>Take out (the cables are joined)</source>
+        <translation>Herausnehmen (Kabel werden verbunden)</translation>
+    </message>
+    <message>
+        <source>Remove with its cables</source>
+        <translation>Mit seinen Kabeln entfernen</translation>
+    </message>
+    <message>
+        <source>Knobs as at first</source>
+        <translation>Regler zurücksetzen</translation>
+    </message>
+    <message>
+        <source>Replace with</source>
+        <translation>Ersetzen durch</translation>
+    </message>
+    <message>
+        <source>Clean US 65</source>
+        <translation>Clean US 65</translation>
+    </message>
+    <message>
+        <source>Two channels of American clean: scooped, sparkling, loads of headroom</source>
+        <translation>Amerikanischer Cleansound: ausgehöhlte Mitten, funkelnd, viel Reserve</translation>
+    </message>
+    <message>
+        <source>Tweed 5 W</source>
+        <translation>Tweed 5 W</translation>
+    </message>
+    <message>
+        <source>A tiny single-ended combo: breaks up early, warm and compressed</source>
+        <translation>Winziger Eintakt-Combo: verzerrt früh, warm und komprimiert</translation>
+    </message>
+    <message>
+        <source>Tweed 4x10 45 W</source>
+        <translation>Tweed 4x10 45 W</translation>
+    </message>
+    <message>
+        <source>The end of the 1950s: round, punchy, growls when pushed</source>
+        <translation>Ende der 1950er: rund, druckvoll, knurrt bei Volllast</translation>
+    </message>
+    <message>
+        <source>Chime UK 30 W</source>
+        <translation>Chime UK 30 W</translation>
+    </message>
+    <message>
+        <source>British chime: bright, jangling, compresses softly</source>
+        <translation>Britisches Glöckeln: hell, klirrend, komprimiert sanft</translation>
+    </message>
+    <message>
+        <source>Crunch UK 68</source>
+        <translation>Crunch UK 68</translation>
+    </message>
+    <message>
+        <source>British rock at full volume: open crunch that follows the picking</source>
+        <translation>Britischer Rock bei voller Lautstärke: offener Crunch, folgt dem Anschlag</translation>
+    </message>
+    <message>
+        <source>Lead UK 82</source>
+        <translation>Lead UK 82</translation>
+    </message>
+    <message>
+        <source>One more cascaded stage: the hard rock of the 1980s, biting mids</source>
+        <translation>Eine Stufe mehr: Hardrock der 1980er, bissige Mitten</translation>
+    </message>
+    <message>
+        <source>Rock UK 100 W</source>
+        <translation>Rock UK 100 W</translation>
+    </message>
+    <message>
+        <source>A hotter British head, thick low mids</source>
+        <translation>Heißeres britisches Topteil, dicke Tiefmitten</translation>
+    </message>
+    <message>
+        <source>Lead California 85</source>
+        <translation>Lead Kalifornien 85</translation>
+    </message>
+    <message>
+        <source>Tone stack before the gain: singing sustain, liquid leads</source>
+        <translation>Klangregelung vor dem Gain: singendes Sustain, flüssige Soli</translation>
+    </message>
+    <message>
+        <source>High gain US 92</source>
+        <translation>High gain US 92</translation>
+    </message>
+    <message>
+        <source>Huge low end and saturated wall of sound</source>
+        <translation>Riesige Bässe, gesättigte Klangwand</translation>
+    </message>
+    <message>
+        <source>High gain US 91</source>
+        <translation>High gain US 91</translation>
+    </message>
+    <message>
+        <source>Tight, aggressive, very saturated: metal rhythm</source>
+        <translation>Straff, aggressiv, stark gesättigt: Metal-Rhythmus</translation>
+    </message>
+    <message>
+        <source>High gain DE 97</source>
+        <translation>High gain DE 97</translation>
+    </message>
+    <message>
+        <source>German precision: dry, tight, clear under heavy saturation</source>
+        <translation>Deutsche Präzision: trocken, straff, klar trotz starker Sättigung</translation>
+    </message>
+    <message>
+        <source>Boutique 50 W</source>
+        <translation>Boutique 50 W</translation>
+    </message>
+    <message>
+        <source>Between clean and lead, very sensitive to the guitar's volume</source>
+        <translation>Zwischen Clean und Lead, reagiert stark auf den Gitarrenregler</translation>
+    </message>
+    <message>
+        <source>Clean transistor 120 W</source>
+        <translation>Clean Transistor 120 W</translation>
+    </message>
+    <message>
+        <source>No tube at all: perfectly clean at any level</source>
+        <translation>Ganz ohne Röhre: bei jedem Pegel völlig sauber</translation>
+    </message>
+    <message>
+        <source>Bass tubes 300 W</source>
+        <translation>Bass Röhren 300 W</translation>
+    </message>
+    <message>
+        <source>The big bass head: round, deep, growls with gain</source>
+        <translation>Das große Basstopteil: rund, tief, knurrt mit Gain</translation>
+    </message>
+    <message>
+        <source>Bass modern 500 W</source>
+        <translation>Bass modern 500 W</translation>
+    </message>
+    <message>
+        <source>Clean, fast and tight, for slap and fingers</source>
+        <translation>Sauber, schnell und straff, für Slap und Finger</translation>
+    </message>
+    <message>
+        <source>1x8 small combo</source>
+        <translation>1x8 kleiner Combo</translation>
+    </message>
+    <message>
+        <source>Boxy and mid-forward</source>
+        <translation>Kastig, mittenbetont</translation>
+    </message>
+    <message>
+        <source>1x12 open back</source>
+        <translation>1x12 offen</translation>
+    </message>
+    <message>
+        <source>American combo, airy</source>
+        <translation>Amerikanischer Combo, luftig</translation>
+    </message>
+    <message>
+        <source>2x12 open back</source>
+        <translation>2x12 offen</translation>
+    </message>
+    <message>
+        <source>Wide and clear clean sounds</source>
+        <translation>Breite, klare Cleansounds</translation>
+    </message>
+    <message>
+        <source>2x12 British chime</source>
+        <translation>2x12 britisch</translation>
+    </message>
+    <message>
+        <source>Bell-like upper mids</source>
+        <translation>Glockige obere Mitten</translation>
+    </message>
+    <message>
+        <source>4x10 tweed</source>
+        <translation>4x10 tweed</translation>
+    </message>
+    <message>
+        <source>Fast, punchy, bright</source>
+        <translation>Schnell, druckvoll, hell</translation>
+    </message>
+    <message>
+        <source>4x12 vintage 25 W</source>
+        <translation>4x12 Vintage 25 W</translation>
+    </message>
+    <message>
+        <source>The British stack: warm, rounded top</source>
+        <translation>Der britische Stack: warm, runde Höhen</translation>
+    </message>
+    <message>
+        <source>4x12 modern 60 W</source>
+        <translation>4x12 modern 60 W</translation>
+    </message>
+    <message>
+        <source>Forward upper mids, made for high gain</source>
+        <translation>Präsente obere Mitten, für High Gain gemacht</translation>
+    </message>
+    <message>
+        <source>4x12 oversized</source>
+        <translation>4x12 Übergröße</translation>
+    </message>
+    <message>
+        <source>Deep and scooped, heavy rhythm</source>
+        <translation>Tief und ausgehöhlt, schwere Rhythmen</translation>
+    </message>
+    <message>
+        <source>1x15 bass</source>
+        <translation>1x15 Bass</translation>
+    </message>
+    <message>
+        <source>Old school, round bass</source>
+        <translation>Runder Bass alter Schule</translation>
+    </message>
+    <message>
+        <source>4x10 bass with tweeter</source>
+        <translation>4x10 Bass mit Hochtöner</translation>
+    </message>
+    <message>
+        <source>Tight and detailed bass</source>
+        <translation>Straffer, detaillierter Bass</translation>
+    </message>
+    <message>
+        <source>8x10 bass</source>
+        <translation>8x10 Bass</translation>
+    </message>
+    <message>
+        <source>The bass fridge: punch in the low mids</source>
+        <translation>Der Basskühlschrank: Druck in den Tiefmitten</translation>
+    </message>
+    <message>
+        <source>A real amplifier or pedal, captured with Neural Amp Modeler (.nam file)</source>
+        <translation>Ein echter Verstärker oder ein Pedal, mit Neural Amp Modeler erfasst (.nam-Datei)</translation>
+    </message>
+    <message>
+        <source>Impulse response</source>
+        <translation>Impulsantwort</translation>
+    </message>
+    <message>
+        <source>A real cabinet, from its impulse response (.wav file)</source>
+        <translation>Eine echte Box, aus ihrer Impulsantwort (.wav-Datei)</translation>
+    </message>
+    <message>
+        <source>Gain</source>
+        <translation>Gain</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Bass</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation>Mitten</translation>
+    </message>
+    <message>
+        <source>Treble</source>
+        <translation>Höhen</translation>
+    </message>
+    <message>
+        <source>Presence</source>
+        <translation>Präsenz</translation>
+    </message>
+    <message>
+        <source>Resonance</source>
+        <translation>Resonanz</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>Sag</source>
+        <translation>Sag</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Pegel</translation>
+    </message>
+    <message>
+        <source>Mic position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>Distance</source>
+        <translation>Abstand</translation>
+    </message>
+    <message>
+        <source>Room</source>
+        <translation>Raum</translation>
+    </message>
+    <message>
+        <source>Noise gate</source>
+        <translation>Noise Gate</translation>
+    </message>
+    <message>
+        <source>Silence between the notes</source>
+        <translation>Stille zwischen den Noten</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>Kompressor</translation>
+    </message>
+    <message>
+        <source>Evens out the playing, longer notes</source>
+        <translation>Gleicht das Spiel aus, längere Noten</translation>
+    </message>
+    <message>
+        <source>Boost</source>
+        <translation>Boost</translation>
+    </message>
+    <message>
+        <source>Pushes the amplifier; tightens the bass on demand</source>
+        <translation>Treibt den Verstärker an; strafft bei Bedarf die Bässe</translation>
+    </message>
+    <message>
+        <source>Graphic EQ</source>
+        <translation>Grafischer EQ</translation>
+    </message>
+    <message>
+        <source>Seven bands</source>
+        <translation>Sieben Bänder</translation>
+    </message>
+    <message>
+        <source>Wah</source>
+        <translation>Wah</translation>
+    </message>
+    <message>
+        <source>By hand, automatic, or following the picking</source>
+        <translation>Von Hand, automatisch oder dem Anschlag folgend</translation>
+    </message>
+    <message>
+        <source>Octaver</source>
+        <translation>Octaver</translation>
+    </message>
+    <message>
+        <source>One and two octaves below, one note at a time</source>
+        <translation>Eine und zwei Oktaven tiefer, eine Note zur Zeit</translation>
+    </message>
+    <message>
+        <source>Chorus</source>
+        <translation>Chorus</translation>
+    </message>
+    <message>
+        <source>Wide and shimmering</source>
+        <translation>Breit und schimmernd</translation>
+    </message>
+    <message>
+        <source>Flanger</source>
+        <translation>Flanger</translation>
+    </message>
+    <message>
+        <source>The jet plane</source>
+        <translation>Das Düsenflugzeug</translation>
+    </message>
+    <message>
+        <source>Phaser</source>
+        <translation>Phaser</translation>
+    </message>
+    <message>
+        <source>Six stages, slow or bubbling</source>
+        <translation>Sechs Stufen, langsam oder blubbernd</translation>
+    </message>
+    <message>
+        <source>Vibrato</source>
+        <translation>Vibrato</translation>
+    </message>
+    <message>
+        <source>The pitch wavers</source>
+        <translation>Die Tonhöhe schwankt</translation>
+    </message>
+    <message>
+        <source>Tremolo</source>
+        <translation>Tremolo</translation>
+    </message>
+    <message>
+        <source>The volume wavers, across both sides on demand</source>
+        <translation>Die Lautstärke schwankt, auf Wunsch zwischen beiden Seiten</translation>
+    </message>
+    <message>
+        <source>Digital delay</source>
+        <translation>Digital-Delay</translation>
+    </message>
+    <message>
+        <source>Clean echoes, ping-pong on demand</source>
+        <translation>Saubere Echos, auf Wunsch Ping-Pong</translation>
+    </message>
+    <message>
+        <source>Tape echo</source>
+        <translation>Bandecho</translation>
+    </message>
+    <message>
+        <source>Echoes that darken, saturate and drift</source>
+        <translation>Echos, die dunkler werden, sättigen und driften</translation>
+    </message>
+    <message>
+        <source>Spring reverb</source>
+        <translation>Federhall</translation>
+    </message>
+    <message>
+        <source>The springs of old combos</source>
+        <translation>Die Federn alter Combos</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>Hall</translation>
+    </message>
+    <message>
+        <source>From the small room to the cathedral</source>
+        <translation>Vom kleinen Raum bis zur Kathedrale</translation>
+    </message>
+    <message>
+        <source>Mixer</source>
+        <translation>Mischer</translation>
+    </message>
+    <message>
+        <source>Joins two paths: two amplifiers, a clean and a dirty sound...</source>
+        <translation>Verbindet zwei Wege: zwei Verstärker, clean und verzerrt...</translation>
+    </message>
+    <message>
+        <source>Soft drive</source>
+        <translation>Sanfter Drive</translation>
+    </message>
+    <message>
+        <source>Transparent, close to the guitar</source>
+        <translation>Transparent, nah an der Gitarre</translation>
+    </message>
+    <message>
+        <source>Mid drive</source>
+        <translation>Mitten-Drive</translation>
+    </message>
+    <message>
+        <source>Mids forward, tightens a pushed amplifier</source>
+        <translation>Mitten nach vorn, strafft einen getriebenen Verstärker</translation>
+    </message>
+    <message>
+        <source>Distortion</source>
+        <translation>Distortion</translation>
+    </message>
+    <message>
+        <source>The hard-edged rock distortion</source>
+        <translation>Die kantige Rockverzerrung</translation>
+    </message>
+    <message>
+        <source>Metal distortion</source>
+        <translation>Metal-Distortion</translation>
+    </message>
+    <message>
+        <source>Two stages, very saturated</source>
+        <translation>Zwei Stufen, stark gesättigt</translation>
+    </message>
+    <message>
+        <source>Fuzz</source>
+        <translation>Fuzz</translation>
+    </message>
+    <message>
+        <source>Woolly and unruly, cleans up with the guitar's volume</source>
+        <translation>Wollig und widerspenstig, wird mit dem Gitarrenregler sauber</translation>
+    </message>
+    <message>
+        <source>Octave fuzz</source>
+        <translation>Oktav-Fuzz</translation>
+    </message>
+    <message>
+        <source>Fuzz with the octave above</source>
+        <translation>Fuzz mit der oberen Oktave</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation>Ton</translation>
+    </message>
+    <message>
+        <source>Threshold</source>
+        <translation>Schwelle</translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation>Release</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Ratio</translation>
+    </message>
+    <message>
+        <source>Attack</source>
+        <translation>Attack</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>Mix</translation>
+    </message>
+    <message>
+        <source>Tight</source>
+        <translation>Straff</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Position</translation>
+    </message>
+    <message>
+        <source>Touch</source>
+        <translation>Anschlag</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Welle</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>Spitze</translation>
+    </message>
+    <message>
+        <source>Dry</source>
+        <translation>Direkt</translation>
+    </message>
+    <message>
+        <source>Octave 1</source>
+        <translation>Oktave 1</translation>
+    </message>
+    <message>
+        <source>Octave 2</source>
+        <translation>Oktave 2</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Tiefe</translation>
+    </message>
+    <message>
+        <source>Feedback</source>
+        <translation>Feedback</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+    <message>
+        <source>Ping-pong</source>
+        <translation>Ping-Pong</translation>
+    </message>
+    <message>
+        <source>Decay</source>
+        <translation>Dauer</translation>
+    </message>
+    <message>
+        <source>Drip</source>
+        <translation>Feder</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Größe</translation>
+    </message>
+    <message>
+        <source>Pre-delay</source>
+        <translation>Pre-Delay</translation>
+    </message>
+    <message>
+        <source>Level A</source>
+        <translation>Pegel A</translation>
+    </message>
+    <message>
+        <source>Pan A</source>
+        <translation>Pan A</translation>
+    </message>
+    <message>
+        <source>Level B</source>
+        <translation>Pegel B</translation>
+    </message>
+    <message>
+        <source>Pan B</source>
+        <translation>Pan B</translation>
     </message>
 </context>
 <context>

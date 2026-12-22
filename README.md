@@ -1,4 +1,4 @@
-<p align="center"><img src="src/resources/icons/sectorrig.png" width="128" alt="SectorRig"></p>
+<p align="center"><img src="docs/images/logo.png" width="460" alt="SectorRig"></p>
 
 # SectorRig
 
@@ -9,11 +9,34 @@ SectorRig is a fork of [Ritournelle](https://github.com/Luigi084/Ritournelle), t
 keyboards. It keeps its sounds, loops, projects and exports, and is to add what is played through an audio
 interface: guitar, bass and voice.
 
-## Status: alpha 0.00 — the base
+![Two amplifiers side by side](docs/images/en-dual.png)
 
-Today SectorRig does what Ritournelle 1.0 does, and nothing more yet: keyboards, SoundFont and SFZ sounds, drum pads,
-MIDI loops, export to FLAC, Ogg Opus and MP3, scores, nine languages. It opens Ritournelle's projects (`.rit`)
-and saves its own (`.srig`). Both programs can be installed side by side.
+## Status: alpha 0.01 in preparation
+
+**Guitar and bass**
+
+- **15 amplifiers**, from clean American to modern high gain, two of them for bass, with up to 9 knobs: gain,
+  bass, middle, treble, presence, resonance, master, sag, level. The tone controls are computed from the circuit.
+- **11 cabinets** with the position and distance of the microphone.
+- **21 pedals**: gate, compressor, boost, six drives and fuzzes, EQ, wah, octaver, chorus, flanger, phaser,
+  vibrato, tremolo, digital and tape echo, spring and hall reverb, and a mixer to join two ways.
+- **Real cables**: pull one from jack to jack, send the guitar to two amplifiers, drop a pedal on a cable to put it in.
+- **Real amplifiers** too: [Neural Amp Modeler](https://www.neuralampmodeler.com/) captures (`.nam`) and impulse
+  responses of cabinets (`.wav`).
+- Tuner, 12 presets and your own, recording to 24-bit FLAC with the guitar alone in a second file.
+
+The amplifiers are simplified models inspired by families of amplifiers, under names of our own: they are not
+measurements of a given one. For that, load a NAM capture.
+
+![A lead sound](docs/images/en-lead.png)
+
+**Keyboards**: everything Ritournelle 1.0 does (Arturia keyboards, 300 sounds, SFZ, drum pads, MIDI loops, scores,
+export to FLAC, Ogg Opus and MP3). SectorRig opens Ritournelle's projects (`.rit`) and saves its own (`.srig`).
+
+![The sounds and the loop](docs/images/en-keys.png)
+
+**Known limits**: no ASIO on Windows yet (WASAPI, exclusive mode recommended); the loop records keys, not yet the
+guitar.
 
 ## Plan
 
@@ -49,8 +72,15 @@ SectorRig est un fork de [Ritournelle](https://github.com/Luigi084/Ritournelle),
 Arturia. Il en garde les sons, les boucles, les projets et les exports, et doit y ajouter ce qui se joue par une
 interface audio : guitare, basse et chant.
 
-**État : alpha 0.00, la base.** SectorRig fait aujourd'hui ce que fait Ritournelle 1.0, et rien de plus pour
-l'instant. Il ouvre les projets de Ritournelle (`.rit`) et enregistre les siens (`.srig`). Les deux logiciels
+![Deux amplis côte à côte](docs/images/fr-dual.png)
+
+**État : alpha 0.01 en préparation.** L'onglet **Guitare / basse** offre 15 amplis, 11 baffles et 21 pédales à câbler
+soi-même, les captures NAM et les réponses impulsionnelles, un accordeur, 12 presets et l'enregistrement en FLAC
+24 bits (le son du rack et la guitare seule). Les amplis sont des modèles simplifiés, inspirés de familles d'amplis.
+
+![Un son solo](docs/images/fr-lead.png)
+
+Côté clavier, SectorRig fait tout ce que fait Ritournelle 1.0. Il ouvre les projets de Ritournelle (`.rit`) et enregistre les siens (`.srig`). Les deux logiciels
 peuvent être installés côte à côte. Le plan des versions est dans le tableau ci-dessus.
 
 **Licence** : GNU GPL version 3 ou ultérieure, comme Ritournelle.

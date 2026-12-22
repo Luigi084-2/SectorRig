@@ -15,6 +15,7 @@
 #include "audio/Performance.h"
 #include "audio/Sounds.h"
 #include "audio/Synth.h"
+#include "rig/Rig.h"
 #include "score/Score.h"
 
 namespace rt::audio {
@@ -72,6 +73,26 @@ public:
     // The sound output chosen (device, buffer, exclusive mode): opened again at once when the sound runs.
     void setOutputChoice(const AudioOutput::Choice& c);
     const AudioOutput::Choice& outputChoice() const { return m_choice; }
+    // The input (guitar, bass) and its rig: what comes out of it is added to the sound. CHANNEL: 0 the first
+    // jack, 1 the second, 2 both. The gain is applied before the rig.
+    struct InputChoice { bool on = false; std::string deviceId; int channel = 0; float gainDb = 0; };
+    void setInputChoice(const InputChoice& c);
+    const InputChoice& inputChoice() const { return m_inputChoice; }
+    bool inputOpen() const;
+    QString inputName() const;
+    rig::Rig& rig() { return m_rig; }
+    // The rig as JSON (projects, presets): blocks, knobs, files, cables. Loading one gives back what could not
+    // be found (captures, impulse responses), in FILES.
+    QJsonObject rigData() const;
+    void loadRig(const QJsonObject& o, QStringList* missing = nullptr);
+    float takeInputPeak() { return m_inputPeak.exchange(0.0f); }          // since the last call, 0..1
+    // The last samples of the input, before the rig (tuner): copies up to max, returns how many.
+    size_t readInput(float* to, size_t max);
+    // Records the rig (stereo) and the guitar alone (mono, to change the amplifier later) as 24-bit FLAC.
+    bool startRigRecording(const QString& wet, const QString& dry, QString& error);
+    double stopRigRecording();                                            // its length (s); 0: nothing or an error
+    bool rigRecording() const { return m_rigFile != nullptr; }
+    double rigSeconds() const;
     QString outputNotes() const { return m_outputNotes; }   // what could not be granted, last time (English)
     unsigned periodFrames() const;
     unsigned periods() const;
@@ -209,6 +230,8 @@ public:
     void takePeaks(float& left, float& right);
 
 signals:
+    void rigLoaded();                                      // another rig: a project, a preset
+    void rigRecordingStopped(const QString& error);        // by itself: the output changed, disk full
     void takeChanged();                                    // a take started or stopped
     void stateChanged(State state);
     void soundChanged(int index);
@@ -246,6 +269,39 @@ private:
     void loadSoundLists();
     void saveSoundLists() const;
 
+    // Single reader, single writer, without any wait.
+    struct Ring {
+        std::vector<float> d;
+        std::atomic<size_t> w{0}, r{0};
+        explicit Ring(size_t n) : d(n) {}
+        bool write(const float* x, size_t n) {
+            const size_t at = w.load(std::memory_order_relaxed);
+            if (d.size() - (at - r.load(std::memory_order_acquire)) < n) return false;
+            for (size_t i = 0; i < n; ++i) d[(at + i) % d.size()] = x[i];
+            w.store(at + n, std::memory_order_release);
+            return true;
+        }
+        size_t read(float* x, size_t n) {
+            const size_t at = r.load(std::memory_order_relaxed);
+            n = std::min(n, w.load(std::memory_order_acquire) - at);
+            for (size_t i = 0; i < n; ++i) x[i] = d[(at + i) % d.size()];
+            r.store(at + n, std::memory_order_release);
+            return n;
+        }
+    };
+    void onInput(const float* in, unsigned frames);        // audio thread
+    void drainRig();
+    struct RigFile;
+    rig::Rig m_rig;
+    InputChoice m_inputChoice;
+    std::atomic<int> m_inputChannel{0};
+    std::atomic<float> m_inputGain{1.0f}, m_inputPeak{0.0f};
+    std::vector<float> m_dry, m_wet;                       // audio thread
+    unsigned m_wetFrames = 0;                              // audio thread: what the rig made for this buffer
+    Ring m_tunerRing{1 << 14}, m_rigRing{3 << 18};         // the second: left, right, guitar alone (5 s)
+    std::atomic<bool> m_rigRec{false}, m_rigLost{false};
+    std::shared_ptr<RigFile> m_rigFile;
+    QTimer m_rigDrain;
     std::unique_ptr<AudioOutput> m_output;
     AudioOutput::Choice m_choice;
     QString m_outputNotes;
