@@ -3,9 +3,12 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
-## alpha 0.01 — in preparation / en préparation
+## beta 0.1 — 2026-12-22
 
-The Guitar / bass tab. / L'onglet Guitare / basse.
+The first published version of SectorRig: what Ritournelle 1.0 does for keyboards, and a new Guitar / bass tab. It is
+a beta: the amplifiers have been measured and tested with a synthetic guitar, tell us how yours sounds. / La première
+version publiée : tout Ritournelle 1.0 pour les claviers, et un nouvel onglet Guitare / basse. C'est une bêta : les
+amplis ont été mesurés et essayés avec une guitare synthétique, dites-nous comment sonne la vôtre.
 
 - Input of the sound card (one jack or both), gain, level, tuner. / Entrée de la carte son, gain, niveau, accordeur.
 - A rig wired by hand: 15 amplifiers with up to 9 knobs, 11 cabinets, 21 pedals, a mixer to join two ways; cables pulled
@@ -15,6 +18,10 @@ The Guitar / bass tab. / L'onglet Guitare / basse.
 - 12 presets, and your own; the rig is kept in projects. / 12 presets, plus les vôtres ; le rack est gardé dans les projets.
 - Recording to 24-bit FLAC, the sound of the rig and the guitar alone. / Enregistrement en FLAC 24 bits, le son du
   rack et la guitare seule.
+- Opens Ritournelle's projects (`.rit`). / Ouvre les projets de Ritournelle (`.rit`).
+- Known limits: no ASIO on Windows yet (WASAPI: choose the exclusive mode in File > Sound output and latency); the
+  loop records the keys, not yet the guitar. / Limites connues : pas encore d'ASIO sous Windows (WASAPI : choisissez
+  le mode exclusif dans Fichier > Sortie son et latence) ; la boucle enregistre le clavier, pas encore la guitare.
 
 ## alpha 0.00 — 2026-12-22
 

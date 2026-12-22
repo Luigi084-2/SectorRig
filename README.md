@@ -11,7 +11,18 @@ interface: guitar, bass and voice.
 
 ![Two amplifiers side by side](docs/images/en-dual.png)
 
-## Status: alpha 0.01 in preparation
+## Download: beta 0.1
+
+From the [latest release](https://github.com/Luigi084-2/SectorRig/releases/latest):
+
+- **Windows 10/11 (64-bit)**: `SectorRig-Setup-beta-0.1.exe`, or the portable zip
+- **Linux** (distributions of 2024 and later, x86_64): the `.AppImage`; make it executable, then run it
+- **macOS 14.4+** (Apple Silicon and Intel): the `.dmg`; not notarised, so the first time open it from *System
+  Settings > Privacy & Security > Open Anyway*, and allow the microphone for the guitar
+
+A beta: the amplifiers have been measured and tested with a synthetic guitar. Tell us how yours sounds.
+
+## What it does
 
 **Guitar and bass**
 
@@ -42,11 +53,11 @@ guitar.
 
 | Version | Content |
 |---|---|
-| alpha 0.01 | Audio input (guitar, bass), tuner, NAM amp models, cabinets, recording to FLAC |
-| alpha 0.02 | Audio loops together with the MIDI loops |
-| alpha 0.03 | Timeline: place, cut and fade the tracks |
-| alpha 0.04 | Voice, mixer, effects |
-| alpha 0.05 | Master: EQ, compressor, limiter, loudness (LUFS) |
+| **beta 0.1** | Audio input (guitar, bass), tuner, amplifiers, pedals, NAM captures, cabinets, recording to FLAC |
+| beta 0.2 | Audio loops together with the MIDI loops |
+| beta 0.3 | Timeline: place, cut and fade the tracks |
+| beta 0.4 | Voice, mixer, effects |
+| beta 0.5 | Master: EQ, compressor, limiter, loudness (LUFS) |
 
 ## Build
 
@@ -74,7 +85,7 @@ interface audio : guitare, basse et chant.
 
 ![Deux amplis côte à côte](docs/images/fr-dual.png)
 
-**État : alpha 0.01 en préparation.** L'onglet **Guitare / basse** offre 15 amplis, 11 baffles et 21 pédales à câbler
+**Bêta 0.1**, à télécharger sur la [page des versions](https://github.com/Luigi084-2/SectorRig/releases/latest). L'onglet **Guitare / basse** offre 15 amplis, 11 baffles et 21 pédales à câbler
 soi-même, les captures NAM et les réponses impulsionnelles, un accordeur, 12 presets et l'enregistrement en FLAC
 24 bits (le son du rack et la guitare seule). Les amplis sont des modèles simplifiés, inspirés de familles d'amplis.
 

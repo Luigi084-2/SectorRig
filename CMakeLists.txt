@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.0.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.1.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "alpha 0.00")
+set(SECTORRIG_VERSION_LABEL "beta 0.1")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -206,7 +206,7 @@ if(WIN32)
     target_compile_definitions(nam PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN _USE_MATH_DEFINES)
 endif()
 if(MSVC)
-    target_compile_options(nam PRIVATE $<$<CONFIG:Release>:/O2> /fp:fast)
+    target_compile_options(nam PRIVATE $<$<CONFIG:Release>:/O2> /fp:fast /bigobj /W0)
     target_compile_options(rt_rig PRIVATE $<$<CONFIG:Release>:/O2>)
 else()
     # Not -ffast-math for the rig itself: it checks for NaN (a broken capture must not reach the speakers).

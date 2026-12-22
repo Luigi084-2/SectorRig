@@ -23,6 +23,8 @@
     <key>NSHumanReadableCopyright</key>      <string>${MACOSX_BUNDLE_COPYRIGHT}</string>
     <key>LSMinimumSystemVersion</key>        <string>14.4</string>
     <key>LSApplicationCategoryType</key>     <string>public.app-category.music</string>
+    <!-- Without this text macOS closes the application when it opens an input. -->
+    <key>NSMicrophoneUsageDescription</key>  <string>SectorRig listens to the input of the sound card to play and record your guitar, bass or voice.</string>
     <key>NSHighResolutionCapable</key>       <true/>
     <key>NSPrincipalClass</key>              <string>NSApplication</string>
 </dict>

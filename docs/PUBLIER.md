@@ -26,7 +26,7 @@ proposée à tous ceux qui ont SectorRig installé. Aucune étiquette à créer 
 Un push **sans changement de numéro** ne fait que compiler et tester sous Linux : les utilisateurs ne voient rien.
 
 **Exception : la version `0.0.0` (base du fork) n'est jamais publiée**, elle est seulement compilée et testée.
-La première version publiée sera `alpha 0.01` = `0.0.1`.
+La première version publiée est `beta 0.1` = `0.1.0`.
 
 ## Durées
 
