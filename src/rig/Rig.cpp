@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "rig/Rig.h"
+#include "rig/Eq.h"
 
 #include <algorithm>
 #include <cmath>
@@ -14,6 +15,7 @@ const std::vector<Spec>& catalogue() {
         addPedals(l);
         addTune(l);
         addVoice(l);
+        addStudio(l);
         return l;
     }();
     return list;
@@ -21,6 +23,7 @@ const std::vector<Spec>& catalogue() {
 
 bool fits(const Spec& s, Instrument who) {
     const std::string id = s.id;
+    if (id.rfind("studio.", 0) == 0) return false;      // for the tracks of the mixing desk
     const auto in = [&id](std::initializer_list<const char*> l) { return std::any_of(l.begin(), l.end(), [&id](const char* x) { return id == x; }); };
     const bool bassOnly = id.rfind("bass.", 0) == 0 || id.rfind("amp.bass-", 0) == 0 || (s.kind == Kind::Cab && id.find("bass") != std::string::npos) || in({"cab.1x15", "cab.8x10"});
     const bool voiceOnly = id.rfind("voice.", 0) == 0;

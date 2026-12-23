@@ -3,7 +3,9 @@
 #include <QAbstractScrollArea>
 #include <QColor>
 #include <QString>
+#include <map>
 #include <set>
+#include <vector>
 
 #include "arrange/Arrange.h"
 
@@ -11,6 +13,7 @@ QColor sourceColor(rt::arrange::Source s);           // orange guitar, blue bass
 
 // The tracks of the arrangement and their clips. A clip: drag it along or to another track, drag an end to cut it
 // shorter, a top corner to fade it. Under a track, its takes when they are shown: drag along one to hear it there.
+// Then its automation: click to put a point, drag it, double click takes it away.
 // The ruler: click to put the playhead, drag for the part to repeat. Ctrl + wheel: zoom.
 inline constexpr char kTakeMime[] = "application/x-sectorrig-take";   // a take dragged from the list: its key
 
@@ -31,6 +34,9 @@ public:
     void setGain(double db);              // of the clip selected
     bool cycle(int64_t& from, int64_t& to) const { from = m_arrange.partFrom(); to = m_arrange.partTo(); return to > from; }
     static QString takeName(const rt::arrange::Take& t);
+    void showCurve(int track, int fx, int param);    // the row of a knob that moves by itself
+    static QString stripName(int knob);
+    QString knobName(int track, int fx, int param) const;
 
 signals:
     void edited();
@@ -56,8 +62,8 @@ protected:
     void dropEvent(QDropEvent* e) override;
 
 private:
-    enum Part { Nothing, Ruler, Head, Mute, Solo, Takes, TakeRow, Body, Left, Right, FadeIn, FadeOut };
-    struct Hit { Part part = Nothing; int track = 0, clip = 0, take = 0; };
+    enum Part { Nothing, Ruler, Head, Mute, Solo, Takes, TakeRow, Auto, AutoRow, Body, Left, Right, FadeIn, FadeOut };
+    struct Hit { Part part = Nothing; int track = 0, clip = 0, take = 0, row = 0; };
     Hit hit(QPointF p) const;
     double x(int64_t frame) const;
     int64_t frame(double x) const;
@@ -70,6 +76,21 @@ private:
     QString clipName(const rt::arrange::Clip& c) const;
     void readPeaks(int track);            // of the takes shown, in the background
     void choose(int track, int take, int64_t from, int64_t to, int64_t shift = 0);
+    // Automation.
+    struct Row { int fx = 0, param = 0; };
+    std::vector<Row> rowsOf(int track) const;        // those shown, of knobs that are still there
+    double autoTop(int index) const;                 // of the rows, under the lane and the takes
+    double toLane(int track, const Row& r, double value) const, fromLane(int track, const Row& r, double up) const;   // 0 to 1, as its knob turns
+    QString valueText(int track, const Row& r, double value) const;
+    void drawAutomation(QPainter& p, const rt::arrange::Track& t, double top);
+    int pointAt(int track, const Row& r, double rowTop, QPointF p) const;
+    void autoMenu(int track, QPoint at);
+    void removePoint(const Hit& h, QPointF p);
+    void movePoint(QPointF p, bool free);
+    std::map<int, std::vector<Row>> m_rows;
+    rt::arrange::Curve m_curve;                      // as it was when the drag began
+    size_t m_point = 0;
+    double m_rowTop = 0;
     std::set<int> m_open;                 // the tracks whose takes are shown
     int64_t m_pickFrom = 0, m_pickTo = 0; // dragged along a take
     const rt::arrange::Clip* clip(int id, int* track = nullptr) const;

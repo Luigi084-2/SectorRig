@@ -7,11 +7,14 @@
 #include <vector>
 
 #include "arrange/Wave.h"
+#include "rig/Block.h"
 
 namespace rt::arrange {
 
-// What a track holds, for its colour, its name and where recordings go.
-enum class Source { Guitar, Bass, Voice, Keys, File };
+// What a track holds, for its colour, its name and where recordings go. A group has no clip of its own: it is what
+// the tracks sent into it give, together.
+enum class Source { Guitar, Bass, Voice, Keys, File, Group };
+constexpr int kSourceCount = 6;
 
 // The knobs of a channel of the mixing desk, set by the interface, read by the audio thread.
 struct Strip {
@@ -22,6 +25,12 @@ struct Strip {
     std::atomic<float> knob[KnobCount]{};
     std::atomic<bool> mute{false}, solo{false};
     std::atomic<float> peakL{0}, peakR{0};       // since the interface last took them
+    std::atomic<uint64_t> held{0};               // one bit a knob: in the hand, its automation waits
+    // The last sound after the effects, for the drawing of the equalizer, while it is wanted.
+    static constexpr unsigned kScope = 4096;
+    std::atomic<bool> watched{false};
+    std::atomic<unsigned> scopeAt{0};
+    std::atomic<float> scope[kScope]{};
 };
 // The master: volume, low and high shelves, glue (compressor), loudness (drive into the limiter).
 struct Master {
@@ -36,6 +45,22 @@ struct Master {
 };
 
 struct Channel;   // the filters of a track while it plays (Arrange.cpp)
+
+// An effect of a track: any block of the rigs, and the precise equalizer.
+struct FxLive { float wet = 0; std::atomic<uint64_t> held{0}; };   // wet: audio thread
+struct Fx {
+    int id = 0;
+    std::shared_ptr<rig::Block> block;
+    std::shared_ptr<FxLive> live;
+};
+
+// A knob that moves by itself along the arrangement: straight lines from point to point. FX 0: one of the strip.
+struct Point { int64_t at = 0; float value = 0; };
+struct Curve {
+    int fx = 0, param = 0;
+    std::vector<Point> points;                   // in order, at least one
+    float value(int64_t at) const;
+};
 
 struct Clip {
     int id = 0;
@@ -54,6 +79,10 @@ struct Track {
     std::vector<Clip> clips;    // in order of start; they may overlap (both are heard)
     std::shared_ptr<Strip> strip;
     std::shared_ptr<Channel> live;
+    std::vector<Fx> fx;         // in the order of the sound
+    std::vector<Curve> curves;
+    int into = 0;               // the group it goes through, 0: straight to the master
+    const Curve* curve(int fx, int param) const { for (const Curve& c : curves) if (c.fx == fx && c.param == param) return &c; return nullptr; }
 };
 
 // Something recorded on the page of an instrument, whether the arrangement uses it or not: nothing recorded is lost
@@ -99,6 +128,25 @@ public:
     void clear();
     int64_t length() const;
 
+    // Effects of a track.
+    int addFx(int track, const std::string& specId, int index = -1);      // its id, 0: unknown
+    void removeFx(int track, int fx);                    // its curves too
+    void moveFx(int track, int fx, int delta);
+    bool loadFx(int track, int fx, const std::string& path, std::string& error);   // the file of an amp capture...
+    bool setGroup(int track, int group);                 // 0: none
+
+    // Automation. A curve without points is taken away.
+    void setCurve(int track, Curve c);
+    bool range(int track, int fx, int param, float& min, float& max) const;
+    float knob(int track, int fx, int param) const;      // as it is now
+    void setKnob(int track, int fx, int param, float value);
+    // Knobs in the hand (two for a point of the equalizer): their automation waits. WRITE, while it plays: what they do
+    // is written, until released.
+    void hold(int track, int fx, int param, bool write);
+    void release();
+    void follow();                                       // to be called now and then while something is held
+    bool holding(int track, int fx, int param) const;
+
     // Takes. They are not part of undo.
     const std::vector<Take>& takes() const { return m_takes; }
     const Take* take(int id) const;
@@ -143,12 +191,20 @@ public:
     void render(float* out, unsigned frames);            // audio thread: written, not added
     // The whole mix, as heard, faster than real time. LUFS: aimed at with the loudness knob when not 0.
     std::vector<float> mixdown(double lufs, double& measured, std::atomic<double>* progress, const std::atomic<bool>* cancel) const;
+    // One track alone with its effects and its group, all of them (0), without the master: to be mixed elsewhere.
+    std::vector<float> stem(int track, std::atomic<double>* progress, const std::atomic<bool>* cancel) const;
     static double loudness(const std::vector<float>& stereo);   // integrated, ITU-R BS.1770-4
 
 private:
     friend class Mixdown;
     struct Plan;
     std::unique_ptr<Plan> makePlan() const;
+    std::unique_ptr<Plan> ownPlan(int only = 0) const;   // with knobs and effects of its own: to write files
+    std::vector<float> run(Plan& plan, const Master& m, bool raw, std::atomic<double>* progress, double from, double part, const std::atomic<bool>* cancel) const;
+    struct Hand { int track = 0, fx = 0, param = 0; bool write = false; int64_t from = 0, last = 0; std::vector<Point> points; float before = 0; };
+    std::vector<Hand> m_hands;
+    const Track* seen(int id) const { for (const Track& t : m_tracks) if (t.id == id) return &t; return nullptr; }
+    void setHeld(const Hand& h, bool on);
     void publish();
     Track* find(int id);
     std::vector<Track> m_tracks;

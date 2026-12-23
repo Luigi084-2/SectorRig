@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "TimelineView.h"
+#include "RigView.h"
 
+#include <QAbstractScrollArea>
 #include <QAction>
+#include <QColor>
 #include <QContextMenuEvent>
 #include <QCoreApplication>
 #include <QDragEnterEvent>
 #include <QDragMoveEvent>
 #include <QDropEvent>
 #include <QFileInfo>
+#include <QFont>
 #include <QFontMetrics>
 #include <QGuiApplication>
 #include <QKeyEvent>
@@ -19,18 +23,24 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QPen>
+#include <QPoint>
+#include <QPointF>
 #include <QPointer>
 #include <QPolygonF>
+#include <QRectF>
 #include <QResizeEvent>
 #include <QScrollBar>
+#include <QString>
+#include <QStringList>
 #include <QThreadPool>
 #include <QWheelEvent>
+#include <QWidget>
 #include <algorithm>
 #include <cmath>
 
 using namespace rt::arrange;
 
-namespace { constexpr int kHead = 150, kRuler = 30, kLane = 72, kTake = 34; }
+namespace { constexpr int kHead = 150, kRuler = 30, kLane = 72, kTake = 34, kAuto = 56; }
 
 QColor sourceColor(Source s) {
     switch (s) {
@@ -38,6 +48,7 @@ QColor sourceColor(Source s) {
     case Source::Bass: return QColor(0x3d, 0x8b, 0xff);
     case Source::Voice: return QColor(0xf0, 0x4f, 0x8b);
     case Source::Keys: return QColor(0x22, 0xc3, 0x8e);
+    case Source::Group: return QColor(0xb4, 0x8c, 0xff);
     default: return QColor(0x9a, 0xa4, 0xb2);
     }
 }
@@ -63,7 +74,7 @@ std::vector<const Take*> TimelineView::takesOf(int track) const {
 }
 double TimelineView::laneHeight(int i) const {
     const int id = m_arrange.tracks()[static_cast<size_t>(i)].id;
-    return kLane + (m_open.contains(id) ? kTake * static_cast<double>(takesOf(id).size()) : 0.0);
+    return kLane + (m_open.contains(id) ? kTake * static_cast<double>(takesOf(id).size()) : 0.0) + kAuto * static_cast<double>(rowsOf(id).size());
 }
 double TimelineView::laneTop(int i) const {
     double y = kRuler - verticalScrollBar()->value();
@@ -75,6 +86,164 @@ int TimelineView::laneAt(double y) const {
     double top = laneTop(0);
     for (int i = 0; i < static_cast<int>(m_arrange.tracks().size()); ++i) if (y < (top += laneHeight(i))) return i;
     return -1;
+}
+
+// ---------------------------------------------------------------- automation
+
+QString TimelineView::stripName(int k) {
+    switch (k) {
+    case Strip::Volume: return tr("Volume");
+    case Strip::Pan: return tr("Pan");
+    case Strip::Low: return tr("Low");
+    case Strip::Mid: return tr("Mid");
+    case Strip::High: return tr("High");
+    case Strip::Comp: return tr("Compressor");
+    case Strip::Reverb: return tr("Reverb");
+    default: return tr("Echo");
+    }
+}
+QString TimelineView::knobName(int track, int fx, int param) const {
+    if (fx == 0) return stripName(param);
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Fx& f : t.fx) if (f.id == fx)
+        return RigView::text(f.block->spec().name) + QStringLiteral(" · ") + RigView::text(f.block->spec().params[static_cast<size_t>(param)].name);
+    return {};
+}
+std::vector<TimelineView::Row> TimelineView::rowsOf(int track) const {
+    std::vector<Row> all;
+    const auto i = m_rows.find(track);
+    float a, b;
+    if (i != m_rows.end()) for (const Row& r : i->second) if (m_arrange.range(track, r.fx, r.param, a, b)) all.push_back(r);
+    return all;
+}
+double TimelineView::autoTop(int i) const {
+    const int id = m_arrange.tracks()[static_cast<size_t>(i)].id;
+    return laneTop(i) + laneHeight(i) - kAuto * static_cast<double>(rowsOf(id).size());
+}
+void TimelineView::showCurve(int track, int fx, int param) {
+    auto& rows = m_rows[track];
+    if (std::none_of(rows.begin(), rows.end(), [&](const Row& r) { return r.fx == fx && r.param == param; })) rows.push_back({fx, param});
+    refresh();
+}
+
+// A volume as on its fader: finer near 0 dB. An effect as its knob turns.
+double TimelineView::toLane(int track, const Row& r, double v) const {
+    float min = 0, max = 1;
+    if (!m_arrange.range(track, r.fx, r.param, min, max)) return 0;
+    if (r.fx == 0 && r.param == Strip::Volume) return v >= -20 ? (400 + (v + 20) * 18.75) / 1000 : .4 * (v + 60) / 40;
+    if (r.fx) for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Fx& f : t.fx) if (f.id == r.fx) return RigView::toTurn(f.block->spec().params[static_cast<size_t>(r.param)], v);
+    return (v - min) / (max - min);
+}
+double TimelineView::fromLane(int track, const Row& r, double up) const {
+    float min = 0, max = 1;
+    up = std::clamp(up, 0.0, 1.0);
+    if (!m_arrange.range(track, r.fx, r.param, min, max)) return 0;
+    if (r.fx == 0 && r.param == Strip::Volume) return up >= .4 ? -20 + (up * 1000 - 400) / 18.75 : up / .4 * 40 - 60;
+    if (r.fx) for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Fx& f : t.fx) if (f.id == r.fx) return RigView::fromTurn(f.block->spec().params[static_cast<size_t>(r.param)], up);
+    return min + up * (max - min);
+}
+QString TimelineView::valueText(int track, const Row& r, double v) const {
+    if (r.fx == 0) {
+        if (r.param == Strip::Volume) return v <= -60 ? QStringLiteral("-∞ dB") : QStringLiteral("%1 dB").arg(v, 0, 'f', 1);
+        return QString::number(v, 'f', r.param == Strip::Pan || r.param == Strip::Reverb || r.param == Strip::Delay ? 0 : 1);
+    }
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Fx& f : t.fx) if (f.id == r.fx) return RigView::valueText(f.block->spec().params[static_cast<size_t>(r.param)], v);
+    return {};
+}
+
+static double rowY(double top, double up) { return top + 6 + (kAuto - 13) * (1 - up); }
+
+int TimelineView::pointAt(int track, const Row& r, double top, QPointF p) const {
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) if (const Curve* c = t.curve(r.fx, r.param))
+        for (size_t i = 0; i < c->points.size(); ++i)
+            if (std::hypot(x(c->points[i].at) - p.x(), rowY(top, toLane(track, r, c->points[i].value)) - p.y()) < 8) return static_cast<int>(i);
+    return -1;
+}
+
+void TimelineView::drawAutomation(QPainter& p, const Track& t, double top) {
+    const int W = viewport()->width(), H = viewport()->height();
+    const QColor c = sourceColor(t.source);
+    for (const Row& r : rowsOf(t.id)) {
+        const double y = top;
+        top += kAuto;
+        if (top < kRuler || y > H) continue;
+        const Curve* k = t.curve(r.fx, r.param);
+        p.setClipRect(0, kRuler, W, H - kRuler);
+        p.fillRect(QRectF(0, y, W, kAuto - 1), QColor(0x17, 0x1a, 0x20));
+        p.fillRect(QRectF(0, y, kHead - 2, kAuto - 1), QColor(0x20, 0x24, 0x2b));
+        p.fillRect(QRectF(0, y, 5, kAuto - 1), c.darker(170));
+        const double now = k && m_arrange.playing() ? k->value(m_arrange.position()) : m_arrange.knob(t.id, r.fx, r.param);
+        p.setPen(QColor(0xe6, 0xe8, 0xec));
+        p.drawText(QRectF(14, y + 8, kHead - 20, 16), Qt::AlignVCenter | Qt::AlignLeft, p.fontMetrics().elidedText(knobName(t.id, r.fx, r.param), Qt::ElideMiddle, kHead - 20));
+        p.setPen(QColor(0x8d, 0x95, 0xa3));
+        p.drawText(QRectF(14, y + 26, kHead - 20, 16), Qt::AlignVCenter | Qt::AlignLeft, valueText(t.id, r, now));
+        p.setClipRect(kHead, kRuler, W - kHead, H - kRuler);
+        if (!k) {                                            // not written: where the knob is
+            p.setPen(QPen(QColor(c.red(), c.green(), c.blue(), 130), 1.2, Qt::DashLine));
+            p.drawLine(QPointF(kHead, rowY(y, toLane(t.id, r, now))), QPointF(W, rowY(y, toLane(t.id, r, now))));
+            continue;
+        }
+        QPainterPath line;
+        const double from = std::max<double>(kHead, x(0));
+        bool first = true;
+        for (double px = from; px <= W + 3; px += 3) {       // a straight line of dB is not one on a fader
+            const QPointF q(px, rowY(y, toLane(t.id, r, k->value(frame(px)))));
+            if (first) line.moveTo(q); else line.lineTo(q);
+            first = false;
+        }
+        QPainterPath fill = line;
+        fill.lineTo(W + 3, y + kAuto - 1);
+        fill.lineTo(from, y + kAuto - 1);
+        p.fillPath(fill, QColor(c.red(), c.green(), c.blue(), 34));
+        p.setPen(QPen(c, 1.8));
+        p.setBrush(Qt::NoBrush);
+        p.drawPath(line);
+        for (size_t i = 0; i < k->points.size(); ++i) {
+            const QPointF q(x(k->points[i].at), rowY(y, toLane(t.id, r, k->points[i].value)));
+            if (q.x() < kHead - 6 || q.x() > W + 6) continue;
+            const bool held = m_drag.part == AutoRow && m_drag.track == t.id && m_curve.fx == r.fx && m_curve.param == r.param && i == m_point;
+            p.setPen(QPen(QColor(0x14, 0x17, 0x1c), 1.2));
+            p.setBrush(held ? QColor(Qt::white) : c.lighter(140));
+            p.drawEllipse(q, held ? 5.5 : 4.2, held ? 5.5 : 4.2);
+            if (held) { p.setPen(Qt::white); p.drawText(QPointF(std::min(q.x() + 9, W - 70.0), std::clamp(q.y() + 4, y + 13, y + kAuto - 8)), valueText(t.id, r, k->points[i].value)); }
+        }
+    }
+}
+
+void TimelineView::movePoint(QPointF p, bool free) {
+    Curve c = m_curve;
+    const Row r{c.fx, c.param};
+    // Between its neighbours: points do not pass one another.
+    const int64_t low = m_point ? c.points[m_point - 1].at : 0, high = m_point + 1 < c.points.size() ? c.points[m_point + 1].at : INT64_MAX;
+    c.points[m_point].at = std::clamp(snapped(frame(std::max<double>(kHead, p.x())), free), low, high);
+    c.points[m_point].value = static_cast<float>(fromLane(m_drag.track, r, 1 - (p.y() - m_rowTop - 6) / (kAuto - 13)));
+    m_arrange.setCurve(m_drag.track, c);
+    viewport()->update();
+}
+
+void TimelineView::autoMenu(int track, QPoint at) {
+    QMenu m(this);
+    const Track* t = nullptr;
+    for (const Track& k : m_arrange.tracks()) if (k.id == track) t = &k;
+    if (!t) return;
+    const auto entry = [&](QMenu* menu, int fx, int param, const QString& name) {
+        const auto rows = rowsOf(track);
+        const bool shown = std::any_of(rows.begin(), rows.end(), [&](const Row& r) { return r.fx == fx && r.param == param; });
+        QAction* a = menu->addAction((t->curve(fx, param) ? QStringLiteral("● ") : QString()) + name);
+        a->setCheckable(true);
+        a->setChecked(shown);
+        connect(a, &QAction::triggered, this, [this, track, fx, param](bool on) {
+            if (on) return showCurve(track, fx, param);
+            std::erase_if(m_rows[track], [&](const Row& r) { return r.fx == fx && r.param == param; });
+            refresh();
+        });
+    };
+    m.addSection(tr("Automation"));
+    for (int k = 0; k < Strip::KnobCount; ++k) entry(&m, 0, k, stripName(k));
+    for (const Fx& f : t->fx) {
+        QMenu* sub = m.addMenu(RigView::text(f.block->spec().name));
+        for (size_t k = 0; k < f.block->spec().params.size(); ++k) entry(sub, f.id, static_cast<int>(k), RigView::text(f.block->spec().params[k].name));
+    }
+    m.exec(at);
 }
 
 QString TimelineView::clipName(const Clip& c) const {
@@ -146,6 +315,7 @@ void TimelineView::resizeEvent(QResizeEvent*) { layoutBars(); }
 void TimelineView::showPlayhead() {
     const double now = x(m_arrange.position());
     if (now == m_headX) return;
+    if (!m_rows.empty() && m_arrange.playing()) viewport()->update(0, kRuler, kHead, viewport()->height());   // the values of the lines
     if (m_arrange.playing() && m_drag.part == Nothing && (now > viewport()->width() - 20 || now < kHead)) {   // turns the page
         horizontalScrollBar()->setValue(static_cast<int>(static_cast<double>(m_arrange.position()) * m_scale) - 40);
         viewport()->update();
@@ -181,6 +351,11 @@ TimelineView::Hit TimelineView::hit(QPointF p) const {
     const Track& t = m_arrange.tracks()[static_cast<size_t>(lane)];
     h.track = t.id;
     const double top = laneTop(lane);
+    if (const double under = autoTop(lane); p.y() >= under) {
+        h.part = AutoRow;
+        h.row = static_cast<int>((p.y() - under) / kAuto);
+        return h;
+    }
     if (p.y() > top + kLane) {
         const auto all = takesOf(t.id);
         const auto i = static_cast<size_t>((p.y() - top - kLane) / kTake);
@@ -189,6 +364,7 @@ TimelineView::Hit TimelineView::hit(QPointF p) const {
     }
     if (p.x() < kHead) {
         h.part = Head;
+        if (p.y() > top + 7 && p.y() < top + 29 && p.x() > 118) { h.part = Auto; return h; }
         if (p.y() > top + 38 && p.y() < top + 62 && p.x() > 79 && p.x() < 144 && !takesOf(t.id).empty()) h.part = Takes;
         else if (p.y() > top + 38 && p.y() < top + 62) { if (p.x() > 14 && p.x() < 42) h.part = Mute; else if (p.x() > 46 && p.x() < 74) h.part = Solo; }
         return h;
@@ -294,6 +470,15 @@ void TimelineView::paintEvent(QPaintEvent* e) {
             }
         }
         if (m_open.contains(t.id)) drawTakes(p, t, top + kLane);
+        drawAutomation(p, t, autoTop(i));
+        if (t.source == Source::Group) {                      // what goes through it
+            QStringList in;
+            for (const Track& o : tracks) if (o.into == t.id) in << QString::fromStdString(o.name);
+            p.setClipRect(kHead, kRuler, W - kHead, H - kRuler);
+            p.setPen(dim);
+            p.drawText(QRectF(kHead + 14, top, W - kHead - 28, kLane), Qt::AlignVCenter | Qt::AlignLeft,
+                       in.isEmpty() ? tr("Group: send tracks into it from the mixing desk.") : tr("Group: %1").arg(in.join(QStringLiteral(", "))));
+        }
         // The head of the track.
         p.setClipRect(0, kRuler, W, H - kRuler);
         p.setPen(Qt::NoPen);
@@ -306,7 +491,21 @@ void TimelineView::paintEvent(QPaintEvent* e) {
         bold.setPixelSize(12);
         p.setFont(bold);
         p.setPen(text);
-        p.drawText(QRectF(14, top + 8, kHead - 22, 20), Qt::AlignVCenter | Qt::AlignLeft, p.fontMetrics().elidedText(QString::fromStdString(t.name), Qt::ElideRight, kHead - 24));
+        p.drawText(QRectF(14, top + 8, kHead - 48, 20), Qt::AlignVCenter | Qt::AlignLeft, p.fontMetrics().elidedText(QString::fromStdString(t.name), Qt::ElideRight, kHead - 48));
+        {   // Its automation: a little curve, lit when it has some.
+            const QRectF r(119, top + 8, 25, 20);
+            p.setPen(QPen(QColor(0, 0, 0, 140), 1));
+            p.setBrush(!rowsOf(t.id).empty() ? c : QColor(0x44, 0x4b, 0x57));
+            p.drawRoundedRect(r, 4, 4);
+            QPainterPath w(QPointF(r.left() + 5, r.bottom() - 6));
+            w.lineTo(r.left() + 10, r.top() + 6);
+            w.lineTo(r.left() + 15, r.bottom() - 8);
+            w.lineTo(r.right() - 5, r.top() + 5);
+            p.setBrush(Qt::NoBrush);
+            p.setPen(QPen(!rowsOf(t.id).empty() ? QColor(0x14, 0x14, 0x14) : t.curves.empty() ? QColor(0xc4, 0xca, 0xd4) : QColor(0xff, 0x6b, 0x57), 1.6));
+            p.drawPath(w);
+            p.setPen(text);
+        }
         const auto button = [&](double left, const QString& s, bool on, const QColor& lit) {
             const QRectF r(left, top + 39, 26, 21);
             p.setPen(QPen(QColor(0, 0, 0, 140), 1));
@@ -416,6 +615,29 @@ void TimelineView::mousePressEvent(QMouseEvent* e) {
         if (!m_open.erase(h.track)) { m_open.insert(h.track); readPeaks(h.track); }
         m_drag = Hit();
         layoutBars();
+    } else if (h.part == Auto) {
+        m_drag = Hit();
+        autoMenu(h.track, viewport()->mapToGlobal(e->position().toPoint()));
+    } else if (h.part == AutoRow) {
+        const auto rows = rowsOf(h.track);
+        const int lane = laneAt(e->position().y());
+        if (e->position().x() < kHead || h.row >= static_cast<int>(rows.size()) || lane < 0) { m_drag = Hit(); return; }
+        const Row r = rows[static_cast<size_t>(h.row)];
+        m_rowTop = autoTop(lane) + h.row * kAuto;
+        m_curve = Curve();
+        m_curve.fx = r.fx;
+        m_curve.param = r.param;
+        for (const Track& t : m_arrange.tracks()) if (t.id == h.track) if (const Curve* c = t.curve(r.fx, r.param)) m_curve = *c;
+        m_arrange.remember();
+        const int on = pointAt(h.track, r, m_rowTop, e->position());
+        if (on >= 0) m_point = static_cast<size_t>(on);
+        else {                                              // a new one, held at once
+            const int64_t at = std::max<int64_t>(0, snapped(frame(e->position().x()), e->modifiers() & Qt::AltModifier));
+            const auto i = std::upper_bound(m_curve.points.begin(), m_curve.points.end(), at, [](int64_t f, const Point& q) { return f < q.at; });
+            m_point = static_cast<size_t>(i - m_curve.points.begin());
+            m_curve.points.insert(i, {at, 0});
+            movePoint(e->position(), e->modifiers() & Qt::AltModifier);
+        }
     } else if (h.part == TakeRow) {
         m_pickFrom = m_pickTo = frame(e->position().x());
         if (e->position().x() < kHead) m_drag = Hit();
@@ -429,7 +651,11 @@ void TimelineView::mouseMoveEvent(QMouseEvent* e) {
     if (!(e->buttons() & Qt::LeftButton)) {
         const Part part = hit(p).part;
         viewport()->setCursor(part == Left || part == Right ? Qt::SizeHorCursor : part == FadeIn || part == FadeOut ? Qt::PointingHandCursor
-                              : part == Body ? Qt::OpenHandCursor : part == Mute || part == Solo || part == Takes ? Qt::PointingHandCursor : part == TakeRow && p.x() >= kHead ? Qt::IBeamCursor : Qt::ArrowCursor);
+                              : part == Body ? Qt::OpenHandCursor : part == Mute || part == Solo || part == Takes || part == Auto ? Qt::PointingHandCursor : part == AutoRow && p.x() >= kHead ? Qt::CrossCursor : part == TakeRow && p.x() >= kHead ? Qt::IBeamCursor : Qt::ArrowCursor);
+        return;
+    }
+    if (m_drag.part == AutoRow) {
+        if (m_moved || (p - m_from).manhattanLength() > 2) { m_moved = true; movePoint(p, e->modifiers() & Qt::AltModifier); }
         return;
     }
     if (m_drag.part == Nothing || m_drag.part == Head || (!m_moved && (p - m_from).manhattanLength() < 5)) return;
@@ -484,6 +710,12 @@ void TimelineView::mouseMoveEvent(QMouseEvent* e) {
 }
 
 void TimelineView::mouseReleaseEvent(QMouseEvent*) {
+    if (m_drag.part == AutoRow) {
+        m_drag = Hit();
+        emit edited();
+        viewport()->update();
+        return;
+    }
     if (m_drag.part == TakeRow) {
         const Hit d = m_drag;
         const bool dragged = m_moved && m_pickTo > m_pickFrom, clicked = !m_moved;
@@ -508,6 +740,25 @@ void TimelineView::mouseReleaseEvent(QMouseEvent*) {
 void TimelineView::mouseDoubleClickEvent(QMouseEvent* e) {
     const Hit h = hit(e->position());
     if (h.part == Head) emit renameWanted(h.track);
+    if (h.part == AutoRow) removePoint(h, e->position());
+}
+
+void TimelineView::removePoint(const Hit& h, QPointF p) {
+    const auto rows = rowsOf(h.track);
+    const int lane = laneAt(p.y());
+    if (lane < 0 || h.row >= static_cast<int>(rows.size())) return;
+    const Row r = rows[static_cast<size_t>(h.row)];
+    const int i = pointAt(h.track, r, autoTop(lane) + h.row * kAuto, p);
+    if (i < 0) return;
+    for (const Track& t : m_arrange.tracks()) if (t.id == h.track) if (const Curve* c = t.curve(r.fx, r.param)) {
+        Curve n = *c;
+        n.points.erase(n.points.begin() + i);
+        m_arrange.remember();
+        m_arrange.setCurve(h.track, n);
+        break;
+    }
+    m_drag = Hit();
+    emit edited();
 }
 
 void TimelineView::wheelEvent(QWheelEvent* e) {
@@ -550,6 +801,18 @@ void TimelineView::contextMenuEvent(QContextMenuEvent* e) {
             if (const Take* now = m_arrange.take(id)) { Take n = *now; n.star = !n.star; m_arrange.changeTake(n); emit edited(); }
         });
         m.addSeparator();
+    }
+    if (h.part == AutoRow) {
+        const auto rows = rowsOf(t);
+        const int lane = laneAt(e->pos().y());
+        if (lane >= 0 && h.row < static_cast<int>(rows.size())) {
+            const Row r = rows[static_cast<size_t>(h.row)];
+            if (pointAt(t, r, autoTop(lane) + h.row * kAuto, e->pos()) >= 0) m.addAction(tr("Remove the point"), this, [this, h, p = QPointF(e->pos())] { removePoint(h, p); });
+            QAction* clear = m.addAction(tr("Clear this automation"), this, [this, t, r] { m_arrange.remember(); Curve c; c.fx = r.fx; c.param = r.param; m_arrange.setCurve(t, c); emit edited(); });
+            for (const Track& k : m_arrange.tracks()) if (k.id == t) clear->setEnabled(k.curve(r.fx, r.param) != nullptr);
+            m.addAction(tr("Hide this line"), this, [this, t, r] { std::erase_if(m_rows[t], [&](const Row& o) { return o.fx == r.fx && o.param == r.param; }); refresh(); });
+            m.addSeparator();
+        }
     }
     m.addAction(tr("Rename the track..."), this, [this, t] { emit renameWanted(t); });
     m.addAction(tr("Move the track up"), this, [this, t] { m_arrange.remember(); m_arrange.moveTrack(t, -1); emit edited(); });
@@ -615,7 +878,8 @@ void TimelineView::dragEnterEvent(QDragEnterEvent* e) { if (e->mimeData()->hasFo
 void TimelineView::dragMoveEvent(QDragMoveEvent* e) { if (e->mimeData()->hasFormat(QLatin1String(kTakeMime))) e->acceptProposedAction(); else e->ignore(); }
 void TimelineView::dropEvent(QDropEvent* e) {
     if (!e->mimeData()->hasFormat(QLatin1String(kTakeMime))) return e->ignore();
-    const int lane = laneAt(e->position().y());
+    int lane = laneAt(e->position().y());
+    if (lane >= 0 && m_arrange.tracks()[static_cast<size_t>(lane)].source == Source::Group) lane = -1;
     e->acceptProposedAction();
     emit takeDropped(QString::fromUtf8(e->mimeData()->data(QLatin1String(kTakeMime))), lane < 0 ? 0 : m_arrange.tracks()[static_cast<size_t>(lane)].id,
                      snapped(frame(std::max<double>(kHead, e->position().x())), e->modifiers() & Qt::AltModifier));

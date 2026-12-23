@@ -3,6 +3,18 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.6 — 2026-12-23
+
+- Effects on every track: the button *FX* of the mixing desk. All those of the instruments, and a new precise equalizer: two
+  cuts, two shelves and three bells, dragged on the curve over the live spectrum. / Effets sur chaque piste (bouton *FX*), dont
+  un nouvel égaliseur précis qui se règle sur sa courbe.
+- Automation of any knob, of the desk or of an effect: the little curve at the head of a track shows its lines, a click puts a
+  point. With *Write*, what you do with the faders while it plays is kept. / Automation de n'importe quel bouton : tracée à la
+  souris, ou écrite en bougeant les faders pendant la lecture (*Écrire*).
+- Groups: several tracks through one fader and the same effects. / Groupes de pistes, avec leur fader et leurs effets.
+- *Export each track by itself*: 32-bit WAV files that add up to the mix. / *Exporter chaque piste séparément*.
+- macOS: the builds GitHub had no machine for are started again by themselves. / macOS : relance automatique des compilations.
+
 ## beta 0.5 — 2026-12-23
 
 - Everything recorded with the guitar, the bass, the voice and the keyboard is found on the *Arrangements* page, in the list

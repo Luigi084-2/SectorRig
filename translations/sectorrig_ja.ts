@@ -12,6 +12,10 @@
         <translation>このテイクはそこでは使えません：%1</translation>
     </message>
     <message>
+        <source>Group</source>
+        <translation>グループ</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>アレンジ</translation>
     </message>
@@ -112,6 +116,22 @@
         <translation>ミックスを書き出す(&amp;E)...</translation>
     </message>
     <message>
+        <source>Export each track &amp;by itself...</source>
+        <translation>各トラックを個別に書き出す(&amp;B)...</translation>
+    </message>
+    <message>
+        <source>New &amp;group</source>
+        <translation>新しいグループ(&amp;G)</translation>
+    </message>
+    <message>
+        <source>● Write</source>
+        <translation>● 書き込み</translation>
+    </message>
+    <message>
+        <source>While it plays, what you do with the knobs and the faders is kept: they do it again by themselves. Stopped: a point at the playhead.</source>
+        <translation>再生中のつまみとフェーダーの操作を記録し、次から自動で動きます。停止中は再生位置に点を置きます。</translation>
+    </message>
+    <message>
         <source>Master</source>
         <translation>Master</translation>
     </message>
@@ -164,6 +184,26 @@
 Limiter: how much it is holding back now.</source>
         <translation>直近3秒のラウドネス。配信サイトは約 -14 LUFS で再生します。
 リミッター：現在抑えている量。</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>FX</translation>
+    </message>
+    <message>
+        <source>FX %1</source>
+        <translation>FX %1</translation>
+    </message>
+    <message>
+        <source>Effects of the track: equalizer, compressor, reverb, amplifiers...</source>
+        <translation>トラックのエフェクト：イコライザー、コンプレッサー、リバーブ、アンプ...</translation>
+    </message>
+    <message>
+        <source>A group goes to the master.</source>
+        <translation>グループはマスターへ送られます。</translation>
+    </message>
+    <message>
+        <source>Where the track goes: %1. A group sets several tracks together.</source>
+        <translation>トラックの送り先：%1。グループで複数のトラックをまとめて調整できます。</translation>
     </message>
     <message>
         <source>High sounds</source>
@@ -230,6 +270,14 @@ Limiter: how much it is holding back now.</source>
         <translation>%1 の音量</translation>
     </message>
     <message>
+        <source>New group...</source>
+        <translation>新しいグループ...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前：</translation>
+    </message>
+    <message>
         <source>■ Stop</source>
         <translation>■ 停止</translation>
     </message>
@@ -254,10 +302,6 @@ Limiter %2 dB</source>
     <message>
         <source>Rename the track...</source>
         <translation>トラック名を変更...</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>名前：</translation>
     </message>
     <message>
         <source>Correct the pitch</source>
@@ -292,12 +336,34 @@ Limiter %2 dB</source>
         <translation>音声ファイル (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
     </message>
     <message>
-        <source>Export the mix</source>
-        <translation>ミックスの書き出し</translation>
+        <source>Mixing...</source>
+        <translation>ミックス中...</translation>
+    </message>
+    <message>
+        <source>Export each track by itself</source>
+        <translation>各トラックを個別に書き出す</translation>
     </message>
     <message>
         <source>There is nothing in the arrangement yet.</source>
         <translation>アレンジにはまだ何もありません。</translation>
+    </message>
+    <message>
+        <source>Tracks %1</source>
+        <translation>トラック %1</translation>
+    </message>
+    <message>
+        <source>%1 files saved in %2
+WAV, 32 bits, without the master: put them all at the beginning of another project, and the mix is there.</source>
+        <translation>%1 個のファイルを %2 に保存しました
+WAV 32 ビット、マスターなし。別のプロジェクトの先頭にすべて置けば、同じミックスになります。</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>フォルダーで表示</translation>
+    </message>
+    <message>
+        <source>Export the mix</source>
+        <translation>ミックスの書き出し</translation>
     </message>
     <message>
         <source>FLAC, 24 bits (no loss)</source>
@@ -344,18 +410,10 @@ Limiter %2 dB</source>
         <translation>ミックス %1</translation>
     </message>
     <message>
-        <source>Mixing...</source>
-        <translation>ミックス中...</translation>
-    </message>
-    <message>
         <source>Saved: %1
 Loudness: %2 LUFS</source>
         <translation>保存しました：%1
 ラウドネス：%2 LUFS</translation>
-    </message>
-    <message>
-        <source>Show in folder</source>
-        <translation>フォルダーで表示</translation>
     </message>
 </context>
 <context>
@@ -683,6 +741,17 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>EqView</name>
+    <message>
+        <source>Curve of the equalizer</source>
+        <translation>イコライザーのカーブ</translation>
+    </message>
+    <message>
+        <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
+        <translation>点をドラッグ：周波数とレベル。ホイール：幅。ダブルクリック：0 dB に戻す。</translation>
+    </message>
+</context>
+<context>
     <name>ExportDialog</name>
     <message>
         <source>Export the loop</source>
@@ -885,6 +954,89 @@ Loudness: %2 LUFS</source>
     <message>
         <source>%1 not readable, left out.</source>
         <translation>%1 曲は読めないため除外しました。</translation>
+    </message>
+</context>
+<context>
+    <name>FxWindow</name>
+    <message>
+        <source>Add an effect</source>
+        <translation>エフェクトを追加</translation>
+    </message>
+    <message>
+        <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
+        <translation>このトラックにはまだエフェクトがありません。音は上から下へ通り、その後ミキサーのつまみに入ります。</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>ダイナミクスとフィルター</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>モジュレーション</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>エコーとリバーブ</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>ドライブ</translation>
+    </message>
+    <message>
+        <source>Amplifiers and preamps</source>
+        <translation>アンプとプリアンプ</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>キャビネット</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>ツール</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>キャビネットのインパルス応答</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>NAM キャプチャー</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>インパルス応答 (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>NAM キャプチャー (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>ファイルを選択</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 は使用できません：%2</translation>
+    </message>
+    <message>
+        <source>On or off</source>
+        <translation>オン／オフ</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上へ</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下へ</translation>
+    </message>
+    <message>
+        <source>Take the effect off</source>
+        <translation>エフェクトを外す</translation>
+    </message>
+    <message>
+        <source>Effects - %1</source>
+        <translation>エフェクト - %1</translation>
     </message>
 </context>
 <context>
@@ -2223,6 +2375,66 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Replace with</source>
         <translation>置き換える</translation>
+    </message>
+    <message>
+        <source>Precise EQ</source>
+        <translation>精密 EQ</translation>
+    </message>
+    <message>
+        <source>Cuts, shelves and three bells, set on the curve</source>
+        <translation>カット、シェルフ、3つのベルをカーブ上で調整</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低音</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高音</translation>
+    </message>
+    <message>
+        <source>Low freq</source>
+        <translation>低域周波数</translation>
+    </message>
+    <message>
+        <source>Freq 1</source>
+        <translation>周波数 1</translation>
+    </message>
+    <message>
+        <source>Gain 1</source>
+        <translation>ゲイン 1</translation>
+    </message>
+    <message>
+        <source>Q 1</source>
+        <translation>Q 1</translation>
+    </message>
+    <message>
+        <source>Freq 2</source>
+        <translation>周波数 2</translation>
+    </message>
+    <message>
+        <source>Gain 2</source>
+        <translation>ゲイン 2</translation>
+    </message>
+    <message>
+        <source>Q 2</source>
+        <translation>Q 2</translation>
+    </message>
+    <message>
+        <source>Freq 3</source>
+        <translation>周波数 3</translation>
+    </message>
+    <message>
+        <source>Gain 3</source>
+        <translation>ゲイン 3</translation>
+    </message>
+    <message>
+        <source>Q 3</source>
+        <translation>Q 3</translation>
+    </message>
+    <message>
+        <source>High freq</source>
+        <translation>高域周波数</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -4383,6 +4595,50 @@ Now: %1 ms (%2).</source>
         <translation>テイク %1</translation>
     </message>
     <message>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <source>Pan</source>
+        <translation>パン</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低音</translation>
+    </message>
+    <message>
+        <source>Mid</source>
+        <translation>中音</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高音</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>コンプレッサー</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>リバーブ</translation>
+    </message>
+    <message>
+        <source>Echo</source>
+        <translation>エコー</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>オートメーション</translation>
+    </message>
+    <message>
+        <source>Group: send tracks into it from the mixing desk.</source>
+        <translation>グループ：ミキサーからトラックを送ってください。</translation>
+    </message>
+    <message>
+        <source>Group: %1</source>
+        <translation>グループ：%1</translation>
+    </message>
+    <message>
         <source>Takes %1</source>
         <translation>テイク %1</translation>
     </message>
@@ -4421,6 +4677,18 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Mark as a favourite</source>
         <translation>お気に入りにする</translation>
+    </message>
+    <message>
+        <source>Remove the point</source>
+        <translation>点を削除</translation>
+    </message>
+    <message>
+        <source>Clear this automation</source>
+        <translation>このオートメーションを消去</translation>
+    </message>
+    <message>
+        <source>Hide this line</source>
+        <translation>この行を隠す</translation>
     </message>
     <message>
         <source>Rename the track...</source>

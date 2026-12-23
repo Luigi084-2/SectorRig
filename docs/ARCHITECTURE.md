@@ -29,9 +29,13 @@ src/arrange/      C++ pur, testé par tests/test_arrange.cpp
   AudioLoop       la boucle guitare / basse / chant (son, pas MIDI) : ordres et couches passés au fil audio sans verrou ;
                   "late" = retard aller-retour de la carte, retiré à l'écriture ; tests/test_audioloop.cpp simule un musicien
   Take (Arrange.h)   tout ce qui a été enregistré, utilisé ou non ; useTake() pose une prise de A à B, makePlan() fait les raccords (10 ms)
+  Fx, Curve, Source::Group   effets (blocs du rig), automation (lue à chaque bloc de 128) et groupes ; un effet qui retarde est
+                  compensé en lisant les clips en avance (Lane::ahead) ; ownPlan() copie boutons et effets pour écrire un fichier
+src/rig/Eq        égaliseur précis ("studio.eq", réservé aux pistes) ; eqResponse() donne la courbe dessinée par EqView
+src/ui/MixHand    tout bouton du mixage passe par là : tenu en main, son automation attend ; "Écrire" la garde
 src/rig/Delay     mesure du retard aller-retour (sons brefs retrouvés par corrélation) ; Engine::roundTrip()
 src/audio/EngineArrange.cpp   prises et boucles du clavier -> piste ; l'arrangement dans les projets
-src/ui/ArrangePanel, TimelineView, TakesPanel, Knob   la page des arrangements
+src/ui/ArrangePanel, TimelineView, TakesPanel, FxWindow, EqView, Knob   la page des arrangements
 src/ui/HomeView, InstrumentModels   l'accueil : instruments construits par le code, rendus en OpenGL 2 (shade() existe
                   en C++ et en GLSL : à garder identiques) ; sans OpenGL, les mêmes cartes en images
 ```

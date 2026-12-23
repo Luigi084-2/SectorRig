@@ -22,7 +22,7 @@ using arrange::Strip;
 using arrange::Track;
 using arrange::Wave;
 
-static const char* const kSources[] = {"guitar", "bass", "voice", "keys", "file"};
+static const char* const kSources[] = {"guitar", "bass", "voice", "keys", "file", "group"};
 
 QString Engine::recordingsFolder() {
     QString music = QStandardPaths::writableLocation(QStandardPaths::MusicLocation);
@@ -261,7 +261,31 @@ QJsonObject Engine::arrangeData() const {
                                      {QStringLiteral("gain"), std::round(c.gainDb * 100.0) / 100.0}});
         QJsonObject knobs;
         for (int k = 0; k < Strip::KnobCount; ++k) knobs.insert(QString::fromLatin1(Strip::kKeys[k]), std::round(t.strip->knob[k].load() * 100.0) / 100.0);
-        tracks.append(QJsonObject{{QStringLiteral("name"), QString::fromStdString(t.name)}, {QStringLiteral("source"), QString::fromLatin1(kSources[static_cast<int>(t.source)])},
+        // The effects, then the knobs that move by themselves: those of the strip by name, those of an effect by its rank.
+        QJsonArray fx, curves;
+        for (const arrange::Fx& f : t.fx) {
+            const rig::Spec& s = f.block->spec();
+            QJsonObject values;
+            for (size_t i = 0; i < s.params.size(); ++i) values.insert(QString::fromLatin1(s.params[i].key), std::round(f.block->value(i) * 1000.0) / 1000.0);
+            QJsonObject b{{QStringLiteral("id"), QString::fromLatin1(s.id)}, {QStringLiteral("knobs"), values}};
+            if (f.block->bypass.load()) b.insert(QStringLiteral("off"), true);
+            if (!f.block->file().empty()) b.insert(QStringLiteral("file"), QString::fromStdString(f.block->file()));
+            fx.append(b);
+        }
+        for (const arrange::Curve& c : t.curves) {
+            QJsonArray points;
+            for (const arrange::Point& p : c.points) points.append(QJsonArray{static_cast<qint64>(p.at), std::round(p.value * 1000.0) / 1000.0});
+            QJsonObject k{{QStringLiteral("points"), points}};
+            if (c.fx == 0) k.insert(QStringLiteral("knob"), QString::fromLatin1(Strip::kKeys[c.param]));
+            for (size_t i = 0; i < t.fx.size(); ++i) if (t.fx[i].id == c.fx) {
+                k.insert(QStringLiteral("fx"), static_cast<int>(i));
+                k.insert(QStringLiteral("knob"), QString::fromLatin1(t.fx[i].block->spec().params[static_cast<size_t>(c.param)].key));
+            }
+            curves.append(k);
+        }
+        int into = -1;
+        for (size_t i = 0; i < m_arrange.tracks().size(); ++i) if (t.into && m_arrange.tracks()[i].id == t.into) into = static_cast<int>(i);
+        tracks.append(QJsonObject{{QStringLiteral("fx"), fx}, {QStringLiteral("curves"), curves}, {QStringLiteral("group"), into}, {QStringLiteral("name"), QString::fromStdString(t.name)}, {QStringLiteral("source"), QString::fromLatin1(kSources[static_cast<int>(t.source)])},
                                   {QStringLiteral("knobs"), knobs}, {QStringLiteral("mute"), t.strip->mute.load()}, {QStringLiteral("solo"), t.strip->solo.load()},
                                   {QStringLiteral("clips"), clips}});
     }
@@ -291,7 +315,7 @@ void Engine::loadArrange(const QJsonObject& o) {
     for (const QJsonValue& v : o.value(QStringLiteral("tracks")).toArray()) {
         const QJsonObject t = v.toObject();
         int source = 4;
-        for (int i = 0; i < 5; ++i) if (t.value(QStringLiteral("source")).toString() == QLatin1String(kSources[i])) source = i;
+        for (int i = 0; i < arrange::kSourceCount; ++i) if (t.value(QStringLiteral("source")).toString() == QLatin1String(kSources[i])) source = i;
         const int id = m_arrange.addTrack(t.value(QStringLiteral("name")).toString().toStdString(), static_cast<Source>(source));
         ids.push_back(id);
         const auto strip = m_arrange.tracks().back().strip;
@@ -321,6 +345,42 @@ void Engine::loadArrange(const QJsonObject& o) {
             n.fadeOut = c.value(QStringLiteral("fadeOut")).toInteger();
             n.gainDb = std::clamp(static_cast<float>(c.value(QStringLiteral("gain")).toDouble()), -60.0f, 24.0f);
             m_arrange.setClip(id, n);
+        }
+        std::vector<int> effects;          // 0: unknown here (a later version, perhaps)
+        for (const QJsonValue& w : t.value(QStringLiteral("fx")).toArray()) {
+            const QJsonObject b = w.toObject();
+            const int k = m_arrange.addFx(id, b.value(QStringLiteral("id")).toString().toStdString());
+            effects.push_back(k);
+            if (!k) continue;
+            const QJsonObject values = b.value(QStringLiteral("knobs")).toObject();
+            const rig::Block& block = *m_arrange.tracks().back().fx.back().block;
+            for (auto i = values.begin(); i != values.end(); ++i)
+                if (const int p = block.indexOf(i.key().toStdString()); p >= 0) m_arrange.setKnob(id, k, p, static_cast<float>(i.value().toDouble()));
+            m_arrange.tracks().back().fx.back().block->bypass.store(b.value(QStringLiteral("off")).toBool());
+            const QString file = b.value(QStringLiteral("file")).toString();
+            std::string error;
+            if (!file.isEmpty() && !m_arrange.loadFx(id, k, file.toStdString(), error) && !missing.contains(file)) missing << file;
+        }
+        for (const QJsonValue& w : t.value(QStringLiteral("curves")).toArray()) {
+            const QJsonObject k = w.toObject();
+            arrange::Curve c;
+            c.param = -1;
+            const std::string key = k.value(QStringLiteral("knob")).toString().toStdString();
+            if (k.contains(QStringLiteral("fx"))) {
+                const int i = k.value(QStringLiteral("fx")).toInt(-1);
+                if (i < 0 || i >= static_cast<int>(effects.size()) || !effects[static_cast<size_t>(i)]) continue;
+                c.fx = effects[static_cast<size_t>(i)];
+                for (const arrange::Fx& f : m_arrange.tracks().back().fx) if (f.id == c.fx) c.param = f.block->indexOf(key);
+            } else for (int i = 0; i < Strip::KnobCount; ++i) if (key == Strip::kKeys[i]) c.param = i;
+            for (const QJsonValue& q : k.value(QStringLiteral("points")).toArray()) c.points.push_back({q.toArray().at(0).toInteger(), static_cast<float>(q.toArray().at(1).toDouble())});
+            if (c.param >= 0) m_arrange.setCurve(id, c);
+        }
+    }
+    {   // The groups, once every track is there.
+        const QJsonArray tracks = o.value(QStringLiteral("tracks")).toArray();
+        for (qsizetype i = 0; i < tracks.size(); ++i) {
+            const int g = tracks[i].toObject().value(QStringLiteral("group")).toInt(-1);
+            if (g >= 0 && g < static_cast<int>(ids.size())) m_arrange.setGroup(ids[static_cast<size_t>(i)], ids[static_cast<size_t>(g)]);
         }
     }
     if (o.contains(QStringLiteral("takes")))

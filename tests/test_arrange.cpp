@@ -87,6 +87,98 @@ int main() {
     out = a.mixdown(-14, lufs, nullptr, nullptr);
     std::printf("asked for -14 LUFS: %.2f\n", lufs);
     CHECK(std::fabs(lufs + 14) < .5);
+    {   // Effects, groups, automation, separate tracks.
+        Arrange b;
+        const auto tone = [](double hz, float level, double seconds = 4) {
+            std::vector<float> x;
+            for (int i = 0; i < seconds * kRate; ++i) x.push_back(level * static_cast<float>(std::sin(2 * 3.14159265358979 * hz * i / kRate)));
+            return Wave::make(x, 1, "tone");
+        };
+        std::string why;
+        const int t1 = b.addTrack("one", Source::Guitar), g = b.addTrack("group", Source::Group), t2 = b.addTrack("two", Source::Voice);
+        b.addClip(t1, tone(220, .1f), 0);
+        b.addClip(t2, tone(330, .1f), 0);
+        CHECK(!b.addClip(g, tone(100, .1f), 0));
+        CHECK(b.setGroup(t2, g) && !b.setGroup(g, g) && !b.setGroup(t1, t2));
+        // An effect: what the curve says.
+        const int eq = b.addFx(t1, "studio.eq");
+        CHECK(eq && !b.addFx(t1, "nothing") && !b.addFx(t1, "mixer"));
+        b.setKnob(t1, eq, 6, 220); b.setKnob(t1, eq, 7, -12);
+        CHECK(std::fabs(rms(b.stem(t1, nullptr, nullptr), 1, 3, 0) + 23.01 + 12) < .1);
+        CHECK(std::fabs(rms(b.stem(t2, nullptr, nullptr), 1, 3, 0) + 23.01) < .1);
+        b.tracks()[0].fx[0].block->bypass.store(true);
+        CHECK(std::fabs(rms(b.stem(t1, nullptr, nullptr), 1, 3, 0) + 23.01) < .1);
+        b.tracks()[0].fx[0].block->bypass.store(false);
+        // The group's fader and effects act on its track; alone, muted.
+        b.setKnob(g, 0, Strip::Volume, -6);
+        CHECK(std::fabs(rms(b.stem(t2, nullptr, nullptr), 1, 3, 0) + 29.01) < .1);
+        b.tracks()[1].strip->mute.store(true);
+        CHECK(rms(b.stem(t2, nullptr, nullptr), 1, 3, 0) < -100);
+        b.tracks()[1].strip->mute.store(false);
+        b.setKnob(t2, 0, Strip::Reverb, 60); b.setKnob(t1, 0, Strip::Delay, 50);
+        // The tracks one by one, added up: the mix before the master.
+        const auto all = b.stem(0, nullptr, nullptr), one = b.stem(t1, nullptr, nullptr), two = b.stem(t2, nullptr, nullptr);
+        double apart = 0;
+        for (size_t i = 0; i < all.size(); ++i) apart = std::max<double>(apart, std::fabs(all[i] - (i < one.size() ? one[i] : 0) - (i < two.size() ? two[i] : 0)));
+        std::printf("the tracks added up against the mix: %.1f dB\n", 20 * std::log10(apart + 1e-12));
+        CHECK(apart < 2e-4);
+        b.setKnob(t2, 0, Strip::Reverb, 0); b.setKnob(t1, 0, Strip::Delay, 0); b.setKnob(g, 0, Strip::Volume, 0);
+        // An effect that holds the sound back: read earlier, it falls where it should.
+        std::vector<float> clicks(2 * kRate);
+        for (size_t k = 0; k < clicks.size(); ++k) clicks[k] = k < 12000 ? 0 : .2f * static_cast<float>(std::sin(2 * 3.14159265358979 * 200 * static_cast<double>(k) / kRate));
+        b.clear();
+        const int v = b.addTrack("voice", Source::Voice);
+        b.addClip(v, Wave::make(clicks, 1, "clicks"), 0);
+        const auto before = b.stem(v, nullptr, nullptr);
+        CHECK(b.addFx(v, "voice.tune"));
+        b.setKnob(v, b.tracks()[0].fx[0].id, 3, 0);      // no correction at all
+        const auto after = b.stem(v, nullptr, nullptr);
+        const auto onset = [](const std::vector<float>& m) { int i = 0; while (i < 40000 && std::fabs(m[2 * static_cast<size_t>(i)]) < .08f) ++i; return i; };
+        const int shift = onset(after) - onset(before);
+        std::printf("pitch correction on a track: %d frames late, of %d held back\n", shift, b.tracks()[0].fx[0].block->latency());
+        CHECK(std::abs(shift) < 260);
+        // Automation: down 20 dB in a second, exactly; the live desk does the same; the knob shows it.
+        b.clear();
+        const int a = b.addTrack("a", Source::Keys);
+        b.addClip(a, tone(1000, .1f), 0);
+        const int fx = b.addFx(a, "studio.eq");
+        b.setCurve(a, {0, Strip::Volume, {{2 * kRate, -20}, {kRate, 0}}});
+        CHECK(b.tracks()[0].curves[0].points[0].at == kRate && b.tracks()[0].curves[0].value(kRate * 3 / 2) == -10);
+        auto y = b.stem(a, nullptr, nullptr);
+        CHECK(std::fabs(rms(y, .2, .9, 0) + 23.01) < .05 && std::fabs(rms(y, 2.2, 3.8, 0) + 43.01) < .05 && std::fabs(rms(y, 1.49, 1.51, 0) + 33.01) < .4);
+        b.setCurve(a, {fx, 15, {{0, 0}, {3 * kRate, 6}}});
+        y = b.stem(a, nullptr, nullptr);
+        CHECK(std::fabs(rms(y, 3.2, 3.8, 0) + 37.01) < .1);
+        CHECK(b.knob(a, 0, Strip::Volume) == 0);         // writing a file leaves the desk as it is
+        std::vector<float> o(960);
+        b.seek(kRate * 5 / 2); b.play();
+        for (int i = 0; i < 10; ++i) b.render(o.data(), 480);
+        CHECK(b.knob(a, 0, Strip::Volume) == -20 && std::fabs(b.knob(a, fx, 15) - 5.2f) < .1f);
+        // Written with the hand: during it, the hand is heard; then the curve goes back to what it was.
+        b.hold(a, 0, Strip::Volume, true);
+        for (int i = 0; i < 50; ++i) { b.setKnob(a, 0, Strip::Volume, -20 + static_cast<float>(i) / 5); b.render(o.data(), 480); b.follow(); }
+        CHECK(b.knob(a, 0, Strip::Volume) > -11);
+        b.release();
+        const Curve* c = b.tracks()[0].curve(0, Strip::Volume);
+        CHECK(c && c->points.size() < 12 && std::fabs(c->value(kRate * 26 / 10 + 12000) + 15) < .8 && c->value(kRate * 35 / 10) == -20 && c->value(kRate / 2) == 0);
+        for (int i = 0; i < 20; ++i) b.render(o.data(), 480);
+        CHECK(b.knob(a, 0, Strip::Volume) == -20);
+        CHECK(b.undo() && b.tracks()[0].curve(0, Strip::Volume)->points.size() == 2);
+        // Held without writing: nothing is kept. An effect taken away takes its curves; undone, it is all back.
+        b.hold(a, fx, 15, false); b.setKnob(a, fx, 15, -3); b.follow(); b.release();
+        CHECK(b.tracks()[0].curve(fx, 15)->points.size() == 2);
+        b.remember();
+        b.removeFx(a, fx);
+        CHECK(b.tracks()[0].curves.size() == 1 && b.undo() && b.tracks()[0].curves.size() == 2 && b.tracks()[0].fx.size() == 1);
+        b.setCurve(a, {0, Strip::Volume, {}});
+        CHECK(b.tracks()[0].curves.size() == 1);
+        // A group taken away: its tracks go to the master.
+        const int h = b.addTrack("h", Source::Group);
+        b.setGroup(a, h);
+        b.removeTrack(h);
+        CHECK(b.tracks()[0].into == 0);
+        b.stop();
+    }
     {   // Takes: the best of each, joined without a click, and nothing lost.
         Arrange b;
         b.master().knob[Master::Glue].store(0);

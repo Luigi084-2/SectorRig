@@ -188,6 +188,25 @@ int main(int argc, char** argv) {
             tracks.remove(QStringLiteral("takes"));
             before.insert(QStringLiteral("arrangement"), tracks);
             CHECK(f.loadProject(before, why) && f.arrange().takes().size() == 2 && f.arrange().takes()[0].at == -480);
+            {   // The mix: effects, groups, automation, found again as they were.
+                auto& m = f.arrange();
+                const int t = m.tracks()[0].id, g = m.addTrack("Guitares", Source::Group);
+                CHECK(m.setGroup(t, g) && m.addFx(t, "delay"));
+                const int eq = m.addFx(t, "studio.eq"), verb = m.addFx(g, "reverb");
+                m.setKnob(t, eq, 7, -4.5f);
+                m.tracks()[0].fx[0].block->bypass.store(true);
+                m.setCurve(t, {0, rt::arrange::Strip::Pan, {{0, -50}, {48000, 50}}});
+                m.setCurve(t, {eq, 4, {{4800, 3}}});
+                m.setCurve(g, {verb, 3, {{0, 10}, {96000, 60}}});
+                QJsonObject mixed = QJsonDocument::fromJson(QJsonDocument(f.projectData()).toJson()).object();
+                Engine h;
+                CHECK(h.loadProject(mixed, why));
+                const auto& n = h.arrange().tracks();
+                const auto& last = n.back();
+                CHECK(last.source == Source::Group && last.name == "Guitares" && last.fx.size() == 1 && last.curves.size() == 1 && last.curves[0].fx == last.fx[0].id && last.curves[0].param == 3);
+                CHECK(n[0].into == last.id && n[0].fx.size() == 2 && n[0].fx[0].block->bypass.load() && n[0].fx[1].block->value(7) == -4.5f);
+                CHECK(n[0].curves.size() == 2 && n[0].curve(0, rt::arrange::Strip::Pan)->value(24000) == 0 && n[0].curve(n[0].fx[1].id, 4)->points[0].at == 4800);
+            }
             f.newProject();
             CHECK(f.arrange().takes().empty());
             for (const QFileInfo& i : QDir(Engine::recordingsFolder()).entryInfoList({QStringLiteral("2026-01-01*"), QStringLiteral("Mix.flac")})) QFile::remove(i.filePath());

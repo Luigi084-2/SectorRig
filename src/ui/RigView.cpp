@@ -51,6 +51,10 @@ double fromTurn(const Param& p, double t) { t = std::clamp(t, 0.0, 1.0); return 
 
 } // namespace
 
+double RigView::toTurn(const Param& p, double v) { return ::toTurn(p, v); }
+double RigView::fromTurn(const Param& p, double t) { return ::fromTurn(p, t); }
+QString RigView::valueText(const Param& p, double v) { return ::valueText(p, static_cast<float>(v)); }
+
 RigView::RigView(Rig& rig, QWidget* parent) : QWidget(parent), m_rig(rig) {
     setMouseTracking(true);
     setFocusPolicy(Qt::ClickFocus);
@@ -558,6 +562,7 @@ void RigView::arrange(int width) {
 // The texts of the rig (src/rig, which knows nothing of Qt), marked here for the translations.
 QString RigView::text(const char* english) {
     [[maybe_unused]] static const char* const all[] = {
+        QT_TR_NOOP("Precise EQ"), QT_TR_NOOP("Cuts, shelves and three bells, set on the curve"), QT_TR_NOOP("Low"), QT_TR_NOOP("High"), QT_TR_NOOP("Low freq"), QT_TR_NOOP("Freq 1"), QT_TR_NOOP("Gain 1"), QT_TR_NOOP("Q 1"), QT_TR_NOOP("Freq 2"), QT_TR_NOOP("Gain 2"), QT_TR_NOOP("Q 2"), QT_TR_NOOP("Freq 3"), QT_TR_NOOP("Gain 3"), QT_TR_NOOP("Q 3"), QT_TR_NOOP("High freq"),
         QT_TR_NOOP("Amount"), QT_TR_NOOP("Autotune: from discreet help to the robot voice"), QT_TR_NOOP("Chromatic"), QT_TR_NOOP("Harm. minor"), QT_TR_NOOP("High voice"), QT_TR_NOOP("Key"), QT_TR_NOOP("Low voice"), QT_TR_NOOP("Major"), QT_TR_NOOP("Medium voice"), QT_TR_NOOP("Minor"), QT_TR_NOOP("Pent. major"), QT_TR_NOOP("Pent. minor"), QT_TR_NOOP("Pitch correction"), QT_TR_NOOP("Scale"), QT_TR_NOOP("Speed"), QT_TR_NOOP("Timbre"), QT_TR_NOOP("Transpose"), QT_TR_NOOP("Voice"), 
         QT_TR_NOOP("1.6 kHz"), QT_TR_NOOP("100 Hz"), QT_TR_NOOP("1x12 bass combo"), QT_TR_NOOP("200 Hz"), 
         QT_TR_NOOP("2x10 bass"), QT_TR_NOOP("3.2 kHz"), QT_TR_NOOP("400 Hz"), QT_TR_NOOP("6.4 kHz"), 

@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.5.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.6.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "beta 0.5")
+set(SECTORRIG_VERSION_LABEL "beta 0.6")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -205,7 +205,7 @@ if(WIN32)
     target_link_libraries(rt_audio_core PUBLIC ole32 advapi32 user32)
 endif()
 
-add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Voice.cpp src/rig/Tune.cpp src/rig/Tune.h src/rig/Delay.cpp src/rig/Delay.h src/rig/Strings.h src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
+add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Voice.cpp src/rig/Tune.cpp src/rig/Tune.h src/rig/Delay.cpp src/rig/Delay.h src/rig/Eq.cpp src/rig/Eq.h src/rig/Strings.h src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
 target_include_directories(rt_rig PUBLIC src)
 # Whole: its architectures register themselves, the linker would drop them.
 target_link_libraries(rt_rig PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,nam>")
@@ -257,6 +257,7 @@ add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/ui/InstrumentModels.cpp src/ui/InstrumentModels.h
     src/ui/ArrangePanel.cpp src/ui/ArrangePanel.h
     src/ui/TakesPanel.cpp src/ui/TakesPanel.h
+    src/ui/MixHand.cpp src/ui/MixHand.h src/ui/EqView.cpp src/ui/EqView.h src/ui/FxWindow.cpp src/ui/FxWindow.h
     src/ui/TimelineView.cpp src/ui/TimelineView.h
     src/ui/Knob.cpp src/ui/Knob.h
     src/ui/StaffView.cpp src/ui/StaffView.h

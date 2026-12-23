@@ -12,6 +12,10 @@
         <translation>此版本不能用在那里：%1</translation>
     </message>
     <message>
+        <source>Group</source>
+        <translation>编组</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>编曲</translation>
     </message>
@@ -112,6 +116,22 @@
         <translation>导出混音(&amp;E)...</translation>
     </message>
     <message>
+        <source>Export each track &amp;by itself...</source>
+        <translation>分别导出每个音轨(&amp;B)...</translation>
+    </message>
+    <message>
+        <source>New &amp;group</source>
+        <translation>新建编组(&amp;G)</translation>
+    </message>
+    <message>
+        <source>● Write</source>
+        <translation>● 写入</translation>
+    </message>
+    <message>
+        <source>While it plays, what you do with the knobs and the faders is kept: they do it again by themselves. Stopped: a point at the playhead.</source>
+        <translation>播放时，您对旋钮和推子的操作会被记录，之后自动重现。停止时：在播放头处写入一个点。</translation>
+    </message>
+    <message>
         <source>Master</source>
         <translation>Master</translation>
     </message>
@@ -164,6 +184,26 @@
 Limiter: how much it is holding back now.</source>
         <translation>最近三秒的响度。流媒体网站的播放响度约为 -14 LUFS。
 限制器：当前压低了多少。</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>FX</translation>
+    </message>
+    <message>
+        <source>FX %1</source>
+        <translation>FX %1</translation>
+    </message>
+    <message>
+        <source>Effects of the track: equalizer, compressor, reverb, amplifiers...</source>
+        <translation>音轨效果：均衡器、压缩器、混响、放大器...</translation>
+    </message>
+    <message>
+        <source>A group goes to the master.</source>
+        <translation>编组送往主输出。</translation>
+    </message>
+    <message>
+        <source>Where the track goes: %1. A group sets several tracks together.</source>
+        <translation>音轨去向：%1。编组可一起调节多个音轨。</translation>
     </message>
     <message>
         <source>High sounds</source>
@@ -230,6 +270,14 @@ Limiter: how much it is holding back now.</source>
         <translation>%1 的音量</translation>
     </message>
     <message>
+        <source>New group...</source>
+        <translation>新建编组...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
         <source>■ Stop</source>
         <translation>■ 停止</translation>
     </message>
@@ -254,10 +302,6 @@ Limiter %2 dB</source>
     <message>
         <source>Rename the track...</source>
         <translation>重命名音轨...</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>名称：</translation>
     </message>
     <message>
         <source>Correct the pitch</source>
@@ -292,12 +336,34 @@ Limiter %2 dB</source>
         <translation>声音文件 (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
     </message>
     <message>
-        <source>Export the mix</source>
-        <translation>导出混音</translation>
+        <source>Mixing...</source>
+        <translation>正在混音...</translation>
+    </message>
+    <message>
+        <source>Export each track by itself</source>
+        <translation>分别导出每个音轨</translation>
     </message>
     <message>
         <source>There is nothing in the arrangement yet.</source>
         <translation>编曲中还没有内容。</translation>
+    </message>
+    <message>
+        <source>Tracks %1</source>
+        <translation>音轨 %1</translation>
+    </message>
+    <message>
+        <source>%1 files saved in %2
+WAV, 32 bits, without the master: put them all at the beginning of another project, and the mix is there.</source>
+        <translation>已将 %1 个文件保存到 %2
+WAV 32 位，不含主输出处理：全部放在另一工程的开头，即可还原混音。</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message>
+        <source>Export the mix</source>
+        <translation>导出混音</translation>
     </message>
     <message>
         <source>FLAC, 24 bits (no loss)</source>
@@ -344,18 +410,10 @@ Limiter %2 dB</source>
         <translation>混音 %1</translation>
     </message>
     <message>
-        <source>Mixing...</source>
-        <translation>正在混音...</translation>
-    </message>
-    <message>
         <source>Saved: %1
 Loudness: %2 LUFS</source>
         <translation>已保存：%1
 响度：%2 LUFS</translation>
-    </message>
-    <message>
-        <source>Show in folder</source>
-        <translation>在文件夹中显示</translation>
     </message>
 </context>
 <context>
@@ -683,6 +741,17 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>EqView</name>
+    <message>
+        <source>Curve of the equalizer</source>
+        <translation>均衡器曲线</translation>
+    </message>
+    <message>
+        <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
+        <translation>拖动点：频率和电平。滚轮：宽度。双击：回到 0 dB。</translation>
+    </message>
+</context>
+<context>
     <name>ExportDialog</name>
     <message>
         <source>Export the loop</source>
@@ -885,6 +954,89 @@ Loudness: %2 LUFS</source>
     <message>
         <source>%1 not readable, left out.</source>
         <translation>%1 首无法读取，已跳过。</translation>
+    </message>
+</context>
+<context>
+    <name>FxWindow</name>
+    <message>
+        <source>Add an effect</source>
+        <translation>添加效果</translation>
+    </message>
+    <message>
+        <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
+        <translation>此音轨还没有效果。声音自上而下依次经过效果，然后到调音台旋钮。</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>动态与滤波</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>调制</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>回声与混响</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>过载</translation>
+    </message>
+    <message>
+        <source>Amplifiers and preamps</source>
+        <translation>放大器和前级</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>箱体</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>工具</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>箱体脉冲响应</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>NAM 采样</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>脉冲响应 (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>NAM 采样 (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>选择文件</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>无法使用 %1：%2</translation>
+    </message>
+    <message>
+        <source>On or off</source>
+        <translation>开或关</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>上移</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>下移</translation>
+    </message>
+    <message>
+        <source>Take the effect off</source>
+        <translation>移除效果</translation>
+    </message>
+    <message>
+        <source>Effects - %1</source>
+        <translation>效果 - %1</translation>
     </message>
 </context>
 <context>
@@ -2223,6 +2375,66 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Replace with</source>
         <translation>替换为</translation>
+    </message>
+    <message>
+        <source>Precise EQ</source>
+        <translation>精密均衡器</translation>
+    </message>
+    <message>
+        <source>Cuts, shelves and three bells, set on the curve</source>
+        <translation>切除、搁架和三个钟形频段，在曲线上调节</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低音</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高音</translation>
+    </message>
+    <message>
+        <source>Low freq</source>
+        <translation>低频率</translation>
+    </message>
+    <message>
+        <source>Freq 1</source>
+        <translation>频率 1</translation>
+    </message>
+    <message>
+        <source>Gain 1</source>
+        <translation>增益 1</translation>
+    </message>
+    <message>
+        <source>Q 1</source>
+        <translation>Q 1</translation>
+    </message>
+    <message>
+        <source>Freq 2</source>
+        <translation>频率 2</translation>
+    </message>
+    <message>
+        <source>Gain 2</source>
+        <translation>增益 2</translation>
+    </message>
+    <message>
+        <source>Q 2</source>
+        <translation>Q 2</translation>
+    </message>
+    <message>
+        <source>Freq 3</source>
+        <translation>频率 3</translation>
+    </message>
+    <message>
+        <source>Gain 3</source>
+        <translation>增益 3</translation>
+    </message>
+    <message>
+        <source>Q 3</source>
+        <translation>Q 3</translation>
+    </message>
+    <message>
+        <source>High freq</source>
+        <translation>高频率</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -4383,6 +4595,50 @@ Now: %1 ms (%2).</source>
         <translation>版本 %1</translation>
     </message>
     <message>
+        <source>Volume</source>
+        <translation>音量</translation>
+    </message>
+    <message>
+        <source>Pan</source>
+        <translation>声像</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>低音</translation>
+    </message>
+    <message>
+        <source>Mid</source>
+        <translation>中音</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>高音</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>压缩器</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>混响</translation>
+    </message>
+    <message>
+        <source>Echo</source>
+        <translation>回声</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>自动化</translation>
+    </message>
+    <message>
+        <source>Group: send tracks into it from the mixing desk.</source>
+        <translation>编组：从调音台把音轨送入。</translation>
+    </message>
+    <message>
+        <source>Group: %1</source>
+        <translation>编组：%1</translation>
+    </message>
+    <message>
         <source>Takes %1</source>
         <translation>版本 %1</translation>
     </message>
@@ -4421,6 +4677,18 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Mark as a favourite</source>
         <translation>标为收藏</translation>
+    </message>
+    <message>
+        <source>Remove the point</source>
+        <translation>移除点</translation>
+    </message>
+    <message>
+        <source>Clear this automation</source>
+        <translation>清除此自动化</translation>
+    </message>
+    <message>
+        <source>Hide this line</source>
+        <translation>隐藏此行</translation>
     </message>
     <message>
         <source>Rename the track...</source>

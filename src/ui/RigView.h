@@ -18,6 +18,9 @@ public:
     void arrange(int width);                         // boxes put in order from left to right, in rows
     int addBlock(const QString& specId);             // where it belongs on the way of the sound; its number
     static QString text(const char* english);        // names of blocks and knobs, translated
+    static double toTurn(const rt::rig::Param& p, double value);     // 0 to 1, on the scale of the ear for Hz and ms
+    static double fromTurn(const rt::rig::Param& p, double turn);
+    static QString valueText(const rt::rig::Param& p, double value);
     QSize sizeHint() const override;
 
 signals:

@@ -102,19 +102,19 @@ std::shared_ptr<const Wave> Wave::load(const std::string& path, std::string& err
     return make(all, channels, path);
 }
 
-bool saveStereo(const std::string& path, const std::vector<float>& x, std::string& error) {
+bool saveStereo(const std::string& path, const std::vector<float>& x, std::string& error, bool floating) {
     std::string end = path.substr(path.find_last_of('.') + 1);
     for (char& c : end) c = static_cast<char>(c >= 'A' && c <= 'Z' ? c + 32 : c);
     SF_INFO info{};
     info.samplerate = kRate;
     info.channels = 2;
-    info.format = end == "wav" ? SF_FORMAT_WAV | SF_FORMAT_PCM_24
+    info.format = end == "wav" ? SF_FORMAT_WAV | (floating ? SF_FORMAT_FLOAT : SF_FORMAT_PCM_24)
                 : end == "mp3" ? SF_FORMAT_MPEG | SF_FORMAT_MPEG_LAYER_III
                 : end == "opus" ? SF_FORMAT_OGG | SF_FORMAT_OPUS : SF_FORMAT_FLAC | SF_FORMAT_PCM_24;
     if (!sf_format_check(&info)) { error = "This format is not available in this build of libsndfile"; return false; }
     SNDFILE* f = openFile(path, SFM_WRITE, &info);
     if (!f) { error = sf_strerror(nullptr); return false; }
-    sf_command(f, SFC_SET_CLIPPING, nullptr, SF_TRUE);
+    if (!floating) sf_command(f, SFC_SET_CLIPPING, nullptr, SF_TRUE);
     double level = end == "opus" ? .5 : 0;   // about 260 kbit/s; MP3: 320
     if (end == "mp3") { int mode = SF_BITRATE_MODE_CONSTANT; sf_command(f, SFC_SET_BITRATE_MODE, &mode, sizeof mode); }
     if (end == "mp3" || end == "opus") sf_command(f, SFC_SET_COMPRESSION_LEVEL, &level, sizeof level);

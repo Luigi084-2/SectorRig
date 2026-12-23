@@ -1,10 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "Knob.h"
 
+#include <QColor>
+#include <QFont>
 #include <QKeyEvent>
 #include <QMouseEvent>
+#include <QPaintEvent>
 #include <QPainter>
+#include <QPalette>
+#include <QPen>
+#include <QPointF>
+#include <QRadialGradient>
+#include <QRectF>
+#include <QSizePolicy>
+#include <QString>
 #include <QWheelEvent>
+#include <QWidget>
 #include <cmath>
 
 Knob::Knob(double min, double max, double first, const QString& unit, QWidget* parent)
@@ -35,28 +46,32 @@ void Knob::turn(double v) {
     emit turned(v);
 }
 
+double Knob::toTurn(double v) const { return m_log ? std::log(v / m_min) / std::log(m_max / m_min) : (v - m_min) / (m_max - m_min); }
+double Knob::fromTurn(double t) const { t = std::clamp(t, 0.0, 1.0); return m_log ? m_min * std::pow(m_max / m_min, t) : m_min + t * (m_max - m_min); }
+
 void Knob::mousePressEvent(QMouseEvent* e) {
     if (e->button() != Qt::LeftButton) return;
     m_turning = true;
     m_y = e->position().y();
-    m_from = m_value;
+    m_from = toTurn(m_value);
     update();
+    emit grabbed();
 }
 void Knob::mouseMoveEvent(QMouseEvent* e) {
     if (!m_turning) return;
-    turn(m_from + (m_y - e->position().y()) * (m_max - m_min) / (e->modifiers() & Qt::ShiftModifier ? 1200 : 160));
+    turn(fromTurn(m_from + (m_y - e->position().y()) / (e->modifiers() & Qt::ShiftModifier ? 1200 : 160)));
 }
-void Knob::mouseReleaseEvent(QMouseEvent*) { m_turning = false; update(); }
+void Knob::mouseReleaseEvent(QMouseEvent*) { if (m_turning) emit released(); m_turning = false; update(); }
 void Knob::mouseDoubleClickEvent(QMouseEvent*) { m_turning = false; turn(m_first); }
 void Knob::wheelEvent(QWheelEvent* e) {
-    turn(m_value + e->angleDelta().y() / 120.0 * (m_max - m_min) / (e->modifiers() & Qt::ShiftModifier ? 200 : 40));
+    turn(fromTurn(toTurn(m_value) + e->angleDelta().y() / 120.0 / (e->modifiers() & Qt::ShiftModifier ? 200 : 40)));
     e->accept();
 }
 void Knob::keyPressEvent(QKeyEvent* e) {
-    const double step = (m_max - m_min) / 40;
+    const double t = toTurn(m_value), step = 1.0 / 40;
     switch (e->key()) {
-    case Qt::Key_Up: case Qt::Key_Right: turn(m_value + step); break;
-    case Qt::Key_Down: case Qt::Key_Left: turn(m_value - step); break;
+    case Qt::Key_Up: case Qt::Key_Right: turn(fromTurn(t + step)); break;
+    case Qt::Key_Down: case Qt::Key_Left: turn(fromTurn(t - step)); break;
     case Qt::Key_Home: turn(m_first); break;
     default: QWidget::keyPressEvent(e);
     }
@@ -67,7 +82,7 @@ void Knob::paintEvent(QPaintEvent*) {
     p.setRenderHint(QPainter::Antialiasing);
     const QPointF c(width() / 2.0, 18);
     const QRectF ring(c.x() - 15, c.y() - 15, 30, 30);
-    const auto t = [this](double v) { return (v - m_min) / (m_max - m_min); };
+    const auto t = [this](double v) { return toTurn(v); };
     const QColor ink = palette().color(QPalette::WindowText);
     p.setPen(QPen(QColor(ink.red(), ink.green(), ink.blue(), 55), 3, Qt::SolidLine, Qt::FlatCap));
     p.drawArc(ring, -45 * 16, 270 * 16);
@@ -83,6 +98,11 @@ void Knob::paintEvent(QPaintEvent*) {
     const double a = (225 - 270 * t(m_value)) * 3.14159265 / 180;
     p.setPen(QPen(QColor(0xf6, 0xf6, 0xf0), 2, Qt::SolidLine, Qt::RoundCap));
     p.drawLine(c + QPointF(std::cos(a) * 4, -std::sin(a) * 4), c + QPointF(std::cos(a) * 9.5, -std::sin(a) * 9.5));
+    if (m_automated) {
+        p.setPen(Qt::NoPen);
+        p.setBrush(QColor(0xff, 0x4d, 0x3d));
+        p.drawEllipse(QPointF(width() - 7.0, 6), 3, 3);
+    }
     QFont f = font();
     f.setPixelSize(10);
     p.setFont(f);

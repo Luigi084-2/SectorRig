@@ -30,6 +30,6 @@ struct Wave {
 };
 
 // Writes interleaved stereo in the format its name says: .flac or .wav (24 bits), .mp3 (320 kbit/s), .opus.
-bool saveStereo(const std::string& utf8Path, const std::vector<float>& interleaved, std::string& error);
+bool saveStereo(const std::string& utf8Path, const std::vector<float>& interleaved, std::string& error, bool floating = false);
 
 } // namespace rt::arrange

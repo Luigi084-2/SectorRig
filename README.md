@@ -5,11 +5,11 @@
 **A free musical Swiss army knife: choose your instrument, choose its sound, record it, arrange it, mix it, master it.**
 By **Luigi LAPLACE**. *[Version française plus bas](#français).*
 
-## Download: beta 0.5
+## Download: beta 0.6
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.5.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.5-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.5-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done |
+| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.6.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done |
 
 [All versions and what changed](https://github.com/Luigi084-2/SectorRig/releases) · Linux: make the file executable, then run it · macOS: not notarised, so the first
 time open it from *System Settings > Privacy & Security > Open Anyway*, and allow the microphone
@@ -33,6 +33,12 @@ page, with only the equipment made for it.
 - **Tuner** for guitar (6, 7 or 8 strings) and bass (4, 5 or 6): standard, lower, drop and open tunings.
 - **ASIO** on Windows: the shortest delay, through the driver of your sound card.
 - 31 presets and your own. Recording to 24-bit FLAC, with the instrument alone in a second file.
+
+**Mix**: effects on every track (a precise equalizer set on its curve over the live spectrum, compressor, reverb, echo, amplifiers...),
+groups, and automation: any knob moves by itself along the song, drawn with the mouse or written by moving the fader while it
+plays. Each track can be exported by itself, for another studio.
+
+![The precise equalizer over the sound of a guitar](docs/images/en-eq.png)
 
 **Takes**: everything recorded on the pages of the instruments is found again where it is mixed. Record a passage again
 between two bars, take after take; choose the best of each with the mouse, joined without a click; nothing is lost. The delay
@@ -78,9 +84,9 @@ ASIO is a trademark and software of Steinberg Media Technologies GmbH.
 | beta 0.2 | Home screen in 3D, a page for each instrument, vocals, arrangements, mixing desk, master |
 | beta 0.3 | ASIO on Windows, pitch correction, tuner |
 | beta 0.4 | Loops with the guitar, the bass and the voice |
-| **beta 0.5** | Takes: the best of each, passages again, timing measured |
-| Next | Mixing: automation, finer equalizer, effects on the tracks, groups |
-| Then | The album: order, one loudness, mastering, files for streaming and CD |
+| beta 0.5 | Takes: the best of each, passages again, timing measured |
+| **beta 0.6** | Mixing: automation, precise equalizer, effects on the tracks, groups |
+| Next | The album: order, one loudness, mastering, files for streaming and CD |
 
 ## Build
 
@@ -102,11 +108,11 @@ MiniLab, KeyLab and Arturia are trademarks of Arturia; SectorRig is not affiliat
 
 **Un couteau suisse musical libre : choisissez votre instrument, son son, enregistrez, arrangez, mixez, masterisez.**
 
-### Télécharger la bêta 0.5
+### Télécharger la bêta 0.6
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.5.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.5-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.5-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie |
+| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.6.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie |
 
 [Toutes les versions et leurs nouveautés](https://github.com/Luigi084-2/SectorRig/releases) · Linux : rendez le fichier exécutable, puis lancez-le · macOS : application
 non notariée, à ouvrir la première fois par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*
@@ -120,6 +126,9 @@ page, avec seulement le matériel fait pour lui.
 - **Basse** : ses 5 amplis, 5 baffles et 13 pédales, dont une saturation qui garde le grave.
 - **Accordeur** : guitare 6, 7 ou 8 cordes, basse 4, 5 ou 6 ; accordage standard, plus grave, drops et open.
 - **Chant** : correction de justesse (« autotune »), 3 préamplis micro, dé-esseur, compresseur, doubleur, réverbes, échos, effet radio.
+- **Mixage** : effets sur chaque piste (égaliseur précis réglé sur sa courbe, par-dessus le spectre en direct, compresseur,
+  réverbe, écho, amplis...), groupes de pistes, et automation : n'importe quel bouton bouge tout seul le long du morceau, tracé
+  à la souris ou écrit en bougeant le fader pendant la lecture. Chaque piste s'exporte aussi séparément.
 - **Prises** : tout ce qui est enregistré sur les pages des instruments se retrouve au mixage. Refaire un passage entre deux
   mesures, prise après prise ; choisir le meilleur de chacune à la souris, raccords sans clic ; rien n'est perdu. Le retard de
   la carte son se mesure, pour que chaque prise tombe exactement sur les pistes.
@@ -131,6 +140,7 @@ page, avec seulement le matériel fait pour lui.
   blocs, puis on mixe (volume, panoramique, égaliseur, compresseur, réverbe, écho) et on finit au master (égaliseur,
   compresseur, limiteur, LUFS). Export en FLAC, WAV, MP3 ou Opus.
 
+![L'égaliseur précis](docs/images/fr-eq.png)
 ![Les prises](docs/images/fr-takes.png)
 ![La boucle](docs/images/fr-loop.png)
 ![Le chant](docs/images/fr-vocals.png)

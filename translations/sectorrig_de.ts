@@ -12,6 +12,10 @@
         <translation>Dieser Take passt dort nicht: %1</translation>
     </message>
     <message>
+        <source>Group</source>
+        <translation>Gruppe</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>Arrangements</translation>
     </message>
@@ -112,6 +116,22 @@
         <translation>Mix e&amp;xportieren...</translation>
     </message>
     <message>
+        <source>Export each track &amp;by itself...</source>
+        <translation>Jede Spur &amp;einzeln exportieren...</translation>
+    </message>
+    <message>
+        <source>New &amp;group</source>
+        <translation>Neue &amp;Gruppe</translation>
+    </message>
+    <message>
+        <source>● Write</source>
+        <translation>● Schreiben</translation>
+    </message>
+    <message>
+        <source>While it plays, what you do with the knobs and the faders is kept: they do it again by themselves. Stopped: a point at the playhead.</source>
+        <translation>Beim Abspielen wird behalten, was Sie mit Reglern und Fadern tun: Sie machen es danach von selbst. Gestoppt: ein Punkt am Abspielkopf.</translation>
+    </message>
+    <message>
         <source>Master</source>
         <translation>Master</translation>
     </message>
@@ -164,6 +184,26 @@
 Limiter: how much it is holding back now.</source>
         <translation>Lautheit der letzten drei Sekunden. Streaming-Dienste spielen bei etwa -14 LUFS.
 Limiter: wie viel er gerade zurückhält.</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>FX</translation>
+    </message>
+    <message>
+        <source>FX %1</source>
+        <translation>FX %1</translation>
+    </message>
+    <message>
+        <source>Effects of the track: equalizer, compressor, reverb, amplifiers...</source>
+        <translation>Effekte der Spur: Equalizer, Kompressor, Hall, Verstärker...</translation>
+    </message>
+    <message>
+        <source>A group goes to the master.</source>
+        <translation>Eine Gruppe geht in den Master.</translation>
+    </message>
+    <message>
+        <source>Where the track goes: %1. A group sets several tracks together.</source>
+        <translation>Wohin die Spur geht: %1. Eine Gruppe regelt mehrere Spuren zusammen.</translation>
     </message>
     <message>
         <source>High sounds</source>
@@ -230,6 +270,14 @@ Limiter: wie viel er gerade zurückhält.</translation>
         <translation>Lautstärke von %1</translation>
     </message>
     <message>
+        <source>New group...</source>
+        <translation>Neue Gruppe...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Name:</translation>
+    </message>
+    <message>
         <source>■ Stop</source>
         <translation>■ Stopp</translation>
     </message>
@@ -254,10 +302,6 @@ Limiter %2 dB</translation>
     <message>
         <source>Rename the track...</source>
         <translation>Spur umbenennen...</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>Name:</translation>
     </message>
     <message>
         <source>Correct the pitch</source>
@@ -292,12 +336,34 @@ Limiter %2 dB</translation>
         <translation>Audiodateien (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
     </message>
     <message>
-        <source>Export the mix</source>
-        <translation>Mix exportieren</translation>
+        <source>Mixing...</source>
+        <translation>Wird gemischt...</translation>
+    </message>
+    <message>
+        <source>Export each track by itself</source>
+        <translation>Jede Spur einzeln exportieren</translation>
     </message>
     <message>
         <source>There is nothing in the arrangement yet.</source>
         <translation>Im Arrangement ist noch nichts.</translation>
+    </message>
+    <message>
+        <source>Tracks %1</source>
+        <translation>Spuren %1</translation>
+    </message>
+    <message>
+        <source>%1 files saved in %2
+WAV, 32 bits, without the master: put them all at the beginning of another project, and the mix is there.</source>
+        <translation>%1 Dateien gespeichert in %2
+WAV, 32 Bit, ohne Master: Alle an den Anfang eines anderen Projekts gelegt, ergeben sie den Mix.</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Im Ordner zeigen</translation>
+    </message>
+    <message>
+        <source>Export the mix</source>
+        <translation>Mix exportieren</translation>
     </message>
     <message>
         <source>FLAC, 24 bits (no loss)</source>
@@ -344,18 +410,10 @@ Limiter %2 dB</translation>
         <translation>Mix %1</translation>
     </message>
     <message>
-        <source>Mixing...</source>
-        <translation>Wird gemischt...</translation>
-    </message>
-    <message>
         <source>Saved: %1
 Loudness: %2 LUFS</source>
         <translation>Gespeichert: %1
 Lautheit: %2 LUFS</translation>
-    </message>
-    <message>
-        <source>Show in folder</source>
-        <translation>Im Ordner zeigen</translation>
     </message>
 </context>
 <context>
@@ -683,6 +741,17 @@ Lautheit: %2 LUFS</translation>
     </message>
 </context>
 <context>
+    <name>EqView</name>
+    <message>
+        <source>Curve of the equalizer</source>
+        <translation>Kurve des Equalizers</translation>
+    </message>
+    <message>
+        <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
+        <translation>Punkt ziehen: Frequenz und Pegel. Mausrad: Breite. Doppelklick: zurück auf 0 dB.</translation>
+    </message>
+</context>
+<context>
     <name>ExportDialog</name>
     <message>
         <source>Export the loop</source>
@@ -885,6 +954,89 @@ Lautheit: %2 LUFS</translation>
     <message>
         <source>%1 not readable, left out.</source>
         <translation>%1 nicht lesbar, ausgelassen.</translation>
+    </message>
+</context>
+<context>
+    <name>FxWindow</name>
+    <message>
+        <source>Add an effect</source>
+        <translation>Effekt hinzufügen</translation>
+    </message>
+    <message>
+        <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
+        <translation>Noch kein Effekt auf dieser Spur. Der Klang läuft von oben nach unten hindurch, vor den Reglern des Mischpults.</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>Dynamik und Filter</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>Modulation</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>Echo und Hall</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Drive</translation>
+    </message>
+    <message>
+        <source>Amplifiers and preamps</source>
+        <translation>Verstärker und Vorverstärker</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>Boxen</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Werkzeuge</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>Impulsantwort einer Box</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>NAM-Capture</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>Impulsantworten (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>NAM-Captures (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>Datei wählen</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 ist nicht verwendbar: %2</translation>
+    </message>
+    <message>
+        <source>On or off</source>
+        <translation>Ein oder aus</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Nach unten</translation>
+    </message>
+    <message>
+        <source>Take the effect off</source>
+        <translation>Effekt entfernen</translation>
+    </message>
+    <message>
+        <source>Effects - %1</source>
+        <translation>Effekte - %1</translation>
     </message>
 </context>
 <context>
@@ -2223,6 +2375,66 @@ Jetzt: %1 ms (%2).</translation>
     <message>
         <source>Replace with</source>
         <translation>Ersetzen durch</translation>
+    </message>
+    <message>
+        <source>Precise EQ</source>
+        <translation>Präziser EQ</translation>
+    </message>
+    <message>
+        <source>Cuts, shelves and three bells, set on the curve</source>
+        <translation>Filter, Kuhschwanz und drei Glocken, auf der Kurve eingestellt</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Tiefen</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Höhen</translation>
+    </message>
+    <message>
+        <source>Low freq</source>
+        <translation>Tiefe Freq</translation>
+    </message>
+    <message>
+        <source>Freq 1</source>
+        <translation>Freq 1</translation>
+    </message>
+    <message>
+        <source>Gain 1</source>
+        <translation>Gain 1</translation>
+    </message>
+    <message>
+        <source>Q 1</source>
+        <translation>Q 1</translation>
+    </message>
+    <message>
+        <source>Freq 2</source>
+        <translation>Freq 2</translation>
+    </message>
+    <message>
+        <source>Gain 2</source>
+        <translation>Gain 2</translation>
+    </message>
+    <message>
+        <source>Q 2</source>
+        <translation>Q 2</translation>
+    </message>
+    <message>
+        <source>Freq 3</source>
+        <translation>Freq 3</translation>
+    </message>
+    <message>
+        <source>Gain 3</source>
+        <translation>Gain 3</translation>
+    </message>
+    <message>
+        <source>Q 3</source>
+        <translation>Q 3</translation>
+    </message>
+    <message>
+        <source>High freq</source>
+        <translation>Hohe Freq</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -4383,6 +4595,50 @@ Jetzt: %1 ms (%2).</translation>
         <translation>Take %1</translation>
     </message>
     <message>
+        <source>Volume</source>
+        <translation>Lautstärke</translation>
+    </message>
+    <message>
+        <source>Pan</source>
+        <translation>Pan</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Tiefen</translation>
+    </message>
+    <message>
+        <source>Mid</source>
+        <translation>Mitten</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Höhen</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>Kompressor</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>Hall</translation>
+    </message>
+    <message>
+        <source>Echo</source>
+        <translation>Echo</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Automation</translation>
+    </message>
+    <message>
+        <source>Group: send tracks into it from the mixing desk.</source>
+        <translation>Gruppe: Spuren vom Mischpult hineinschicken.</translation>
+    </message>
+    <message>
+        <source>Group: %1</source>
+        <translation>Gruppe: %1</translation>
+    </message>
+    <message>
         <source>Takes %1</source>
         <translation>Takes %1</translation>
     </message>
@@ -4421,6 +4677,18 @@ Jetzt: %1 ms (%2).</translation>
     <message>
         <source>Mark as a favourite</source>
         <translation>Als Favorit markieren</translation>
+    </message>
+    <message>
+        <source>Remove the point</source>
+        <translation>Punkt entfernen</translation>
+    </message>
+    <message>
+        <source>Clear this automation</source>
+        <translation>Diese Automation löschen</translation>
+    </message>
+    <message>
+        <source>Hide this line</source>
+        <translation>Diese Zeile ausblenden</translation>
     </message>
     <message>
         <source>Rename the track...</source>

@@ -12,6 +12,10 @@
         <translation>Этот дубль здесь не подходит: %1</translation>
     </message>
     <message>
+        <source>Group</source>
+        <translation>Группа</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>Аранжировка</translation>
     </message>
@@ -112,6 +116,22 @@
         <translation>&amp;Экспорт микса...</translation>
     </message>
     <message>
+        <source>Export each track &amp;by itself...</source>
+        <translation>Экспортировать дорожки по &amp;отдельности...</translation>
+    </message>
+    <message>
+        <source>New &amp;group</source>
+        <translation>Новая &amp;группа</translation>
+    </message>
+    <message>
+        <source>● Write</source>
+        <translation>● Запись</translation>
+    </message>
+    <message>
+        <source>While it plays, what you do with the knobs and the faders is kept: they do it again by themselves. Stopped: a point at the playhead.</source>
+        <translation>Во время воспроизведения движения ручек и фейдеров сохраняются: потом они повторяют их сами. При остановке: точка у указателя.</translation>
+    </message>
+    <message>
         <source>Master</source>
         <translation>Master</translation>
     </message>
@@ -164,6 +184,26 @@
 Limiter: how much it is holding back now.</source>
         <translation>Громкость за последние три секунды. Стриминговые сервисы играют около -14 LUFS.
 Лимитер: сколько он сейчас сдерживает.</translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation>FX</translation>
+    </message>
+    <message>
+        <source>FX %1</source>
+        <translation>FX %1</translation>
+    </message>
+    <message>
+        <source>Effects of the track: equalizer, compressor, reverb, amplifiers...</source>
+        <translation>Эффекты дорожки: эквалайзер, компрессор, реверберация, усилители...</translation>
+    </message>
+    <message>
+        <source>A group goes to the master.</source>
+        <translation>Группа идёт на мастер.</translation>
+    </message>
+    <message>
+        <source>Where the track goes: %1. A group sets several tracks together.</source>
+        <translation>Куда идёт дорожка: %1. Группа управляет несколькими дорожками сразу.</translation>
     </message>
     <message>
         <source>High sounds</source>
@@ -230,6 +270,14 @@ Limiter: how much it is holding back now.</source>
         <translation>Громкость: %1</translation>
     </message>
     <message>
+        <source>New group...</source>
+        <translation>Новая группа...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
         <source>■ Stop</source>
         <translation>■ Стоп</translation>
     </message>
@@ -254,10 +302,6 @@ Limiter %2 dB</source>
     <message>
         <source>Rename the track...</source>
         <translation>Переименовать дорожку...</translation>
-    </message>
-    <message>
-        <source>Name:</source>
-        <translation>Название:</translation>
     </message>
     <message>
         <source>Correct the pitch</source>
@@ -292,12 +336,34 @@ Limiter %2 dB</source>
         <translation>Звуковые файлы (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
     </message>
     <message>
-        <source>Export the mix</source>
-        <translation>Экспорт микса</translation>
+        <source>Mixing...</source>
+        <translation>Сведение...</translation>
+    </message>
+    <message>
+        <source>Export each track by itself</source>
+        <translation>Экспорт дорожек по отдельности</translation>
     </message>
     <message>
         <source>There is nothing in the arrangement yet.</source>
         <translation>В аранжировке пока ничего нет.</translation>
+    </message>
+    <message>
+        <source>Tracks %1</source>
+        <translation>Дорожки %1</translation>
+    </message>
+    <message>
+        <source>%1 files saved in %2
+WAV, 32 bits, without the master: put them all at the beginning of another project, and the mix is there.</source>
+        <translation>Сохранено файлов: %1 в %2
+WAV, 32 бита, без мастера: поместите их все в начало другого проекта — и микс готов.</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Показать в папке</translation>
+    </message>
+    <message>
+        <source>Export the mix</source>
+        <translation>Экспорт микса</translation>
     </message>
     <message>
         <source>FLAC, 24 bits (no loss)</source>
@@ -344,18 +410,10 @@ Limiter %2 dB</source>
         <translation>Микс %1</translation>
     </message>
     <message>
-        <source>Mixing...</source>
-        <translation>Сведение...</translation>
-    </message>
-    <message>
         <source>Saved: %1
 Loudness: %2 LUFS</source>
         <translation>Сохранено: %1
 Громкость: %2 LUFS</translation>
-    </message>
-    <message>
-        <source>Show in folder</source>
-        <translation>Показать в папке</translation>
     </message>
 </context>
 <context>
@@ -683,6 +741,17 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>EqView</name>
+    <message>
+        <source>Curve of the equalizer</source>
+        <translation>Кривая эквалайзера</translation>
+    </message>
+    <message>
+        <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
+        <translation>Перетащите точку: частота и уровень. Колесо: ширина. Двойной щелчок: возврат к 0 дБ.</translation>
+    </message>
+</context>
+<context>
     <name>ExportDialog</name>
     <message>
         <source>Export the loop</source>
@@ -885,6 +954,89 @@ Loudness: %2 LUFS</source>
     <message>
         <source>%1 not readable, left out.</source>
         <translation>Не читаются: %1, пропущены.</translation>
+    </message>
+</context>
+<context>
+    <name>FxWindow</name>
+    <message>
+        <source>Add an effect</source>
+        <translation>Добавить эффект</translation>
+    </message>
+    <message>
+        <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
+        <translation>На этой дорожке пока нет эффектов. Звук проходит через них сверху вниз, до ручек микшера.</translation>
+    </message>
+    <message>
+        <source>Dynamics and filters</source>
+        <translation>Динамика и фильтры</translation>
+    </message>
+    <message>
+        <source>Modulation</source>
+        <translation>Модуляция</translation>
+    </message>
+    <message>
+        <source>Echo and reverb</source>
+        <translation>Эхо и реверберация</translation>
+    </message>
+    <message>
+        <source>Drive</source>
+        <translation>Драйв</translation>
+    </message>
+    <message>
+        <source>Amplifiers and preamps</source>
+        <translation>Усилители и предусилители</translation>
+    </message>
+    <message>
+        <source>Cabinets</source>
+        <translation>Кабинеты</translation>
+    </message>
+    <message>
+        <source>Tools</source>
+        <translation>Инструменты</translation>
+    </message>
+    <message>
+        <source>Impulse response of a cabinet</source>
+        <translation>Импульсная характеристика кабинета</translation>
+    </message>
+    <message>
+        <source>NAM capture</source>
+        <translation>Снимок NAM</translation>
+    </message>
+    <message>
+        <source>Impulse responses (*.wav)</source>
+        <translation>Импульсные характеристики (*.wav)</translation>
+    </message>
+    <message>
+        <source>NAM captures (*.nam)</source>
+        <translation>Снимки NAM (*.nam)</translation>
+    </message>
+    <message>
+        <source>Choose a file</source>
+        <translation>Выбрать файл</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>Нельзя использовать %1: %2</translation>
+    </message>
+    <message>
+        <source>On or off</source>
+        <translation>Вкл. или выкл.</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Вниз</translation>
+    </message>
+    <message>
+        <source>Take the effect off</source>
+        <translation>Убрать эффект</translation>
+    </message>
+    <message>
+        <source>Effects - %1</source>
+        <translation>Эффекты - %1</translation>
     </message>
 </context>
 <context>
@@ -2223,6 +2375,66 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Replace with</source>
         <translation>Заменить на</translation>
+    </message>
+    <message>
+        <source>Precise EQ</source>
+        <translation>Точный эквалайзер</translation>
+    </message>
+    <message>
+        <source>Cuts, shelves and three bells, set on the curve</source>
+        <translation>Срезы, полки и три колокола, настраиваются на кривой</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Низкие</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Высокие</translation>
+    </message>
+    <message>
+        <source>Low freq</source>
+        <translation>Част. НЧ</translation>
+    </message>
+    <message>
+        <source>Freq 1</source>
+        <translation>Част. 1</translation>
+    </message>
+    <message>
+        <source>Gain 1</source>
+        <translation>Усил. 1</translation>
+    </message>
+    <message>
+        <source>Q 1</source>
+        <translation>Q 1</translation>
+    </message>
+    <message>
+        <source>Freq 2</source>
+        <translation>Част. 2</translation>
+    </message>
+    <message>
+        <source>Gain 2</source>
+        <translation>Усил. 2</translation>
+    </message>
+    <message>
+        <source>Q 2</source>
+        <translation>Q 2</translation>
+    </message>
+    <message>
+        <source>Freq 3</source>
+        <translation>Част. 3</translation>
+    </message>
+    <message>
+        <source>Gain 3</source>
+        <translation>Усил. 3</translation>
+    </message>
+    <message>
+        <source>Q 3</source>
+        <translation>Q 3</translation>
+    </message>
+    <message>
+        <source>High freq</source>
+        <translation>Част. ВЧ</translation>
     </message>
     <message>
         <source>Amount</source>
@@ -4383,6 +4595,50 @@ Now: %1 ms (%2).</source>
         <translation>Дубль %1</translation>
     </message>
     <message>
+        <source>Volume</source>
+        <translation>Громкость</translation>
+    </message>
+    <message>
+        <source>Pan</source>
+        <translation>Пан</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>Низкие</translation>
+    </message>
+    <message>
+        <source>Mid</source>
+        <translation>Средние</translation>
+    </message>
+    <message>
+        <source>High</source>
+        <translation>Высокие</translation>
+    </message>
+    <message>
+        <source>Compressor</source>
+        <translation>Компрессор</translation>
+    </message>
+    <message>
+        <source>Reverb</source>
+        <translation>Реверб</translation>
+    </message>
+    <message>
+        <source>Echo</source>
+        <translation>Эхо</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Автоматизация</translation>
+    </message>
+    <message>
+        <source>Group: send tracks into it from the mixing desk.</source>
+        <translation>Группа: направляйте в неё дорожки с микшера.</translation>
+    </message>
+    <message>
+        <source>Group: %1</source>
+        <translation>Группа: %1</translation>
+    </message>
+    <message>
         <source>Takes %1</source>
         <translation>Дубли %1</translation>
     </message>
@@ -4421,6 +4677,18 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Mark as a favourite</source>
         <translation>Отметить как избранный</translation>
+    </message>
+    <message>
+        <source>Remove the point</source>
+        <translation>Убрать точку</translation>
+    </message>
+    <message>
+        <source>Clear this automation</source>
+        <translation>Очистить эту автоматизацию</translation>
+    </message>
+    <message>
+        <source>Hide this line</source>
+        <translation>Скрыть эту строку</translation>
     </message>
     <message>
         <source>Rename the track...</source>

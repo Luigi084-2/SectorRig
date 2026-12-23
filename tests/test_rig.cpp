@@ -11,6 +11,7 @@
 #include <sndfile.h>
 
 #include "rig/Dsp.h"
+#include "rig/Eq.h"
 #include "rig/Rig.h"
 #include "rig/Tuner.h"
 
@@ -84,6 +85,7 @@ int main(int argc, char** argv) {
                 auto c = s.make(s);
                 c->prepare(rate);
                 if (std::strcmp(s.params[k].key, "rate") == 0 && c->indexOf("wave") >= 0) c->setValue(static_cast<size_t>(c->indexOf("wave")), 5);
+                if (std::strcmp(s.id, "studio.eq") == 0) for (int g : {EqKnobs::LowGain, EqKnobs::Gain1, EqKnobs::Gain2, EqKnobs::Gain3, EqKnobs::HighGain}) c->setValue(static_cast<size_t>(g), 6);   // flat, a frequency does nothing
                 c->setValue(k, e ? s.params[k].max : s.params[k].min);
                 std::vector<float> shortIn(guitar.begin(), guitar.begin() + 60000);
                 if (std::strcmp(s.id, "voice.tune") == 0) {   // it moves a voice alone, and the key matters in a scale only
@@ -100,6 +102,28 @@ int main(int argc, char** argv) {
             const bool mixerB = std::strcmp(s.id, "mixer") == 0 && k >= 2;   // nothing plugged there
             if (diff < 1e-4 && !mixerB && !s.file) { std::printf("FAILED: %s, knob %s does nothing\n", s.id, s.params[k].key); ++failures; }
         }
+    }
+    {   // The precise equalizer does what its curve shows.
+        auto b = findSpec("studio.eq")->make(*findSpec("studio.eq"));
+        const float set[EqKnobs::Count] = {60, 110, 4, 320, -9, 4, 1500, 5, .7f, 5200, -4, 2, 9000, 6, 15000, -2};
+        for (size_t i = 0; i < EqKnobs::Count; ++i) b->setValue(i, set[i]);
+        b->prepare(rate);
+        double worst = 0;
+        for (double f : {40., 60., 110., 250., 320., 700., 1500., 3000., 5200., 9000., 15000., 18000.}) {
+            std::vector<float> sine(96000);
+            for (size_t i = 0; i < sine.size(); ++i) sine[i] = .1f * static_cast<float>(std::sin(2 * kPi * f * static_cast<double>(i) / rate));
+            auto out = through(*b, sine);
+            out.erase(out.begin(), out.begin() + static_cast<std::ptrdiff_t>(out.size() / 2));
+            sine.erase(sine.begin(), sine.begin() + 48000);
+            worst = std::max(worst, std::fabs(rmsDb(out) - rmsDb(sine) - eqResponse(set, f, rate)));
+        }
+        std::printf("precise equalizer against its curve: %.3f dB at worst; at 60 Hz %.2f dB\n", worst, eqResponse(set, 60, rate));
+        CHECK(worst < .05);
+        const float none[EqKnobs::Count] = {20, 110, 0, 300, 0, 1, 1200, 0, 1, 4000, 0, 1, 8000, 0, 20000, 0};
+        CHECK(std::fabs(eqResponse(none, 20, rate)) < 1e-6 && std::fabs(eqResponse(none, 19000, rate)) < 1e-6);
+        b->setValue(EqKnobs::Q1, 8);
+        const auto again = sameBlock(*b, rate);
+        CHECK(again->value(EqKnobs::Q1) == 8 && again->value(EqKnobs::LowCut) == 60);
     }
     {   // The tone stack against a nodal solve of the circuit.
         const ToneStackParts q{250e3, 1e6, 25e3, 33e3, 470e-12, 22e-9, 22e-9};
@@ -173,7 +197,7 @@ int main(int argc, char** argv) {
         std::printf("instrument %d: %d amplifiers, %d cabinets, %d pedals\n", w, count[0], count[1], count[2]);
         CHECK(count[0] >= 4 && count[2] >= 10);
     }
-    for (const Spec& s : catalogue()) CHECK(fits(s, Instrument::Guitar) || fits(s, Instrument::Bass) || fits(s, Instrument::Voice));
+    for (const Spec& s : catalogue()) CHECK(std::string(s.id).starts_with("studio.") || fits(s, Instrument::Guitar) || fits(s, Instrument::Bass) || fits(s, Instrument::Voice));
     CHECK(!fits(*findSpec("amp.uk-82"), Instrument::Bass) && !fits(*findSpec("amp.bass-tube"), Instrument::Guitar) && !fits(*findSpec("voice.tube"), Instrument::Guitar));
     Rig rig;
     std::vector<float> out(2 * guitar.size());

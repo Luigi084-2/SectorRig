@@ -4,9 +4,11 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <map>
 
 #include "rig/Block.h"
 #include "rig/Dsp.h"
+#include "rig/Eq.h"
 
 namespace rt::arrange {
 
@@ -21,12 +23,23 @@ struct Channel {
 };
 
 struct Arrange::Plan {
-    struct Lane { std::vector<Clip> clips; std::shared_ptr<Strip> strip; std::shared_ptr<Channel> channel; int64_t hushFrom = 0, hushTo = 0; };
-    std::vector<Lane> lanes;
+    // What the tracks of a group give, and what they send to the reverb and the echo.
+    struct Sum { float x[2 * rig::kMaxFrames], reverb[2 * rig::kMaxFrames], delay[2 * rig::kMaxFrames]; };
+    struct Lane { std::vector<Clip> clips; std::shared_ptr<Strip> strip; std::shared_ptr<Channel> channel; int64_t hushFrom = 0, hushTo = 0;
+        int id = 0;
+        std::vector<Fx> fx;
+        std::vector<Curve> curves;
+        std::unique_ptr<Sum> sum;          // a group
+        int into = -1;                     // the lane of its group
+        int64_t ahead = 0;                 // read that much earlier: its effects (and its group's) hold the sound back
+    };
+    std::vector<Lane> lanes;               // the groups last
     Plan* next = nullptr;
 };
 
 namespace {
+
+constexpr int64_t kStopped = INT64_MIN;
 
 std::unique_ptr<rig::Block> block(const char* id, std::initializer_list<std::pair<const char*, float>> knobs) {
     const rig::Spec* s = rig::findSpec(id);
@@ -84,29 +97,64 @@ public:
     Mixdown() : m_reverb(block("reverb", {{"decay", 5}, {"size", 5}, {"tone", 6.5f}, {"mix", 100}, {"predelay", 18}})), m_delay(block("delay", {{"mix", 100}, {"feedback", 34}, {"tone", 5}, {"pingpong", 60}})),
                 m_glue(block("comp", {{"attack", 25}, {"release", 180}, {"ratio", 2}})) {}
 
-    // AT: the place on the timeline, or -1 when stopped (the echoes die away).
-    void run(const Arrange::Plan& plan, const Master& master, int64_t at, const float* gate, float* out, int n) {
+    // AT: the place on the timeline, or kStopped (the echoes die away). RAW: without the master.
+    void run(const Arrange::Plan& plan, const Master& master, int64_t at, const float* gate, float* out, int n, bool raw = false) {
         float reverb[2 * rig::kMaxFrames]{}, delay[2 * rig::kMaxFrames]{}, bus[2 * rig::kMaxFrames]{}, x[2 * rig::kMaxFrames], y[2 * rig::kMaxFrames];
         bool solo = false;
         for (const auto& l : plan.lanes) solo = solo || l.strip->solo.load(std::memory_order_relaxed);
-        for (const auto& l : plan.lanes) {
-            std::fill_n(x, 2 * n, 0.0f);
-            if (at >= 0)
+        const auto alone = [](const Arrange::Plan::Lane& l) { return l.strip->solo.load(std::memory_order_relaxed); };
+        for (const auto& l : plan.lanes) if (l.sum) std::memset(static_cast<void*>(l.sum.get()), 0, sizeof *l.sum);
+        for (size_t k = 0; k < plan.lanes.size(); ++k) {
+            const auto& l = plan.lanes[k];
+            // Alone: itself, through its group; a group with all its tracks.
+            bool heard = !l.strip->mute.load(std::memory_order_relaxed);
+            if (solo && !alone(l)) {
+                bool family = l.into >= 0 && alone(plan.lanes[static_cast<size_t>(l.into)]);
+                if (l.sum) for (const auto& o : plan.lanes) family = family || (o.into == static_cast<int>(k) && alone(o));
+                heard = heard && family;
+            }
+            if (at != kStopped)
+                for (const Curve& c : l.curves) {
+                    const float v = c.value(std::max<int64_t>(0, at));
+                    const uint64_t bit = uint64_t{1} << c.param;
+                    if (c.fx == 0) { if (!(l.strip->held.load(std::memory_order_relaxed) & bit)) l.strip->knob[c.param].store(v, std::memory_order_relaxed); }
+                    else for (const Fx& f : l.fx) if (f.id == c.fx && !(f.live->held.load(std::memory_order_relaxed) & bit)) f.block->setValue(static_cast<size_t>(c.param), v);
+                }
+            if (l.sum) std::copy_n(l.sum->x, 2 * n, x);
+            else std::fill_n(x, 2 * n, 0.0f);
+            if (const int64_t from = at + l.ahead; at != kStopped)
                 for (const Clip& c : l.clips) {
-                    if (c.start >= at + n || c.end() <= at) continue;
+                    if (c.start >= from + n || c.end() <= from) continue;
                     const float g = dbToGain(c.gainDb);
-                    for (int i = static_cast<int>(std::max<int64_t>(0, c.start - at)), e = static_cast<int>(std::min<int64_t>(n, c.end() - at)); i < e; ++i) {
-                        const int64_t t = at + i - c.start, w = c.from + t, left = c.length - 1 - t;
+                    for (int i = static_cast<int>(std::max<int64_t>(0, c.start - from)), e = static_cast<int>(std::min<int64_t>(n, c.end() - from)); i < e; ++i) {
+                        const int64_t t = from + i - c.start, w = c.from + t, left = c.length - 1 - t;
                         if (w < 0 || w >= c.wave->frames) continue;
                         // A few samples of slope at both ends, at least: no click where a clip is cut.
                         float f = g * std::min(1.0f, std::min(static_cast<float>(t + 1) / static_cast<float>(std::max<int64_t>(96, c.fadeIn)), static_cast<float>(left + 1) / static_cast<float>(std::max<int64_t>(96, c.fadeOut)))) * gate[i];
                         // Recorded again: it goes quiet within a hundred samples.
-                        if (const int64_t h = at + i; h >= l.hushFrom && h < l.hushTo) f *= std::max({0.0f, 1 - static_cast<float>(h - l.hushFrom) / 96, 1 - static_cast<float>(l.hushTo - h) / 96});
+                        if (const int64_t h = from + i; h >= l.hushFrom && h < l.hushTo) f *= std::max({0.0f, 1 - static_cast<float>(h - l.hushFrom) / 96, 1 - static_cast<float>(l.hushTo - h) / 96});
                         x[2 * i] += c.wave->at(w, 0) * f;
                         x[2 * i + 1] += c.wave->at(w, 1) * f;
                     }
                 }
-            channel(l, solo, x, y, bus, reverb, delay, n);
+            // Its effects, one after the other. One that is off runs all the same: it comes back up to date.
+            for (const Fx& f : l.fx) {
+                const float* in[1] = {x};
+                const float target = f.block->bypass.load(std::memory_order_relaxed) ? 0.0f : 1.0f;
+                f.block->process(in, y, n);
+                float& wet = f.live->wet;
+                for (int i = 0; i < n; ++i) {
+                    if (wet != target) wet += std::clamp(target - wet, -.004f, .004f);
+                    for (int c = 0; c < 2; ++c) { const float v = x[2 * i + c] + (y[2 * i + c] - x[2 * i + c]) * wet; x[2 * i + c] = std::isfinite(v) ? v : 0.0f; }
+                }
+            }
+            if (l.strip->watched.load(std::memory_order_relaxed)) {
+                unsigned p = l.strip->scopeAt.load(std::memory_order_relaxed);
+                for (int i = 0; i < n; ++i) l.strip->scope[p++ % Strip::kScope].store((x[2 * i] + x[2 * i + 1]) * .5f, std::memory_order_relaxed);
+                l.strip->scopeAt.store(p, std::memory_order_release);
+            }
+            Arrange::Plan::Sum* into = l.into >= 0 ? plan.lanes[static_cast<size_t>(l.into)].sum.get() : nullptr;
+            channel(l, heard, x, y, into ? into->x : bus, into ? into->reverb : reverb, into ? into->delay : delay, n);
         }
         const float* in[1] = {reverb};
         m_reverb->process(in, y, n);
@@ -115,6 +163,7 @@ public:
         in[0] = delay;
         m_delay->process(in, y, n);
         for (int i = 0; i < 2 * n; ++i) bus[i] += y[i] - delay[i];
+        if (raw) { std::copy_n(bus, 2 * n, out); return; }
         // Master.
         for (int c = 0; c < 2; ++c) {
             m_low[c].shelf(false, 110, master.knob[Master::Low].load(), kRate);
@@ -156,7 +205,7 @@ private:
     unsigned m_tenth = 0;
     int m_count = 0;
 
-    void channel(const Arrange::Plan::Lane& l, bool solo, const float* x, float* y, float* bus, float* reverb, float* delay, int n) {
+    void channel(const Arrange::Plan::Lane& l, bool heard, const float* x, float* y, float* bus, float* reverb, float* delay, int n) {
         Channel& ch = *l.channel;
         Strip& s = *l.strip;
         float k[Strip::KnobCount];
@@ -166,7 +215,6 @@ private:
             f[1].peak(900, .75, k[Strip::Mid], kRate);
             f[2].shelf(true, 5200, k[Strip::High], kRate);
         }
-        const bool heard = !s.mute.load(std::memory_order_relaxed) && (!solo || s.solo.load(std::memory_order_relaxed));
         const float gain = heard && k[Strip::Volume] > Strip::kMin[Strip::Volume] ? dbToGain(k[Strip::Volume]) : 0.0f;
         const float threshold = -10 - 2.4f * k[Strip::Comp], slope = k[Strip::Comp] > 0 ? 1 - 1 / (1.5f + .45f * k[Strip::Comp]) : 0, make = dbToGain(k[Strip::Comp] * .9f);
         if (ch.gain < 0) { ch.gain = gain; ch.pan = k[Strip::Pan]; }
@@ -186,6 +234,9 @@ private:
             bus[2 * i] += L; bus[2 * i + 1] += R;
             reverb[2 * i] += L * rv; reverb[2 * i + 1] += R * rv;
             delay[2 * i] += L * dl; delay[2 * i + 1] += R * dl;
+            if (l.sum) {   // the reverb and the echo of its tracks go up and down with the group
+                for (int c = 0; c < 2; ++c) { reverb[2 * i + c] += l.sum->reverb[2 * i + c] * ch.gain; delay[2 * i + c] += l.sum->delay[2 * i + c] * ch.gain; }
+            }
         }
         if (pl > s.peakL.load(std::memory_order_relaxed)) s.peakL.store(pl, std::memory_order_relaxed);
         if (pr > s.peakR.load(std::memory_order_relaxed)) s.peakR.store(pr, std::memory_order_relaxed);
@@ -240,11 +291,244 @@ static std::vector<Clip> smooth(const std::vector<Clip>& in) {
 
 std::unique_ptr<Arrange::Plan> Arrange::makePlan() const {
     auto p = std::make_unique<Plan>();
-    for (const Track& t : m_tracks) {
-        const bool hush = m_hushTrack && t.id == m_hushTrack;
-        p->lanes.push_back({smooth(t.clips), t.strip, t.live, hush ? m_hushFrom : 0, hush ? m_hushTo : 0});
+    std::map<int, int> groups;
+    const auto late = [](const Track& t) { int64_t n = 0; for (const Fx& f : t.fx) n += f.block->latency(); return n; };
+    int plain = 0;
+    for (const Track& t : m_tracks) plain += t.source != Source::Group;
+    for (const Track& t : m_tracks) if (t.source == Source::Group) groups.emplace(t.id, plain + static_cast<int>(groups.size()));
+    for (const bool group : {false, true})
+        for (const Track& t : m_tracks) {
+            if ((t.source == Source::Group) != group) continue;
+            Plan::Lane l;
+            l.id = t.id;
+            l.clips = smooth(t.clips);
+            l.strip = t.strip;
+            l.channel = t.live;
+            l.fx = t.fx;
+            l.curves = t.curves;
+            l.ahead = late(t);
+            if (group) l.sum = std::make_unique<Plan::Sum>();
+            else if (const auto g = groups.find(t.into); g != groups.end()) {
+                l.into = g->second;
+                for (const Track& o : m_tracks) if (o.id == t.into) l.ahead += late(o);
+            }
+            if (m_hushTrack && t.id == m_hushTrack) { l.hushFrom = m_hushFrom; l.hushTo = m_hushTo; }
+            p->lanes.push_back(std::move(l));
+        }
+    return p;
+}
+
+std::unique_ptr<Arrange::Plan> Arrange::ownPlan(int only) const {
+    auto p = makePlan();
+    for (auto& l : p->lanes) {
+        auto strip = std::make_shared<Strip>();
+        for (int i = 0; i < Strip::KnobCount; ++i) strip->knob[i].store(l.strip->knob[i].load());
+        strip->mute.store(l.strip->mute.load());
+        strip->solo.store(only ? l.id == only : l.strip->solo.load());
+        l.strip = std::move(strip);
+        l.channel = std::make_shared<Channel>();
+        for (Fx& f : l.fx) {
+            f.block = rig::sameBlock(*f.block, kRate);
+            f.live = std::make_shared<FxLive>();
+            f.live->wet = f.block->bypass.load() ? 0.0f : 1.0f;
+        }
     }
     return p;
+}
+
+float Curve::value(int64_t at) const {
+    if (points.empty()) return 0;
+    if (at <= points.front().at) return points.front().value;
+    if (at >= points.back().at) return points.back().value;
+    const auto b = std::upper_bound(points.begin(), points.end(), at, [](int64_t t, const Point& p) { return t < p.at; }), a = b - 1;
+    return a->value + (b->value - a->value) * static_cast<float>(static_cast<double>(at - a->at) / static_cast<double>(b->at - a->at));
+}
+
+// ---------------------------------------------------------------- effects, groups, automation
+
+int Arrange::addFx(int track, const std::string& id, int index) {
+    Track* t = find(track);
+    const rig::Spec* s = rig::findSpec(id);
+    if (!t || !s || s->inputs != 1) return 0;
+    Fx f;
+    f.id = m_next++;
+    f.block = s->make(*s);
+    f.block->prepare(kRate);
+    f.live = std::make_shared<FxLive>();
+    t->fx.insert(index < 0 || index > static_cast<int>(t->fx.size()) ? t->fx.end() : t->fx.begin() + index, f);
+    publish();
+    return f.id;
+}
+void Arrange::removeFx(int track, int fx) {
+    Track* t = find(track);
+    if (!t) return;
+    std::erase_if(t->fx, [fx](const Fx& f) { return f.id == fx; });
+    std::erase_if(t->curves, [fx](const Curve& c) { return c.fx == fx; });
+    publish();
+}
+void Arrange::moveFx(int track, int fx, int delta) {
+    Track* t = find(track);
+    if (!t) return;
+    for (int i = 0; i < static_cast<int>(t->fx.size()); ++i) if (t->fx[static_cast<size_t>(i)].id == fx) {
+        const int j = std::clamp(i + delta, 0, static_cast<int>(t->fx.size()) - 1);
+        std::swap(t->fx[static_cast<size_t>(i)], t->fx[static_cast<size_t>(j)]);
+        break;
+    }
+    publish();
+}
+bool Arrange::loadFx(int track, int fx, const std::string& path, std::string& error) {
+    if (Track* t = find(track)) for (Fx& f : t->fx) if (f.id == fx) {
+        // Another block in its place: this one may be playing.
+        auto n = rig::sameBlock(*f.block, kRate);
+        if (!n->load(path, error)) return false;
+        n->prepare(kRate);
+        f.block = std::move(n);
+        publish();
+        return true;
+    }
+    error = "no such effect";
+    return false;
+}
+bool Arrange::setGroup(int track, int group) {
+    Track *t = find(track), *g = group ? find(group) : nullptr;
+    if (!t || t->source == Source::Group || (group && (!g || g->source != Source::Group))) return false;
+    t->into = group;
+    publish();
+    return true;
+}
+
+bool Arrange::range(int track, int fx, int param, float& min, float& max) const {
+    const Track* t = seen(track);
+    if (!t || param < 0) return false;
+    if (fx == 0) {
+        if (param >= Strip::KnobCount) return false;
+        min = Strip::kMin[param];
+        max = Strip::kMax[param];
+        return true;
+    }
+    for (const Fx& f : t->fx) if (f.id == fx && param < static_cast<int>(f.block->spec().params.size())) {
+        min = f.block->spec().params[static_cast<size_t>(param)].min;
+        max = f.block->spec().params[static_cast<size_t>(param)].max;
+        return true;
+    }
+    return false;
+}
+float Arrange::knob(int track, int fx, int param) const {
+    float a, b;
+    if (!range(track, fx, param, a, b)) return 0;
+    const Track* t = seen(track);
+    if (fx == 0) return t->strip->knob[param].load();
+    for (const Fx& f : t->fx) if (f.id == fx) return f.block->value(static_cast<size_t>(param));
+    return 0;
+}
+void Arrange::setKnob(int track, int fx, int param, float v) {
+    float a, b;
+    if (!range(track, fx, param, a, b)) return;
+    const Track* t = seen(track);
+    if (fx == 0) t->strip->knob[param].store(std::clamp(v, a, b));
+    else for (const Fx& f : t->fx) if (f.id == fx) f.block->setValue(static_cast<size_t>(param), v);
+}
+void Arrange::setCurve(int track, Curve c) {
+    Track* t = find(track);
+    float a, b;
+    if (!t || !range(track, c.fx, c.param, a, b)) return;
+    std::erase_if(t->curves, [&c](const Curve& o) { return o.fx == c.fx && o.param == c.param; });
+    if (!c.points.empty()) {
+        for (Point& p : c.points) { p.at = std::max<int64_t>(0, p.at); p.value = std::clamp(p.value, a, b); }
+        std::stable_sort(c.points.begin(), c.points.end(), [](const Point& p, const Point& q) { return p.at < q.at; });
+        if (!m_wanted.load()) setKnob(track, c.fx, c.param, c.value(position()));   // stopped: seen at the playhead
+        t->curves.push_back(std::move(c));
+    }
+    publish();
+}
+
+void Arrange::setHeld(const Hand& h, bool on) {
+    const Track* t = seen(h.track);
+    if (!t) return;
+    const uint64_t bit = uint64_t{1} << h.param;
+    std::atomic<uint64_t>* held = h.fx == 0 ? &t->strip->held : nullptr;
+    for (const Fx& f : t->fx) if (f.id == h.fx) held = &f.live->held;
+    if (!held) return;
+    if (on) held->fetch_or(bit); else held->fetch_and(~bit);
+}
+bool Arrange::holding(int track, int fx, int param) const {
+    return std::any_of(m_hands.begin(), m_hands.end(), [&](const Hand& h) { return h.track == track && h.fx == fx && h.param == param; });
+}
+void Arrange::hold(int track, int fx, int param, bool write) {
+    float a, b;
+    if (holding(track, fx, param) || !range(track, fx, param, a, b)) return;
+    Hand h;
+    h.track = track;
+    h.fx = fx;
+    h.param = param;
+    h.before = knob(track, fx, param);
+    h.write = write;
+    h.from = h.last = position();
+    m_hands.push_back(h);
+    setHeld(h, true);
+}
+void Arrange::follow() {
+    if (m_hands.empty() || !playing()) return;
+    const int64_t at = position();
+    if (at < m_hands.front().last) {                 // gone round, or moved: what was written so far is kept
+        const std::vector<Hand> all = m_hands;
+        for (Hand& h : m_hands) h.last = INT64_MAX;  // nothing more after the jump
+        release();
+        for (const Hand& h : all) hold(h.track, h.fx, h.param, h.write);
+        return;
+    }
+    for (Hand& h : m_hands) {
+        const bool stale = h.last == INT64_MAX;
+        if (stale) continue;
+        h.last = at;
+        if (h.write && (h.points.empty() || at > h.points.back().at)) h.points.push_back({at, knob(h.track, h.fx, h.param)});
+    }
+}
+
+// The points a line through the others passes near enough of are taken out (Douglas and Peucker).
+static void thin(const std::vector<Point>& in, size_t a, size_t b, float close, std::vector<char>& keep) {
+    size_t worst = a;
+    float most = close;
+    for (size_t i = a + 1; i < b; ++i) {
+        const float line = in[a].value + (in[b].value - in[a].value) * static_cast<float>(static_cast<double>(in[i].at - in[a].at) / static_cast<double>(in[b].at - in[a].at));
+        if (std::fabs(in[i].value - line) > most) { most = std::fabs(in[i].value - line); worst = i; }
+    }
+    if (worst == a) return;
+    keep[worst] = 1;
+    thin(in, a, worst, close, keep);
+    thin(in, worst, b, close, keep);
+}
+
+void Arrange::release() {
+    if (m_hands.empty()) return;
+    if (m_hands.front().last != INT64_MAX && position() >= m_hands.front().last) follow();
+    const std::vector<Hand> hands = std::move(m_hands);
+    m_hands.clear();
+    bool noted = false;
+    for (const Hand& h : hands) {
+        float min = 0, max = 0;
+        const Track* t = seen(h.track);
+        if (t && h.write && !h.points.empty() && range(h.track, h.fx, h.param, min, max)) {
+            std::vector<char> keep(h.points.size(), 0);
+            keep.front() = keep.back() = 1;
+            if (h.points.size() > 2) thin(h.points, 0, h.points.size() - 1, (max - min) / 400, keep);
+            if (!noted) remember();                  // one step back for the whole gesture
+            noted = true;
+            Curve c;
+            c.fx = h.fx;
+            c.param = h.param;
+            const Curve* old = t->curve(h.fx, h.param);
+            const int64_t back = h.points.back().at + kRate / 20;   // then back to what was there
+            if (old) {
+                for (const Point& p : old->points) if (p.at < h.from || p.at > back) c.points.push_back(p);
+                if (h.from > 0) c.points.push_back({h.from - 1, old->value(h.from - 1)});
+                c.points.push_back({back, old->value(back)});
+            } else c.points.push_back({std::max<int64_t>(0, h.from - 1), h.before});
+            for (size_t i = 0; i < keep.size(); ++i) if (keep[i]) c.points.push_back(h.points[i]);
+            setCurve(h.track, std::move(c));
+        }
+        setHeld(h, false);                           // its automation takes it back only now, with the new curve
+    }
 }
 
 void Arrange::beginRecording(int track, int64_t from, int64_t to) {
@@ -382,6 +666,7 @@ int Arrange::addTrack(const std::string& name, Source source) {
 
 void Arrange::removeTrack(int id) {
     std::erase_if(m_tracks, [id](const Track& t) { return t.id == id; });
+    for (Track& t : m_tracks) if (t.into == id) t.into = 0;
     publish();
 }
 void Arrange::renameTrack(int id, const std::string& name) { if (Track* t = find(id)) t->name = name; }
@@ -398,7 +683,7 @@ static void inOrder(Track& t) { std::stable_sort(t.clips.begin(), t.clips.end(),
 
 int Arrange::addClip(int track, std::shared_ptr<const Wave> wave, int64_t start) {
     Track* t = find(track);
-    if (!t || !wave || wave->frames < 1) return 0;
+    if (!t || t->source == Source::Group || !wave || wave->frames < 1) return 0;
     Clip c;
     c.id = m_next++;
     c.length = wave->frames;
@@ -479,7 +764,7 @@ int Arrange::duplicateClip(int track, int clip) {
 
 bool Arrange::moveClipTo(int fromTrack, int clip, int toTrack) {
     Track *a = find(fromTrack), *b = find(toTrack);
-    if (!a || !b || a == b) return false;
+    if (!a || !b || a == b || b->source == Source::Group) return false;
     for (size_t i = 0; i < a->clips.size(); ++i) if (a->clips[i].id == clip) {
         b->clips.push_back(a->clips[i]);
         a->clips.erase(a->clips.begin() + static_cast<std::ptrdiff_t>(i));
@@ -492,6 +777,7 @@ bool Arrange::moveClipTo(int fromTrack, int clip, int toTrack) {
 
 void Arrange::clear() {
     stop();
+    m_hands.clear();
     m_tracks.clear();
     m_takes.clear();
     m_partFrom = m_partTo = 0;
@@ -565,7 +851,7 @@ void Arrange::render(float* out, unsigned frames) {
         float* o = out + 2 * done;
         if ((!running && m_tail == 0) || m_plan->lanes.empty()) std::fill_n(o, 2 * n, 0.0f);
         else {
-            m_live->run(*m_plan, m_master, running ? m_at : -1, gate, o, n);
+            m_live->run(*m_plan, m_master, running ? m_at : kStopped, gate, o, n);
             m_master.loudness.store(static_cast<float>(m_live->shortTerm(o, n)), std::memory_order_relaxed);
             m_master.reduction.store(20 * std::log10(m_live->reduction + 1e-6f), std::memory_order_relaxed);
         }
@@ -610,33 +896,50 @@ double Arrange::loudness(const std::vector<float>& x) {
     return first > 0 ? toLufs(mean(toLufs(first) - 10)) : -120;
 }
 
+// Everything, from the beginning to the end of the echoes.
+std::vector<float> Arrange::run(Plan& plan, const Master& m, bool raw, std::atomic<double>* progress, double from, double part, const std::atomic<bool>* cancel) const {
+    Mixdown desk;
+    const int64_t end = length(), most = end + kRate * 10;
+    int64_t early = 0;                               // effects that hold the sound back are fed that much before
+    for (const auto& l : plan.lanes) early = std::max(early, l.ahead);
+    early = (early + rig::kMaxFrames - 1) / rig::kMaxFrames * rig::kMaxFrames;
+    float gate[rig::kMaxFrames], o[2 * rig::kMaxFrames];
+    std::fill_n(gate, rig::kMaxFrames, 1.0f);
+    std::vector<float> out;
+    int quiet = 0;
+    for (int64_t at = -early; at < most; at += rig::kMaxFrames) {
+        if (cancel && cancel->load()) return {};
+        desk.run(plan, m, at < end ? at : kStopped, gate, o, rig::kMaxFrames, raw);
+        if (at < 0) continue;
+        out.insert(out.end(), o, o + 2 * rig::kMaxFrames);
+        if (progress && (at & 0xFFFF) == 0) progress->store(from + part * static_cast<double>(at) / static_cast<double>(most));
+        float p = 0;
+        for (float v : o) p = std::max(p, std::fabs(v));
+        quiet = at >= end && p < .0001f ? quiet + 1 : 0;   // the echoes have died away
+        if (quiet > 40) break;
+    }
+    return out;
+}
+
+std::vector<float> Arrange::stem(int track, std::atomic<double>* progress, const std::atomic<bool>* cancel) const {
+    const auto plan = ownPlan(track);
+    Master m;
+    m.knob[Master::DelayTime].store(m_master.knob[Master::DelayTime].load());
+    auto x = run(*plan, m, true, progress, 0, 1, cancel);
+    if (progress) progress->store(1);
+    return x;
+}
+
 std::vector<float> Arrange::mixdown(double lufs, double& measured, std::atomic<double>* progress, const std::atomic<bool>* cancel) const {
-    const auto plan = makePlan();
     Master m;
     for (int i = 0; i < Master::KnobCount; ++i) m.knob[i].store(m_master.knob[i].load());
-    const int64_t end = length();
     std::vector<float> out;
-    float gate[rig::kMaxFrames];
-    std::fill_n(gate, rig::kMaxFrames, 1.0f);
     const int passes = lufs != 0 ? 4 : 1;
     if (lufs != 0) m.knob[Master::Volume].store(0);   // the loudness asked for decides
     for (int pass = 0; pass < passes; ++pass) {
-        Mixdown desk;
-        for (auto& l : plan->lanes) l.channel = std::make_shared<Channel>();   // not those being played
-        out.clear();
-        float o[2 * rig::kMaxFrames];
-        const int64_t most = end + kRate * 10;
-        int quiet = 0;
-        for (int64_t at = 0; at < most; at += rig::kMaxFrames) {
-            if (cancel && cancel->load()) return {};
-            desk.run(*plan, m, at < end ? at : -1, gate, o, rig::kMaxFrames);
-            out.insert(out.end(), o, o + 2 * rig::kMaxFrames);
-            if (progress && (at & 0xFFFF) == 0) progress->store((pass + static_cast<double>(at) / static_cast<double>(most)) / passes);
-            float p = 0;
-            for (float v : o) p = std::max(p, std::fabs(v));
-            quiet = at >= end && p < .0001f ? quiet + 1 : 0;   // the echoes have died away
-            if (quiet > 40) break;
-        }
+        const auto plan = ownPlan();                 // new each time: nothing left from the pass before
+        out = run(*plan, m, false, progress, static_cast<double>(pass) / passes, 1.0 / passes, cancel);
+        if (cancel && cancel->load()) return {};
         measured = loudness(out);
         if (lufs == 0 || std::fabs(measured - lufs) < .2 || measured < -69) break;
         m.knob[Master::Loudness].store(static_cast<float>(std::clamp(m.knob[Master::Loudness].load() + (lufs - measured) * 1.1, -30.0, 30.0)));
