@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "arrange/Arrange.h"
+#include "arrange/AudioLoop.h"
 #include "rig/Tune.h"
 #include "audio/AudioOutput.h"
 #include "audio/Looper.h"
@@ -96,6 +97,11 @@ public:
     bool rendering() const { return m_rendering; }
     // The whole sound of a clip again with its pitch corrected, in a new file (the first one stays).
     bool correctPitch(int track, int clip, const rig::PitchCorrector::Settings& s, QString& error);
+    // The loop of the instruments: a layer from the rig that is heard. Its tempo is the arrangement's.
+    arrange::AudioLoop& audioLoop() { return m_audioLoop; }
+    void recordAudioLoop(const QString& name);
+    // Each layer that is heard, TURNS times, on a new track at the playhead.
+    bool audioLoopToArrangement(int turns, QString& error);
     static QString recordingsFolder();
     bool addFile(const QString& path, arrange::Source source, const QString& trackName, qint64 at, QString& error);
     // The rig as JSON (projects, presets): blocks, knobs, files, cables. Loading one gives back what could not
@@ -320,6 +326,10 @@ private:
     bool m_rendering = false;
     std::thread m_renderer;
     std::atomic<bool> m_renderCancel{false};
+    mutable arrange::AudioLoop m_audioLoop;                // its layers get their files when a project is written
+    std::atomic<int> m_loopLate{1};
+    QJsonObject audioLoopData() const;
+    void loadAudioLoop(const QJsonObject& o);
     QJsonObject arrangeData() const;
     void loadArrange(const QJsonObject& o);
     InputChoice m_inputChoice;

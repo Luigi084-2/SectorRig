@@ -343,6 +343,149 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>AudioLoopPanel</name>
+    <message>
+        <source>Rec, play, Rec again: it goes round. Then each Rec puts a layer over it, with the guitar, the bass or the voice.</source>
+        <translation>Rec, играйте, снова Rec — луп пошёл. Каждый следующий Rec кладёт слой поверх: гитарой, басом или голосом.</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Луп</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Отменить</translation>
+    </message>
+    <message>
+        <source>Takes away the last layer (Ctrl+Z)</source>
+        <translation>Убирает последний слой (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Вернуть</translation>
+    </message>
+    <message>
+        <source>Brings it back</source>
+        <translation>Возвращает его</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистить</translation>
+    </message>
+    <message>
+        <source>Records the loop, closes it, then puts a layer over it (R, the pedal of the keyboard, or its Rec button)</source>
+        <translation>Записывает луп, замыкает его, затем кладёт слой поверх (R, педаль клавиатуры или её кнопка Rec)</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Пробел</translation>
+    </message>
+    <message>
+        <source>Free length</source>
+        <translation>Свободная длина</translation>
+    </message>
+    <message>
+        <source>1 bar</source>
+        <translation>1 такт</translation>
+    </message>
+    <message>
+        <source>%1 bars</source>
+        <translation>Тактов: %1</translation>
+    </message>
+    <message>
+        <source>Free: Rec closes the loop. In bars: a bar of count-in, then the loop closes by itself.</source>
+        <translation>Свободно: Rec замыкает луп. В тактах: такт отсчёта, затем луп замкнётся сам.</translation>
+    </message>
+    <message>
+        <source>Length of the loop</source>
+        <translation>Длина лупа</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>Темп:</translation>
+    </message>
+    <message>
+        <source>The same as in the arrangements</source>
+        <translation>Тот же, что в аранжировке</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>Метроном</translation>
+    </message>
+    <message>
+        <source>At the first note</source>
+        <translation>С первой ноты</translation>
+    </message>
+    <message>
+        <source>After Rec, the recording waits for you to play.</source>
+        <translation>После Rec запись ждёт, пока вы заиграете.</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>Луп → аранжировка</translation>
+    </message>
+    <message>
+        <source>Puts each layer on a track of the arrangement, as many times in a row as you say.</source>
+        <translation>Помещает каждый слой на дорожку аранжировки, сколько раз подряд скажете.</translation>
+    </message>
+    <message>
+        <source>Clear the loop</source>
+        <translation>Очистить луп</translation>
+    </message>
+    <message>
+        <source>The loop and its layers will be cleared.</source>
+        <translation>Луп и его слои будут удалены.</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>Луп в аранжировке</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>Сколько раз подряд?</translation>
+    </message>
+    <message>
+        <source>● Close the loop</source>
+        <translation>● Замкнуть луп</translation>
+    </message>
+    <message>
+        <source>● Keep the layer</source>
+        <translation>● Оставить слой</translation>
+    </message>
+    <message>
+        <source>● Give up</source>
+        <translation>● Отменить</translation>
+    </message>
+    <message>
+        <source>● Rec a layer</source>
+        <translation>● Rec: слой</translation>
+    </message>
+    <message>
+        <source>● Rec</source>
+        <translation>● Rec</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Стоп</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Играть</translation>
+    </message>
+    <message>
+        <source>Play: it begins with you</source>
+        <translation>Играйте: начнётся с вами</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 с</translation>
+    </message>
+    <message>
+        <source>Turn the input on first.</source>
+        <translation>Сначала включите вход.</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>

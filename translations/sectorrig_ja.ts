@@ -343,6 +343,149 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>AudioLoopPanel</name>
+    <message>
+        <source>Rec, play, Rec again: it goes round. Then each Rec puts a layer over it, with the guitar, the bass or the voice.</source>
+        <translation>Rec、演奏、もう一度 Rec でループします。その後は Rec ごとにギター、ベース、声を重ねます。</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>ループ</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>元に戻す</translation>
+    </message>
+    <message>
+        <source>Takes away the last layer (Ctrl+Z)</source>
+        <translation>最後のレイヤーを取り消します（Ctrl+Z）</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>やり直す</translation>
+    </message>
+    <message>
+        <source>Brings it back</source>
+        <translation>元に戻します</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <source>Records the loop, closes it, then puts a layer over it (R, the pedal of the keyboard, or its Rec button)</source>
+        <translation>ループを録音して閉じ、次に重ねます（R、キーボードのペダルまたは Rec ボタン）</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>スペース</translation>
+    </message>
+    <message>
+        <source>Free length</source>
+        <translation>自由な長さ</translation>
+    </message>
+    <message>
+        <source>1 bar</source>
+        <translation>1 小節</translation>
+    </message>
+    <message>
+        <source>%1 bars</source>
+        <translation>%1 小節</translation>
+    </message>
+    <message>
+        <source>Free: Rec closes the loop. In bars: a bar of count-in, then the loop closes by itself.</source>
+        <translation>自由：Rec でループを閉じます。小節：1小節のカウント後、自動で閉じます。</translation>
+    </message>
+    <message>
+        <source>Length of the loop</source>
+        <translation>ループの長さ</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>テンポ：</translation>
+    </message>
+    <message>
+        <source>The same as in the arrangements</source>
+        <translation>アレンジと同じです</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>メトロノーム</translation>
+    </message>
+    <message>
+        <source>At the first note</source>
+        <translation>最初の音から</translation>
+    </message>
+    <message>
+        <source>After Rec, the recording waits for you to play.</source>
+        <translation>Rec の後、演奏が始まるまで録音を待ちます。</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>ループ → アレンジ</translation>
+    </message>
+    <message>
+        <source>Puts each layer on a track of the arrangement, as many times in a row as you say.</source>
+        <translation>各レイヤーをアレンジのトラックに、指定した回数だけ続けて置きます。</translation>
+    </message>
+    <message>
+        <source>Clear the loop</source>
+        <translation>ループを消去</translation>
+    </message>
+    <message>
+        <source>The loop and its layers will be cleared.</source>
+        <translation>ループとそのレイヤーが消去されます。</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>ループをアレンジへ</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>何回続けますか？</translation>
+    </message>
+    <message>
+        <source>● Close the loop</source>
+        <translation>● ループを閉じる</translation>
+    </message>
+    <message>
+        <source>● Keep the layer</source>
+        <translation>● レイヤーを残す</translation>
+    </message>
+    <message>
+        <source>● Give up</source>
+        <translation>● やめる</translation>
+    </message>
+    <message>
+        <source>● Rec a layer</source>
+        <translation>● 重ねて Rec</translation>
+    </message>
+    <message>
+        <source>● Rec</source>
+        <translation>● Rec</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 再生</translation>
+    </message>
+    <message>
+        <source>Play: it begins with you</source>
+        <translation>演奏と同時に始まります</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Turn the input on first.</source>
+        <translation>先に入力をオンにしてください。</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>

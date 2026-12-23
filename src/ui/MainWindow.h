@@ -86,6 +86,7 @@ private:
     void tickHeader();
     void sendToArrangement(bool loop);
     int m_page = -1;
+    bool m_pedalDown = false;
     class HomeView* m_homeView = nullptr;
     class QStackedWidget* m_pages = nullptr;
     class QWidget* m_header = nullptr;

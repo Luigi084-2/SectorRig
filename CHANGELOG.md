@@ -3,6 +3,18 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.4 — 2026-12-23
+
+- The loop with the guitar, the bass and the voice: at the foot of their pages, the same loop for the three, up to 12
+  layers. Free length, or in bars with a count-in; start at the first note; undo and redo; mute and volume of each layer. /
+  La boucle à la guitare, à la basse et au chant : la même pour les trois, jusqu'à 12 couches.
+- R (Rec), Space (play, stop), Ctrl+Z; the pedal of the keyboard and its Rec, Play, Stop and Loop buttons too. / R, Espace,
+  Ctrl+Z ; la pédale du clavier et ses boutons aussi.
+- Layers fall where they were heard: the delay of the sound card is taken off. The loop closes without a click. / Chaque
+  couche tombe là où on l'a entendue, et la boucle se ferme sans clic.
+- *Loop → arrangement*: each layer on its own track. The loop is kept in projects. / *Boucle → arrangement* : chaque couche
+  sur sa piste. La boucle est gardée dans les projets.
+
 ## beta 0.3 — 2026-12-23
 
 - ASIO on Windows (*Sound output and latency*): the outputs and the inputs of the card through its own driver, its window of

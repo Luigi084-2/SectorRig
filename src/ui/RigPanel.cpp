@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "RigPanel.h"
 #include "TunerView.h"
+#include "AudioLoopPanel.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -174,6 +175,11 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     m_scroll->setWidget(m_view);
     m_scroll->setWidgetResizable(true);
     lay->addWidget(m_scroll, 1);
+    m_loop = new AudioLoopPanel(m_engine, this);
+    lay->addWidget(m_loop);
+    connect(m_loop, &AudioLoopPanel::changed, this, &RigPanel::changed);
+    connect(m_loop, &AudioLoopPanel::sent, this, &RigPanel::loopSent);
+    connect(m_loop, &AudioLoopPanel::aboutToRecord, this, [this] { if (m_tunerButton) m_tunerButton->setChecked(false); });   // heard again
 
     retranslate();
     connect(m_on, &QCheckBox::toggled, this, &RigPanel::applyInput);
@@ -251,6 +257,7 @@ void RigPanel::showEvent(QShowEvent* e) {
 }
 
 void RigPanel::retranslate() {
+    m_loop->setInstrument(instrumentName(m_instrument));
     m_on->setText(tr("&Input"));
     m_on->setToolTip(tr("Opens the input of the sound card. With a microphone, use headphones: the loudspeakers would feed back."));
     m_device->setAccessibleName(tr("Input device"));

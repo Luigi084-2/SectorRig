@@ -167,4 +167,115 @@ void Engine::loadArrange(const QJsonObject& o) {
     if (!missing.isEmpty()) emit arrangementProblem(QStringLiteral("not found: ") + missing.join(QStringLiteral(", ")));
 }
 
+// ---------------------------------------------------------------- the loop of the instruments
+
+static QByteArray stamp() { return QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss")).toUtf8(); }
+static float highest(const std::vector<float>& x) { float p = 0; for (float v : x) p = std::max(p, std::fabs(v)); return p; }
+
+void Engine::recordAudioLoop(const QString& name) {
+    const int live = m_rigLive.load();
+    if (live < 0) return;
+    // There and back through the card, and what the rig holds back.
+    m_loopLate.store(static_cast<int>(2 * latencyMs() * arrange::kRate / 1000) + m_rigs[static_cast<size_t>(live)].latency());
+    auto g = m_audioLoop.grid();
+    g.bpm = m_arrange.bpm();
+    g.beats = m_arrange.beats();
+    m_audioLoop.setGrid(g);
+    static const Source sources[] = {Source::Guitar, Source::Bass, Source::Voice};
+    m_audioLoop.record(sources[live], name.toStdString());
+}
+
+bool Engine::audioLoopToArrangement(int turns, QString& error) {
+    m_audioLoop.finish();
+    if (m_audioLoop.length() <= 0 || m_audioLoop.busy()) { error = QStringLiteral("the loop is still being recorded"); return false; }
+    QDir().mkpath(recordingsFolder());
+    const QString when = QString::fromUtf8(stamp());
+    m_arrange.remember();
+    const int64_t at = m_arrange.position();
+    int n = 0;
+    for (const auto& l : m_audioLoop.layers()) {
+        ++n;
+        if (l.sound->mute.load()) continue;
+        std::vector<float> x = m_audioLoop.render(l, turns);
+        const float peak = highest(x), k = peak > .999f ? .999f / peak : 1.0f;
+        if (k < 1) for (float& v : x) v *= k;
+        const QString path = QDir(recordingsFolder()).filePath(QStringLiteral("%1 loop %2 %3.flac").arg(when).arg(n).arg(QString::fromLatin1(kSources[static_cast<int>(l.source)])));
+        std::string e;
+        if (!arrange::saveStereo(path.toStdString(), x, e)) { error = QString::fromStdString(e); emit arrangementChanged(); return false; }
+        const int track = m_arrange.addTrack(l.name + " " + std::to_string(n), l.source);
+        const float volume = l.sound->volume.load() / k;
+        m_arrange.tracks().back().strip->knob[Strip::Volume].store(std::clamp(20 * std::log10(volume + 1e-6f), Strip::kMin[Strip::Volume], Strip::kMax[Strip::Volume]));
+        m_arrange.addClip(track, Wave::make(x, 2, path.toStdString()), at);
+    }
+    emit arrangementChanged();
+    return true;
+}
+
+QJsonObject Engine::audioLoopData() const {
+    const int64_t n = m_audioLoop.length();
+    QJsonArray layers;
+    const auto state = m_audioLoop.state();
+    const bool writing = m_audioLoop.busy() || state == arrange::AudioLoop::State::Overdub;
+    for (const auto& l : std::vector<arrange::AudioLoop::Layer>(m_audioLoop.layers())) {
+        if (n <= 0) break;
+        QString file = QString::fromStdString(l.file);
+        float scale = l.scale;
+        if (file.isEmpty()) {
+            if (writing && l.id == m_audioLoop.layers().back().id) continue;   // not finished: the next time
+            std::vector<float> x = m_audioLoop.render(l, 1);
+            const float peak = highest(x);
+            scale = peak > .999f ? peak / .999f : 1.0f;
+            if (scale > 1) for (float& v : x) v /= scale;
+            const QString folder = QDir(recordingsFolder()).filePath(QStringLiteral("loops"));
+            QDir().mkpath(folder);
+            const QString base = QString::fromUtf8(stamp()) + QLatin1Char(' ') + QString::fromLatin1(kSources[static_cast<int>(l.source)]);
+            file = QDir(folder).filePath(base + QStringLiteral(".flac"));
+            for (int k = 2; QFileInfo::exists(file); ++k) file = QDir(folder).filePath(base + QStringLiteral(" %1.flac").arg(k));
+            std::string e;
+            if (!arrange::saveStereo(file.toStdString(), x, e)) continue;
+            m_audioLoop.setFile(l.id, file.toStdString(), scale);
+        }
+        layers.append(QJsonObject{{QStringLiteral("file"), file}, {QStringLiteral("scale"), static_cast<double>(scale)}, {QStringLiteral("name"), QString::fromStdString(l.name)},
+                                  {QStringLiteral("source"), QString::fromLatin1(kSources[static_cast<int>(l.source)])},
+                                  {QStringLiteral("volume"), std::round(l.sound->volume.load() * 1000.0) / 1000.0}, {QStringLiteral("mute"), l.sound->mute.load()}});
+    }
+    if (layers.isEmpty()) return {};
+    return {{QStringLiteral("length"), static_cast<qint64>(n)}, {QStringLiteral("layers"), layers}};
+}
+
+void Engine::loadAudioLoop(const QJsonObject& o) {
+    m_audioLoop.clear();
+    const int64_t n = o.value(QStringLiteral("length")).toInteger();
+    if (n <= 0 || n > arrange::AudioLoop::kLongest + arrange::kRate) return;
+    std::vector<arrange::AudioLoop::Layer> layers;
+    QStringList missing;
+    for (const QJsonValue& v : o.value(QStringLiteral("layers")).toArray()) {
+        const QJsonObject d = v.toObject();
+        const QString file = d.value(QStringLiteral("file")).toString();
+        std::string error;
+        auto wave = Wave::load(file.toStdString(), error);
+        if (!wave) wave = Wave::load(QDir(recordingsFolder()).filePath(QStringLiteral("loops/") + QFileInfo(file).fileName()).toStdString(), error);
+        if (!wave) { missing << file; continue; }
+        arrange::AudioLoop::Layer l;
+        for (int i = 0; i < 3; ++i) if (d.value(QStringLiteral("source")).toString() == QLatin1String(kSources[i])) l.source = static_cast<Source>(i);
+        l.name = d.value(QStringLiteral("name")).toString().toStdString();
+        l.file = file.toStdString();
+        l.scale = std::clamp(static_cast<float>(d.value(QStringLiteral("scale")).toDouble(1)), 0.0f, 100.0f);
+        l.sound = std::make_shared<arrange::AudioLoop::Sound>(n);
+        if (!l.sound->room) return;
+        for (int64_t i = 0; i < std::min(n, wave->frames); ++i) {
+            const float a = wave->at(i, 0) * l.scale, b = wave->at(i, 1) * l.scale;
+            l.sound->data[static_cast<size_t>(2 * i)] = a;
+            l.sound->data[static_cast<size_t>(2 * i + 1)] = b;
+            auto& p = l.sound->peaks[static_cast<size_t>(i / arrange::AudioLoop::kPeak)];
+            p.store(std::max({p.load(), std::fabs(a), std::fabs(b)}));
+        }
+        l.sound->volume.store(std::clamp(static_cast<float>(d.value(QStringLiteral("volume")).toDouble(1)), 0.0f, 2.0f));
+        l.sound->mute.store(d.value(QStringLiteral("mute")).toBool());
+        layers.push_back(std::move(l));
+    }
+    m_audioLoop.restore(n, std::move(layers));
+    if (!missing.isEmpty()) emit arrangementProblem(QStringLiteral("not found: ") + missing.join(QStringLiteral(", ")));
+}
+
 } // namespace rt::audio

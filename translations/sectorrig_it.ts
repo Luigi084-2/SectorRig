@@ -343,6 +343,149 @@ Loudness: %2 LUFS</translation>
     </message>
 </context>
 <context>
+    <name>AudioLoopPanel</name>
+    <message>
+        <source>Rec, play, Rec again: it goes round. Then each Rec puts a layer over it, with the guitar, the bass or the voice.</source>
+        <translation>Rec, suonate, ancora Rec: gira. Ogni Rec successivo aggiunge uno strato, con la chitarra, il basso o la voce.</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Loop</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Takes away the last layer (Ctrl+Z)</source>
+        <translation>Toglie l'ultimo strato (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Ripristina</translation>
+    </message>
+    <message>
+        <source>Brings it back</source>
+        <translation>Lo rimette</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <source>Records the loop, closes it, then puts a layer over it (R, the pedal of the keyboard, or its Rec button)</source>
+        <translation>Registra il loop, lo chiude, poi aggiunge uno strato (R, il pedale della tastiera o il suo tasto Rec)</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Spazio</translation>
+    </message>
+    <message>
+        <source>Free length</source>
+        <translation>Durata libera</translation>
+    </message>
+    <message>
+        <source>1 bar</source>
+        <translation>1 battuta</translation>
+    </message>
+    <message>
+        <source>%1 bars</source>
+        <translation>%1 battute</translation>
+    </message>
+    <message>
+        <source>Free: Rec closes the loop. In bars: a bar of count-in, then the loop closes by itself.</source>
+        <translation>Libera: Rec chiude il loop. In battute: una battuta di conteggio, poi il loop si chiude da solo.</translation>
+    </message>
+    <message>
+        <source>Length of the loop</source>
+        <translation>Durata del loop</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>Tempo:</translation>
+    </message>
+    <message>
+        <source>The same as in the arrangements</source>
+        <translation>Lo stesso degli arrangiamenti</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>Metronomo</translation>
+    </message>
+    <message>
+        <source>At the first note</source>
+        <translation>Alla prima nota</translation>
+    </message>
+    <message>
+        <source>After Rec, the recording waits for you to play.</source>
+        <translation>Dopo Rec, la registrazione aspetta che suoniate.</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>Loop → arrangiamento</translation>
+    </message>
+    <message>
+        <source>Puts each layer on a track of the arrangement, as many times in a row as you say.</source>
+        <translation>Mette ogni strato su una traccia dell'arrangiamento, quante volte di seguito volete.</translation>
+    </message>
+    <message>
+        <source>Clear the loop</source>
+        <translation>Cancella il loop</translation>
+    </message>
+    <message>
+        <source>The loop and its layers will be cleared.</source>
+        <translation>Il loop e i suoi strati saranno cancellati.</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>Il loop nell'arrangiamento</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>Quante volte di seguito?</translation>
+    </message>
+    <message>
+        <source>● Close the loop</source>
+        <translation>● Chiudi il loop</translation>
+    </message>
+    <message>
+        <source>● Keep the layer</source>
+        <translation>● Tieni lo strato</translation>
+    </message>
+    <message>
+        <source>● Give up</source>
+        <translation>● Rinuncia</translation>
+    </message>
+    <message>
+        <source>● Rec a layer</source>
+        <translation>● Rec uno strato</translation>
+    </message>
+    <message>
+        <source>● Rec</source>
+        <translation>● Rec</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Ferma</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Riproduci</translation>
+    </message>
+    <message>
+        <source>Play: it begins with you</source>
+        <translation>Suonate: parte con voi</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>Turn the input on first.</source>
+        <translation>Attivate prima l'ingresso.</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>

@@ -226,9 +226,11 @@ void Engine::openOutput() {
                         out[i] = a <= .8f ? x : std::copysign(.8f + .2f * std::tanh((a - .8f) / .2f), x);
                     }
                 }
+                const bool played = m_wetFrames == frames;
                 m_wetFrames = 0;
                 if (2 * frames <= m_tracks.size()) {
                     m_arrange.render(m_tracks.data(), frames);
+                    m_audioLoop.process(played ? m_wet.data() : nullptr, played ? m_dry.data() : nullptr, m_tracks.data(), frames, m_loopLate.load(std::memory_order_relaxed));
                     for (unsigned i = 0; i < 2 * frames; ++i) {
                         const float x = out[i] + m_tracks[i], a = std::fabs(x);
                         out[i] = a <= .9f ? x : std::copysign(.9f + .1f * std::tanh((a - .9f) / .1f), x);

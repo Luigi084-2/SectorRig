@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.3.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.4.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "beta 0.3")
+set(SECTORRIG_VERSION_LABEL "beta 0.4")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -222,7 +222,7 @@ else()
 endif()
 
 # --- The arrangement: tracks, clips, mixing desk, master (C++ only) ---
-add_library(rt_arrange STATIC src/arrange/Arrange.cpp src/arrange/Arrange.h src/arrange/Wave.cpp src/arrange/Wave.h)
+add_library(rt_arrange STATIC src/arrange/AudioLoop.cpp src/arrange/AudioLoop.h src/arrange/Arrange.cpp src/arrange/Arrange.h src/arrange/Wave.cpp src/arrange/Wave.h)
 target_include_directories(rt_arrange PUBLIC src)
 target_link_libraries(rt_arrange PUBLIC rt_rig PRIVATE ${SECTORRIG_SNDFILE})
 if(NOT MSVC)
@@ -253,6 +253,7 @@ add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/ui/RigView.cpp src/ui/RigView.h
     src/ui/HomeView.cpp src/ui/HomeView.h
     src/ui/TunerView.cpp src/ui/TunerView.h
+    src/ui/AudioLoopPanel.cpp src/ui/AudioLoopPanel.h
     src/ui/InstrumentModels.cpp src/ui/InstrumentModels.h
     src/ui/ArrangePanel.cpp src/ui/ArrangePanel.h
     src/ui/TimelineView.cpp src/ui/TimelineView.h
@@ -385,6 +386,10 @@ add_test(NAME test_asio COMMAND test_asio)
 add_executable(test_tune tests/test_tune.cpp)
 target_link_libraries(test_tune PRIVATE rt_rig)
 add_test(NAME test_tune COMMAND test_tune)
+
+add_executable(test_audioloop tests/test_audioloop.cpp)
+target_link_libraries(test_audioloop PRIVATE rt_arrange Threads::Threads)
+add_test(NAME test_audioloop COMMAND test_audioloop)
 
 add_executable(test_arrange tests/test_arrange.cpp)
 target_link_libraries(test_arrange PRIVATE rt_arrange ${SECTORRIG_SNDFILE} Threads::Threads)

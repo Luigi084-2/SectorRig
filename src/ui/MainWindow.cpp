@@ -49,6 +49,7 @@
 #include "ArrangePanel.h"
 #include "HomeView.h"
 #include "RigPanel.h"
+#include "AudioLoopPanel.h"
 #include "ScorePanel.h"
 #include "SoundPanel.h"
 #include "SurfaceView.h"
@@ -132,6 +133,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
         auto& rig = m_rigs[static_cast<size_t>(i)];
         rig = new RigPanel(m_engine, static_cast<rt::rig::Instrument>(i));
         connect(rig, &RigPanel::changed, this, [this] { projectEdited(); });
+        connect(rig, &RigPanel::loopSent, this, [this] { goTo(static_cast<int>(Place::Arrange)); });
         m_pages->addWidget(rig);
     }
 
@@ -211,7 +213,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(m_toArrange, &QPushButton::clicked, this, [this] { goTo(static_cast<int>(Place::Arrange)); });
     connect(m_loopToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(true); });
     connect(m_takeToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(false); });
-    connect(m_stopLoop, &QPushButton::clicked, m_engine, &Engine::loopStop);
+    connect(m_stopLoop, &QPushButton::clicked, this, [this] { m_engine->loopStop(); m_engine->audioLoop().stop(); tickHeader(); });
     connect(m_playTracks, &QPushButton::clicked, this, [this] {
         auto& a = m_engine->arrange();
         a.playing() ? a.stop() : a.play();
@@ -346,6 +348,13 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(m_device, &MiniLabDevice::buttonChanged, this, [this](int button, bool down) {
         if (!down) return;
         m_surface->setTransport(transportName(button));
+        if (m_page >= 0 && m_page < 3) {   // on the page of an instrument, its loop
+            AudioLoopPanel* loop = m_rigs[static_cast<size_t>(m_page)]->loop();
+            if (button == CS_BTN_RECORD) return loop->record();
+            if (button == CS_BTN_PLAY) return loop->play();
+            if (button == CS_BTN_STOP) return loop->stop();
+            if (button == CS_BTN_LOOP) return loop->undo();
+        }
         switch (button) {
         case CS_BTN_RECORD: m_engine->loopRecord(); break;
         case CS_BTN_PLAY: m_engine->loopTogglePlay(); break;
@@ -435,6 +444,12 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
         m_surface->setPitchBend(value);
     });
     connect(m_device, &MiniLabDevice::controlChanged, this, [this](int, int cc, int value) {
+        if (cc == 64 && m_page >= 0 && m_page < 3) {   // both hands on the guitar: the pedal of the keyboard is Rec
+            const bool down = value >= 64;
+            if (down && !m_pedalDown) m_rigs[static_cast<size_t>(m_page)]->loop()->record();
+            m_pedalDown = down;
+            return;
+        }
         m_engine->control(cc, value);
         if (cc == 1) m_surface->setModulation(value);
         else if (cc == 64) m_surface->setSustain(value >= 64);
@@ -491,7 +506,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
 }
 
 void MainWindow::goTo(int page) {
-    if (m_page >= 0 && m_page < 3) m_rigs[static_cast<size_t>(m_page)]->stopRecording();   // it goes to the arrangement
+    if (m_page >= 0 && m_page < 3) {
+        m_rigs[static_cast<size_t>(m_page)]->stopRecording();   // it goes to the arrangement
+        m_engine->audioLoop().finish();                         // the layer under way is kept, the loop goes on
+    }
     m_page = page;
     if (page >= 0) {
         QSettings().setValue(QStringLiteral("window/place"), page);
@@ -533,7 +551,10 @@ void MainWindow::tickHeader() {
     using State = rt::audio::Looper::State;
     const bool keys = m_page == static_cast<int>(Place::Keys), arrange = m_page == static_cast<int>(Place::Arrange);
     const auto& a = m_engine->arrange();
-    m_stopLoop->setVisible(!keys && m_engine->looper().state() == State::Playing);
+    const bool rig = m_page < 3;
+    auto& audio = m_engine->audioLoop();
+    if (!rig) audio.poll();   // its panel does it on the other pages
+    m_stopLoop->setVisible((!keys && m_engine->looper().state() == State::Playing) || (!rig && audio.state() == rt::arrange::AudioLoop::State::Playing));
     m_loopToArrange->setVisible(keys);
     m_takeToArrange->setVisible(keys);
     m_loopToArrange->setEnabled(!m_engine->rendering() && !m_engine->looper().layers().empty());
@@ -633,7 +654,7 @@ void MainWindow::showTitle() {
 }
 
 void MainWindow::newProject() {
-    const bool something = !m_engine->looper().layers().empty() || !m_engine->lastTake().empty() || !m_engine->arrange().tracks().empty();
+    const bool something = !m_engine->looper().layers().empty() || !m_engine->lastTake().empty() || !m_engine->arrange().tracks().empty() || !m_engine->audioLoop().layers().empty();
     if (something && !Dialogs::confirm(this, tr("New project"),
                                        tr("The arrangement, the loop and the last recording will be cleared (the projects you saved and the "
                                           "sound files stay). Start a new project?"),

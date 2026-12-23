@@ -343,6 +343,149 @@ Puissance : %2 LUFS</translation>
     </message>
 </context>
 <context>
+    <name>AudioLoopPanel</name>
+    <message>
+        <source>Rec, play, Rec again: it goes round. Then each Rec puts a layer over it, with the guitar, the bass or the voice.</source>
+        <translation>Rec, jouez, Rec encore : ça tourne. Chaque Rec suivant pose une couche par-dessus, à la guitare, à la basse ou au chant.</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Boucle</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Takes away the last layer (Ctrl+Z)</source>
+        <translation>Enlève la dernière couche (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Rétablir</translation>
+    </message>
+    <message>
+        <source>Brings it back</source>
+        <translation>La remet</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Effacer</translation>
+    </message>
+    <message>
+        <source>Records the loop, closes it, then puts a layer over it (R, the pedal of the keyboard, or its Rec button)</source>
+        <translation>Enregistre la boucle, la ferme, puis pose une couche par-dessus (R, la pédale du clavier ou son bouton Rec)</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Espace</translation>
+    </message>
+    <message>
+        <source>Free length</source>
+        <translation>Longueur libre</translation>
+    </message>
+    <message>
+        <source>1 bar</source>
+        <translation>1 mesure</translation>
+    </message>
+    <message>
+        <source>%1 bars</source>
+        <translation>%1 mesures</translation>
+    </message>
+    <message>
+        <source>Free: Rec closes the loop. In bars: a bar of count-in, then the loop closes by itself.</source>
+        <translation>Libre : Rec ferme la boucle. En mesures : une mesure de décompte, puis la boucle se ferme toute seule.</translation>
+    </message>
+    <message>
+        <source>Length of the loop</source>
+        <translation>Longueur de la boucle</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>Tempo :</translation>
+    </message>
+    <message>
+        <source>The same as in the arrangements</source>
+        <translation>Le même que dans les arrangements</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>Métronome</translation>
+    </message>
+    <message>
+        <source>At the first note</source>
+        <translation>À la première note</translation>
+    </message>
+    <message>
+        <source>After Rec, the recording waits for you to play.</source>
+        <translation>Après Rec, l'enregistrement attend que vous jouiez.</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>Boucle → arrangement</translation>
+    </message>
+    <message>
+        <source>Puts each layer on a track of the arrangement, as many times in a row as you say.</source>
+        <translation>Met chaque couche sur une piste de l'arrangement, autant de fois de suite que vous le dites.</translation>
+    </message>
+    <message>
+        <source>Clear the loop</source>
+        <translation>Effacer la boucle</translation>
+    </message>
+    <message>
+        <source>The loop and its layers will be cleared.</source>
+        <translation>La boucle et ses couches seront effacées.</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>La boucle dans l'arrangement</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>Combien de fois de suite ?</translation>
+    </message>
+    <message>
+        <source>● Close the loop</source>
+        <translation>● Fermer la boucle</translation>
+    </message>
+    <message>
+        <source>● Keep the layer</source>
+        <translation>● Garder la couche</translation>
+    </message>
+    <message>
+        <source>● Give up</source>
+        <translation>● Renoncer</translation>
+    </message>
+    <message>
+        <source>● Rec a layer</source>
+        <translation>● Rec une couche</translation>
+    </message>
+    <message>
+        <source>● Rec</source>
+        <translation>● Rec</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Arrêter</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Lire</translation>
+    </message>
+    <message>
+        <source>Play: it begins with you</source>
+        <translation>Jouez : ça part avec vous</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>Turn the input on first.</source>
+        <translation>Activez d'abord l'entrée.</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>

@@ -343,6 +343,149 @@ Intensidade: %2 LUFS</translation>
     </message>
 </context>
 <context>
+    <name>AudioLoopPanel</name>
+    <message>
+        <source>Rec, play, Rec again: it goes round. Then each Rec puts a layer over it, with the guitar, the bass or the voice.</source>
+        <translation>Rec, toque, Rec de novo: fica rodando. Cada Rec seguinte põe uma camada por cima, com a guitarra, o baixo ou a voz.</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>Loop</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Takes away the last layer (Ctrl+Z)</source>
+        <translation>Tira a última camada (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>Refazer</translation>
+    </message>
+    <message>
+        <source>Brings it back</source>
+        <translation>Traz de volta</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Records the loop, closes it, then puts a layer over it (R, the pedal of the keyboard, or its Rec button)</source>
+        <translation>Grava o loop, fecha-o e depois põe uma camada por cima (R, o pedal do teclado ou o botão Rec dele)</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Espaço</translation>
+    </message>
+    <message>
+        <source>Free length</source>
+        <translation>Duração livre</translation>
+    </message>
+    <message>
+        <source>1 bar</source>
+        <translation>1 compasso</translation>
+    </message>
+    <message>
+        <source>%1 bars</source>
+        <translation>%1 compassos</translation>
+    </message>
+    <message>
+        <source>Free: Rec closes the loop. In bars: a bar of count-in, then the loop closes by itself.</source>
+        <translation>Livre: Rec fecha o loop. Em compassos: um compasso de contagem, depois o loop fecha sozinho.</translation>
+    </message>
+    <message>
+        <source>Length of the loop</source>
+        <translation>Duração do loop</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>Andamento:</translation>
+    </message>
+    <message>
+        <source>The same as in the arrangements</source>
+        <translation>O mesmo dos arranjos</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>Metrônomo</translation>
+    </message>
+    <message>
+        <source>At the first note</source>
+        <translation>Na primeira nota</translation>
+    </message>
+    <message>
+        <source>After Rec, the recording waits for you to play.</source>
+        <translation>Depois de Rec, a gravação espera você tocar.</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>Loop → arranjo</translation>
+    </message>
+    <message>
+        <source>Puts each layer on a track of the arrangement, as many times in a row as you say.</source>
+        <translation>Põe cada camada numa pista do arranjo, quantas vezes seguidas quiser.</translation>
+    </message>
+    <message>
+        <source>Clear the loop</source>
+        <translation>Apagar o loop</translation>
+    </message>
+    <message>
+        <source>The loop and its layers will be cleared.</source>
+        <translation>O loop e as suas camadas serão apagados.</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>O loop no arranjo</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>Quantas vezes seguidas?</translation>
+    </message>
+    <message>
+        <source>● Close the loop</source>
+        <translation>● Fechar o loop</translation>
+    </message>
+    <message>
+        <source>● Keep the layer</source>
+        <translation>● Manter a camada</translation>
+    </message>
+    <message>
+        <source>● Give up</source>
+        <translation>● Desistir</translation>
+    </message>
+    <message>
+        <source>● Rec a layer</source>
+        <translation>● Rec uma camada</translation>
+    </message>
+    <message>
+        <source>● Rec</source>
+        <translation>● Rec</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Parar</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Tocar</translation>
+    </message>
+    <message>
+        <source>Play: it begins with you</source>
+        <translation>Toque: começa com você</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <source>Turn the input on first.</source>
+        <translation>Ligue primeiro a entrada.</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>

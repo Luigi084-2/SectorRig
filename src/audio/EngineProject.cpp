@@ -189,6 +189,7 @@ QJsonObject Engine::projectData() const {
     for (int i = 0; i < rig::kInstruments; ++i) rigs.insert(QString::fromLatin1(names[i]), rigData(static_cast<rig::Instrument>(i)));
     o.insert(QStringLiteral("rigs"), rigs);
     o.insert(QStringLiteral("arrangement"), arrangeData());
+    o.insert(QStringLiteral("audioLoop"), audioLoopData());
 
     if (!m_lastTake.empty()) {
         QJsonObject t;
@@ -222,6 +223,7 @@ bool Engine::loadProject(const QJsonObject& data, QString& error) {
     for (int i = 0; i < rig::kInstruments; ++i)
         if (rigs.contains(QString::fromLatin1(names[i]))) loadRig(static_cast<rig::Instrument>(i), rigs.value(QString::fromLatin1(names[i])).toObject());
     loadArrange(data.value(QStringLiteral("arrangement")).toObject());
+    loadAudioLoop(data.value(QStringLiteral("audioLoop")).toObject());
     if (!m_synth) {   // the sounds are not loaded yet: as soon as they are
         m_pendingProject = data;
         return true;
@@ -332,6 +334,7 @@ void Engine::newProject() {
     if (m_recorder.recording()) stopTake();
     m_looper.clear();
     m_arrange.clear();
+    m_audioLoop.clear();
     emit arrangementChanged();
     m_lastTake = Performance();
     resetSoundControls();

@@ -5,11 +5,11 @@
 **A free musical Swiss army knife: choose your instrument, choose its sound, record it, arrange it, mix it, master it.**
 By **Luigi LAPLACE**. *[Version française plus bas](#français).*
 
-## Download: beta 0.3
+## Download: beta 0.4
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.3.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.3-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.3-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done |
+| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.4.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.4-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.4-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done |
 
 [All versions and what changed](https://github.com/Luigi084-2/SectorRig/releases) · Linux: make the file executable, then run it · macOS: not notarised, so the first
 time open it from *System Settings > Privacy & Security > Open Anyway*, and allow the microphone
@@ -34,6 +34,13 @@ page, with only the equipment made for it.
 - **ASIO** on Windows: the shortest delay, through the driver of your sound card.
 - 31 presets and your own. Recording to 24-bit FLAC, with the instrument alone in a second file.
 
+**Loop**: at the foot of the guitar, bass and vocals pages, one loop for the three: a riff on the guitar, the bass over it,
+then the voice, up to 12 layers. Free length or in bars with a count-in, start at the first note, undo, volume of each layer,
+then to the arrangement. Keys R and Space, or the pedal and the Rec button of an Arturia keyboard. The delay of the sound
+card is taken off: a layer falls where you heard it.
+
+![A loop with a guitar, a bass and a voice](docs/images/en-loop.png)
+
 **Keyboard**: everything Ritournelle 1.0 does (Arturia keyboards, 300 sounds, SFZ, drum pads, MIDI loops, scores).
 
 **Arrangements**: every recording comes here by itself, on its own track, and the tracks already there can play while you
@@ -46,8 +53,8 @@ WAV, MP3 or Opus, as mixed or at -14 or -9 LUFS.
 The amplifiers are simplified models inspired by families of amplifiers, under names of our own: they are not
 measurements of a given one. For that, load a NAM capture.
 
-**Known limits**: the loop records keys, not yet guitar,
-bass or voice; live pitch correction holds the voice back by 15 to 36 ms, depending on its range. The home screen uses OpenGL 2; without it, the same cards are shown as
+**Known limits**: the loop of the keyboard (MIDI) and the one of the instruments (sound) are two loops, not kept in step;
+live pitch correction holds the voice back by 15 to 36 ms, depending on its range. The home screen uses OpenGL 2; without it, the same cards are shown as
 pictures.
 
 SectorRig is a fork of [Ritournelle](https://github.com/Luigi084/Ritournelle), the free looper for Arturia keyboards: it opens
@@ -63,8 +70,8 @@ ASIO is a trademark and software of Steinberg Media Technologies GmbH.
 |---|---|
 | beta 0.1 | Audio input, amplifiers, pedals, NAM captures, recording |
 | beta 0.2 | Home screen in 3D, a page for each instrument, vocals, arrangements, mixing desk, master |
-| **beta 0.3** | ASIO on Windows, pitch correction, tuner |
-| Next | Loops with the guitar, the bass and the voice |
+| beta 0.3 | ASIO on Windows, pitch correction, tuner |
+| **beta 0.4** | Loops with the guitar, the bass and the voice |
 
 ## Build
 
@@ -86,11 +93,11 @@ MiniLab, KeyLab and Arturia are trademarks of Arturia; SectorRig is not affiliat
 
 **Un couteau suisse musical libre : choisissez votre instrument, son son, enregistrez, arrangez, mixez, masterisez.**
 
-### Télécharger la bêta 0.3
+### Télécharger la bêta 0.4
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.3.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.3-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.3-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie |
+| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.4.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.4-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.4-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie |
 
 [Toutes les versions et leurs nouveautés](https://github.com/Luigi084-2/SectorRig/releases) · Linux : rendez le fichier exécutable, puis lancez-le · macOS : application
 non notariée, à ouvrir la première fois par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*
@@ -104,18 +111,22 @@ page, avec seulement le matériel fait pour lui.
 - **Basse** : ses 5 amplis, 5 baffles et 13 pédales, dont une saturation qui garde le grave.
 - **Accordeur** : guitare 6, 7 ou 8 cordes, basse 4, 5 ou 6 ; accordage standard, plus grave, drops et open.
 - **Chant** : correction de justesse (« autotune »), 3 préamplis micro, dé-esseur, compresseur, doubleur, réverbes, échos, effet radio.
+- **Boucle** : une seule pour la guitare, la basse et le chant, jusqu'à 12 couches. Longueur libre ou en mesures avec
+  décompte, départ à la première note, annulation, volume de chaque couche, envoi dans l'arrangement. Touches R et Espace, ou
+  la pédale et le bouton Rec d'un clavier Arturia.
 - **Clavier** : tout ce que fait Ritournelle 1.0 (sons, boucles, partitions, claviers Arturia).
 - **Arrangements** : chaque enregistrement y arrive tout seul sur sa piste. On déplace, coupe, fond et duplique les
   blocs, puis on mixe (volume, panoramique, égaliseur, compresseur, réverbe, écho) et on finit au master (égaliseur,
   compresseur, limiteur, LUFS). Export en FLAC, WAV, MP3 ou Opus.
 
+![La boucle](docs/images/fr-loop.png)
 ![Le chant](docs/images/fr-vocals.png)
 ![L'arrangement et la table de mixage](docs/images/fr-mix.png)
 
 - **ASIO** sous Windows, par le pilote de votre carte son.
 
-**Limites connues** : la boucle enregistre le clavier,
-pas encore la guitare, la basse ni le chant ; en direct, la correction de justesse retarde la voix de 15 à 36 ms selon sa tessiture.
+**Limites connues** : la boucle du clavier (MIDI) et celle des instruments (son) sont deux boucles distinctes, non
+synchronisées ; en direct, la correction de justesse retarde la voix de 15 à 36 ms selon sa tessiture.
 
 SectorRig est un fork de [Ritournelle](https://github.com/Luigi084/Ritournelle), le looper libre pour claviers Arturia : il
 ouvre ses projets (`.rit`) et enregistre les siens (`.srig`). Les deux logiciels peuvent être installés côte à côte.

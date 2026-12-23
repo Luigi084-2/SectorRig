@@ -55,6 +55,20 @@ int main(int argc, char** argv) {
         a.tracks()[0].strip->mute.store(true);
         a.master().knob[rt::arrange::Master::Glue].store(6);
         a.setClick(false, 132, 3);
+        {   // A loop of two layers, one louder than a file can hold.
+            std::vector<rt::arrange::AudioLoop::Layer> ls;
+            for (int k = 0; k < 2; ++k) {
+                rt::arrange::AudioLoop::Layer l;
+                l.source = k ? rt::arrange::Source::Bass : rt::arrange::Source::Guitar;
+                l.name = k ? "Basse" : "Guitare";
+                l.sound = std::make_shared<rt::arrange::AudioLoop::Sound>(30000);
+                for (int i = 0; i < 60000; ++i) l.sound->data[i] = (k ? 1.6f : .3f) * static_cast<float>(std::sin(i / 2 * .03));
+                l.sound->volume = k ? .25f : 1.0f;
+                l.sound->mute = k == 0;
+                ls.push_back(l);
+            }
+            e.audioLoop().restore(30000, ls);
+        }
         saved = QJsonDocument::fromJson(QJsonDocument(e.projectData()).toJson()).object();
     }
     {
@@ -73,6 +87,21 @@ int main(int argc, char** argv) {
             CHECK(a.tracks()[0].strip->knob[rt::arrange::Strip::Pan].load() == -40 && a.tracks()[0].strip->mute.load());
         } else CHECK(!"clip");
         CHECK(a.master().knob[rt::arrange::Master::Glue].load() == 6 && a.bpm() == 132 && a.beats() == 3);
+        {
+            const auto& ls = e.audioLoop().layers();
+            CHECK(ls.size() == 2 && e.audioLoop().length() == 30000);
+            if (ls.size() == 2) {
+                CHECK(ls[0].name == "Guitare" && ls[0].sound->mute && ls[1].source == rt::arrange::Source::Bass && ls[1].sound->volume == .25f);
+                double w = 0;
+                for (int i = 0; i < 60000; ++i) w = std::max<double>(w, std::fabs(ls[1].sound->data[i] - 1.6f * static_cast<float>(std::sin(i / 2 * .03))));
+                CHECK(w < 1e-5);
+            }
+            CHECK(e.audioLoopToArrangement(3, why));     // the layer that is heard only, three times, at the same level
+            CHECK(e.arrange().tracks().size() == 2 && e.arrange().tracks()[1].clips[0].length == 90000);
+            const double db = e.arrange().tracks()[1].strip->knob[0].load() + 20 * std::log10(e.arrange().tracks()[1].clips[0].wave->peaks[9]);
+            CHECK(std::fabs(db - 20 * std::log10(.25 * 1.6)) < .05);
+            CHECK(e.arrange().undo() && e.arrange().tracks().size() == 1);
+        }
         // Beta 0.1: one rig, no arrangement.
         QJsonObject old = saved;
         old.insert(QStringLiteral("rig"), saved.value(QStringLiteral("rigs")).toObject().value(QStringLiteral("bass")));

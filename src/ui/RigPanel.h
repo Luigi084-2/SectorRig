@@ -20,9 +20,11 @@ public:
     static QString instrumentName(rt::rig::Instrument i);
     static int factoryPresets(rt::rig::Instrument i);
     void loadPreset(int factory);
+    class AudioLoopPanel* loop() const { return m_loop; }
 
 signals:
     void recorded();                        // a recording was put in the arrangement
+    void loopSent();                        // the loop was put in the arrangement
     void changed();                         // something a project keeps
 
 protected:
@@ -51,6 +53,7 @@ private:
     RigView* m_view;
     class QScrollArea* m_scroll;
     class QCheckBox *m_on, *m_along;
+    class AudioLoopPanel* m_loop;
     class QPushButton* m_tunerButton = nullptr;
     class TunerView* m_tuner = nullptr;      // guitar and bass
     void showTuner(bool on);

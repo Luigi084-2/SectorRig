@@ -343,6 +343,149 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>AudioLoopPanel</name>
+    <message>
+        <source>Rec, play, Rec again: it goes round. Then each Rec puts a layer over it, with the guitar, the bass or the voice.</source>
+        <translation>按 Rec，演奏，再按 Rec：开始循环。之后每次 Rec 用吉他、贝斯或人声叠加一层。</translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation>循环</translation>
+    </message>
+    <message>
+        <source>Undo</source>
+        <translation>撤销</translation>
+    </message>
+    <message>
+        <source>Takes away the last layer (Ctrl+Z)</source>
+        <translation>去掉最后一层（Ctrl+Z）</translation>
+    </message>
+    <message>
+        <source>Redo</source>
+        <translation>重做</translation>
+    </message>
+    <message>
+        <source>Brings it back</source>
+        <translation>恢复它</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>清空</translation>
+    </message>
+    <message>
+        <source>Records the loop, closes it, then puts a layer over it (R, the pedal of the keyboard, or its Rec button)</source>
+        <translation>录制循环，闭合，再叠加一层（R、键盘踏板或其 Rec 键）</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>空格</translation>
+    </message>
+    <message>
+        <source>Free length</source>
+        <translation>自由长度</translation>
+    </message>
+    <message>
+        <source>1 bar</source>
+        <translation>1 小节</translation>
+    </message>
+    <message>
+        <source>%1 bars</source>
+        <translation>%1 小节</translation>
+    </message>
+    <message>
+        <source>Free: Rec closes the loop. In bars: a bar of count-in, then the loop closes by itself.</source>
+        <translation>自由：按 Rec 闭合循环。按小节：预备一小节，然后自动闭合。</translation>
+    </message>
+    <message>
+        <source>Length of the loop</source>
+        <translation>循环长度</translation>
+    </message>
+    <message>
+        <source>Tempo:</source>
+        <translation>速度：</translation>
+    </message>
+    <message>
+        <source>The same as in the arrangements</source>
+        <translation>与编曲中的相同</translation>
+    </message>
+    <message>
+        <source>Metronome</source>
+        <translation>节拍器</translation>
+    </message>
+    <message>
+        <source>At the first note</source>
+        <translation>从第一个音开始</translation>
+    </message>
+    <message>
+        <source>After Rec, the recording waits for you to play.</source>
+        <translation>按 Rec 后，等您开始演奏才录音。</translation>
+    </message>
+    <message>
+        <source>Loop → arrangement</source>
+        <translation>循环 → 编曲</translation>
+    </message>
+    <message>
+        <source>Puts each layer on a track of the arrangement, as many times in a row as you say.</source>
+        <translation>把每一层放到编曲的一轨上，按您指定的次数连续播放。</translation>
+    </message>
+    <message>
+        <source>Clear the loop</source>
+        <translation>清除循环</translation>
+    </message>
+    <message>
+        <source>The loop and its layers will be cleared.</source>
+        <translation>循环及其各层将被清除。</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>将循环放入编曲</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>连续几次？</translation>
+    </message>
+    <message>
+        <source>● Close the loop</source>
+        <translation>● 闭合循环</translation>
+    </message>
+    <message>
+        <source>● Keep the layer</source>
+        <translation>● 保留此层</translation>
+    </message>
+    <message>
+        <source>● Give up</source>
+        <translation>● 放弃</translation>
+    </message>
+    <message>
+        <source>● Rec a layer</source>
+        <translation>● 叠加录音</translation>
+    </message>
+    <message>
+        <source>● Rec</source>
+        <translation>● Rec</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 播放</translation>
+    </message>
+    <message>
+        <source>Play: it begins with you</source>
+        <translation>开始演奏即开始录音</translation>
+    </message>
+    <message>
+        <source>%1 s</source>
+        <translation>%1 秒</translation>
+    </message>
+    <message>
+        <source>Turn the input on first.</source>
+        <translation>请先打开输入。</translation>
+    </message>
+</context>
+<context>
     <name>AudioOutputDialog</name>
     <message>
         <source>Sound output and latency</source>
