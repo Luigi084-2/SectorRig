@@ -190,9 +190,13 @@ static void driver() {
     c.deviceId = std::string("asio:") + kFakeText;
     c.input = true;
     std::string error, notes;
-    const auto wait = [] { std::this_thread::sleep_for(std::chrono::milliseconds(150)); };
+    // Until a dozen buffers have gone by, however slow the clock of the machine is (a pause of 2 ms lasts 16 on Windows).
+    const auto wait = [&out] {
+        for (int i = 0; i < 1000 && out.stats().buffers <= 12; ++i) std::this_thread::sleep_for(std::chrono::milliseconds(5));
+    };
     for (const long type : {long(ASIOSTInt16LSB), long(ASIOSTInt24LSB), long(ASIOSTInt32LSB), long(ASIOSTFloat32LSB), long(ASIOSTInt32LSB24)}) {
         g_type = type;
+        out.close();   // or the one before would still be heard
         left = right = 0;
         g_peakOut = 0;
         c.bufferFrames = 128;
@@ -207,11 +211,13 @@ static void driver() {
     CHECK(out.asioInputs().size() == 2 && out.asioInputs()[1].id == "asio:2" && out.asioInputs()[1].name == "3 + 4: Mic, Mic");
     std::printf("pairs of inputs\n");
     c.inputId = "asio:2";                       // the second pair
+    out.close();   // or the one before would still be heard
     left = right = 0;
     CHECK(out.open(error, c, notes));
     wait();
     CHECK(std::fabs(left - .3f) < .002 && std::fabs(right - .4f) < .002);
     g_ins = 1;                                  // one input: heard on both sides, and no second pair any more
+    out.close();   // or the one before would still be heard
     left = right = 0;
     CHECK(out.open(error, c, notes));
     wait();
