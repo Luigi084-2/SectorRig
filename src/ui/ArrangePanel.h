@@ -53,6 +53,7 @@ private:
     void gridEdited();
     void cycleEdited();
     void rename(int track);
+    void correctPitch(int track, int clip);
     void removeTrack(int track);
     void askImport();
     void exportMix();

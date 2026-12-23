@@ -86,6 +86,10 @@ int main(int argc, char** argv) {
                 if (std::strcmp(s.params[k].key, "rate") == 0 && c->indexOf("wave") >= 0) c->setValue(static_cast<size_t>(c->indexOf("wave")), 5);
                 c->setValue(k, e ? s.params[k].max : s.params[k].min);
                 std::vector<float> shortIn(guitar.begin(), guitar.begin() + 60000);
+                if (std::strcmp(s.id, "voice.tune") == 0) {   // it moves a voice alone, and the key matters in a scale only
+                    for (size_t i = 0; i < shortIn.size(); ++i) { shortIn[i] = 0; for (int h = 1; h < 8; ++h) shortIn[i] += .1f / static_cast<float>(h) * static_cast<float>(std::sin(2 * kPi * 226 * h * static_cast<double>(i) / rate)); }
+                    if (std::strcmp(s.params[k].key, "key") == 0) c->setValue(1, 1);
+                }
                 if (std::strcmp(s.params[k].key, "release") == 0) for (size_t i = 6000; i < shortIn.size(); ++i) shortIn[i] *= .004f;
                 ends[e] = through(*c, shortIn);
                 for (float x : ends[e]) if (!std::isfinite(x) || std::fabs(x) > 60) { ok = false; break; }

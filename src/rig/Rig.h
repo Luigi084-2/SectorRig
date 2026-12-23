@@ -45,6 +45,7 @@ public:
     void clear();                                    // the two ends stay, not joined
     void beginChanges() { ++m_batch; }               // several changes, one plan
     void endChanges() { if (--m_batch == 0) publish(); }
+    int latency() const;                             // frames, of the blocks that hold the sound back (pitch correction)
     bool reachesOutput() const;                      // the guitar is heard
 
     // Audio thread: in is mono; out (interleaved stereo) is written.

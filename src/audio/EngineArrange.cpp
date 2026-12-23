@@ -37,6 +37,39 @@ bool Engine::addFile(const QString& path, Source source, const QString& name, qi
     return true;
 }
 
+bool Engine::correctPitch(int track, int clip, const rig::PitchCorrector::Settings& settings, QString& error) {
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Clip& c : t.clips) if (c.id == clip) {
+        rig::PitchCorrector p;
+        p.prepare(arrange::kRate, settings.range);
+        p.set(settings);
+        // Its delay is taken off: the clip does not move.
+        const int64_t late = p.latency(), n = c.wave->frames;
+        std::vector<float> in(2 * rig::kMaxFrames), out(2 * rig::kMaxFrames), all;
+        all.reserve(static_cast<size_t>(2 * (n + rig::kMaxFrames)));
+        for (int64_t at = 0; at < n + late; at += rig::kMaxFrames) {
+            for (int i = 0; i < rig::kMaxFrames; ++i)
+                for (int k = 0; k < 2; ++k) in[static_cast<size_t>(2 * i + k)] = at + i < n ? c.wave->at(at + i, k) : 0.0f;
+            p.process(in.data(), out.data(), rig::kMaxFrames);
+            for (int i = 0; i < rig::kMaxFrames; ++i)
+                if (at + i >= late && at + i < n + late) { all.push_back(out[static_cast<size_t>(2 * i)]); all.push_back(out[static_cast<size_t>(2 * i + 1)]); }
+        }
+        QDir().mkpath(recordingsFolder());
+        const QString base = QDir(recordingsFolder()).filePath(QFileInfo(QString::fromStdString(c.wave->path)).completeBaseName() + QStringLiteral(" tuned"));
+        QString path = base + QStringLiteral(".flac");
+        for (int k = 2; QFileInfo::exists(path); ++k) path = base + QStringLiteral(" %1.flac").arg(k);
+        std::string e;
+        if (!arrange::saveStereo(path.toStdString(), all, e)) { error = QString::fromStdString(e); return false; }
+        Clip changed = c;
+        changed.wave = Wave::make(all, 2, path.toStdString());
+        m_arrange.remember();
+        m_arrange.setClip(track, changed);
+        emit arrangementChanged();
+        return true;
+    }
+    error = QStringLiteral("no clip");
+    return false;
+}
+
 void Engine::takeToArrangement(const Performance& p, uint64_t skip, const QString& name) {
     if (m_rendering || p.empty()) return;
     if (m_renderer.joinable()) m_renderer.join();

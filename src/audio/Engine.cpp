@@ -54,6 +54,15 @@ Engine::Engine(QObject* parent) : QObject(parent) {
     m_retry.setSingleShot(true);
     m_retry.setInterval(kRetryMs);
     connect(&m_retry, &QTimer::timeout, this, &Engine::openOutput);
+    m_watch.setInterval(1000);
+    connect(&m_watch, &QTimer::timeout, this, [this] {
+        if (!asio()) return;
+        const auto n = m_output->stats().buffers;
+        m_stalled = n == m_watched ? m_stalled + 1 : 0;
+        m_watched = n;
+        if (m_stalled >= 3) { m_stalled = 0; streamProblem(QStringLiteral("The ASIO driver stopped (card unplugged?)")); }
+    });
+    m_watch.start();
     m_tap.recorder = &m_recorder;
     loadSfzList();
     loadSoundLists();
@@ -247,7 +256,12 @@ void Engine::openOutput() {
     m_tracks.resize(2 * m_dry.size());
     m_wetFrames = 0;
     std::string error, notes;
+    // A driver runs inside the program and can bring it down: known at the next start, which then does without it.
+    const bool risky = AudioOutput::isAsio(m_choice.deviceId);
+    if (risky) { QSettings s; s.setValue(QStringLiteral("audio/asioOpening"), true); s.sync(); }
     const bool opened = m_output->open(error, m_choice, notes);
+    if (risky) QSettings().remove(QStringLiteral("audio/asioOpening"));
+    m_stalled = 0;
     m_outputNotes = QString::fromStdString(notes).trimmed();
     if (!opened) {
         setState(m_output->noDevice() ? State::NoDevice : State::DeviceError, QString::fromStdString(error));

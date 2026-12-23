@@ -46,10 +46,15 @@ private:
 
     rt::audio::Engine* m_engine;
     rt::rig::Instrument m_instrument;
+    bool m_asioInputs = false;
     bool m_mine = false;                    // the recording under way was started here
     RigView* m_view;
     class QScrollArea* m_scroll;
     class QCheckBox *m_on, *m_along;
+    class QPushButton* m_tunerButton = nullptr;
+    class TunerView* m_tuner = nullptr;      // guitar and bass
+    void showTuner(bool on);
+    void route();                            // silent while tuning, if so wished
     class QComboBox *m_device, *m_channel, *m_presets;
     class QSlider* m_gain;
     class QLabel *m_gainLabel, *m_state, *m_note, *m_presetLabel;

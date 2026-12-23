@@ -16,7 +16,8 @@ struct Param {
     const char* key;    // in the files: never changed
     const char* name;   // English, translated by the interface
     float min, max, def;
-    const char* unit;   // "", "dB", "ms", "Hz", "%"
+    const char* unit;   // "", "dB", "ms", "Hz", "%", "st"
+    const char* const* labels = nullptr;   // a choice: the name of each whole value from min
 };
 
 class Block;
@@ -53,6 +54,9 @@ public:
     // in: one buffer of 2 * frames per input (interleaved, silence when nothing is plugged); out: the same size.
     virtual void process(const float* const* in, float* out, int frames) = 0;
 
+    // How late its sound comes out (frames), beyond what cannot be heard.
+    virtual int latency() const { return 0; }
+
     // Loads a file (interface thread, before the block is in a rig that plays). False with a reason in English.
     virtual bool load(const std::string& /*utf8 path*/, std::string& error) { error = "this block takes no file"; return false; }
     const std::string& file() const { return m_file; }
@@ -74,6 +78,7 @@ void addAmps(std::vector<Spec>& out);
 void addCabs(std::vector<Spec>& out);
 void addPedals(std::vector<Spec>& out);         // Pedals.cpp
 void addVoice(std::vector<Spec>& out);          // Voice.cpp
+void addTune(std::vector<Spec>& out);           // Tune.cpp
 
 // Each instrument has its own equipment.
 enum class Instrument { Guitar, Bass, Voice };

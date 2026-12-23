@@ -36,6 +36,7 @@
 
 #include "Dialogs.h"
 #include "Knob.h"
+#include "RigView.h"
 #include "TimelineView.h"
 #include "VuMeter.h"
 
@@ -152,6 +153,7 @@ ArrangePanel::ArrangePanel(Engine* engine, QWidget* parent) : QWidget(parent), m
     });
     connect(m_view, &TimelineView::renameWanted, this, &ArrangePanel::rename);
     connect(m_view, &TimelineView::removeWanted, this, &ArrangePanel::removeTrack);
+    connect(m_view, &TimelineView::pitchWanted, this, &ArrangePanel::correctPitch);
     connect(m_engine, &Engine::arrangementChanged, this, [this] {
         m_filling = true;
         m_tempo->setValue(m_arrange.bpm());
@@ -425,6 +427,63 @@ void ArrangePanel::rename(int id) {
         m_arrange.renameTrack(id, name.toStdString());
         return edited();
     }
+}
+
+void ArrangePanel::correctPitch(int track, int clip) {
+    QSettings s;
+    const rt::rig::Spec& spec = *rt::rig::findSpec("voice.tune");
+    QDialog d(this);
+    d.setWindowTitle(tr("Correct the pitch"));
+    auto* form = new QFormLayout(&d);
+    auto* about = new QLabel(tr("For a voice alone, sung one note at a time. The first recording is kept, and Ctrl+Z goes back to it."));
+    about->setWordWrap(true);
+    form->addRow(about);
+    // The knobs of the box, here as lists and sliders.
+    std::vector<std::function<float()>> values;
+    for (const auto& p : spec.params) {
+        const QString key = QStringLiteral("arrange/tune-") + QLatin1String(p.key);
+        if (p.labels) {
+            auto* list = new QComboBox;
+            for (int i = 0; i <= static_cast<int>(p.max); ++i) list->addItem(RigView::text(p.labels[i]));
+            list->setCurrentIndex(std::clamp(s.value(key, p.def).toInt(), 0, list->count() - 1));
+            form->addRow(RigView::text(p.name), list);
+            values.push_back([list] { return static_cast<float>(list->currentIndex()); });
+        } else {
+            auto* row = new QHBoxLayout;
+            auto* slider = new QSlider(Qt::Horizontal);
+            auto* number = new QLabel;
+            const int scale = p.max - p.min <= 24 && QLatin1String(p.key) != QLatin1String("shift") ? 10 : 1;
+            slider->setRange(static_cast<int>(p.min * scale), static_cast<int>(p.max * scale));
+            slider->setMinimumWidth(220);
+            slider->setAccessibleName(RigView::text(p.name));
+            number->setMinimumWidth(44);
+            connect(slider, &QSlider::valueChanged, number, [number, scale](int v) { number->setText(QString::number(static_cast<double>(v) / scale, 'f', scale > 1 ? 1 : 0)); });
+            slider->setValue(static_cast<int>(std::lround(s.value(key, p.def).toDouble() * scale)));
+            number->setText(QString::number(static_cast<double>(slider->value()) / scale, 'f', scale > 1 ? 1 : 0));
+            row->addWidget(slider, 1);
+            row->addWidget(number);
+            form->addRow(RigView::text(p.name), row);
+            values.push_back([slider, scale] { return static_cast<float>(slider->value()) / static_cast<float>(scale); });
+        }
+    }
+    auto* box = new QDialogButtonBox;
+    box->addButton(tr("Correct"), QDialogButtonBox::AcceptRole);
+    box->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
+    connect(box, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+    connect(box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    form->addRow(box);
+    if (d.exec() != QDialog::Accepted) return;
+    std::vector<float> v;
+    for (size_t i = 0; i < values.size(); ++i) {
+        v.push_back(values[i]());
+        s.setValue(QStringLiteral("arrange/tune-") + QLatin1String(spec.params[i].key), v.back());
+    }
+    QString error;
+    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+    const bool ok = m_engine->correctPitch(track, clip, {static_cast<int>(v[0]), static_cast<int>(v[1]), v[2], v[3], v[4], v[5], static_cast<int>(v[6])}, error);
+    QGuiApplication::restoreOverrideCursor();
+    if (!ok) return Dialogs::warning(this, tr("Correct the pitch"), tr("The file could not be written: %1").arg(error));
+    emit changed();
 }
 
 void ArrangePanel::removeTrack(int id) {   // can be undone, and the sound files stay: no question asked

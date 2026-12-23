@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.2.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.3.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "beta 0.2")
+set(SECTORRIG_VERSION_LABEL "beta 0.3")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -182,6 +182,7 @@ add_library(rt_audio_core STATIC
     src/audio/SfzLibrary.cpp src/audio/SfzLibrary.h
     src/audio/Sounds.cpp src/audio/Sounds.h
     src/audio/AudioOutput.cpp src/audio/AudioOutput.h
+    src/audio/AsioDevice.cpp src/audio/AsioDevice.h src/audio/AsioSamples.h
     src/audio/Looper.cpp src/audio/Looper.h src/audio/MidiTarget.h
     src/audio/Performance.cpp src/audio/Performance.h
     src/audio/Exporter.cpp src/audio/Exporter.h
@@ -198,7 +199,13 @@ target_include_directories(nam SYSTEM PUBLIC third_party/nam third_party/nam/nlo
 target_include_directories(nam SYSTEM PRIVATE third_party/nam/NAM)
 target_compile_definitions(nam PUBLIC NAM_ENABLE_A2_FAST EIGEN_MPL2_ONLY)
 set_target_properties(nam PROPERTIES AUTOMOC OFF)
-add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Voice.cpp src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
+if(WIN32)
+    # Steinberg's ASIO SDK 2.3.4, three headers, under the GPL version 3 (third_party/asio/LICENSE.txt).
+    target_include_directories(rt_audio_core SYSTEM PUBLIC third_party/asio)
+    target_link_libraries(rt_audio_core PUBLIC ole32 advapi32 user32)
+endif()
+
+add_library(rt_rig STATIC src/rig/Rig.cpp src/rig/Rig.h src/rig/Block.h src/rig/Dsp.h src/rig/Amps.cpp src/rig/Pedals.cpp src/rig/Voice.cpp src/rig/Tune.cpp src/rig/Tune.h src/rig/Strings.h src/rig/Nam.cpp src/rig/Tuner.cpp src/rig/Tuner.h)
 target_include_directories(rt_rig PUBLIC src)
 # Whole: its architectures register themselves, the linker would drop them.
 target_link_libraries(rt_rig PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,nam>")
@@ -245,6 +252,7 @@ add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/ui/RigPanel.cpp src/ui/RigPanel.h
     src/ui/RigView.cpp src/ui/RigView.h
     src/ui/HomeView.cpp src/ui/HomeView.h
+    src/ui/TunerView.cpp src/ui/TunerView.h
     src/ui/InstrumentModels.cpp src/ui/InstrumentModels.h
     src/ui/ArrangePanel.cpp src/ui/ArrangePanel.h
     src/ui/TimelineView.cpp src/ui/TimelineView.h
@@ -366,6 +374,17 @@ add_test(NAME test_sfzcatalog COMMAND test_sfzcatalog ${CMAKE_SOURCE_DIR}/data/s
 add_executable(test_rig tests/test_rig.cpp)
 target_link_libraries(test_rig PRIVATE rt_rig ${SECTORRIG_SNDFILE})
 add_test(NAME test_rig COMMAND test_rig ${CMAKE_SOURCE_DIR}/tests/data/example.nam)
+
+add_executable(test_asio tests/test_asio.cpp)
+target_link_libraries(test_asio PRIVATE rt_audio_core)
+if(MSVC)
+    target_compile_definitions(test_asio PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+add_test(NAME test_asio COMMAND test_asio)
+
+add_executable(test_tune tests/test_tune.cpp)
+target_link_libraries(test_tune PRIVATE rt_rig)
+add_test(NAME test_tune COMMAND test_tune)
 
 add_executable(test_arrange tests/test_arrange.cpp)
 target_link_libraries(test_arrange PRIVATE rt_arrange ${SECTORRIG_SNDFILE} Threads::Threads)

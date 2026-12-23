@@ -31,6 +31,7 @@ signals:
     void cycleChanged();
     void renameWanted(int track);
     void removeWanted(int track);
+    void pitchWanted(int track, int clip);
 
 protected:
     void paintEvent(QPaintEvent*) override;

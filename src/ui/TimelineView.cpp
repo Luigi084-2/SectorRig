@@ -361,6 +361,7 @@ void TimelineView::contextMenuEvent(QContextMenuEvent* e) {
         m.addAction(tr("Duplicate"), this, &TimelineView::duplicateSelected);
         QMenu* g = m.addMenu(tr("Volume of the clip: %1 dB").arg(c->gainDb, 0, 'f', 1));
         for (const int db : {12, 9, 6, 3, 0, -3, -6, -9, -12}) g->addAction((db > 0 ? QStringLiteral("+%1 dB") : QStringLiteral("%1 dB")).arg(db), this, [this, db] { setGain(db); });
+        m.addAction(tr("Correct the pitch..."), this, [this, t = h.track, k = h.clip] { emit pitchWanted(t, k); });
         m.addAction(tr("Remove the clip"), this, &TimelineView::removeSelected);
         m.addSeparator();
     }

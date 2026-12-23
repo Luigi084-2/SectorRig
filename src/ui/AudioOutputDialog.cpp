@@ -31,7 +31,16 @@ AudioOutput::Choice savedChoice() {
 } // namespace
 
 void AudioOutputDialog::applySaved(Engine* engine) {
-    if (engine) engine->setOutputChoice(savedChoice());
+    if (!engine) return;
+    AudioOutput::Choice c = savedChoice();
+    QSettings s;
+    if (s.value(QStringLiteral("audio/asioOpening"), false).toBool()) {   // the last start ended inside an ASIO driver
+        s.remove(QStringLiteral("audio/asioOpening"));
+        s.setValue(QStringLiteral("audio/asioFailed"), true);
+        s.remove(QStringLiteral("audio/device"));
+        c.deviceId.clear();
+    }
+    engine->setOutputChoice(c);
 }
 
 AudioOutputDialog::AudioOutputDialog(Engine* engine, QWidget* parent) : QDialog(parent), m_engine(engine) {
@@ -59,6 +68,11 @@ AudioOutputDialog::AudioOutputDialog(Engine* engine, QWidget* parent) : QDialog(
 #else
     m_exclusive->hide();
 #endif
+    m_panel = new QPushButton(tr("Settings of the ASIO driver..."));
+    connect(m_panel, &QPushButton::clicked, this, [this] {
+        if (!rt::audio::AsioDevice::controlPanel()) m_verdict->setText(tr("This driver has no window of its own."));
+    });
+    form->addRow(QString(), m_panel);
     lay->addLayout(form);
     m_result = new QLabel;
     m_result->setWordWrap(true);
@@ -79,6 +93,8 @@ AudioOutputDialog::AudioOutputDialog(Engine* engine, QWidget* parent) : QDialog(
     const int bi = m_buffer->findData(c.bufferFrames);
     m_buffer->setCurrentIndex(bi < 0 ? 0 : bi);
     m_exclusive->setChecked(c.exclusive);
+    showKind();
+    connect(m_device, &QComboBox::currentIndexChanged, this, &AudioOutputDialog::showKind);
 
     connect(refresh, &QPushButton::clicked, this, [this] {
         const QVariant keep = m_device->currentData();
@@ -94,6 +110,18 @@ AudioOutputDialog::AudioOutputDialog(Engine* engine, QWidget* parent) : QDialog(
     auto* timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, &AudioOutputDialog::showResult);
     timer->start(500);
+}
+
+bool AudioOutputDialog::asioChosen() const { return AudioOutput::isAsio(m_device->currentData().toString().toStdString()); }
+
+void AudioOutputDialog::showKind() {
+    const bool asio = asioChosen();
+#ifdef Q_OS_WIN
+    m_exclusive->setVisible(!asio);
+#endif
+    m_panel->setVisible(asio);
+    m_panel->setEnabled(rt::audio::AsioDevice::active());
+    fillBuffers();
 }
 
 void AudioOutputDialog::fillDevices() {
@@ -113,7 +141,8 @@ void AudioOutputDialog::fillBuffers() {
     const unsigned rate = m_engine && m_engine->sampleRate() ? m_engine->sampleRate() : 48000;
     const auto ms = [rate](unsigned frames) { return 1000.0 * frames / rate; };
     const unsigned automatic = AudioOutput::automaticFrames(m_exclusive->isChecked());
-    m_buffer->addItem(tr("Automatic (%1 frames, %2 ms)").arg(automatic).arg(ms(automatic), 0, 'f', 1), 0u);
+    if (asioChosen()) m_buffer->addItem(tr("Automatic (the size set in the ASIO driver)"), 0u);
+    else m_buffer->addItem(tr("Automatic (%1 frames, %2 ms)").arg(automatic).arg(ms(automatic), 0, 'f', 1), 0u);
     for (const unsigned f : {64u, 128u, 256u, 512u, 1024u}) m_buffer->addItem(tr("%1 frames (%2 ms)").arg(f).arg(ms(f), 0, 'f', 1), f);
     const int i = m_buffer->findData(keep);
     m_buffer->setCurrentIndex(i < 0 ? 0 : i);
@@ -129,7 +158,8 @@ void AudioOutputDialog::apply() {
     s.setValue(QStringLiteral("audio/buffer"), c.bufferFrames);
     s.setValue(QStringLiteral("audio/exclusive"), c.exclusive);
     if (m_engine) m_engine->setOutputChoice(c);
-    fillBuffers();   // the rate may have changed
+    s.remove(QStringLiteral("audio/asioFailed"));
+    showKind();   // the rate may have changed
     showResult();
 }
 
@@ -149,6 +179,8 @@ void AudioOutputDialog::showResult() {
                        .arg(latency, 0, 'f', 1);
     if (period > 0) text += QLatin1Char(' ') + tr("Measured: a buffer every %1 ms.").arg(period, 0, 'f', 2);
     if (!m_engine->outputNotes().isEmpty()) text += QStringLiteral("\n") + m_engine->outputNotes();
+    if (QSettings().value(QStringLiteral("audio/asioFailed"), false).toBool())
+        text += QLatin1Char('\n') + tr("The ASIO driver closed SectorRig the last time: the system's output is used instead.");
     m_result->setText(text);
     if (latency < 10.0) m_verdict->setText(tr("<b>Very good</b>: the delay cannot be felt."));
     else if (latency < 20.0) m_verdict->setText(tr("<b>Good</b>: fine for playing; a smaller buffer would make it shorter."));

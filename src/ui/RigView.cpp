@@ -38,6 +38,7 @@ int rank(Kind k) {
 }
 
 QString valueText(const Param& p, float v) {
+    if (p.labels) return RigView::text(p.labels[std::clamp(static_cast<int>(std::lround(v - p.min)), 0, static_cast<int>(p.max - p.min))]);
     const QString unit = QString::fromLatin1(p.unit);
     const int digits = unit == QLatin1String("Hz") || unit.isEmpty() || unit == QLatin1String("dB") ? 1 : 0;
     return QString::number(v, 'f', digits) + (unit.isEmpty() ? QString() : QLatin1Char(' ') + unit);
@@ -230,8 +231,12 @@ void RigView::drawNode(QPainter& p, const Node& n) const {
             p.drawLine(c + QPointF(std::cos(a) * 5, -std::sin(a) * 5), c + QPointF(std::cos(a) * 12, -std::sin(a) * 12));
             p.setPen(ink);
             const bool turning = m_drag.what == Hit::Knob && m_drag.node == n.id && m_drag.index == i;
-            const QString label = turning ? valueText(q, n.block->value(static_cast<size_t>(i))) : text(q.name);
+            const QString label = turning || q.labels ? valueText(q, n.block->value(static_cast<size_t>(i))) : text(q.name);
+            const QFont usual = p.font();
+            if (q.labels)      // a choice has to be read: smaller rather than cut
+                for (QFont f = usual; f.pixelSize() > 7 && p.fontMetrics().horizontalAdvance(label) > kCell - 2;) { f.setPixelSize(f.pixelSize() - 1); p.setFont(f); }
             p.drawText(QRectF(c.x() - kCell / 2, c.y() + 19, kCell, 15), Qt::AlignCenter, p.fontMetrics().elidedText(label, Qt::ElideRight, static_cast<int>(kCell) - 2));
+            p.setFont(usual);
         }
         if (s.file) {
             const QRectF r = fileLabel(n);
@@ -310,7 +315,9 @@ void RigView::paintEvent(QPaintEvent*) {
 }
 
 void RigView::setKnob(const Hit& h, float value) {
-    m_rig.nodes().at(h.node).block->setValue(static_cast<size_t>(h.index), value);
+    rt::rig::Block& b = *m_rig.nodes().at(h.node).block;
+    if (b.spec().params[static_cast<size_t>(h.index)].labels) value = std::round(value);   // a choice
+    b.setValue(static_cast<size_t>(h.index), value);
     update();
     emit changed();
 }
@@ -416,6 +423,10 @@ void RigView::wheelEvent(QWheelEvent* e) {
     if (h.what != Hit::Knob) return e->ignore();   // the scroll area
     const auto& block = *m_rig.nodes().at(h.node).block;
     const Param& q = block.spec().params[static_cast<size_t>(h.index)];
+    if (q.labels) {
+        setKnob(h, block.value(static_cast<size_t>(h.index)) + (e->angleDelta().y() > 0 ? 1.0f : -1.0f));
+        return e->accept();
+    }
     setKnob(h, static_cast<float>(fromTurn(q, toTurn(q, block.value(static_cast<size_t>(h.index))) + (e->angleDelta().y() > 0 ? .02 : -.02))));
     e->accept();
 }
@@ -547,6 +558,7 @@ void RigView::arrange(int width) {
 // The texts of the rig (src/rig, which knows nothing of Qt), marked here for the translations.
 QString RigView::text(const char* english) {
     [[maybe_unused]] static const char* const all[] = {
+        QT_TR_NOOP("Amount"), QT_TR_NOOP("Autotune: from discreet help to the robot voice"), QT_TR_NOOP("Chromatic"), QT_TR_NOOP("Harm. minor"), QT_TR_NOOP("High voice"), QT_TR_NOOP("Key"), QT_TR_NOOP("Low voice"), QT_TR_NOOP("Major"), QT_TR_NOOP("Medium voice"), QT_TR_NOOP("Minor"), QT_TR_NOOP("Pent. major"), QT_TR_NOOP("Pent. minor"), QT_TR_NOOP("Pitch correction"), QT_TR_NOOP("Scale"), QT_TR_NOOP("Speed"), QT_TR_NOOP("Timbre"), QT_TR_NOOP("Transpose"), QT_TR_NOOP("Voice"), 
         QT_TR_NOOP("1.6 kHz"), QT_TR_NOOP("100 Hz"), QT_TR_NOOP("1x12 bass combo"), QT_TR_NOOP("200 Hz"), 
         QT_TR_NOOP("2x10 bass"), QT_TR_NOOP("3.2 kHz"), QT_TR_NOOP("400 Hz"), QT_TR_NOOP("6.4 kHz"), 
         QT_TR_NOOP("800 Hz"), QT_TR_NOOP("Air"), QT_TR_NOOP("As if sung twice, one on each side"), QT_TR_NOOP("Bass UK 200 W"), 

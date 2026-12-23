@@ -6,10 +6,12 @@
 #include <string>
 #include <vector>
 
+#include "audio/AsioDevice.h"
+
 namespace rt::audio {
 
 // The sound card: a stereo output stream, through miniaudio (WASAPI then DirectSound on Windows, Core Audio on
-// macOS, PulseAudio / PipeWire then ALSA on Linux), on the system's default output device or the one chosen.
+// macOS, PulseAudio / PipeWire then ALSA on Linux) or an ASIO driver (Windows), on the system's default output device or the one chosen.
 // On the default device, on Windows and macOS, the stream follows the system when the user changes it. No Qt here.
 //
 // render is called on the audio thread for every buffer: it must fill frames * 2 interleaved floats and
@@ -29,6 +31,10 @@ public:
         std::string id, name;
         bool isDefault = false;
     };
+    // An ASIO driver among the outputs: "asio:" and its class. It brings its own inputs: "asio:" and the first of a pair.
+    static bool isAsio(const std::string& id) { return id.rfind("asio:", 0) == 0; }
+    bool asio() const { return m_asio != nullptr; }
+    std::vector<DeviceInfo> asioInputs() const;   // of the driver that is open
     static std::vector<DeviceInfo> devices();
     static std::vector<DeviceInfo> inputs();
 
@@ -95,6 +101,7 @@ private:
     bool m_inputOpen = false;
     std::string m_inputName;
     std::unique_ptr<Device> m_dev;
+    std::unique_ptr<AsioDevice> m_asio;
     unsigned m_rate = 0;
     std::string m_device;
     std::string m_api;

@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "arrange/Arrange.h"
+#include "rig/Tune.h"
 #include "audio/AudioOutput.h"
 #include "audio/Looper.h"
 #include "audio/Performance.h"
@@ -72,6 +73,8 @@ public:
     QString deviceName() const;
     QString apiName() const;
     unsigned sampleRate() const;
+    bool asio() const { return m_output && m_output->asio(); }
+    std::vector<AudioOutput::DeviceInfo> asioInputs() const { return m_output ? m_output->asioInputs() : std::vector<AudioOutput::DeviceInfo>(); }
     double latencyMs() const;
     // The sound output chosen (device, buffer, exclusive mode): opened again at once when the sound runs.
     void setOutputChoice(const AudioOutput::Choice& c);
@@ -91,6 +94,8 @@ public:
     // Writes a take or the loop (keyboard) as a sound file, then puts it in the arrangement at its playhead.
     void takeToArrangement(const Performance& p, uint64_t skip, const QString& trackName);
     bool rendering() const { return m_rendering; }
+    // The whole sound of a clip again with its pitch corrected, in a new file (the first one stays).
+    bool correctPitch(int track, int clip, const rig::PitchCorrector::Settings& s, QString& error);
     static QString recordingsFolder();
     bool addFile(const QString& path, arrange::Source source, const QString& trackName, qint64 at, QString& error);
     // The rig as JSON (projects, presets): blocks, knobs, files, cables. Loading one gives back what could not
@@ -329,6 +334,9 @@ private:
     std::unique_ptr<AudioOutput> m_output;
     AudioOutput::Choice m_choice;
     QString m_outputNotes;
+    QTimer m_watch;                       // an ASIO card that is unplugged says nothing: its buffers just stop
+    unsigned long long m_watched = 0;
+    int m_stalled = 0;
     std::unique_ptr<Synth> m_synth;
     std::vector<Sound> m_sfzList;
     std::vector<SoundList> m_lists;

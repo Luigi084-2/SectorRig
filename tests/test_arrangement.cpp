@@ -15,6 +15,7 @@
 #include <cstdio>
 
 #include "audio/Engine.h"
+#include "rig/Tuner.h"
 
 using namespace rt::audio;
 using rt::rig::Instrument;
@@ -79,6 +80,34 @@ int main(int argc, char** argv) {
         old.remove(QStringLiteral("arrangement"));
         e.loadProject(old, why);
         CHECK(has(Instrument::Guitar, "amp.bass-tube") && e.arrange().tracks().empty());
+        {   // A clip sung 40 cents flat, corrected: right, at the same place, and undone.
+            std::vector<float> v;
+            const double f = 220 * std::pow(2, -.4 / 12);
+            for (int i = 0; i < 96000; ++i) {
+                double y = 0;
+                for (int h = 1; h < 9; ++h) y += std::sin(6.283185307 * f * h * i / 48000) / h;
+                v.push_back(i < 24000 ? 0.0f : .1f * static_cast<float>(y));
+            }
+            auto& arr = e.arrange();
+            const auto wave = rt::arrange::Wave::make(v, 1, home.filePath(QStringLiteral("chant.flac")).toStdString());
+            const int t = arr.addTrack("Chant", rt::arrange::Source::Voice), k = arr.addClip(t, wave, 1000);
+            rt::rig::PitchCorrector::Settings s;
+            s.scale = 0;
+            s.speed = 10;
+            CHECK(e.correctPitch(t, k, s, why));
+            const auto& c = arr.tracks()[0].clips[0];
+            CHECK(c.wave != wave && c.start == 1000 && c.wave->frames == 96000 && c.wave->path.find("chant tuned") != std::string::npos);
+            const auto start = [](const rt::arrange::Wave& w) { int64_t i = 0; while (i < w.frames && std::fabs(w.at(i, 0)) < .02f) ++i; return i; };
+            CHECK(std::llabs(start(*c.wave) - start(*wave)) < 60);
+            std::vector<float> m;
+            for (int i = 0; i < 8192; ++i) m.push_back(c.wave->at(60000 + i, 0));
+            const double hz = rt::rig::pitch(m, 48000);
+            std::printf("corrected clip: %.2f Hz (220)\n", hz);
+            CHECK(std::fabs(hz - 220) < .5);
+            QFile::remove(QString::fromStdString(c.wave->path));
+            CHECK(arr.undo() && arr.tracks()[0].clips[0].wave == wave && !e.correctPitch(t, 999, s, why));
+            arr.clear();
+        }
         // What the keyboard played.
         e.start();
         if (e.bankPaths().isEmpty()) std::printf("no sound bank: keyboard not checked\n");

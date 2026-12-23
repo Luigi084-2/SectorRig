@@ -8,7 +8,7 @@ namespace rt::rig {
 
 double pitch(const std::vector<float>& x, double rate) {
     if (rate <= 0) return 0;
-    const int lagMax = static_cast<int>(rate / 28), lagMin = static_cast<int>(rate / 1300);
+    const int lagMax = static_cast<int>(rate / 22), lagMin = static_cast<int>(rate / 1300);
     const int window = static_cast<int>(x.size()) - lagMax - 2;
     if (window < lagMax) return 0;
     double energy = 0;
@@ -29,6 +29,12 @@ double pitch(const std::vector<float>& x, double rate) {
         if (d[l] >= .12) continue;
         size_t m = l;
         while (static_cast<int>(m) < lagMax && d[m + 1] < d[m]) ++m;
+        // A strong second harmonic looks like half the period: the whole one is then much clearer.
+        if (2 * m + 3 < static_cast<size_t>(lagMax) && d[m] > .01) {
+            size_t t = 2 * m;
+            for (size_t k = 2 * m > 3 ? 2 * m - 3 : 1; k <= 2 * m + 3; ++k) if (d[k] < d[t]) t = k;
+            if (d[t] < .4 * d[m]) m = t;
+        }
         const double c = d[m - 1] - 2 * d[m] + d[m + 1];
         return rate / (static_cast<double>(m) + (c != 0 ? .5 * (d[m - 1] - d[m + 1]) / c : 0));
     }

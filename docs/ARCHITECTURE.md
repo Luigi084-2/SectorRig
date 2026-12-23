@@ -20,6 +20,9 @@ src/rig/          C++ pur, sans Qt, testé par tests/test_rig.cpp
 src/audio/EngineRig.cpp   entrée -> rack -> mélange avec les sons ; enregistrement par un anneau sans attente
 src/ui/RigPanel, RigView  la page d'un instrument (guitare, basse, chant : trois racks) et le dessin du rack
                   rig::fits() (Rig.cpp) dit quel boîtier va à quel instrument
+src/rig/Tune      correction de justesse (YIN + TD-PSOLA), en direct (boîtier voice.tune) ou sur un bloc (Engine::correctPitch)
+src/rig/Strings.h accordages de la guitare et de la basse ; src/ui/TunerView les montre
+src/audio/AsioDevice   pilotes ASIO (Windows), appelé par AudioOutput ; tests/test_asio.cpp fabrique un faux pilote
 src/arrange/      C++ pur, testé par tests/test_arrange.cpp
   Wave            un son en mémoire (24 bits, 48 kHz) et son dessin ; lecture et écriture par libsndfile
   Arrange         pistes, blocs, transport, annulation ; la console (Mixdown) sert en direct et à l'export

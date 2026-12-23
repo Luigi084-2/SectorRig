@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "RigPanel.h"
+#include "TunerView.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -63,6 +64,8 @@ const std::vector<Preset> kBass = {
 const std::vector<Preset> kVoice = {
     {QT_TR_NOOP("Natural voice"), "voice.clean gain=6|voice.deesser|comp threshold=-28 ratio=3 attack=8 release=120|voice.plate mix=14"},
     {QT_TR_NOOP("Warm lead"), "gate threshold=-60 release=150|voice.tube gain=8 warmth=5 air=4|voice.deesser|comp threshold=-30 ratio=4 attack=5 release=110|delay time=280 mix=10 feedback=20|voice.plate mix=20"},
+    {QT_TR_NOOP("Discreet correction"), "voice.tune speed=3|voice.clean gain=6|voice.deesser|comp threshold=-28 ratio=3|voice.plate mix=16"},
+    {QT_TR_NOOP("Autotune"), "voice.tune speed=10|voice.console gain=8 air=5|voice.deesser|comp threshold=-32 ratio=5 attack=3|delay time=375 mix=12|voice.plate mix=20"},
     {QT_TR_NOOP("Pop, wide"), "voice.console gain=8 air=5|voice.deesser|comp threshold=-32 ratio=5 attack=3 release=90|voice.double mix=40|delay time=375 mix=14 pingpong=80|voice.plate mix=20"},
     {QT_TR_NOOP("Rock voice"), "gate threshold=-55|voice.console gain=12 warmth=8 body=2|comp threshold=-34 ratio=8 attack=2 release=80|voice.deesser|tape time=120 mix=18 feedback=15"},
     {QT_TR_NOOP("Ballad"), "voice.tube gain=7 warmth=3 air=4|voice.deesser|comp threshold=-28 ratio=3|reverb decay=6.5 size=7 mix=30 predelay=45"},
@@ -119,6 +122,16 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     top->addWidget(m_level);
     top->addWidget(m_note);
     lay->addLayout(top);
+    if (m_instrument != rt::rig::Instrument::Voice) {
+        m_tunerButton = new QPushButton;
+        m_tunerButton->setCheckable(true);
+        top->addWidget(m_tunerButton);
+        m_tuner = new TunerView(m_instrument == rt::rig::Instrument::Bass);
+        m_tuner->hide();
+        lay->addWidget(m_tuner);
+        connect(m_tunerButton, &QPushButton::toggled, this, &RigPanel::showTuner);
+        connect(m_tuner, &TunerView::muteChanged, this, &RigPanel::route);
+    }
 
     auto* bar = new QHBoxLayout;
     m_add = new QToolButton;
@@ -177,7 +190,14 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
         m_presets->setCurrentIndex(-1);
         m_view->refresh();
     });
-    connect(m_engine, &Engine::stateChanged, this, &RigPanel::showState);
+    connect(m_engine, &Engine::stateChanged, this, [this] {
+        if (m_engine->asio() != m_asioInputs) {   // another kind of output: other inputs
+            m_filling = true;
+            fillInputs();
+            m_filling = false;
+        }
+        showState();
+    });
     connect(m_engine, &Engine::rigRecordingStopped, this, [this](const QString& error) {
         if (!m_mine) return;
         m_mine = false;
@@ -201,7 +221,19 @@ void RigPanel::activate() {
     fillInputs();
     m_filling = false;
     applyInput();
-    m_engine->playRig(static_cast<int>(m_instrument));
+    route();
+}
+
+void RigPanel::route() { m_engine->playRig(m_tuner && m_tunerButton->isChecked() && m_tuner->muted() ? -1 : static_cast<int>(m_instrument)); }
+
+void RigPanel::showTuner(bool on) {
+    m_tuner->setVisible(on);
+    m_note->setVisible(!on);
+    m_tuner->hear(0);
+    if (on && !m_engine->inputOpen()) m_message = tr("Turn the input on to tune.");
+    else m_message.clear();
+    route();
+    showState();
 }
 
 void RigPanel::stopRecording() { if (recording()) toggleRecording(); }
@@ -229,6 +261,10 @@ void RigPanel::retranslate() {
     m_gainLabel->setText(tr("Gain %1 dB").arg(m_gain->value()));
     m_gain->setAccessibleName(tr("Input gain"));
     m_gain->setToolTip(tr("First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet."));
+    if (m_tunerButton) {
+        m_tunerButton->setText(tr("&Tuner"));
+        m_tunerButton->setToolTip(tr("Number of strings, standard or lower tunings, drop tunings."));
+    }
     m_level->setToolTip(tr("Level of the input. Play hard: the bar must not reach the end."));
     m_note->setToolTip(m_instrument == rt::rig::Instrument::Voice ? tr("The note you sing.") : tr("Tuner: play one string."));
     m_add->setText(tr("&Add") + QStringLiteral(" "));
@@ -248,6 +284,15 @@ void RigPanel::retranslate() {
 
 void RigPanel::fillInputs() {
     m_device->clear();
+    m_asioInputs = m_engine->asio();
+    if (m_asioInputs) {         // an ASIO card brings its own inputs
+        const std::string wanted = QSettings().value(QStringLiteral("rig/asioInput"), QStringLiteral("asio:0")).toString().toStdString();
+        for (const auto& d : m_engine->asioInputs()) {
+            m_device->addItem(QStringLiteral("ASIO ") + QString::fromStdString(d.name), QString::fromStdString(d.id));
+            if (d.id == wanted) m_device->setCurrentIndex(m_device->count() - 1);
+        }
+        return;
+    }
     m_device->addItem(tr("Default input of the system"));
     const std::string wanted = QSettings().value(QStringLiteral("rig/device")).toString().toStdString();
     for (const auto& d : rt::audio::AudioOutput::inputs()) {
@@ -376,7 +421,7 @@ void RigPanel::applyInput() {
     m_gainLabel->setText(tr("Gain %1 dB").arg(m_gain->value()));
     QSettings s;
     s.setValue(QStringLiteral("rig/input"), c.on);
-    s.setValue(QStringLiteral("rig/device"), QString::fromStdString(c.deviceId));
+    s.setValue(m_asioInputs ? QStringLiteral("rig/asioInput") : QStringLiteral("rig/device"), QString::fromStdString(c.deviceId));
     s.setValue(key("channel"), c.channel);
     s.setValue(key("gain"), m_gain->value());
     m_engine->setInputChoice(c);
@@ -408,7 +453,7 @@ void RigPanel::toggleRecording() {
         if (length <= 0) return showState();
         // What was heard left the computer one buffer later, and what was played came in one buffer later still.
         const qint64 began = m_engine->rigRecordedAt();
-        const qint64 at = along ? began - static_cast<qint64>(2 * m_engine->latencyMs() * rt::arrange::kRate / 1000) : began;
+        const qint64 at = (along ? began - static_cast<qint64>(2 * m_engine->latencyMs() * rt::arrange::kRate / 1000) : began) - m_engine->rig(m_instrument).latency();
         QString error;
         static const rt::arrange::Source sources[] = {rt::arrange::Source::Guitar, rt::arrange::Source::Bass, rt::arrange::Source::Voice};
         if (m_engine->addFile(m_file, sources[static_cast<int>(m_instrument)], instrumentName(m_instrument), at, error)) {
@@ -426,6 +471,7 @@ void RigPanel::toggleRecording() {
     m_message.clear();
     m_file = base + QStringLiteral(".flac");
     m_startedAt = arrangement.position();
+    if (m_tunerButton) m_tunerButton->setChecked(false);   // heard again
     if (m_along->isChecked()) arrangement.play(); else arrangement.stop();
     if (!m_engine->startRigRecording(m_file, base + QStringLiteral(" dry.flac"), error)) {
         arrangement.stop();
@@ -440,6 +486,7 @@ void RigPanel::tick() {
     if (!m_engine->inputOpen()) {
         m_level->setValue(0);
         if (!m_note->text().isEmpty()) m_note->clear();
+        if (m_tuner) m_tuner->hear(0);
         return;
     }
     const double db = 20 * std::log10(m_engine->takeInputPeak() + 1e-6);
@@ -450,7 +497,10 @@ void RigPanel::tick() {
         std::move(m_tune.begin() + static_cast<long>(n), m_tune.end(), m_tune.begin());
         std::copy_n(fresh, n, m_tune.end() - static_cast<long>(n));
     }
-    if (++m_ticks % 3 == 0) {
+    ++m_ticks;
+    if (m_tuner && m_tuner->isVisible()) {
+        if (m_ticks % 2 == 0) m_tuner->hear(rt::rig::pitch(m_tune, m_engine->sampleRate()));
+    } else if (m_ticks % 3 == 0) {
         const double hz = rt::rig::pitch(m_tune, m_engine->sampleRate());
         QString t;
         if (hz > 0) {

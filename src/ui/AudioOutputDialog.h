@@ -25,6 +25,9 @@ private:
     void fillDevices();
     void fillBuffers();
     void apply();
+    bool asioChosen() const;
+    class QPushButton* m_panel = nullptr;
+    void showKind();                      // what makes sense for this output
     void showResult();
 
     rt::audio::Engine* m_engine;

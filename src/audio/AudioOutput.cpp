@@ -2,6 +2,7 @@
 #include "AudioOutput.h"
 
 #include <chrono>
+#include <cstdlib>
 #include <cstring>
 
 #include "miniaudio.h"
@@ -61,7 +62,9 @@ bool idFromText(const std::string& s, ma_device_id& id) {
 
 struct Callbacks {
     static void data(ma_device* d, void* out, const void* in, ma_uint32 frames) {
-        auto* self = static_cast<AudioOutput*>(d->pUserData);
+        turn(static_cast<AudioOutput*>(d->pUserData), static_cast<const float*>(in), static_cast<float*>(out), frames);
+    }
+    static void turn(AudioOutput* self, const float* in, float* out, unsigned frames) {
         const long long start = nowNs();
         if (self->m_lastStart) {
             const double gap = (start - self->m_lastStart) / 1e6;
@@ -70,8 +73,8 @@ struct Callbacks {
             self->m_meanGap.store(mean == 0 ? gap : mean * 0.98 + gap * 0.02, std::memory_order_relaxed);   // smoothed
         }
         self->m_lastStart = start;
-        if (in && self->m_input) self->m_input(static_cast<const float*>(in), frames);
-        self->m_render(static_cast<float*>(out), frames);
+        if (in && self->m_input) self->m_input(in, frames);
+        self->m_render(out, frames);
         raise(self->m_maxRender, (nowNs() - start) / 1e6);
         self->m_lastFrames.store(frames, std::memory_order_relaxed);
         self->m_buffers.fetch_add(1, std::memory_order_relaxed);
@@ -96,20 +99,22 @@ std::vector<std::string> AudioOutput::compiledApis() {
     if (ma_get_enabled_backends(backends, sizeof backends / sizeof backends[0], &count) != MA_SUCCESS) return out;
     for (size_t i = 0; i < count; ++i)
         if (backends[i] != ma_backend_null && backends[i] != ma_backend_custom) out.push_back(ma_get_backend_name(backends[i]));
+    if (AsioDevice::available()) out.push_back("ASIO");
     return out;
 }
 
-bool AudioOutput::isOpen() const { return m_dev && m_dev->initialised; }
+bool AudioOutput::isOpen() const { return m_asio || (m_dev && m_dev->initialised); }
 
 double AudioOutput::latencyMs() const {
+    if (m_asio) return m_asio->latencyMs();
     if (!isOpen()) return 0.0;
     const auto& p = m_dev->device.playback;
     if (p.internalSampleRate == 0) return 0.0;
     return 1000.0 * p.internalPeriodSizeInFrames * p.internalPeriods / p.internalSampleRate;
 }
 
-unsigned AudioOutput::periodFrames() const { return isOpen() ? m_dev->device.playback.internalPeriodSizeInFrames : 0; }
-unsigned AudioOutput::periods() const { return isOpen() ? m_dev->device.playback.internalPeriods : 0; }
+unsigned AudioOutput::periodFrames() const { return m_asio ? m_asio->frames() : isOpen() ? m_dev->device.playback.internalPeriodSizeInFrames : 0; }
+unsigned AudioOutput::periods() const { return m_asio ? 2 : isOpen() ? m_dev->device.playback.internalPeriods : 0; }
 
 static std::vector<AudioOutput::DeviceInfo> listDevices(bool capture) {
     std::vector<AudioOutput::DeviceInfo> out;
@@ -131,7 +136,23 @@ static std::vector<AudioOutput::DeviceInfo> listDevices(bool capture) {
     return out;
 }
 
-std::vector<AudioOutput::DeviceInfo> AudioOutput::devices() { return listDevices(false); }
+std::vector<AudioOutput::DeviceInfo> AudioOutput::devices() {
+    auto out = listDevices(false);
+    for (const auto& d : AsioDevice::drivers()) out.push_back({"asio:" + d.id, "ASIO: " + d.name, false});
+    return out;
+}
+std::vector<AudioOutput::DeviceInfo> AudioOutput::asioInputs() const {
+    std::vector<DeviceInfo> out;
+    if (!m_asio) return out;
+    const auto& names = m_asio->inputs();
+    for (size_t i = 0; i < names.size(); i += 2) {
+        std::string n = std::to_string(i + 1);
+        if (i + 1 < names.size()) n += " + " + std::to_string(i + 2);
+        if (!names[i].empty()) n += ": " + names[i] + (i + 1 < names.size() && !names[i + 1].empty() ? ", " + names[i + 1] : "");
+        out.push_back({"asio:" + std::to_string(i), n, i == 0});
+    }
+    return out;
+}
 std::vector<AudioOutput::DeviceInfo> AudioOutput::inputs() { return listDevices(true); }
 
 AudioOutput::Stats AudioOutput::stats() const {
@@ -167,6 +188,24 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
     m_meanGap.store(0);
     resetStats();
     m_lastStart = 0;
+    if (isAsio(choice.deviceId)) {
+        auto a = std::make_unique<AsioDevice>([this](const float* in, float* out, unsigned frames) { Callbacks::turn(this, in, out, frames); },
+                                              [this](const std::string& why) { if (!m_closing.load() && m_problem) m_problem(why); });
+        std::string why;
+        m_closing.store(false);
+        const int first = !choice.input ? -1 : isAsio(choice.inputId) ? std::atoi(choice.inputId.c_str() + 5) : 0;
+        if (a->open(choice.deviceId.substr(5), choice.bufferFrames, first, why)) {
+            m_inputOpen = a->inputOpen();
+            m_device = a->name();
+            m_inputName = a->name();
+            m_api = "ASIO";
+            m_rate = 48000;
+            m_asio = std::move(a);
+            if (choice.input && !m_inputOpen) notes += "This ASIO driver has no input. ";
+            return true;
+        }
+        notes += "ASIO: " + why + ". The system's default output is used" + (choice.input ? ", the input stays closed. " : ". ");   // no surprise from another microphone
+    }
     auto dev = std::make_unique<Device>();
     if (ma_context_init(nullptr, 0, nullptr, &dev->context) != MA_SUCCESS) {
         error = "No audio system";
@@ -177,7 +216,7 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
     // The device chosen, if it is still there.
     ma_device_id wanted{};
     bool useWanted = false;
-    if (!choice.deviceId.empty() && idFromText(choice.deviceId, wanted)) {
+    if (!choice.deviceId.empty() && !isAsio(choice.deviceId) && idFromText(choice.deviceId, wanted)) {
         ma_device_info* list = nullptr;
         ma_uint32 count = 0;
         if (ma_context_get_devices(&dev->context, &list, &count, nullptr, nullptr) == MA_SUCCESS)
@@ -186,7 +225,7 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
     }
     ma_device_id wantedInput{};
     bool useInput = false;
-    if (choice.input && !choice.inputId.empty() && idFromText(choice.inputId, wantedInput)) {
+    if (choice.input && !choice.inputId.empty() && !isAsio(choice.inputId) && idFromText(choice.inputId, wantedInput)) {
         ma_device_info* list = nullptr;
         ma_uint32 count = 0;
         if (ma_context_get_devices(&dev->context, nullptr, nullptr, &list, &count) == MA_SUCCESS)
@@ -199,7 +238,7 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
 
     // Attempts: as chosen; shared mode if exclusive is refused; 48 kHz if the device's own rate is unusable.
     bool exclusive = exclusiveWanted;
-    bool input = choice.input;
+    bool input = choice.input && !isAsio(choice.deviceId);
     unsigned rate = 48000;   // of the rigs, their captures and the arrangement: converted for the device if need be
     for (int attempt = 0; attempt < 5; ++attempt) {
         ma_device_config cfg = ma_device_config_init(input ? ma_device_type_duplex : ma_device_type_playback);
@@ -268,6 +307,10 @@ bool AudioOutput::open(std::string& error, const Choice& choice, std::string& no
 }
 
 void AudioOutput::close() {
+    if (m_asio) {
+        m_closing.store(true);
+        m_asio.reset();
+    }
     if (!m_dev) return;
     m_closing.store(true);   // the stop that follows is not a problem to report
     m_dev.reset();           // stops the stream, waits for the audio thread, frees the context

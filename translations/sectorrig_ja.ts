@@ -248,6 +248,26 @@ Limiter %2 dB</source>
         <translation>名前：</translation>
     </message>
     <message>
+        <source>Correct the pitch</source>
+        <translation>ピッチを補正</translation>
+    </message>
+    <message>
+        <source>For a voice alone, sung one note at a time. The first recording is kept, and Ctrl+Z goes back to it.</source>
+        <translation>1音ずつ歌う単独の声向けです。元の録音は残り、Ctrl+Z で戻せます。</translation>
+    </message>
+    <message>
+        <source>Correct</source>
+        <translation>補正</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>ファイルを書き込めませんでした：%1</translation>
+    </message>
+    <message>
         <source>Import sound files</source>
         <translation>音声ファイルを読み込む</translation>
     </message>
@@ -304,20 +324,12 @@ Limiter %2 dB</source>
         <translation>ファイルを選ぶ...</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>キャンセル</translation>
-    </message>
-    <message>
         <source>Mix %1</source>
         <translation>ミックス %1</translation>
     </message>
     <message>
         <source>Mixing...</source>
         <translation>ミックス中...</translation>
-    </message>
-    <message>
-        <source>The file could not be written: %1</source>
-        <translation>ファイルを書き込めませんでした：%1</translation>
     </message>
     <message>
         <source>Saved: %1
@@ -361,6 +373,14 @@ Loudness: %2 LUFS</source>
         <translation>SectorRig が出力を単独で使います（WASAPI 排他モード）。システムが拒否した場合は共有モードを使い、このウィンドウに表示します。</translation>
     </message>
     <message>
+        <source>Settings of the ASIO driver...</source>
+        <translation>ASIOドライバーの設定...</translation>
+    </message>
+    <message>
+        <source>This driver has no window of its own.</source>
+        <translation>このドライバーには設定画面がありません。</translation>
+    </message>
+    <message>
         <source>&amp;Apply</source>
         <translation>適用(&amp;A)</translation>
     </message>
@@ -371,6 +391,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The system's default output (now %1)</source>
         <translation>システムの既定の出力（現在は %1）</translation>
+    </message>
+    <message>
+        <source>Automatic (the size set in the ASIO driver)</source>
+        <translation>自動（ASIOドライバーで設定したサイズ）</translation>
     </message>
     <message>
         <source>Automatic (%1 frames, %2 ms)</source>
@@ -395,6 +419,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Measured: a buffer every %1 ms.</source>
         <translation>実測：%1 ms ごとに 1 バッファー。</translation>
+    </message>
+    <message>
+        <source>The ASIO driver closed SectorRig the last time: the system's output is used instead.</source>
+        <translation>前回ASIOドライバーがSectorRigを終了させたため、システムの出力を使います。</translation>
     </message>
     <message>
         <source>&lt;b&gt;Very good&lt;/b&gt;: the delay cannot be felt.</source>
@@ -1625,6 +1653,14 @@ Loudness: %2 LUFS</source>
         <translation>暖かいリード</translation>
     </message>
     <message>
+        <source>Discreet correction</source>
+        <translation>さりげない補正</translation>
+    </message>
+    <message>
+        <source>Autotune</source>
+        <translation>オートチューン</translation>
+    </message>
+    <message>
         <source>Pop, wide</source>
         <translation>ポップ、広がり</translation>
     </message>
@@ -1674,6 +1710,10 @@ Loudness: %2 LUFS</source>
         <translation>録音を停止しました：%1</translation>
     </message>
     <message>
+        <source>Turn the input on to tune.</source>
+        <translation>チューニングするには入力をオンにしてください。</translation>
+    </message>
+    <message>
         <source>&amp;Input</source>
         <translation>入力(&amp;I)</translation>
     </message>
@@ -1708,6 +1748,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet.</source>
         <translation>まずサウンドカードのゲインを赤く点灯しないように合わせ、楽器の音が小さければこちらを上げます。</translation>
+    </message>
+    <message>
+        <source>&amp;Tuner</source>
+        <translation>チューナー(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Number of strings, standard or lower tunings, drop tunings.</source>
+        <translation>弦の数、標準または低いチューニング、ドロップ。</translation>
     </message>
     <message>
         <source>Level of the input. Play hard: the bar must not reach the end.</source>
@@ -1911,6 +1959,78 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Replace with</source>
         <translation>置き換える</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>量</translation>
+    </message>
+    <message>
+        <source>Autotune: from discreet help to the robot voice</source>
+        <translation>オートチューン：控えめな補助からロボット声まで</translation>
+    </message>
+    <message>
+        <source>Chromatic</source>
+        <translation>半音階</translation>
+    </message>
+    <message>
+        <source>Harm. minor</source>
+        <translation>和声短音階</translation>
+    </message>
+    <message>
+        <source>High voice</source>
+        <translation>高い声</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>キー</translation>
+    </message>
+    <message>
+        <source>Low voice</source>
+        <translation>低い声</translation>
+    </message>
+    <message>
+        <source>Major</source>
+        <translation>長音階</translation>
+    </message>
+    <message>
+        <source>Medium voice</source>
+        <translation>中くらいの声</translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation>短音階</translation>
+    </message>
+    <message>
+        <source>Pent. major</source>
+        <translation>長五音</translation>
+    </message>
+    <message>
+        <source>Pent. minor</source>
+        <translation>短五音</translation>
+    </message>
+    <message>
+        <source>Pitch correction</source>
+        <translation>ピッチ補正</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>スケール</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>速さ</translation>
+    </message>
+    <message>
+        <source>Timbre</source>
+        <translation>音色</translation>
+    </message>
+    <message>
+        <source>Transpose</source>
+        <translation>移調</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>声</translation>
     </message>
     <message>
         <source>1.6 kHz</source>
@@ -3908,6 +4028,10 @@ Loudness: %2 LUFS</source>
         <translation>クリップの音量：%1 dB</translation>
     </message>
     <message>
+        <source>Correct the pitch...</source>
+        <translation>ピッチを補正...</translation>
+    </message>
+    <message>
         <source>Remove the clip</source>
         <translation>クリップを削除</translation>
     </message>
@@ -4009,6 +4133,73 @@ Loudness: %2 LUFS</source>
     <message>
         <source>%1. Drag a block to move it along the loop, or the yellow bars of the selected block to cut its start or end; double click: mute or hear the layer; right click: cut, duplicate, copy, volume...</source>
         <translation>%1。ブロックをドラッグしてループ内で移動、選択したブロックの黄色いバーをドラッグして先頭や末尾をカット。ダブルクリック：レイヤーのミュート／オン。右クリック：カット、複製、コピー、音量...</translation>
+    </message>
+</context>
+<context>
+    <name>TunerView</name>
+    <message>
+        <source>in tune</source>
+        <translation>合っています</translation>
+    </message>
+    <message>
+        <source>%1 cents: tighten</source>
+        <translation>%1 セント：締める</translation>
+    </message>
+    <message>
+        <source>+%1 cents: loosen</source>
+        <translation>+%1 セント：緩める</translation>
+    </message>
+    <message>
+        <source>Play string %1</source>
+        <translation>%1 弦を弾いてください</translation>
+    </message>
+    <message>
+        <source>Play one string</source>
+        <translation>弦を1本弾いてください</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>オープン %1</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <source>Half a tone lower</source>
+        <translation>半音下げ</translation>
+    </message>
+    <message>
+        <source>One tone lower</source>
+        <translation>1音下げ</translation>
+    </message>
+    <message>
+        <source>One and a half tones lower</source>
+        <translation>1音半下げ</translation>
+    </message>
+    <message>
+        <source>Strings:</source>
+        <translation>弦の数：</translation>
+    </message>
+    <message>
+        <source>Tuning:</source>
+        <translation>チューニング：</translation>
+    </message>
+    <message>
+        <source>Reference A:</source>
+        <translation>基準音 A：</translation>
+    </message>
+    <message>
+        <source>Silent while tuning</source>
+        <translation>チューニング中は消音</translation>
+    </message>
+    <message>
+        <source>Click a string to tune only that one; click it again for whichever you play.</source>
+        <translation>弦をクリックするとその弦だけ、もう一度クリックすると弾いた弦に合わせます。</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>チューナー</translation>
     </message>
 </context>
 <context>

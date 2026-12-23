@@ -12,6 +12,7 @@ const std::vector<Spec>& catalogue() {
         addAmps(l);
         addCabs(l);
         addPedals(l);
+        addTune(l);
         addVoice(l);
         return l;
     }();
@@ -179,6 +180,13 @@ void Rig::clear() {
     m_cables.clear();
     m_next = 10;
     publish();
+}
+
+int Rig::latency() const {
+    int n = 0;
+    for (const auto& [id, node] : m_nodes)
+        if (node.block && !node.block->bypass.load() && (id == kInput || leadsTo(kInput, id)) && leadsTo(id, kOutput)) n += node.block->latency();
+    return n;
 }
 
 bool Rig::reachesOutput() const { return leadsTo(kInput, kOutput); }

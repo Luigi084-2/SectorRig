@@ -248,6 +248,26 @@ Limiteur %2 dB</translation>
         <translation>Nom :</translation>
     </message>
     <message>
+        <source>Correct the pitch</source>
+        <translation>Corriger la justesse</translation>
+    </message>
+    <message>
+        <source>For a voice alone, sung one note at a time. The first recording is kept, and Ctrl+Z goes back to it.</source>
+        <translation>Pour une voix seule, une note à la fois. L'enregistrement d'origine est gardé, et Ctrl+Z y revient.</translation>
+    </message>
+    <message>
+        <source>Correct</source>
+        <translation>Corriger</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Le fichier n'a pas pu être écrit : %1</translation>
+    </message>
+    <message>
         <source>Import sound files</source>
         <translation>Importer des fichiers son</translation>
     </message>
@@ -304,20 +324,12 @@ Limiteur %2 dB</translation>
         <translation>Choisir le fichier...</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>Annuler</translation>
-    </message>
-    <message>
         <source>Mix %1</source>
         <translation>Mix %1</translation>
     </message>
     <message>
         <source>Mixing...</source>
         <translation>Mixage en cours...</translation>
-    </message>
-    <message>
-        <source>The file could not be written: %1</source>
-        <translation>Le fichier n'a pas pu être écrit : %1</translation>
     </message>
     <message>
         <source>Saved: %1
@@ -361,6 +373,14 @@ Puissance : %2 LUFS</translation>
         <translation>SectorRig utilise seule la sortie (mode exclusif WASAPI). Si le système le refuse, le mode partagé est utilisé et cette fenêtre l'indique.</translation>
     </message>
     <message>
+        <source>Settings of the ASIO driver...</source>
+        <translation>Réglages du pilote ASIO...</translation>
+    </message>
+    <message>
+        <source>This driver has no window of its own.</source>
+        <translation>Ce pilote n'a pas de fenêtre de réglage.</translation>
+    </message>
+    <message>
         <source>&amp;Apply</source>
         <translation>&amp;Appliquer</translation>
     </message>
@@ -371,6 +391,10 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>The system's default output (now %1)</source>
         <translation>La sortie par défaut du système (actuellement %1)</translation>
+    </message>
+    <message>
+        <source>Automatic (the size set in the ASIO driver)</source>
+        <translation>Automatique (la taille réglée dans le pilote ASIO)</translation>
     </message>
     <message>
         <source>Automatic (%1 frames, %2 ms)</source>
@@ -395,6 +419,10 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>Measured: a buffer every %1 ms.</source>
         <translation>Mesuré : un tampon toutes les %1 ms.</translation>
+    </message>
+    <message>
+        <source>The ASIO driver closed SectorRig the last time: the system's output is used instead.</source>
+        <translation>Le pilote ASIO a fermé SectorRig la dernière fois : la sortie du système est utilisée à la place.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Very good&lt;/b&gt;: the delay cannot be felt.</source>
@@ -1625,6 +1653,14 @@ Puissance : %2 LUFS</translation>
         <translation>Voix lead chaude</translation>
     </message>
     <message>
+        <source>Discreet correction</source>
+        <translation>Correction discrète</translation>
+    </message>
+    <message>
+        <source>Autotune</source>
+        <translation>Autotune</translation>
+    </message>
+    <message>
         <source>Pop, wide</source>
         <translation>Pop, large</translation>
     </message>
@@ -1674,6 +1710,10 @@ Puissance : %2 LUFS</translation>
         <translation>Enregistrement arrêté : %1</translation>
     </message>
     <message>
+        <source>Turn the input on to tune.</source>
+        <translation>Activez l'entrée pour vous accorder.</translation>
+    </message>
+    <message>
         <source>&amp;Input</source>
         <translation>&amp;Entrée</translation>
     </message>
@@ -1708,6 +1748,14 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet.</source>
         <translation>Réglez d'abord le gain de la carte son pour qu'elle ne passe jamais au rouge, puis celui-ci si l'instrument est trop faible.</translation>
+    </message>
+    <message>
+        <source>&amp;Tuner</source>
+        <translation>Accor&amp;deur</translation>
+    </message>
+    <message>
+        <source>Number of strings, standard or lower tunings, drop tunings.</source>
+        <translation>Nombre de cordes, accordage standard ou plus grave, drops.</translation>
     </message>
     <message>
         <source>Level of the input. Play hard: the bar must not reach the end.</source>
@@ -1911,6 +1959,78 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>Replace with</source>
         <translation>Remplacer par</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>Dosage</translation>
+    </message>
+    <message>
+        <source>Autotune: from discreet help to the robot voice</source>
+        <translation>Autotune : de l'aide discrète à la voix de robot</translation>
+    </message>
+    <message>
+        <source>Chromatic</source>
+        <translation>Chromatique</translation>
+    </message>
+    <message>
+        <source>Harm. minor</source>
+        <translation>Min. harm.</translation>
+    </message>
+    <message>
+        <source>High voice</source>
+        <translation>Voix aiguë</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Tonalité</translation>
+    </message>
+    <message>
+        <source>Low voice</source>
+        <translation>Voix grave</translation>
+    </message>
+    <message>
+        <source>Major</source>
+        <translation>Majeure</translation>
+    </message>
+    <message>
+        <source>Medium voice</source>
+        <translation>Voix moyenne</translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation>Mineure</translation>
+    </message>
+    <message>
+        <source>Pent. major</source>
+        <translation>Penta maj.</translation>
+    </message>
+    <message>
+        <source>Pent. minor</source>
+        <translation>Penta min.</translation>
+    </message>
+    <message>
+        <source>Pitch correction</source>
+        <translation>Correction de justesse</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Gamme</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Vitesse</translation>
+    </message>
+    <message>
+        <source>Timbre</source>
+        <translation>Timbre</translation>
+    </message>
+    <message>
+        <source>Transpose</source>
+        <translation>Transposer</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>Voix</translation>
     </message>
     <message>
         <source>1.6 kHz</source>
@@ -3908,6 +4028,10 @@ Puissance : %2 LUFS</translation>
         <translation>Volume du bloc : %1 dB</translation>
     </message>
     <message>
+        <source>Correct the pitch...</source>
+        <translation>Corriger la justesse...</translation>
+    </message>
+    <message>
         <source>Remove the clip</source>
         <translation>Supprimer le bloc</translation>
     </message>
@@ -4009,6 +4133,73 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>%1. Drag a block to move it along the loop, or the yellow bars of the selected block to cut its start or end; double click: mute or hear the layer; right click: cut, duplicate, copy, volume...</source>
         <translation>%1. Glissez un bloc pour le déplacer dans la boucle, ou les barres jaunes du bloc sélectionné pour couper son début ou sa fin ; double clic : couper ou entendre la couche ; clic droit : découper, dupliquer, copier, volume...</translation>
+    </message>
+</context>
+<context>
+    <name>TunerView</name>
+    <message>
+        <source>in tune</source>
+        <translation>juste</translation>
+    </message>
+    <message>
+        <source>%1 cents: tighten</source>
+        <translation>%1 cents : tendre</translation>
+    </message>
+    <message>
+        <source>+%1 cents: loosen</source>
+        <translation>+%1 cents : détendre</translation>
+    </message>
+    <message>
+        <source>Play string %1</source>
+        <translation>Jouez la corde %1</translation>
+    </message>
+    <message>
+        <source>Play one string</source>
+        <translation>Jouez une corde</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Open de %1</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Half a tone lower</source>
+        <translation>Un demi-ton plus bas</translation>
+    </message>
+    <message>
+        <source>One tone lower</source>
+        <translation>Un ton plus bas</translation>
+    </message>
+    <message>
+        <source>One and a half tones lower</source>
+        <translation>Un ton et demi plus bas</translation>
+    </message>
+    <message>
+        <source>Strings:</source>
+        <translation>Cordes :</translation>
+    </message>
+    <message>
+        <source>Tuning:</source>
+        <translation>Accordage :</translation>
+    </message>
+    <message>
+        <source>Reference A:</source>
+        <translation>La de référence :</translation>
+    </message>
+    <message>
+        <source>Silent while tuning</source>
+        <translation>Silence pendant l'accordage</translation>
+    </message>
+    <message>
+        <source>Click a string to tune only that one; click it again for whichever you play.</source>
+        <translation>Cliquez sur une corde pour n'accorder qu'elle ; cliquez encore pour suivre celle que vous jouez.</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Accordeur</translation>
     </message>
 </context>
 <context>

@@ -248,6 +248,26 @@ Limiter %2 dB</source>
         <translation>Название:</translation>
     </message>
     <message>
+        <source>Correct the pitch</source>
+        <translation>Исправить интонацию</translation>
+    </message>
+    <message>
+        <source>For a voice alone, sung one note at a time. The first recording is kept, and Ctrl+Z goes back to it.</source>
+        <translation>Для одного голоса, по одной ноте. Первая запись сохраняется, Ctrl+Z возвращает к ней.</translation>
+    </message>
+    <message>
+        <source>Correct</source>
+        <translation>Исправить</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Не удалось записать файл: %1</translation>
+    </message>
+    <message>
         <source>Import sound files</source>
         <translation>Импорт звуковых файлов</translation>
     </message>
@@ -304,20 +324,12 @@ Limiter %2 dB</source>
         <translation>Выбрать файл...</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>Отмена</translation>
-    </message>
-    <message>
         <source>Mix %1</source>
         <translation>Микс %1</translation>
     </message>
     <message>
         <source>Mixing...</source>
         <translation>Сведение...</translation>
-    </message>
-    <message>
-        <source>The file could not be written: %1</source>
-        <translation>Не удалось записать файл: %1</translation>
     </message>
     <message>
         <source>Saved: %1
@@ -361,6 +373,14 @@ Loudness: %2 LUFS</source>
         <translation>SectorRig использует выход единолично (монопольный режим WASAPI). Если система отказывает, используется общий режим, и это окно сообщает об этом.</translation>
     </message>
     <message>
+        <source>Settings of the ASIO driver...</source>
+        <translation>Настройки драйвера ASIO...</translation>
+    </message>
+    <message>
+        <source>This driver has no window of its own.</source>
+        <translation>У этого драйвера нет своего окна.</translation>
+    </message>
+    <message>
         <source>&amp;Apply</source>
         <translation>&amp;Применить</translation>
     </message>
@@ -371,6 +391,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The system's default output (now %1)</source>
         <translation>Выход системы по умолчанию (сейчас %1)</translation>
+    </message>
+    <message>
+        <source>Automatic (the size set in the ASIO driver)</source>
+        <translation>Автоматически (размер из драйвера ASIO)</translation>
     </message>
     <message>
         <source>Automatic (%1 frames, %2 ms)</source>
@@ -395,6 +419,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Measured: a buffer every %1 ms.</source>
         <translation>Измерено: буфер каждые %1 мс.</translation>
+    </message>
+    <message>
+        <source>The ASIO driver closed SectorRig the last time: the system's output is used instead.</source>
+        <translation>В прошлый раз драйвер ASIO закрыл SectorRig: используется вывод системы.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Very good&lt;/b&gt;: the delay cannot be felt.</source>
@@ -1625,6 +1653,14 @@ Loudness: %2 LUFS</source>
         <translation>Тёплый ведущий</translation>
     </message>
     <message>
+        <source>Discreet correction</source>
+        <translation>Незаметная коррекция</translation>
+    </message>
+    <message>
+        <source>Autotune</source>
+        <translation>Автотюн</translation>
+    </message>
+    <message>
         <source>Pop, wide</source>
         <translation>Поп, широкий</translation>
     </message>
@@ -1674,6 +1710,10 @@ Loudness: %2 LUFS</source>
         <translation>Запись остановлена: %1</translation>
     </message>
     <message>
+        <source>Turn the input on to tune.</source>
+        <translation>Включите вход, чтобы настроиться.</translation>
+    </message>
+    <message>
         <source>&amp;Input</source>
         <translation>&amp;Вход</translation>
     </message>
@@ -1708,6 +1748,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet.</source>
         <translation>Сначала настройте усиление звуковой карты, чтобы она не краснела, затем это, если инструмент слишком тихий.</translation>
+    </message>
+    <message>
+        <source>&amp;Tuner</source>
+        <translation>&amp;Тюнер</translation>
+    </message>
+    <message>
+        <source>Number of strings, standard or lower tunings, drop tunings.</source>
+        <translation>Число струн, стандартный или пониженный строй, дропы.</translation>
     </message>
     <message>
         <source>Level of the input. Play hard: the bar must not reach the end.</source>
@@ -1911,6 +1959,78 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Replace with</source>
         <translation>Заменить на</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>Сила</translation>
+    </message>
+    <message>
+        <source>Autotune: from discreet help to the robot voice</source>
+        <translation>Автотюн: от незаметной помощи до голоса робота</translation>
+    </message>
+    <message>
+        <source>Chromatic</source>
+        <translation>Хроматика</translation>
+    </message>
+    <message>
+        <source>Harm. minor</source>
+        <translation>Гарм. минор</translation>
+    </message>
+    <message>
+        <source>High voice</source>
+        <translation>Высокий</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Тональность</translation>
+    </message>
+    <message>
+        <source>Low voice</source>
+        <translation>Низкий</translation>
+    </message>
+    <message>
+        <source>Major</source>
+        <translation>Мажор</translation>
+    </message>
+    <message>
+        <source>Medium voice</source>
+        <translation>Средний</translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation>Минор</translation>
+    </message>
+    <message>
+        <source>Pent. major</source>
+        <translation>Маж. пент.</translation>
+    </message>
+    <message>
+        <source>Pent. minor</source>
+        <translation>Мин. пент.</translation>
+    </message>
+    <message>
+        <source>Pitch correction</source>
+        <translation>Коррекция высоты</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Гамма</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>Скорость</translation>
+    </message>
+    <message>
+        <source>Timbre</source>
+        <translation>Тембр</translation>
+    </message>
+    <message>
+        <source>Transpose</source>
+        <translation>Транспозиция</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>Голос</translation>
     </message>
     <message>
         <source>1.6 kHz</source>
@@ -3908,6 +4028,10 @@ Loudness: %2 LUFS</source>
         <translation>Громкость клипа: %1 дБ</translation>
     </message>
     <message>
+        <source>Correct the pitch...</source>
+        <translation>Исправить интонацию...</translation>
+    </message>
+    <message>
         <source>Remove the clip</source>
         <translation>Удалить клип</translation>
     </message>
@@ -4009,6 +4133,73 @@ Loudness: %2 LUFS</source>
     <message>
         <source>%1. Drag a block to move it along the loop, or the yellow bars of the selected block to cut its start or end; double click: mute or hear the layer; right click: cut, duplicate, copy, volume...</source>
         <translation>%1. Перетащите блок, чтобы переместить его в лупе, или жёлтые полосы выбранного блока, чтобы обрезать начало или конец; двойной щелчок: выключить или включить слой; правый щелчок: обрезать, дублировать, копировать, громкость...</translation>
+    </message>
+</context>
+<context>
+    <name>TunerView</name>
+    <message>
+        <source>in tune</source>
+        <translation>в строе</translation>
+    </message>
+    <message>
+        <source>%1 cents: tighten</source>
+        <translation>%1 ц: натянуть</translation>
+    </message>
+    <message>
+        <source>+%1 cents: loosen</source>
+        <translation>+%1 ц: ослабить</translation>
+    </message>
+    <message>
+        <source>Play string %1</source>
+        <translation>Сыграйте струну %1</translation>
+    </message>
+    <message>
+        <source>Play one string</source>
+        <translation>Сыграйте одну струну</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Открытый %1</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Стандартный</translation>
+    </message>
+    <message>
+        <source>Half a tone lower</source>
+        <translation>На полтона ниже</translation>
+    </message>
+    <message>
+        <source>One tone lower</source>
+        <translation>На тон ниже</translation>
+    </message>
+    <message>
+        <source>One and a half tones lower</source>
+        <translation>На полтора тона ниже</translation>
+    </message>
+    <message>
+        <source>Strings:</source>
+        <translation>Струны:</translation>
+    </message>
+    <message>
+        <source>Tuning:</source>
+        <translation>Строй:</translation>
+    </message>
+    <message>
+        <source>Reference A:</source>
+        <translation>Эталон ля:</translation>
+    </message>
+    <message>
+        <source>Silent while tuning</source>
+        <translation>Без звука при настройке</translation>
+    </message>
+    <message>
+        <source>Click a string to tune only that one; click it again for whichever you play.</source>
+        <translation>Щёлкните струну, чтобы настраивать только её; ещё раз — ту, что звучит.</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>Тюнер</translation>
     </message>
 </context>
 <context>

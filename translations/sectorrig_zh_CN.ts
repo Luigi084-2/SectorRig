@@ -248,6 +248,26 @@ Limiter %2 dB</source>
         <translation>名称：</translation>
     </message>
     <message>
+        <source>Correct the pitch</source>
+        <translation>校正音高</translation>
+    </message>
+    <message>
+        <source>For a voice alone, sung one note at a time. The first recording is kept, and Ctrl+Z goes back to it.</source>
+        <translation>适用于单独的人声，一次一个音。原录音会保留，按 Ctrl+Z 可恢复。</translation>
+    </message>
+    <message>
+        <source>Correct</source>
+        <translation>校正</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>无法写入文件：%1</translation>
+    </message>
+    <message>
         <source>Import sound files</source>
         <translation>导入声音文件</translation>
     </message>
@@ -304,20 +324,12 @@ Limiter %2 dB</source>
         <translation>选择文件...</translation>
     </message>
     <message>
-        <source>Cancel</source>
-        <translation>取消</translation>
-    </message>
-    <message>
         <source>Mix %1</source>
         <translation>混音 %1</translation>
     </message>
     <message>
         <source>Mixing...</source>
         <translation>正在混音...</translation>
-    </message>
-    <message>
-        <source>The file could not be written: %1</source>
-        <translation>无法写入文件：%1</translation>
     </message>
     <message>
         <source>Saved: %1
@@ -361,6 +373,14 @@ Loudness: %2 LUFS</source>
         <translation>SectorRig 独占使用输出（WASAPI 独占模式）。如果系统拒绝，将使用共享模式，本窗口会提示。</translation>
     </message>
     <message>
+        <source>Settings of the ASIO driver...</source>
+        <translation>ASIO 驱动设置...</translation>
+    </message>
+    <message>
+        <source>This driver has no window of its own.</source>
+        <translation>此驱动没有自己的窗口。</translation>
+    </message>
+    <message>
         <source>&amp;Apply</source>
         <translation>应用(&amp;A)</translation>
     </message>
@@ -371,6 +391,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The system's default output (now %1)</source>
         <translation>系统默认输出（当前为 %1）</translation>
+    </message>
+    <message>
+        <source>Automatic (the size set in the ASIO driver)</source>
+        <translation>自动（ASIO 驱动中设置的大小）</translation>
     </message>
     <message>
         <source>Automatic (%1 frames, %2 ms)</source>
@@ -395,6 +419,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Measured: a buffer every %1 ms.</source>
         <translation>实测：每 %1 毫秒一个缓冲区。</translation>
+    </message>
+    <message>
+        <source>The ASIO driver closed SectorRig the last time: the system's output is used instead.</source>
+        <translation>上次 ASIO 驱动导致 SectorRig 关闭：改用系统输出。</translation>
     </message>
     <message>
         <source>&lt;b&gt;Very good&lt;/b&gt;: the delay cannot be felt.</source>
@@ -1625,6 +1653,14 @@ Loudness: %2 LUFS</source>
         <translation>温暖主唱</translation>
     </message>
     <message>
+        <source>Discreet correction</source>
+        <translation>轻微校正</translation>
+    </message>
+    <message>
+        <source>Autotune</source>
+        <translation>自动调音</translation>
+    </message>
+    <message>
         <source>Pop, wide</source>
         <translation>流行，宽阔</translation>
     </message>
@@ -1674,6 +1710,10 @@ Loudness: %2 LUFS</source>
         <translation>录音已停止：%1</translation>
     </message>
     <message>
+        <source>Turn the input on to tune.</source>
+        <translation>打开输入以便调音。</translation>
+    </message>
+    <message>
         <source>&amp;Input</source>
         <translation>输入(&amp;I)</translation>
     </message>
@@ -1708,6 +1748,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>First set the gain of the sound card so that it never lights red, then this one if the instrument is too quiet.</source>
         <translation>先调声卡增益，使其从不亮红灯；若乐器仍太轻，再调这里。</translation>
+    </message>
+    <message>
+        <source>&amp;Tuner</source>
+        <translation>调音器(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Number of strings, standard or lower tunings, drop tunings.</source>
+        <translation>弦数、标准或降低的调弦、Drop 调弦。</translation>
     </message>
     <message>
         <source>Level of the input. Play hard: the bar must not reach the end.</source>
@@ -1911,6 +1959,78 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Replace with</source>
         <translation>替换为</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>强度</translation>
+    </message>
+    <message>
+        <source>Autotune: from discreet help to the robot voice</source>
+        <translation>自动调音：从轻微辅助到机器人声</translation>
+    </message>
+    <message>
+        <source>Chromatic</source>
+        <translation>半音阶</translation>
+    </message>
+    <message>
+        <source>Harm. minor</source>
+        <translation>和声小调</translation>
+    </message>
+    <message>
+        <source>High voice</source>
+        <translation>高音嗓</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>调</translation>
+    </message>
+    <message>
+        <source>Low voice</source>
+        <translation>低音嗓</translation>
+    </message>
+    <message>
+        <source>Major</source>
+        <translation>大调</translation>
+    </message>
+    <message>
+        <source>Medium voice</source>
+        <translation>中音嗓</translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation>小调</translation>
+    </message>
+    <message>
+        <source>Pent. major</source>
+        <translation>大调五声</translation>
+    </message>
+    <message>
+        <source>Pent. minor</source>
+        <translation>小调五声</translation>
+    </message>
+    <message>
+        <source>Pitch correction</source>
+        <translation>音高校正</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>音阶</translation>
+    </message>
+    <message>
+        <source>Speed</source>
+        <translation>速度</translation>
+    </message>
+    <message>
+        <source>Timbre</source>
+        <translation>音色</translation>
+    </message>
+    <message>
+        <source>Transpose</source>
+        <translation>移调</translation>
+    </message>
+    <message>
+        <source>Voice</source>
+        <translation>人声</translation>
     </message>
     <message>
         <source>1.6 kHz</source>
@@ -3908,6 +4028,10 @@ Loudness: %2 LUFS</source>
         <translation>片段音量：%1 dB</translation>
     </message>
     <message>
+        <source>Correct the pitch...</source>
+        <translation>校正音高...</translation>
+    </message>
+    <message>
         <source>Remove the clip</source>
         <translation>删除片段</translation>
     </message>
@@ -4009,6 +4133,73 @@ Loudness: %2 LUFS</source>
     <message>
         <source>%1. Drag a block to move it along the loop, or the yellow bars of the selected block to cut its start or end; double click: mute or hear the layer; right click: cut, duplicate, copy, volume...</source>
         <translation>%1。拖动块可在循环中移动它，拖动所选块的黄色竖条可裁掉开头或结尾；双击：静音或开启该层；右键：裁剪、复制多份、复制、音量...</translation>
+    </message>
+</context>
+<context>
+    <name>TunerView</name>
+    <message>
+        <source>in tune</source>
+        <translation>准</translation>
+    </message>
+    <message>
+        <source>%1 cents: tighten</source>
+        <translation>%1 音分：调紧</translation>
+    </message>
+    <message>
+        <source>+%1 cents: loosen</source>
+        <translation>+%1 音分：调松</translation>
+    </message>
+    <message>
+        <source>Play string %1</source>
+        <translation>弹第 %1 弦</translation>
+    </message>
+    <message>
+        <source>Play one string</source>
+        <translation>弹一根弦</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>开放 %1</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>标准</translation>
+    </message>
+    <message>
+        <source>Half a tone lower</source>
+        <translation>降半音</translation>
+    </message>
+    <message>
+        <source>One tone lower</source>
+        <translation>降全音</translation>
+    </message>
+    <message>
+        <source>One and a half tones lower</source>
+        <translation>降一个半音</translation>
+    </message>
+    <message>
+        <source>Strings:</source>
+        <translation>弦数：</translation>
+    </message>
+    <message>
+        <source>Tuning:</source>
+        <translation>调弦：</translation>
+    </message>
+    <message>
+        <source>Reference A:</source>
+        <translation>标准音 A：</translation>
+    </message>
+    <message>
+        <source>Silent while tuning</source>
+        <translation>调音时静音</translation>
+    </message>
+    <message>
+        <source>Click a string to tune only that one; click it again for whichever you play.</source>
+        <translation>单击一根弦只调该弦；再次单击则跟随所弹的弦。</translation>
+    </message>
+    <message>
+        <source>Tuner</source>
+        <translation>调音器</translation>
     </message>
 </context>
 <context>

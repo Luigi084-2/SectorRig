@@ -3,6 +3,19 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.3 — 2026-12-23
+
+- ASIO on Windows (*Sound output and latency*): the outputs and the inputs of the card through its own driver, its window of
+  settings, any pair of inputs. / ASIO sous Windows : sorties et entrées de la carte par son propre pilote.
+- Pitch correction for the voice ("autotune"): key, scale, speed (from discreet help to the robot), transposition, timbre;
+  live on the Vocals page, or afterwards on a clip of the arrangement (right click > *Correct the pitch*). Live, it holds the
+  voice back by 15 to 36 ms. / Correction de justesse de la voix, en direct ou après coup sur un bloc de l'arrangement.
+- Tuner for the guitar (6, 7 or 8 strings) and the bass (4, 5 or 6): standard at first, lower, drop and open tunings, a
+  reference other than 440 Hz, silence while tuning. / Accordeur pour la guitare et la basse, avec le nombre de cordes et le
+  type d'accordage.
+- The note shown no longer jumps an octave up on some low notes. / La note affichée ne saute plus à l'octave sur certains
+  graves.
+
 ## beta 0.2 — 2026-12-22
 
 SectorRig becomes a program of its own: you first choose your instrument, and each one has its page. / SectorRig devient un
