@@ -87,6 +87,76 @@ int main() {
     out = a.mixdown(-14, lufs, nullptr, nullptr);
     std::printf("asked for -14 LUFS: %.2f\n", lufs);
     CHECK(std::fabs(lufs + 14) < .5);
+    {   // Takes: the best of each, joined without a click, and nothing lost.
+        Arrange b;
+        b.master().knob[Master::Glue].store(0);
+        std::string why;
+        const auto sound = [](double hz, float level, const char* name) {
+            std::vector<float> x;
+            for (int i = 0; i < 4 * kRate; ++i) x.push_back(level * static_cast<float>(std::sin(2 * 3.14159265358979 * hz * i / kRate)));
+            return Wave::make(x, 1, name);
+        };
+        const int t = b.addTrack("Guitar", Source::Guitar);
+        const auto w1 = sound(110, .1f, "one"), w2 = sound(110, .05f, "two");
+        Take k;
+        k.source = Source::Guitar;
+        k.track = t;
+        k.at = kRate;
+        k.file = "one";
+        const int k1 = b.addTake(k, w1);
+        k.at = kRate - 4800;                      // began a tenth of a second earlier
+        k.file = "two";
+        const int k2 = b.addTake(k, w2);
+        CHECK(b.take(k1)->number == 1 && b.take(k2)->number == 2 && b.take(k2)->frames == 4 * kRate && b.take(k2)->peaks);
+        CHECK(b.useTake(t, k1, 0, INT64_MAX, why) && b.tracks()[0].clips.size() == 1 && b.tracks()[0].clips[0].start == kRate);
+        b.remember();
+        CHECK(b.useTake(t, k2, kRate * 2, kRate * 3, why));
+        const auto& cs = b.tracks()[0].clips;
+        CHECK(cs.size() == 3 && cs[1].start == kRate * 2 && cs[1].from == kRate + 4800 && cs[1].wave == w2 && cs[2].from == kRate * 2 && b.takeOf(cs[1])->id == k2 && b.takeOf(cs[2])->id == k1);
+        double l = 0;
+        const auto mix = b.mixdown(0, l, nullptr, nullptr);
+        CHECK(std::fabs(rms(mix, 1.2, 1.9, 0) + 23.01) < .1 && std::fabs(rms(mix, 2.1, 2.9, 0) + 29.03) < .1 && std::fabs(rms(mix, 3.1, 3.9, 0) + 23.01) < .1);
+        // The slope is never steeper than the sound's own, by much: no click; and no hole at the joins.
+        double step = 0, low = 1;
+        for (size_t i = kRate * 3 / 2; i < static_cast<size_t>(kRate) * 7 / 2; ++i) step = std::max<double>(step, std::fabs(mix[2 * i] - mix[2 * i - 2]));
+        for (size_t i = static_cast<size_t>(kRate) * 2 - 480; i < static_cast<size_t>(kRate) * 2 + 480; i += 48) { double p = 0; for (size_t j = i; j < i + 480; ++j) p = std::max<double>(p, std::fabs(mix[2 * j])); low = std::min(low, p); }
+        std::printf("from take to take: steepest %.5f (its own %.5f), lowest %.3f\n", step, .1 * 2 * 3.14159265 * 110 / kRate, low);
+        CHECK(step < .1 * 2 * 3.14159265 * 110 / kRate * 1.15 && low > .045);
+        // Back to the first one: a single clip again. Undo.
+        CHECK(b.useTake(t, k1, kRate * 2, kRate * 3, why) && cs.size() == 1 && cs[0].length == 4 * kRate);
+        CHECK(!b.useTake(t, k2, kRate * 20, kRate * 21, why) && cs.size() == 1);
+        CHECK(b.undo() && b.tracks()[0].clips.size() == 1 && b.takes().size() == 2);
+        // A clip only cut in two is heard as if it had not been.
+        const auto whole = b.mixdown(0, l, nullptr, nullptr);
+        b.remember();
+        b.splitClip(t, b.tracks()[0].clips[0].id, kRate * 5 / 2);
+        const auto cut = b.mixdown(0, l, nullptr, nullptr);
+        double apart = 0;
+        for (size_t i = 0; i < std::min(whole.size(), cut.size()); ++i) apart = std::max<double>(apart, std::fabs(whole[i] - cut[i]));
+        CHECK(apart < 1e-6);
+        b.undo();
+        // While it is recorded again, what was there is not heard, and nothing goes round.
+        std::vector<float> o(960);
+        const auto heard = [&](int64_t at) { b.stop(); for (int i = 0; i < 4; ++i) b.render(o.data(), 480); b.seek(at); b.play(); float p = 0; for (int i = 0; i < 12; ++i) { b.render(o.data(), 480); if (i > 8) for (float v : o) p = std::max(p, std::fabs(v)); } return p; };
+        b.setCycle(true, kRate, kRate * 2);
+        b.beginRecording(t, kRate * 2, kRate * 3);
+        CHECK(heard(kRate * 3 / 2) > .05f && heard(kRate * 5 / 2) < .001f && heard(kRate * 7 / 2) > .05f);
+        b.stop(); for (int i = 0; i < 4; ++i) b.render(o.data(), 480);
+        b.seek(kRate * 19 / 10); b.play();
+        for (int i = 0; i < 20; ++i) b.render(o.data(), 480);
+        CHECK(b.position() > kRate * 2);
+        b.endRecording();
+        CHECK(heard(kRate * 5 / 2) > .05f);
+        b.stop();
+        // Moved with its clip: another take follows it there.
+        CHECK(b.useTake(t, k2, kRate * 7, kRate * 8, why, kRate * 5) && b.tracks()[0].clips.back().from == kRate + 4800);
+        b.removeTake(k2);
+        CHECK(b.takes().size() == 1 && b.tracks()[0].clips.size() == 2);
+        b.setPart(3, 9);
+        CHECK(b.hasPart());
+        b.clear();
+        CHECK(b.takes().empty() && !b.hasPart());
+    }
     {   // A file at 44.1 kHz comes in at the right pitch and level; written and read again the same.
         const auto p = std::filesystem::temp_directory_path() / u8"sectorrig-é.wav";
         const auto u = p.u8string();

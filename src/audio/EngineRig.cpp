@@ -54,6 +54,7 @@ void Engine::onInput(const float* in, unsigned frames) {
     }
     float cur = m_inputPeak.load(std::memory_order_relaxed);
     while (peak > cur && !m_inputPeak.compare_exchange_weak(cur, peak, std::memory_order_relaxed)) {}
+    if (m_probe.running()) return m_probe.hear(m_dry.data(), frames);
     m_tunerRing.write(m_dry.data(), frames);   // full when nobody reads it: these samples are dropped
     const int live = m_rigLive.load(std::memory_order_acquire);
     if (live < 0) return;

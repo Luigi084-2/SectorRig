@@ -3,6 +3,7 @@
 #include "Engine.h"
 
 #include <QCoreApplication>
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -152,6 +153,26 @@ const std::vector<Sound>& Engine::drumKits() const { return m_synth && m_synth->
 QString Engine::deviceName() const { return m_output ? QString::fromStdString(m_output->deviceName()) : QString(); }
 QString Engine::apiName() const { return m_output ? QString::fromStdString(m_output->apiName()) : QString(); }
 unsigned Engine::sampleRate() const { return m_output && m_output->isOpen() ? m_output->sampleRate() : 0; }
+QString Engine::roundTripKey() const {
+    const QByteArray who = QStringLiteral("%1|%2|%3|%4|%5").arg(deviceName(), inputName()).arg(sampleRate()).arg(periodFrames()).arg(periods()).toUtf8();
+    return QStringLiteral("latency/") + QString::fromLatin1(QCryptographicHash::hash(who, QCryptographicHash::Sha1).toHex().left(16));
+}
+bool Engine::roundTripMeasured() const { return m_output && QSettings().contains(roundTripKey()); }
+int Engine::roundTrip() const {
+    const int estimate = static_cast<int>(2 * latencyMs() * arrange::kRate / 1000);
+    return m_output ? std::clamp(QSettings().value(roundTripKey(), estimate).toInt(), 0, arrange::kRate) : estimate;
+}
+void Engine::setRoundTrip(double frames) {
+    if (frames < 0 || !sampleRate()) QSettings().remove(roundTripKey());
+    else QSettings().setValue(roundTripKey(), static_cast<int>(std::lround(frames * arrange::kRate / sampleRate())));
+}
+void Engine::startMeasure() {
+    m_arrange.stop();
+    m_audioLoop.stop();
+    m_preview.stop();
+    m_probe.start(sampleRate());
+}
+
 double Engine::latencyMs() const { return m_output ? m_output->latencyMs() : 0.0; }
 unsigned Engine::periodFrames() const { return m_output ? m_output->periodFrames() : 0; }
 unsigned Engine::periods() const { return m_output ? m_output->periods() : 0; }
@@ -228,8 +249,16 @@ void Engine::openOutput() {
                 }
                 const bool played = m_wetFrames == frames;
                 m_wetFrames = 0;
-                if (2 * frames <= m_tracks.size()) {
+                if (m_probe.running()) {                       // alone, or it would not be recognized
+                    std::memset(out, 0, sizeof(float) * frames * 2);
+                    m_probe.render(out, frames);
+                } else if (2 * frames <= m_tracks.size()) {
                     m_arrange.render(m_tracks.data(), frames);
+                    if (m_preview.playing() || m_previewTail > 0) {
+                        m_previewTail = m_preview.playing() ? 9600 : m_previewTail - static_cast<int>(frames);
+                        m_preview.render(m_aside.data(), frames);
+                        for (unsigned i = 0; i < 2 * frames; ++i) m_tracks[i] += m_aside[i];
+                    }
                     m_audioLoop.process(played ? m_wet.data() : nullptr, played ? m_dry.data() : nullptr, m_tracks.data(), frames, m_loopLate.load(std::memory_order_relaxed));
                     for (unsigned i = 0; i < 2 * frames; ++i) {
                         const float x = out[i] + m_tracks[i], a = std::fabs(x);
@@ -256,6 +285,7 @@ void Engine::openOutput() {
     m_dry.resize(8192);
     m_wet.resize(2 * m_dry.size());
     m_tracks.resize(2 * m_dry.size());
+    m_aside.resize(m_tracks.size());
     m_wetFrames = 0;
     std::string error, notes;
     // A driver runs inside the program and can bring it down: known at the next start, which then does without it.
@@ -484,6 +514,9 @@ void Engine::startTake() {
     // The state at the start: the same calls as when the synthesizer is set up, logged as the setup.
     m_recorder.beginSetup();
     applyAll();
+    // Played along the tracks: what was heard had left the computer one buffer before.
+    m_takeStart = m_arrange.position() - (m_arrange.playing() ? static_cast<qint64>(latencyMs() * arrange::kRate / 1000) : 0);
+    m_lastTakeId = 0;
     m_recorder.start(m_output->sampleRate(), m_tap.rendered.load(std::memory_order_acquire));
     m_takeDrain.start();
     emit takeChanged();
@@ -493,6 +526,8 @@ void Engine::stopTake() {
     if (!m_recorder.recording()) return;
     m_takeDrain.stop();
     m_lastTake = m_recorder.stop(m_tap.rendered.load(std::memory_order_acquire));
+    // Found again among the takes, like those of the other instruments.
+    if (!m_lastTake.empty() && !bankPaths().isEmpty()) { m_jobs.push_back({m_lastTake, 0, QString(), m_takeStart, false, true}); nextJob(); }
     emit takeChanged();
 }
 

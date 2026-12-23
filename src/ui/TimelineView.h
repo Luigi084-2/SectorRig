@@ -2,13 +2,18 @@
 #pragma once
 #include <QAbstractScrollArea>
 #include <QColor>
+#include <QString>
+#include <set>
 
 #include "arrange/Arrange.h"
 
 QColor sourceColor(rt::arrange::Source s);           // orange guitar, blue bass, pink voice, green keyboard, grey file
 
 // The tracks of the arrangement and their clips. A clip: drag it along or to another track, drag an end to cut it
-// shorter, a top corner to fade it. The ruler: click to put the playhead, drag for the part to repeat. Ctrl + wheel: zoom.
+// shorter, a top corner to fade it. Under a track, its takes when they are shown: drag along one to hear it there.
+// The ruler: click to put the playhead, drag for the part to repeat. Ctrl + wheel: zoom.
+inline constexpr char kTakeMime[] = "application/x-sectorrig-take";   // a take dragged from the list: its key
+
 class TimelineView : public QAbstractScrollArea {
     Q_OBJECT
 public:
@@ -24,7 +29,8 @@ public:
     void duplicateSelected();
     void removeSelected();
     void setGain(double db);              // of the clip selected
-    bool cycle(int64_t& from, int64_t& to) const { from = m_cycleFrom; to = m_cycleTo; return to > from; }
+    bool cycle(int64_t& from, int64_t& to) const { from = m_arrange.partFrom(); to = m_arrange.partTo(); return to > from; }
+    static QString takeName(const rt::arrange::Take& t);
 
 signals:
     void edited();
@@ -32,6 +38,8 @@ signals:
     void renameWanted(int track);
     void removeWanted(int track);
     void pitchWanted(int track, int clip);
+    void takeDropped(const QString& key, int track, qint64 at);      // TRACK 0: under the tracks
+    void problem(const QString& text);
 
 protected:
     void paintEvent(QPaintEvent*) override;
@@ -43,16 +51,27 @@ protected:
     void wheelEvent(QWheelEvent* e) override;
     void contextMenuEvent(QContextMenuEvent* e) override;
     void keyPressEvent(QKeyEvent* e) override;
+    void dragEnterEvent(QDragEnterEvent* e) override;
+    void dragMoveEvent(QDragMoveEvent* e) override;
+    void dropEvent(QDropEvent* e) override;
 
 private:
-    enum Part { Nothing, Ruler, Head, Mute, Solo, Body, Left, Right, FadeIn, FadeOut };
-    struct Hit { Part part = Nothing; int track = 0, clip = 0; };
+    enum Part { Nothing, Ruler, Head, Mute, Solo, Takes, TakeRow, Body, Left, Right, FadeIn, FadeOut };
+    struct Hit { Part part = Nothing; int track = 0, clip = 0, take = 0; };
     Hit hit(QPointF p) const;
     double x(int64_t frame) const;
     int64_t frame(double x) const;
     int64_t snapped(int64_t frame, bool free) const;
     int laneAt(double y) const;           // its index, or -1
     double laneTop(int index) const;
+    double laneHeight(int index) const;
+    std::vector<const rt::arrange::Take*> takesOf(int track) const;
+    void drawTakes(QPainter& p, const rt::arrange::Track& t, double top);
+    QString clipName(const rt::arrange::Clip& c) const;
+    void readPeaks(int track);            // of the takes shown, in the background
+    void choose(int track, int take, int64_t from, int64_t to, int64_t shift = 0);
+    std::set<int> m_open;                 // the tracks whose takes are shown
+    int64_t m_pickFrom = 0, m_pickTo = 0; // dragged along a take
     const rt::arrange::Clip* clip(int id, int* track = nullptr) const;
     void layoutBars();
 
@@ -64,6 +83,5 @@ private:
     QPointF m_from;
     rt::arrange::Clip m_before;
     bool m_moved = false;
-    int64_t m_cycleFrom = 0, m_cycleTo = 0;
     double m_headX = -1;
 };

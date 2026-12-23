@@ -37,6 +37,7 @@
 #include "Dialogs.h"
 #include "Knob.h"
 #include "RigView.h"
+#include "TakesPanel.h"
 #include "TimelineView.h"
 #include "VuMeter.h"
 
@@ -85,15 +86,33 @@ ArrangePanel::ArrangePanel(Engine* engine, QWidget* parent) : QWidget(parent), m
     m_zoomFit = new QToolButton;
     m_zoomFit->setText(QStringLiteral("↔"));
     m_export = new QPushButton;
+    m_showTakes = new QPushButton;
+    m_showTakes->setCheckable(true);
     for (QWidget* w : std::initializer_list<QWidget*>{m_start, m_play, m_time, m_tempoLabel, m_tempo, m_beats, m_click, m_snap, m_cycle}) bar->addWidget(w);
     bar->addStretch(1);
-    for (QWidget* w : std::initializer_list<QWidget*>{m_zoomOut, m_zoomIn, m_zoomFit, m_export}) bar->addWidget(w);
+    for (QWidget* w : std::initializer_list<QWidget*>{m_zoomOut, m_zoomIn, m_zoomFit, m_showTakes, m_export}) bar->addWidget(w);
     lay->addLayout(bar);
 
     auto* split = new QSplitter(Qt::Vertical);
     split->setChildrenCollapsible(false);
     m_view = new TimelineView(m_arrange);
-    split->addWidget(m_view);
+    auto* side = new QSplitter(Qt::Horizontal);
+    side->setChildrenCollapsible(false);
+    side->addWidget(m_view);
+    m_takes = new TakesPanel(m_engine);
+    m_takes->setMinimumWidth(250);
+    side->addWidget(m_takes);
+    side->setStretchFactor(0, 1);
+    side->setStretchFactor(1, 0);
+    side->setSizes({900, 300});
+    split->addWidget(side);
+    connect(m_showTakes, &QPushButton::toggled, this, [this](bool on) { m_takes->setVisible(on); QSettings().setValue(QStringLiteral("arrange/takes"), on); });
+    m_showTakes->setChecked(QSettings().value(QStringLiteral("arrange/takes"), true).toBool());
+    m_takes->setVisible(m_showTakes->isChecked());
+    connect(m_takes, &TakesPanel::changed, this, &ArrangePanel::changed);
+    connect(m_takes, &TakesPanel::keyboardLoopWanted, this, &ArrangePanel::keyboardLoopWanted);
+    connect(m_view, &TimelineView::takeDropped, m_takes, &TakesPanel::drop);
+    connect(m_view, &TimelineView::problem, this, [this](const QString& text) { Dialogs::information(window(), tr("Takes"), tr("This take cannot be used there: %1").arg(text)); });
     auto* desk = new QWidget;
     auto* dl = new QHBoxLayout(desk);
     dl->setContentsMargins(0, 4, 0, 0);
@@ -199,6 +218,8 @@ void ArrangePanel::retranslate() {
     m_zoomOut->setToolTip(tr("Zoom out (Ctrl + wheel)"));
     m_zoomFit->setToolTip(tr("Show everything"));
     m_export->setText(tr("Export the mix..."));
+    m_showTakes->setText(tr("Takes"));
+    m_showTakes->setToolTip(tr("The list of everything recorded with the instruments."));
     m_actStart->setText(tr("Back to the &start"));
     m_actUndo->setText(tr("&Undo"));
     m_actRedo->setText(tr("&Redo"));
@@ -369,6 +390,7 @@ void ArrangePanel::rebuild() {
     const QSignalBlocker quiet(m_masterFader);
     m_masterFader->setValue(toFader(m_arrange.master().knob[Master::Volume].load()));
     m_view->refresh();
+    m_takes->refresh();
     showState();
 }
 
@@ -478,9 +500,13 @@ void ArrangePanel::correctPitch(int track, int clip) {
         v.push_back(values[i]());
         s.setValue(QStringLiteral("arrange/tune-") + QLatin1String(spec.params[i].key), v.back());
     }
-    QString error;
+    QString error, name;
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Clip& c : t.clips) if (c.id == clip) {
+        const Take* k = m_arrange.takeOf(c);
+        name = tr("%1, corrected").arg(k ? TimelineView::takeName(*k) : QString::fromStdString(t.name));
+    }
     QGuiApplication::setOverrideCursor(Qt::WaitCursor);
-    const bool ok = m_engine->correctPitch(track, clip, {static_cast<int>(v[0]), static_cast<int>(v[1]), v[2], v[3], v[4], v[5], static_cast<int>(v[6])}, error);
+    const bool ok = m_engine->correctPitch(track, clip, {static_cast<int>(v[0]), static_cast<int>(v[1]), v[2], v[3], v[4], v[5], static_cast<int>(v[6])}, name, error);
     QGuiApplication::restoreOverrideCursor();
     if (!ok) return Dialogs::warning(this, tr("Correct the pitch"), tr("The file could not be written: %1").arg(error));
     emit changed();

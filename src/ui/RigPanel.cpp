@@ -1,29 +1,44 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "RigPanel.h"
+#include "TimelineView.h"
 #include "TunerView.h"
 #include "AudioLoopPanel.h"
 
+#include <QAction>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDateTime>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QEvent>
+#include <QEventLoop>
 #include <QFile>
+#include <QFileInfo>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMenu>
 #include <QProgressBar>
+#include <QProgressDialog>
 #include <QPushButton>
 #include <QSaveFile>
 #include <QScrollArea>
 #include <QSettings>
+#include <QShowEvent>
+#include <QSignalBlocker>
+#include <QSizePolicy>
 #include <QSlider>
+#include <QSpinBox>
 #include <QStandardPaths>
 #include <QToolButton>
+#include <QVBoxLayout>
+#include <algorithm>
 #include <cmath>
+#include <cstdint>
 
 #include "Dialogs.h"
 #include "RigView.h"
@@ -158,17 +173,39 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     connect(m_along, &QCheckBox::toggled, this, [](bool on) { QSettings().setValue(QStringLiteral("rig/along"), on); });
     m_state = new QLabel;
     m_state->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_state->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);   // a long message must not widen the window
     bar->addWidget(m_add);
     bar->addWidget(m_arrange);
     bar->addSpacing(12);
     bar->addWidget(m_presetLabel);
     bar->addWidget(m_presets);
     bar->addWidget(m_save);
-    bar->addSpacing(12);
-    bar->addWidget(m_record);
-    bar->addWidget(m_along);
-    bar->addWidget(m_state, 1);
+    bar->addStretch(1);
     lay->addLayout(bar);
+    // The recording: for which track, along what, again and again.
+    auto* rec = new QHBoxLayout;
+    m_ontoLabel = new QLabel;
+    m_onto = new QComboBox;
+    m_onto->setMinimumWidth(130);
+    m_ontoLabel->setBuddy(m_onto);
+    m_punch = new QCheckBox;
+    m_firstBar = new QSpinBox;
+    m_lastBar = new QSpinBox;
+    for (QSpinBox* b : {m_firstBar, m_lastBar}) b->setRange(1, 9999);
+    m_toLabel = new QLabel;
+    m_again = new QCheckBox;
+    rec->addWidget(m_record);
+    rec->addWidget(m_ontoLabel);
+    rec->addWidget(m_onto);
+    rec->addSpacing(8);
+    for (QWidget* w : std::initializer_list<QWidget*>{m_along, m_punch, m_firstBar, m_toLabel, m_lastBar, m_again}) rec->addWidget(w);
+    rec->addSpacing(8);
+    rec->addWidget(m_state, 1);
+    m_timing = new QToolButton;
+    m_timing->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    connect(m_timing, &QToolButton::clicked, this, &RigPanel::measureDelay);
+    rec->addWidget(m_timing);
+    lay->addLayout(rec);
 
     m_view = new RigView(m_engine->rig(m_instrument));
     m_scroll = new QScrollArea;
@@ -189,6 +226,13 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     connect(m_arrange, &QPushButton::clicked, this, [this] { m_view->arrange(m_scroll->viewport()->width()); emit changed(); });
     connect(m_presets, &QComboBox::activated, this, &RigPanel::openPreset);
     connect(m_record, &QPushButton::clicked, this, &RigPanel::toggleRecording);
+    connect(m_punch, &QCheckBox::toggled, this, [this](bool on) {
+        if (on && !m_engine->arrange().hasPart()) partEdited();      // the bars shown
+        showState();
+    });
+    connect(m_firstBar, &QSpinBox::valueChanged, this, &RigPanel::partEdited);
+    connect(m_lastBar, &QSpinBox::valueChanged, this, &RigPanel::partEdited);
+    connect(m_engine, &Engine::arrangementChanged, this, [this] { if (isVisible()) { fillTargets(); showPart(); } });
     connect(m_view, &RigView::changed, this, [this] { m_presets->setCurrentIndex(-1); emit changed(); });
     connect(m_engine, &Engine::rigLoaded, this, [this](int who) {
         if (who != static_cast<int>(m_instrument)) return;
@@ -206,7 +250,9 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     });
     connect(m_engine, &Engine::rigRecordingStopped, this, [this](const QString& error) {
         if (!m_mine) return;
-        m_mine = false;
+        m_mine = m_waiting = false;
+        m_engine->arrange().endRecording();
+        m_engine->arrange().stop();
         m_message = error.isEmpty() ? tr("Recording stopped: the sound output changed.") : tr("Recording stopped: %1").arg(error);
         showState();
     });
@@ -226,6 +272,8 @@ void RigPanel::activate() {
     m_gain->setValue(std::clamp(s.value(key("gain"), 0).toInt(), -20, 40));
     fillInputs();
     m_filling = false;
+    fillTargets();
+    showPart();
     applyInput();
     route();
 }
@@ -242,7 +290,7 @@ void RigPanel::showTuner(bool on) {
     showState();
 }
 
-void RigPanel::stopRecording() { if (recording()) toggleRecording(); }
+void RigPanel::stopRecording() { if (recording() || m_waiting) toggleRecording(); }
 
 void RigPanel::changeEvent(QEvent* e) {
     if (e->type() == QEvent::LanguageChange) retranslate();
@@ -278,7 +326,19 @@ void RigPanel::retranslate() {
     m_arrange->setText(tr("A&rrange"));
     m_arrange->setToolTip(tr("Puts the boxes in the order of the sound."));
     m_along->setText(tr("&With the arrangement"));
-    m_along->setToolTip(tr("The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead."));
+    m_along->setToolTip(tr("The tracks already recorded (and the metronome, if it is on) play while you record. The recording goes to its track, at the playhead."));
+    m_ontoLabel->setText(tr("for:"));
+    m_onto->setToolTip(tr("The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track."));
+    m_punch->setText(tr("Only bars"));
+    m_punch->setToolTip(tr("Records a passage again: it plays from one bar before, what you play is kept between these bars, and it stops by itself. The part chosen on the ruler of the arrangements."));
+    m_toLabel->setText(tr("to", "from bar 3 to bar 5"));
+    m_firstBar->setAccessibleName(tr("First bar"));
+    m_lastBar->setAccessibleName(tr("Last bar"));
+    m_timing->setText(tr("Timing..."));
+    m_timing->setToolTip(tr("Measures the delay of the sound card, so that takes fall exactly on the tracks. To be done once for each card."));
+    m_again->setText(tr("Take after take"));
+    m_again->setToolTip(tr("Begins again until you press Stop. Every take is kept: choose the best parts in the arrangements."));
+    fillTargets();
     m_presetLabel->setText(tr("&Preset:"));
     m_saveAs->setText(tr("Save this rig as a preset..."));
     m_delete->setText(tr("Delete this preset"));
@@ -436,60 +496,199 @@ void RigPanel::applyInput() {
     showState();
 }
 
+static rt::arrange::Source sourceOf(rt::rig::Instrument i) {
+    return i == rt::rig::Instrument::Bass ? rt::arrange::Source::Bass : i == rt::rig::Instrument::Voice ? rt::arrange::Source::Voice : rt::arrange::Source::Guitar;
+}
+
+void RigPanel::fillTargets() {
+    if (recording() || m_waiting) return;
+    // As before; at first the track of this instrument, if there is one: a second recording there is a second take.
+    const bool known = m_onto->count() > 0;
+    int wanted = m_onto->currentData().toInt();
+    const auto& tracks = m_engine->arrange().tracks();
+    const bool gone = wanted && std::none_of(tracks.begin(), tracks.end(), [wanted](const auto& t) { return t.id == wanted; });
+    m_onto->clear();
+    int first = 0;
+    for (const auto& t : tracks) if (t.source == sourceOf(m_instrument)) {
+        m_onto->addItem(QString::fromStdString(t.name), t.id);
+        if (!first) first = t.id;
+    }
+    m_onto->addItem(tr("New track"), 0);
+    if (!known || gone) wanted = first;
+    m_onto->setCurrentIndex(std::max(0, m_onto->findData(wanted)));
+}
+
+void RigPanel::showPart() {
+    const auto& a = m_engine->arrange();
+    if (!a.hasPart()) return;
+    const double bar = a.frame(a.beats());
+    const QSignalBlocker one(m_firstBar), two(m_lastBar);
+    const int first = static_cast<int>(std::lround(static_cast<double>(a.partFrom()) / bar)) + 1;
+    m_firstBar->setValue(first);
+    m_lastBar->setValue(std::max(first, static_cast<int>(std::lround(static_cast<double>(a.partTo()) / bar))));
+}
+
+void RigPanel::partEdited() {
+    if (m_lastBar->value() < m_firstBar->value()) {
+        const QSignalBlocker quiet(m_lastBar);
+        m_lastBar->setValue(m_firstBar->value());
+    }
+    auto& a = m_engine->arrange();
+    a.setPart(std::llround(a.frame((m_firstBar->value() - 1) * a.beats())), std::llround(a.frame(m_lastBar->value() * a.beats())));
+    emit changed();
+}
+
 void RigPanel::showState() {
-    m_record->setText(recording() ? tr("&Stop") : tr("Re&cord"));
-    m_record->setEnabled(m_engine->inputOpen());
+    const bool on = recording() || m_waiting, punch = m_punch->isChecked();
+    m_record->setText(on ? tr("&Stop") : tr("Re&cord"));
+    m_record->setEnabled(m_engine->inputOpen() || on);
     QString t = m_message;
-    m_along->setEnabled(!recording());
+    m_along->setEnabled(!on && !punch);       // a passage has to be heard coming
+    m_onto->setEnabled(!on);
+    m_punch->setEnabled(!on);
+    m_again->setEnabled(punch);
+    m_timing->setEnabled(!on && m_engine->inputOpen());
+    for (QWidget* w : std::initializer_list<QWidget*>{m_firstBar, m_lastBar, m_toLabel}) w->setEnabled(punch && !on);
     if (recording()) {
         const int s = static_cast<int>(m_engine->rigSeconds());
-        t = tr("Recording %1").arg(QStringLiteral("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0')));
+        const auto at = m_engine->arrange().position();
+        t = m_to && at < m_from ? tr("Get ready...") : tr("Recording %1").arg(QStringLiteral("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0')));
+        if (m_pass > 1) t += QStringLiteral("  (%1)").arg(m_pass);
     } else if (t.isEmpty() && m_on->isChecked())
         t = m_engine->inputOpen() ? tr("%1, buffer %2 ms").arg(m_engine->inputName()).arg(m_engine->latencyMs(), 0, 'f', 1)
                                   : tr("The input is not open. %1").arg(m_engine->outputNotes());
-    if (m_state->text() != t) m_state->setText(t);
+    if (m_state->text() != t) { m_state->setText(t); m_state->setToolTip(t); }
 }
 
 void RigPanel::toggleRecording() {
-    auto& arrangement = m_engine->arrange();
-    if (recording()) {
-        const double length = m_engine->stopRigRecording();
-        m_mine = false;
-        const bool along = arrangement.playing();
-        arrangement.stop();
-        if (length <= 0) return showState();
-        // What was heard left the computer one buffer later, and what was played came in one buffer later still.
-        const qint64 began = m_engine->rigRecordedAt();
-        const qint64 at = (along ? began - static_cast<qint64>(2 * m_engine->latencyMs() * rt::arrange::kRate / 1000) : began) - m_engine->rig(m_instrument).latency();
-        QString error;
-        static const rt::arrange::Source sources[] = {rt::arrange::Source::Guitar, rt::arrange::Source::Bass, rt::arrange::Source::Voice};
-        if (m_engine->addFile(m_file, sources[static_cast<int>(m_instrument)], instrumentName(m_instrument), at, error)) {
-            m_message = tr("Recorded, %1 s: it is in the arrangement.").arg(length, 0, 'f', 1);
-            emit recorded();
-        } else m_message = tr("Recorded, but %1 cannot be read: %2").arg(QDir::toNativeSeparators(m_file), error);
-        arrangement.seek(m_startedAt);
-        emit changed();
+    if (recording()) return endPass(true);
+    auto& a = m_engine->arrange();
+    if (m_waiting) {                          // stopped between two takes
+        m_waiting = false;
+        a.seek(m_startedAt);
         return showState();
     }
-    const QString folder = Engine::recordingsFolder(), when = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss"));
+    m_startedAt = a.position();
+    m_pass = 0;
+    m_track = m_onto->currentData().toInt();
+    if (m_tunerButton) m_tunerButton->setChecked(false);   // heard again
+    m_from = m_punch->isChecked() ? a.partFrom() : a.position();
+    m_to = m_punch->isChecked() ? a.partTo() : 0;
+    if (m_to && a.playing()) {                // it has to stop before it goes back
+        a.stop();
+        m_waiting = true;
+        QTimer::singleShot(200, this, [this] { if (m_waiting) { m_waiting = false; beginPass(); } });
+        return showState();
+    }
+    beginPass();
+}
+
+void RigPanel::beginPass() {
+    auto& a = m_engine->arrange();
+    const QString when = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss"));
     static const char* names[] = {"guitar", "bass", "voice"};
-    const QString base = QDir(folder).filePath(when + QLatin1Char(' ') + QLatin1String(names[static_cast<int>(m_instrument)]));
+    const QString base = QDir(Engine::recordingsFolder()).filePath(when + QLatin1Char(' ') + QLatin1String(names[static_cast<int>(m_instrument)]));
     QString error;
     m_message.clear();
     m_file = base + QStringLiteral(".flac");
-    m_startedAt = arrangement.position();
-    if (m_tunerButton) m_tunerButton->setChecked(false);   // heard again
-    if (m_along->isChecked()) arrangement.play(); else arrangement.stop();
+    ++m_pass;
+    const bool along = m_to || m_along->isChecked();
+    a.beginRecording(along ? m_track : 0, m_from, m_to ? m_to : INT64_MAX);
+    if (m_to) a.seek(std::max<int64_t>(0, m_from - std::llround(a.frame(a.beats()))));
+    if (along) a.play(); else a.stop();
     if (!m_engine->startRigRecording(m_file, base + QStringLiteral(" dry.flac"), error)) {
-        arrangement.stop();
+        a.endRecording();
+        a.stop();
         return Dialogs::warning(this, tr("Recording"), tr("The recording cannot start: %1").arg(error));
     }
     m_mine = true;
     showState();
 }
 
+// STOPPED: by the player, not at the end of the passage.
+void RigPanel::endPass(bool stopped) {
+    auto& a = m_engine->arrange();
+    const double length = m_engine->stopRigRecording();
+    m_mine = false;
+    const bool along = a.playing();
+    const int64_t reached = a.position();
+    a.stop();
+    a.endRecording();
+    const auto back = [this, &a] { a.seek(m_startedAt); showState(); };
+    if (length <= 0) return back();
+    if (m_to && reached < m_from + rt::arrange::kRate / 5) {   // stopped before the passage: nothing to keep
+        QFile::remove(m_file);
+        QFile::remove(m_file.chopped(5) + QStringLiteral(" dry.flac"));
+        return back();
+    }
+    // What was heard left the computer later than it was made, and what was played came in later still.
+    const qint64 began = m_engine->rigRecordedAt();
+    const qint64 at = (along ? began - m_engine->roundTrip() : began) - m_engine->rig(m_instrument).latency();
+    QString error;
+    const int id = m_engine->keepRecording(m_file, sourceOf(m_instrument), instrumentName(m_instrument), at, m_track, m_to ? m_from : 0, m_to ? m_to : INT64_MAX, error);
+    if (const auto* t = a.take(id)) {
+        m_track = t->track;                   // the next ones too
+        QString track;
+        int same = 0;
+        for (const auto& k : a.tracks()) if (k.id == t->track) track = QString::fromStdString(k.name);
+        for (const auto& k : a.takes()) same += k.track == t->track;
+        m_message = same > 1 ? tr("%1 of %2 (%3 s): it is heard now, the others stay among the takes.").arg(TimelineView::takeName(*t), track).arg(length, 0, 'f', 1)
+                             : tr("Recorded, %1 s: it is in the arrangement.").arg(length, 0, 'f', 1);
+        fillTargets();
+        m_onto->setCurrentIndex(std::max(0, m_onto->findData(m_track)));
+        emit recorded();
+    } else m_message = tr("Recorded, but %1 cannot be read: %2").arg(QDir::toNativeSeparators(m_file), error);
+    emit changed();
+    if (!stopped && id && m_to && m_again->isChecked()) {
+        m_waiting = true;
+        QTimer::singleShot(200, this, [this] { if (m_waiting) { m_waiting = false; beginPass(); } });
+        return showState();
+    }
+    back();
+}
+
+void RigPanel::measureDelay() {
+    if (recording() || m_waiting) return;
+    if (!m_engine->inputOpen()) return Dialogs::information(this, tr("Timing of the recordings"), tr("Turn the input on first."));
+    const auto ms = [this] { return QString::number(m_engine->roundTrip() * 1000.0 / rt::arrange::kRate, 'f', 1); };
+    if (!Dialogs::confirm(this, tr("Timing of the recordings"),
+                          tr("SectorRig measures the time the sound takes to go out of the computer and come back, so that each take falls exactly on the tracks.\n\n"
+                             "Join an output of the sound card to its input with a cable, or put the microphone in front of a loudspeaker or the headphones. "
+                             "Take the headphones off your ears: short sounds will be played for 3 seconds.\n\nNow: %1 ms (%2).")
+                              .arg(ms(), m_engine->roundTripMeasured() ? tr("measured") : tr("estimated")), tr("Measure"))) return;
+    auto& probe = m_engine->delayProbe();
+    m_engine->startMeasure();
+    QProgressDialog window(tr("Listening..."), tr("Cancel"), 0, 100, this);
+    window.setWindowTitle(tr("Timing of the recordings"));
+    window.setWindowModality(Qt::WindowModal);
+    window.setMinimumDuration(0);
+    window.setAutoReset(false);
+    window.setAutoClose(false);
+    QEventLoop wait;
+    QTimer poll;
+    QElapsedTimer clock;
+    clock.start();
+    connect(&poll, &QTimer::timeout, &wait, [&] {
+        if (!probe.running() || window.wasCanceled() || clock.elapsed() > 8000) return wait.quit();   // the card may have stopped
+        window.setValue(static_cast<int>(probe.progress() * 100));
+    });
+    poll.start(40);
+    wait.exec();
+    const bool cancelled = window.wasCanceled();
+    probe.stop();
+    window.close();
+    if (cancelled) return;
+    const double frames = probe.result();
+    if (frames < 0)
+        return Dialogs::warning(this, tr("Timing of the recordings"), tr("The sounds did not come back clearly. Turn the volume or the gain up a little, check the jack chosen, and try again. Nothing was changed."));
+    m_engine->setRoundTrip(frames);
+    Dialogs::information(this, tr("Timing of the recordings"), tr("Measured: %1 ms. The takes and the loop are now set by it, with this sound card and this buffer.").arg(ms()));
+}
+
 void RigPanel::tick() {
     if (!isVisible()) return;   // the input belongs to the page shown
+    // The end of the passage, once what was played there has come in.
+    if (recording() && m_to && m_engine->arrange().position() > m_to + m_engine->roundTrip() + rt::arrange::kRate * 80 / 1000) endPass(false);
     if (!m_engine->inputOpen()) {
         m_level->setValue(0);
         if (!m_note->text().isEmpty()) m_note->clear();

@@ -12,6 +12,7 @@
 #include <thread>
 
 #include "arrange/AudioLoop.h"
+#include "rig/Delay.h"
 
 using namespace rt::arrange;
 using State = AudioLoop::State;
@@ -45,7 +46,32 @@ static int64_t peakAt(const std::vector<float>& x) {   // frame of the loudest s
 }
 static double steepest(const std::vector<float>& x, size_t from) { double w = 0; for (size_t i = from + 1; i < x.size(); ++i) w = std::max<double>(w, std::fabs(x[i] - x[i - 1])); return w; }
 
+// The delay of a card, found from what comes back: soft, noisy, upside down; not found in noise alone.
+static void delays() {
+    std::mt19937 g(3);
+    std::normal_distribution<float> noise(0, 1);
+    struct { int delay; float level, hiss; bool found; } cases[] = {{0, 1, 0, true}, {1031, .5f, 0, true}, {2500, -.02f, .0005f, true}, {9000, .3f, .01f, true}, {15000, .1f, .002f, true}, {700, 0, .05f, false}, {700, 0, 0, false}, {21000, .5f, 0, false}};
+    for (const auto& c : cases) for (const unsigned size : {128u, 480u, 1024u}) {
+        rt::rig::DelayProbe p;
+        p.start(48000);
+        std::vector<float> line(48000 * 5, 0.0f), in(size), out(2 * size);
+        size_t at = 0;
+        while (p.running()) {
+            for (unsigned i = 0; i < size; ++i) in[i] = line[at + i] + c.hiss * noise(g);
+            p.hear(in.data(), size);
+            std::fill(out.begin(), out.end(), 0.0f);
+            p.render(out.data(), size);
+            // The card gives back what was sent; within the buffer, only what a real one could.
+            for (unsigned i = 0; i < size; ++i) line[at + i + static_cast<size_t>(c.delay) + size] += c.level * out[2 * i];
+            at += size;
+        }
+        const double r = p.result();
+        if (c.found) CHECK(std::fabs(r - (c.delay + static_cast<int>(size))) < 3); else CHECK(r < 0);
+    }
+}
+
 int main() {
+    delays();
     for (const int64_t late : {64, 960, 3000}) {
         // A sine whose period has nothing to do with the loop: the worst for its closing.
         Studio s(late);

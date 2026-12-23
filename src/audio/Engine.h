@@ -14,6 +14,7 @@
 
 #include "arrange/Arrange.h"
 #include "arrange/AudioLoop.h"
+#include "rig/Delay.h"
 #include "rig/Tune.h"
 #include "audio/AudioOutput.h"
 #include "audio/Looper.h"
@@ -77,6 +78,13 @@ public:
     bool asio() const { return m_output && m_output->asio(); }
     std::vector<AudioOutput::DeviceInfo> asioInputs() const { return m_output ? m_output->asioInputs() : std::vector<AudioOutput::DeviceInfo>(); }
     double latencyMs() const;
+    // From the output, out and back in to the input, in frames at 48 kHz: measured for these devices and this buffer,
+    // else twice the output's delay, as the system tells it (it often leaves some out).
+    int roundTrip() const;
+    bool roundTripMeasured() const;
+    rig::DelayProbe& delayProbe() { return m_probe; }      // measures it, with the input open
+    void startMeasure();
+    void setRoundTrip(double frames);                      // below 0: back to the estimate
     // The sound output chosen (device, buffer, exclusive mode): opened again at once when the sound runs.
     void setOutputChoice(const AudioOutput::Choice& c);
     const AudioOutput::Choice& outputChoice() const { return m_choice; }
@@ -92,11 +100,26 @@ public:
     void playRig(int instrument);                          // -1: none
     // The arrangement: what the instruments recorded, its mixing desk.
     arrange::Arrange& arrange() { return m_arrange; }
+    // A recording of the rig joins the takes, and is heard on TRACK (0: a new one, named so) from FROM to TO, in place
+    // of what was there. AT: where its first sample belongs. Its id, or 0.
+    int keepRecording(const QString& path, arrange::Source source, const QString& trackName, qint64 at, int track, qint64 from, qint64 to, QString& error);
+    // A take on the timeline: on TRACK in place of what is there, or (0) one of its instrument that is free there. AT: arrange::Take::kNowhere for
+    // where it was played (its own track, if it is still there), in place of what is there.
+    bool putTake(int take, int track, qint64 at, const QString& trackName, QString& error);
+    // The recordings of earlier sessions, found on the disk, that the project does not have: newest first.
+    std::vector<arrange::Take> otherRecordings() const;
+    int addOtherRecording(const arrange::Take& t);         // now one of the takes of the project
+    // A take heard alone, without touching the arrangement.
+    bool listen(int take, QString& error);
+    bool listenToFile(const QString& path, QString& error);
+    void stopListening();
+    bool listening() const { return m_preview.playing(); }
+    double listenedTo();                                   // 0 to 1; stops at the end
     // Writes a take or the loop (keyboard) as a sound file, then puts it in the arrangement at its playhead.
     void takeToArrangement(const Performance& p, uint64_t skip, const QString& trackName);
     bool rendering() const { return m_rendering; }
     // The whole sound of a clip again with its pitch corrected, in a new file (the first one stays).
-    bool correctPitch(int track, int clip, const rig::PitchCorrector::Settings& s, QString& error);
+    bool correctPitch(int track, int clip, const rig::PitchCorrector::Settings& s, const QString& takeName, QString& error);
     // The loop of the instruments: a layer from the rig that is heard. Its tempo is the arrangement's.
     arrange::AudioLoop& audioLoop() { return m_audioLoop; }
     void recordAudioLoop(const QString& name);
@@ -320,8 +343,19 @@ private:
     struct RigFile;
     std::array<rig::Rig, rig::kInstruments> m_rigs;
     std::atomic<int> m_rigLive{-1};
-    arrange::Arrange m_arrange;
-    std::vector<float> m_tracks;                           // audio thread: what the arrangement gives
+    arrange::Arrange m_arrange, m_preview;                 // the second: a take listened to
+    // What the keyboard played, being written as sound: in turn.
+    struct KeysJob { Performance p; uint64_t skip = 0; QString name; qint64 at = 0; bool place = false, last = false; };
+    std::vector<KeysJob> m_jobs;
+    void nextJob();
+    void listenTo(std::shared_ptr<const arrange::Wave> wave);
+    int m_project = 0;                                     // another number once the project is another one
+    int m_lastTakeId = 0;                                  // the last recording of the keyboard among the takes
+    qint64 m_takeStart = 0;                                // where the arrangement was when it began
+    std::vector<float> m_tracks, m_aside;                  // audio thread: what the arrangement and the take listened to give
+    rig::DelayProbe m_probe;
+    QString roundTripKey() const;
+    int m_previewTail = 0;                                 // audio thread
     std::atomic<qint64> m_recordedAt{-1};
     bool m_rendering = false;
     std::thread m_renderer;

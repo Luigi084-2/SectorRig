@@ -4,6 +4,14 @@
 <context>
     <name>ArrangePanel</name>
     <message>
+        <source>Takes</source>
+        <translation>テイク</translation>
+    </message>
+    <message>
+        <source>This take cannot be used there: %1</source>
+        <translation>このテイクはそこでは使えません：%1</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>アレンジ</translation>
     </message>
@@ -66,6 +74,10 @@
     <message>
         <source>Export the mix...</source>
         <translation>ミックスを書き出す...</translation>
+    </message>
+    <message>
+        <source>The list of everything recorded with the instruments.</source>
+        <translation>楽器で録音したすべての一覧です。</translation>
     </message>
     <message>
         <source>Back to the &amp;start</source>
@@ -262,6 +274,10 @@ Limiter %2 dB</source>
     <message>
         <source>Cancel</source>
         <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>%1, corrected</source>
+        <translation>%1（補正済み）</translation>
     </message>
     <message>
         <source>The file could not be written: %1</source>
@@ -1929,8 +1945,53 @@ Loudness: %2 LUFS</source>
         <translation>アレンジと一緒に(&amp;W)</translation>
     </message>
     <message>
-        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead.</source>
-        <translation>録音中、録音済みのトラック（とオンならメトロノーム）が鳴ります。録音は必ず専用のトラックの再生位置に入ります。</translation>
+        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording goes to its track, at the playhead.</source>
+        <translation>録音中、録音済みのトラック（とオンならメトロノーム）が鳴ります。録音は再生位置からそのトラックに入ります。</translation>
+    </message>
+    <message>
+        <source>for:</source>
+        <translation>対象：</translation>
+    </message>
+    <message>
+        <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
+        <translation>このテイクを入れるアレンジのトラック。既に音がある所では新しいテイクが鳴り、前のものはトラックのテイクに残ります。</translation>
+    </message>
+    <message>
+        <source>Only bars</source>
+        <translation>小節だけ</translation>
+    </message>
+    <message>
+        <source>Records a passage again: it plays from one bar before, what you play is kept between these bars, and it stops by itself. The part chosen on the ruler of the arrangements.</source>
+        <translation>一部分を録り直します。1小節前から再生し、この小節の間の演奏を残して自動で止まります。アレンジのルーラーで選んだ範囲です。</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <comment>from bar 3 to bar 5</comment>
+        <translation>～</translation>
+    </message>
+    <message>
+        <source>First bar</source>
+        <translation>最初の小節</translation>
+    </message>
+    <message>
+        <source>Last bar</source>
+        <translation>最後の小節</translation>
+    </message>
+    <message>
+        <source>Timing...</source>
+        <translation>タイミング...</translation>
+    </message>
+    <message>
+        <source>Measures the delay of the sound card, so that takes fall exactly on the tracks. To be done once for each card.</source>
+        <translation>サウンドカードの遅れを測り、テイクをトラックに正確に合わせます。カードごとに1回行います。</translation>
+    </message>
+    <message>
+        <source>Take after take</source>
+        <translation>続けて録る</translation>
+    </message>
+    <message>
+        <source>Begins again until you press Stop. Every take is kept: choose the best parts in the arrangements.</source>
+        <translation>停止を押すまで繰り返します。テイクはすべて残り、良い部分をアレンジで選べます。</translation>
     </message>
     <message>
         <source>&amp;Preset:</source>
@@ -2001,12 +2062,20 @@ Loudness: %2 LUFS</source>
         <translation>先に自分のプリセットを選んでください。</translation>
     </message>
     <message>
+        <source>New track</source>
+        <translation>新しいトラック</translation>
+    </message>
+    <message>
         <source>&amp;Stop</source>
         <translation>停止(&amp;S)</translation>
     </message>
     <message>
         <source>Re&amp;cord</source>
         <translation>録音(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Get ready...</source>
+        <translation>準備してください...</translation>
     </message>
     <message>
         <source>Recording %1</source>
@@ -2021,6 +2090,18 @@ Loudness: %2 LUFS</source>
         <translation>入力が開いていません。%1</translation>
     </message>
     <message>
+        <source>Recording</source>
+        <translation>録音</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>録音を開始できません：%1</translation>
+    </message>
+    <message>
+        <source>%1 of %2 (%3 s): it is heard now, the others stay among the takes.</source>
+        <translation>%2 の %1（%3 秒）：今はこれが鳴り、他はテイクに残ります。</translation>
+    </message>
+    <message>
         <source>Recorded, %1 s: it is in the arrangement.</source>
         <translation>録音しました（%1 秒）。アレンジに入っています。</translation>
     </message>
@@ -2029,12 +2110,52 @@ Loudness: %2 LUFS</source>
         <translation>録音しましたが %1 を読めません：%2</translation>
     </message>
     <message>
-        <source>Recording</source>
-        <translation>録音</translation>
+        <source>Timing of the recordings</source>
+        <translation>録音のタイミング</translation>
     </message>
     <message>
-        <source>The recording cannot start: %1</source>
-        <translation>録音を開始できません：%1</translation>
+        <source>Turn the input on first.</source>
+        <translation>先に入力をオンにしてください。</translation>
+    </message>
+    <message>
+        <source>SectorRig measures the time the sound takes to go out of the computer and come back, so that each take falls exactly on the tracks.
+
+Join an output of the sound card to its input with a cable, or put the microphone in front of a loudspeaker or the headphones. Take the headphones off your ears: short sounds will be played for 3 seconds.
+
+Now: %1 ms (%2).</source>
+        <translation>SectorRig は音がコンピューターを出て戻るまでの時間を測り、各テイクをトラックに正確に合わせます。
+
+サウンドカードの出力と入力をケーブルでつなぐか、マイクをスピーカーかヘッドホンの前に置いてください。ヘッドホンは耳から外してください。3 秒間短い音が鳴ります。
+
+現在：%1 ms（%2）</translation>
+    </message>
+    <message>
+        <source>measured</source>
+        <translation>測定値</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>推定値</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation>測定</translation>
+    </message>
+    <message>
+        <source>Listening...</source>
+        <translation>聞いています...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>The sounds did not come back clearly. Turn the volume or the gain up a little, check the jack chosen, and try again. Nothing was changed.</source>
+        <translation>音がはっきり戻りませんでした。音量かゲインを少し上げ、選んだ端子を確かめて、もう一度お試しください。何も変更していません。</translation>
+    </message>
+    <message>
+        <source>Measured: %1 ms. The takes and the loop are now set by it, with this sound card and this buffer.</source>
+        <translation>測定値：%1 ms。このカードとバッファーでは、テイクとループがこれに合わせられます。</translation>
     </message>
 </context>
 <context>
@@ -4149,10 +4270,121 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>TakesPanel</name>
+    <message>
+        <source>Takes</source>
+        <translation>テイク</translation>
+    </message>
+    <message>
+        <source>This project</source>
+        <translation>このプロジェクト</translation>
+    </message>
+    <message>
+        <source>Earlier recordings</source>
+        <translation>以前の録音</translation>
+    </message>
+    <message>
+        <source>Earlier recordings: those of the folder of SectorRig that this project does not use.</source>
+        <translation>以前の録音：SectorRig のフォルダーにあり、このプロジェクトで使っていないもの。</translation>
+    </message>
+    <message>
+        <source>Drag a take onto a track, or double-click it.</source>
+        <translation>テイクをトラックにドラッグするか、ダブルクリックします。</translation>
+    </message>
+    <message>
+        <source>At the playhead</source>
+        <translation>再生位置に</translation>
+    </message>
+    <message>
+        <source>Puts the take on a track of its instrument, at the playhead.</source>
+        <translation>テイクをその楽器のトラックに、再生位置から置きます。</translation>
+    </message>
+    <message>
+        <source>In its place</source>
+        <translation>元の場所に</translation>
+    </message>
+    <message>
+        <source>Puts the take back where it was played, instead of what is there now.</source>
+        <translation>演奏した場所にテイクを戻し、今あるものと置き換えます。</translation>
+    </message>
+    <message>
+        <source>Loop of the instruments → tracks</source>
+        <translation>楽器のループ → トラック</translation>
+    </message>
+    <message>
+        <source>Loop of the keyboard → track</source>
+        <translation>キーボードのループ → トラック</translation>
+    </message>
+    <message>
+        <source>No other recording in the folder of SectorRig.</source>
+        <translation>SectorRig のフォルダーに他の録音はありません。</translation>
+    </message>
+    <message>
+        <source>What you record with each instrument comes here, even what the tracks do not use.</source>
+        <translation>各楽器で録音したものは、トラックで使っていなくてもここに入ります。</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Listen</source>
+        <translation>▶ 聴く</translation>
+    </message>
+    <message>
+        <source>This take cannot be read: %1</source>
+        <translation>このテイクを読み込めません：%1</translation>
+    </message>
+    <message>
+        <source>No longer a favourite</source>
+        <translation>お気に入りから外す</translation>
+    </message>
+    <message>
+        <source>Mark as a favourite</source>
+        <translation>お気に入りにする</translation>
+    </message>
+    <message>
+        <source>Rename the take...</source>
+        <translation>テイクの名前を変更...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前：</translation>
+    </message>
+    <message>
+        <source>Take it off the list</source>
+        <translation>一覧から外す</translation>
+    </message>
+    <message>
+        <source>Its file stays in the folder of SectorRig.</source>
+        <translation>ファイルは SectorRig のフォルダーに残ります。</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>フォルダーで表示</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>ループをアレンジへ</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>何回続けますか？</translation>
+    </message>
+</context>
+<context>
     <name>TimelineView</name>
     <message>
         <source>Tracks</source>
         <translation>トラック</translation>
+    </message>
+    <message>
+        <source>Take %1</source>
+        <translation>テイク %1</translation>
+    </message>
+    <message>
+        <source>Takes %1</source>
+        <translation>テイク %1</translation>
     </message>
     <message>
         <source>Nothing here yet. What you record with an instrument comes here by itself, on its own track; you can also drop sound files here.</source>
@@ -4171,12 +4403,24 @@ Loudness: %2 LUFS</source>
         <translation>クリップの音量：%1 dB</translation>
     </message>
     <message>
+        <source>Take</source>
+        <translation>テイク</translation>
+    </message>
+    <message>
         <source>Correct the pitch...</source>
         <translation>ピッチを補正...</translation>
     </message>
     <message>
         <source>Remove the clip</source>
         <translation>クリップを削除</translation>
+    </message>
+    <message>
+        <source>No longer a favourite</source>
+        <translation>お気に入りから外す</translation>
+    </message>
+    <message>
+        <source>Mark as a favourite</source>
+        <translation>お気に入りにする</translation>
     </message>
     <message>
         <source>Rename the track...</source>

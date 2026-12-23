@@ -21,7 +21,7 @@ struct Channel {
 };
 
 struct Arrange::Plan {
-    struct Lane { std::vector<Clip> clips; std::shared_ptr<Strip> strip; std::shared_ptr<Channel> channel; };
+    struct Lane { std::vector<Clip> clips; std::shared_ptr<Strip> strip; std::shared_ptr<Channel> channel; int64_t hushFrom = 0, hushTo = 0; };
     std::vector<Lane> lanes;
     Plan* next = nullptr;
 };
@@ -99,7 +99,9 @@ public:
                         const int64_t t = at + i - c.start, w = c.from + t, left = c.length - 1 - t;
                         if (w < 0 || w >= c.wave->frames) continue;
                         // A few samples of slope at both ends, at least: no click where a clip is cut.
-                        const float f = g * std::min(1.0f, std::min(static_cast<float>(t + 1) / static_cast<float>(std::max<int64_t>(96, c.fadeIn)), static_cast<float>(left + 1) / static_cast<float>(std::max<int64_t>(96, c.fadeOut)))) * gate[i];
+                        float f = g * std::min(1.0f, std::min(static_cast<float>(t + 1) / static_cast<float>(std::max<int64_t>(96, c.fadeIn)), static_cast<float>(left + 1) / static_cast<float>(std::max<int64_t>(96, c.fadeOut)))) * gate[i];
+                        // Recorded again: it goes quiet within a hundred samples.
+                        if (const int64_t h = at + i; h >= l.hushFrom && h < l.hushTo) f *= std::max({0.0f, 1 - static_cast<float>(h - l.hushFrom) / 96, 1 - static_cast<float>(l.hushTo - h) / 96});
                         x[2 * i] += c.wave->at(w, 0) * f;
                         x[2 * i + 1] += c.wave->at(w, 1) * f;
                     }
@@ -202,15 +204,163 @@ Arrange::~Arrange() {
     delete m_plan;
 }
 
+static void inOrder(Track& t);
+
 Track* Arrange::find(int id) {
     for (Track& t : m_tracks) if (t.id == id) return &t;
     return nullptr;
 }
 
+// B begins where A ends, in the same sound: heard as if it had not been cut.
+static bool follows(const Clip& a, const Clip& b) {
+    return a.wave == b.wave && a.end() == b.start && a.from + a.length == b.from && a.gainDb == b.gainDb && !a.fadeOut && !b.fadeIn;
+}
+
+// Clips that touch: joined again when they are one sound cut in two, else a crossfade of 10 ms over the join, with what
+// each has on the other side of it. From one take to another there is neither a click nor a hole.
+static std::vector<Clip> smooth(const std::vector<Clip>& in) {
+    std::vector<Clip> out;
+    for (const Clip& c : in) {
+        if (!out.empty() && follows(out.back(), c)) { out.back().length += c.length; out.back().fadeOut = c.fadeOut; }
+        else out.push_back(c);
+    }
+    constexpr int64_t kHalf = 240;
+    for (size_t i = 0; i + 1 < out.size(); ++i) {
+        Clip &a = out[i], &b = out[i + 1];
+        if (a.end() != b.start || a.fadeOut || b.fadeIn || a.length < 4 * kHalf || b.length < 4 * kHalf) continue;
+        const int64_t after = std::clamp<int64_t>(a.wave->frames - a.from - a.length, 0, kHalf), before = std::clamp<int64_t>(b.from, 0, kHalf);
+        a.length += after;
+        b.start -= before;
+        b.from -= before;
+        b.length += before;
+        a.fadeOut = b.fadeIn = after + before;
+    }
+    return out;
+}
+
 std::unique_ptr<Arrange::Plan> Arrange::makePlan() const {
     auto p = std::make_unique<Plan>();
-    for (const Track& t : m_tracks) p->lanes.push_back({t.clips, t.strip, t.live});
+    for (const Track& t : m_tracks) {
+        const bool hush = m_hushTrack && t.id == m_hushTrack;
+        p->lanes.push_back({smooth(t.clips), t.strip, t.live, hush ? m_hushFrom : 0, hush ? m_hushTo : 0});
+    }
     return p;
+}
+
+void Arrange::beginRecording(int track, int64_t from, int64_t to) {
+    m_hushTrack = track;
+    m_hushFrom = from;
+    m_hushTo = to;
+    m_recording.store(true);
+    publish();
+}
+void Arrange::endRecording() {
+    m_hushTrack = 0;
+    m_recording.store(false);
+    publish();
+}
+
+const Take* Arrange::take(int id) const {
+    for (const Take& t : m_takes) if (t.id == id) return &t;
+    return nullptr;
+}
+const Take* Arrange::takeOf(const Clip& c) const {
+    for (const Take& t : m_takes) if (t.file == c.wave->path) return &t;
+    return nullptr;
+}
+
+int Arrange::addTake(Take t, std::shared_ptr<const Wave> wave) {
+    t.id = m_next++;
+    if (t.number < 1) {
+        t.number = 1;
+        for (const Take& o : m_takes) if (o.source == t.source) t.number = std::max(t.number, o.number + 1);
+    }
+    if (wave) {
+        t.frames = wave->frames;
+        t.peaks = std::make_shared<const std::vector<float>>(wave->peaks);
+        t.wave = wave;
+    }
+    m_takes.push_back(std::move(t));
+    return m_takes.back().id;
+}
+void Arrange::changeTake(const Take& n) { for (Take& t : m_takes) if (t.id == n.id) t = n; }
+void Arrange::removeTake(int id) { std::erase_if(m_takes, [id](const Take& t) { return t.id == id; }); }
+
+std::shared_ptr<const Wave> Arrange::waveOf(int id, std::string& error) {
+    for (Take& t : m_takes) if (t.id == id) {
+        auto w = t.wave.lock();
+        if (!w) for (const Track& k : m_tracks) for (const Clip& c : k.clips) if (c.wave->path == t.file) w = c.wave;
+        if (!w) w = Wave::load(t.file, error);
+        if (!w) return nullptr;
+        t.wave = w;
+        t.frames = w->frames;
+        if (!t.peaks) t.peaks = std::make_shared<const std::vector<float>>(w->peaks);
+        return w;
+    }
+    error = "no such take";
+    return nullptr;
+}
+
+void Arrange::carve(int track, int64_t from, int64_t to) {
+    Track* t = find(track);
+    if (!t || to <= from) return;
+    std::vector<Clip> kept;
+    for (const Clip& c : t->clips) {
+        if (c.end() <= from || c.start >= to) { kept.push_back(c); continue; }
+        if (c.start < from) {
+            Clip a = c;
+            a.length = from - c.start;
+            a.fadeOut = 0;
+            a.fadeIn = std::min(a.fadeIn, a.length);
+            kept.push_back(a);
+        }
+        if (c.end() > to) {
+            Clip b = c;
+            if (c.start < from) b.id = m_next++;
+            b.from += to - c.start;
+            b.length = c.end() - to;
+            b.start = to;
+            b.fadeIn = 0;
+            b.fadeOut = std::min(b.fadeOut, b.length);
+            kept.push_back(b);
+        }
+    }
+    t->clips = std::move(kept);
+    publish();
+}
+
+bool Arrange::useTake(int track, int id, int64_t from, int64_t to, std::string& error, int64_t shift) {
+    const Take* k = take(id);
+    if (!k || k->at == Take::kNowhere || !find(track)) { error = "no such take"; return false; }
+    const int64_t at = k->at + shift;
+    from = std::max<int64_t>({0, from, at});
+    if (to <= from || at + k->frames <= from) { error = "the take has nothing there"; return false; }
+    const auto wave = waveOf(id, error);
+    if (!wave) return false;
+    to = std::min(to, at + wave->frames);
+    if (to <= from) { error = "the take has nothing there"; return false; }
+    carve(track, from, to);
+    Track* t = find(track);
+    Clip c;
+    c.id = m_next++;
+    c.wave = wave;
+    c.start = from;
+    c.from = from - at;
+    c.length = to - from;
+    t->clips.push_back(c);
+    inOrder(*t);
+    // Next to the same take: one clip again.
+    for (size_t i = 0; i + 1 < t->clips.size();) {
+        Clip &a = t->clips[i], &b = t->clips[i + 1];
+        if (follows(a, b) && (a.id == c.id || b.id == c.id)) {
+            if (b.id == c.id) c.id = a.id;
+            a.length += b.length;
+            a.fadeOut = b.fadeOut;
+            t->clips.erase(t->clips.begin() + static_cast<std::ptrdiff_t>(i) + 1);
+        } else ++i;
+    }
+    publish();
+    return true;
 }
 
 void Arrange::publish() {
@@ -343,6 +493,8 @@ bool Arrange::moveClipTo(int fromTrack, int clip, int toTrack) {
 void Arrange::clear() {
     stop();
     m_tracks.clear();
+    m_takes.clear();
+    m_partFrom = m_partTo = 0;
     m_undo.clear();
     m_redo.clear();
     for (int i = 0; i < Master::KnobCount; ++i) m_master.knob[i].store(Master::kDefault[i]);
@@ -403,7 +555,7 @@ void Arrange::render(float* out, unsigned frames) {
             if (s >= 0) m_at = s;
         }
         const bool jumping = m_seek.load(std::memory_order_relaxed) >= 0;
-        if (wanted && !jumping && m_cycle.load(std::memory_order_relaxed) && m_at + 240 >= m_cycleTo.load() && m_at < m_cycleTo.load() + n) {
+        if (wanted && !jumping && m_cycle.load(std::memory_order_relaxed) && !m_recording.load(std::memory_order_relaxed) && m_at + 240 >= m_cycleTo.load() && m_at < m_cycleTo.load() + n) {
             int64_t none = -1;
             m_seek.compare_exchange_strong(none, m_cycleFrom.load());
         }

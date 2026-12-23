@@ -3,6 +3,20 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.5 — 2026-12-23
+
+- Everything recorded with the guitar, the bass, the voice and the keyboard is found on the *Arrangements* page, in the list
+  *Takes*: listen, drag onto a track, put back in its place, mark the good ones. Earlier recordings too. / Tout ce qui est
+  enregistré sur les pages des instruments se retrouve dans la liste *Prises* de la page *Arrangements*.
+- Several takes on one track: show them under it, drag along one to hear it there. The joins do not click, and no take is ever
+  lost. / Plusieurs prises par piste : on choisit le meilleur de chacune à la souris, sans clic aux raccords.
+- *Only bars ... to ...*: a passage again, from one bar before, stopping by itself; *Take after take* until you say stop. /
+  *Seulement les mesures* : refaire un passage, prise après prise.
+- *Timing...*: measures the real delay of the sound card, so that takes and loops fall exactly on the tracks. / *Calage...* :
+  mesure le vrai retard de la carte son.
+- Choose the track a recording is for. A clip cut in two and not moved is heard as if it had not been cut. / Choix de la piste
+  à enregistrer.
+
 ## beta 0.4 — 2026-12-23
 
 - The loop with the guitar, the bass and the voice: at the foot of their pages, the same loop for the three, up to 12

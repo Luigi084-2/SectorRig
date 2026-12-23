@@ -76,6 +76,14 @@ std::shared_ptr<const Wave> Wave::make(const std::vector<float>& x, int channels
     return w;
 }
 
+int64_t Wave::length(const std::string& path) {
+    SF_INFO info{};
+    SNDFILE* f = openFile(path, SFM_READ, &info);
+    if (!f) return 0;
+    sf_close(f);
+    return info.samplerate > 0 ? static_cast<int64_t>(static_cast<double>(info.frames) * kRate / info.samplerate) : 0;
+}
+
 std::shared_ptr<const Wave> Wave::load(const std::string& path, std::string& error) {
     SF_INFO info{};
     SNDFILE* f = openFile(path, SFM_READ, &info);

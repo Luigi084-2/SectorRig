@@ -1,17 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "TimelineView.h"
 
+#include <QAction>
 #include <QContextMenuEvent>
+#include <QCoreApplication>
+#include <QDragEnterEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
 #include <QFileInfo>
+#include <QFontMetrics>
+#include <QGuiApplication>
+#include <QKeyEvent>
 #include <QMenu>
+#include <QMetaObject>
+#include <QMimeData>
+#include <QMouseEvent>
+#include <QPaintEvent>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPen>
+#include <QPointer>
+#include <QPolygonF>
+#include <QResizeEvent>
 #include <QScrollBar>
+#include <QThreadPool>
+#include <QWheelEvent>
+#include <algorithm>
 #include <cmath>
 
 using namespace rt::arrange;
 
-namespace { constexpr int kHead = 150, kRuler = 30, kLane = 72; }
+namespace { constexpr int kHead = 150, kRuler = 30, kLane = 72, kTake = 34; }
 
 QColor sourceColor(Source s) {
     switch (s) {
@@ -27,17 +46,72 @@ TimelineView::TimelineView(Arrange& a, QWidget* parent) : QAbstractScrollArea(pa
     setAccessibleName(tr("Tracks"));
     setFocusPolicy(Qt::StrongFocus);
     viewport()->setMouseTracking(true);
+    setAcceptDrops(true);
+    viewport()->setAcceptDrops(true);
     setMinimumHeight(kRuler + kLane + 20);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
 }
 
 double TimelineView::x(int64_t f) const { return kHead + static_cast<double>(f) * m_scale - horizontalScrollBar()->value(); }
 int64_t TimelineView::frame(double px) const { return std::max<int64_t>(0, std::llround((px - kHead + horizontalScrollBar()->value()) / m_scale)); }
-double TimelineView::laneTop(int i) const { return kRuler + i * kLane - verticalScrollBar()->value(); }
+QString TimelineView::takeName(const Take& t) { return t.name.empty() ? tr("Take %1").arg(t.number) : QString::fromStdString(t.name); }
+
+std::vector<const Take*> TimelineView::takesOf(int track) const {
+    std::vector<const Take*> all;
+    for (const Take& t : m_arrange.takes()) if (t.track == track && t.at != Take::kNowhere) all.push_back(&t);
+    return all;
+}
+double TimelineView::laneHeight(int i) const {
+    const int id = m_arrange.tracks()[static_cast<size_t>(i)].id;
+    return kLane + (m_open.contains(id) ? kTake * static_cast<double>(takesOf(id).size()) : 0.0);
+}
+double TimelineView::laneTop(int i) const {
+    double y = kRuler - verticalScrollBar()->value();
+    for (int k = 0; k < i; ++k) y += laneHeight(k);
+    return y;
+}
 int TimelineView::laneAt(double y) const {
     if (y < kRuler) return -1;
-    const int i = static_cast<int>((y - kRuler + verticalScrollBar()->value()) / kLane);
-    return i < static_cast<int>(m_arrange.tracks().size()) ? i : -1;
+    double top = laneTop(0);
+    for (int i = 0; i < static_cast<int>(m_arrange.tracks().size()); ++i) if (y < (top += laneHeight(i))) return i;
+    return -1;
+}
+
+QString TimelineView::clipName(const Clip& c) const {
+    const Take* t = m_arrange.takeOf(c);
+    return t ? takeName(*t) : QFileInfo(QString::fromStdString(c.wave->path)).completeBaseName();
+}
+
+void TimelineView::readPeaks(int track) {
+    for (const Take* t : takesOf(track)) {
+        if (t->peaks) continue;
+        QThreadPool::globalInstance()->start([me = QPointer<TimelineView>(this), id = t->id, file = t->file] {
+            std::string error;
+            const auto w = Wave::load(file, error);
+            if (!w) return;
+            auto peaks = std::make_shared<const std::vector<float>>(w->peaks);
+            QMetaObject::invokeMethod(qApp, [me, id, file, peaks, n = w->frames] {
+                const Take* k = me ? me->m_arrange.take(id) : nullptr;
+                if (!k || k->file != file) return;
+                Take read = *k;
+                read.peaks = peaks;
+                read.frames = n;
+                me->m_arrange.changeTake(read);
+                me->viewport()->update();
+            }, Qt::QueuedConnection);
+        });
+    }
+}
+
+void TimelineView::choose(int track, int take, int64_t from, int64_t to, int64_t shift) {
+    std::string error;
+    m_arrange.remember();
+    QGuiApplication::setOverrideCursor(Qt::WaitCursor);
+    const bool ok = m_arrange.useTake(track, take, from, to, error, shift);
+    QGuiApplication::restoreOverrideCursor();
+    if (!ok) { m_arrange.undo(); emit problem(QString::fromStdString(error)); return; }
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Clip& c : t.clips) if (c.start <= from && from < c.end()) m_clip = c.id;
+    emit edited();
 }
 int64_t TimelineView::snapped(int64_t f, bool free) const {
     if (!m_snap || free) return f;
@@ -56,13 +130,14 @@ void TimelineView::layoutBars() {
     horizontalScrollBar()->setRange(0, std::max(0, static_cast<int>(end) - w));
     horizontalScrollBar()->setPageStep(w);
     horizontalScrollBar()->setSingleStep(40);
-    verticalScrollBar()->setRange(0, std::max(0, static_cast<int>(m_arrange.tracks().size()) * kLane + 8 - h));
+    verticalScrollBar()->setRange(0, std::max(0, static_cast<int>(laneTop(static_cast<int>(m_arrange.tracks().size())) - kRuler + verticalScrollBar()->value()) + 8 - h));
     verticalScrollBar()->setPageStep(h);
     verticalScrollBar()->setSingleStep(kLane / 2);
 }
 
 void TimelineView::refresh() {
     if (!clip(m_clip)) m_clip = 0;
+    for (const int t : m_open) readPeaks(t);
     layoutBars();
     viewport()->update();
 }
@@ -106,9 +181,16 @@ TimelineView::Hit TimelineView::hit(QPointF p) const {
     const Track& t = m_arrange.tracks()[static_cast<size_t>(lane)];
     h.track = t.id;
     const double top = laneTop(lane);
+    if (p.y() > top + kLane) {
+        const auto all = takesOf(t.id);
+        const auto i = static_cast<size_t>((p.y() - top - kLane) / kTake);
+        if (i < all.size()) { h.part = TakeRow; h.take = all[i]->id; }
+        return h;
+    }
     if (p.x() < kHead) {
         h.part = Head;
-        if (p.y() > top + 38 && p.y() < top + 62) { if (p.x() > 14 && p.x() < 42) h.part = Mute; else if (p.x() > 46 && p.x() < 74) h.part = Solo; }
+        if (p.y() > top + 38 && p.y() < top + 62 && p.x() > 79 && p.x() < 144 && !takesOf(t.id).empty()) h.part = Takes;
+        else if (p.y() > top + 38 && p.y() < top + 62) { if (p.x() > 14 && p.x() < 42) h.part = Mute; else if (p.x() > 46 && p.x() < 74) h.part = Solo; }
         return h;
     }
     for (auto it = t.clips.rbegin(); it != t.clips.rend(); ++it) {
@@ -142,7 +224,8 @@ void TimelineView::paintEvent(QPaintEvent* e) {
     int step = 1;
     while (beat * perBar * step < 46) step *= 2;
     p.setClipRect(kHead, 0, W - kHead, H);
-    if (m_cycleTo > m_cycleFrom) p.fillRect(QRectF(x(m_cycleFrom), 0, x(m_cycleTo) - x(m_cycleFrom), H), QColor(0xff, 0xb0, 0x3a, 26));
+    const int64_t partFrom = m_arrange.partFrom(), partTo = m_arrange.partTo();
+    if (partTo > partFrom) p.fillRect(QRectF(x(partFrom), 0, x(partTo) - x(partFrom), H), QColor(0xff, 0xb0, 0x3a, 26));
     const int64_t first = static_cast<int64_t>(horizontalScrollBar()->value() / beat);
     for (int64_t b = first; x(0) + static_cast<double>(b) * beat < W; ++b) {
         const double at = x(0) + static_cast<double>(b) * beat;
@@ -153,12 +236,12 @@ void TimelineView::paintEvent(QPaintEvent* e) {
         p.drawLine(QPointF(at, bar ? 16 : kRuler), QPointF(at, H));
         if (bar && b / perBar % step == 0) { p.setPen(dim); p.drawText(QPointF(at + 4, 13), QString::number(b / perBar + 1)); }
     }
-    if (m_cycleTo > m_cycleFrom) p.fillRect(QRectF(x(m_cycleFrom), kRuler - 6, x(m_cycleTo) - x(m_cycleFrom), 5), QColor(0xff, 0xb0, 0x3a));
+    if (partTo > partFrom) p.fillRect(QRectF(x(partFrom), kRuler - 6, x(partTo) - x(partFrom), 5), QColor(0xff, 0xb0, 0x3a));
     p.setClipRect(0, kRuler, W, H - kRuler);
     for (int i = 0; i < static_cast<int>(tracks.size()); ++i) {
         const Track& t = tracks[static_cast<size_t>(i)];
         const double top = laneTop(i);
-        if (top > H || top + kLane < kRuler) continue;
+        if (top > H || top + laneHeight(i) < kRuler) continue;
         const QColor c = sourceColor(t.source);
         const bool muted = t.strip->mute.load(), solo = t.strip->solo.load();
         p.setClipRect(kHead, kRuler, W - kHead, H - kRuler);
@@ -207,9 +290,10 @@ void TimelineView::paintEvent(QPaintEvent* e) {
             if (r.width() > 60) {
                 p.setPen(QColor(255, 255, 255, 215));
                 p.drawText(QRectF(std::max(a, double(kHead)) + 14, r.top() + 1, r.right() - std::max(a, double(kHead)) - 28, 14), Qt::AlignVCenter | Qt::AlignLeft,
-                           p.fontMetrics().elidedText(QFileInfo(QString::fromStdString(k.wave->path)).completeBaseName(), Qt::ElideRight, static_cast<int>(r.width()) - 28));
+                           p.fontMetrics().elidedText(clipName(k), Qt::ElideRight, static_cast<int>(r.width()) - 28));
             }
         }
+        if (m_open.contains(t.id)) drawTakes(p, t, top + kLane);
         // The head of the track.
         p.setClipRect(0, kRuler, W, H - kRuler);
         p.setPen(Qt::NoPen);
@@ -233,6 +317,15 @@ void TimelineView::paintEvent(QPaintEvent* e) {
         };
         button(15, QStringLiteral("M"), muted, QColor(0xff, 0x6b, 0x57));
         button(47, QStringLiteral("S"), solo, QColor(0xff, 0xd1, 0x4d));
+        if (const size_t n = takesOf(t.id).size()) {          // its takes: shown or not
+            const bool open = m_open.contains(t.id);
+            const QRectF r(79, top + 39, 65, 21);
+            p.setPen(QPen(QColor(0, 0, 0, 140), 1));
+            p.setBrush(open ? c : QColor(0x44, 0x4b, 0x57));
+            p.drawRoundedRect(r, 4, 4);
+            p.setPen(open ? QColor(0x14, 0x14, 0x14) : text);
+            p.drawText(r, Qt::AlignCenter, p.fontMetrics().elidedText((open ? QStringLiteral("▾ ") : QStringLiteral("▸ ")) + tr("Takes %1").arg(n), Qt::ElideRight, 62));
+        }
         p.setFont(f);
     }
     p.setClipping(false);
@@ -258,6 +351,53 @@ void TimelineView::paintEvent(QPaintEvent* e) {
     m_headX = head;
 }
 
+// The takes of a track, one under the other; what the track plays of each is lit.
+void TimelineView::drawTakes(QPainter& p, const Track& t, double top) {
+    const int W = viewport()->width(), H = viewport()->height();
+    const QColor c = sourceColor(t.source);
+    double y = top;
+    for (const Take* k : takesOf(t.id)) {
+        const QRectF row(0, y, W, kTake);
+        y += kTake;
+        if (row.bottom() < kRuler || row.top() > H) continue;
+        p.setClipRect(0, kRuler, W, H - kRuler);
+        p.fillRect(row, QColor(0x15, 0x18, 0x1d));
+        p.fillRect(QRectF(0, row.top(), kHead - 2, kTake - 1), QColor(0x20, 0x24, 0x2b));
+        p.fillRect(QRectF(0, row.top(), 5, kTake - 1), c.darker(170));
+        p.setPen(QColor(0xc4, 0xca, 0xd4));
+        p.drawText(QRectF(18, row.top(), kHead - 26, kTake - 1), Qt::AlignVCenter | Qt::AlignLeft, p.fontMetrics().elidedText((k->star ? QStringLiteral("★ ") : QString()) + takeName(*k), Qt::ElideRight, kHead - 28));
+        p.setClipRect(kHead, kRuler, W - kHead, H - kRuler);
+        const double a = x(k->at), b = x(k->at + k->frames);
+        const QRectF r(a, row.top() + 2, std::max(3.0, b - a), kTake - 5);
+        p.setPen(QPen(c.darker(190), 1));
+        p.setBrush(QColor(0x1e, 0x22, 0x29));
+        p.drawRoundedRect(r, 3, 3);
+        std::vector<std::pair<double, double>> used;
+        for (const Clip& u : t.clips) if (u.wave->path == k->file && u.start - u.from == k->at) used.push_back({x(u.start), x(u.end())});
+        for (const auto& [from, to] : used) { QColor lit = c; lit.setAlpha(90); p.fillRect(QRectF(from, r.top(), to - from, r.height()), lit); }
+        if (k->peaks) {
+            p.setRenderHint(QPainter::Antialiasing, false);
+            const double perPixel = 1 / m_scale, mid = r.center().y(), half = r.height() / 2 - 2;
+            QColor on = c.lighter(155), off = c;
+            off.setAlpha(120);
+            for (int px = std::max(kHead, static_cast<int>(a) + 1), to = std::min(W, static_cast<int>(b)); px < to; ++px) {
+                const auto p0 = static_cast<size_t>((px - a) * perPixel / Wave::kPeak), p1 = static_cast<size_t>((px - a + 1) * perPixel / Wave::kPeak);
+                float v = 0;
+                for (size_t q = p0; q <= p1 && q < k->peaks->size(); ++q) v = std::max(v, (*k->peaks)[q]);
+                const int h = static_cast<int>(half * std::sqrt(static_cast<double>(std::min(1.0f, v))));
+                p.setPen(std::any_of(used.begin(), used.end(), [px](const auto& u) { return px >= u.first && px < u.second; }) ? on : off);
+                p.drawLine(QPointF(px, mid - h), QPointF(px, mid + h));
+            }
+            p.setRenderHint(QPainter::Antialiasing);
+        }
+        if (m_drag.part == TakeRow && m_drag.take == k->id && m_moved) {
+            p.setPen(QPen(Qt::white, 1.5));
+            p.setBrush(QColor(255, 255, 255, 50));
+            p.drawRect(QRectF(x(m_pickFrom), r.top(), x(m_pickTo) - x(m_pickFrom), r.height()));
+        }
+    }
+}
+
 void TimelineView::mousePressEvent(QMouseEvent* e) {
     if (e->button() != Qt::LeftButton && e->button() != Qt::RightButton) return;
     const Hit h = hit(e->position());
@@ -272,6 +412,13 @@ void TimelineView::mousePressEvent(QMouseEvent* e) {
         for (const Track& t : m_arrange.tracks()) if (t.id == h.track) { auto& b = h.part == Mute ? t.strip->mute : t.strip->solo; b.store(!b.load()); }
         m_drag = Hit();
         emit edited();
+    } else if (h.part == Takes) {
+        if (!m_open.erase(h.track)) { m_open.insert(h.track); readPeaks(h.track); }
+        m_drag = Hit();
+        layoutBars();
+    } else if (h.part == TakeRow) {
+        m_pickFrom = m_pickTo = frame(e->position().x());
+        if (e->position().x() < kHead) m_drag = Hit();
     } else if (h.part == Ruler) m_arrange.seek(snapped(frame(e->position().x()), e->modifiers() & Qt::AltModifier));
     else if (h.part == Nothing && e->position().x() >= kHead) m_arrange.seek(snapped(frame(e->position().x()), e->modifiers() & Qt::AltModifier));
     else if (const Clip* c = clip(h.clip)) m_before = *c;
@@ -282,17 +429,24 @@ void TimelineView::mouseMoveEvent(QMouseEvent* e) {
     if (!(e->buttons() & Qt::LeftButton)) {
         const Part part = hit(p).part;
         viewport()->setCursor(part == Left || part == Right ? Qt::SizeHorCursor : part == FadeIn || part == FadeOut ? Qt::PointingHandCursor
-                              : part == Body ? Qt::OpenHandCursor : part == Mute || part == Solo ? Qt::PointingHandCursor : Qt::ArrowCursor);
+                              : part == Body ? Qt::OpenHandCursor : part == Mute || part == Solo || part == Takes ? Qt::PointingHandCursor : part == TakeRow && p.x() >= kHead ? Qt::IBeamCursor : Qt::ArrowCursor);
         return;
     }
     if (m_drag.part == Nothing || m_drag.part == Head || (!m_moved && (p - m_from).manhattanLength() < 5)) return;
     const bool free = e->modifiers() & Qt::AltModifier;
     if (m_drag.part == Ruler) {
         const int64_t a = snapped(frame(m_from.x()), free), b = snapped(frame(p.x()), free);
-        m_cycleFrom = std::min(a, b);
-        m_cycleTo = std::max(a, b);
+        m_arrange.setPart(std::min(a, b), std::max(a, b));
         m_moved = true;
         emit cycleChanged();
+        viewport()->update();
+        return;
+    }
+    if (m_drag.part == TakeRow) {
+        const int64_t a = snapped(frame(std::max<double>(kHead, m_from.x())), free), b = snapped(frame(std::max<double>(kHead, p.x())), free);
+        m_pickFrom = std::min(a, b);
+        m_pickTo = std::max(a, b);
+        m_moved = true;
         viewport()->update();
         return;
     }
@@ -330,8 +484,21 @@ void TimelineView::mouseMoveEvent(QMouseEvent* e) {
 }
 
 void TimelineView::mouseReleaseEvent(QMouseEvent*) {
-    if (m_drag.part == Ruler && !m_moved && m_cycleTo > m_cycleFrom && (m_arrange.position() < m_cycleFrom || m_arrange.position() > m_cycleTo)) {
-        m_cycleFrom = m_cycleTo = 0;   // a click outside: no part to repeat any more
+    if (m_drag.part == TakeRow) {
+        const Hit d = m_drag;
+        const bool dragged = m_moved && m_pickTo > m_pickFrom, clicked = !m_moved;
+        m_drag = Hit();
+        if (dragged) choose(d.track, d.take, m_pickFrom, m_pickTo);
+        else if (clicked) {      // a click: the piece of the track above it, or the whole take where there is none
+            int64_t from = 0, to = INT64_MAX;
+            for (const Track& t : m_arrange.tracks()) if (t.id == d.track) for (const Clip& c : t.clips) if (c.start <= m_pickFrom && m_pickFrom < c.end()) { from = c.start; to = c.end(); }
+            choose(d.track, d.take, from, to);
+        }
+        viewport()->update();
+        return;
+    }
+    if (m_drag.part == Ruler && !m_moved && m_arrange.hasPart() && (m_arrange.position() < m_arrange.partFrom() || m_arrange.position() > m_arrange.partTo())) {
+        m_arrange.setPart(0, 0);       // a click outside: no part to repeat any more
         emit cycleChanged();
     } else if (m_moved && m_drag.part != Ruler) emit edited();
     m_drag = Hit();
@@ -361,11 +528,29 @@ void TimelineView::contextMenuEvent(QContextMenuEvent* e) {
         m.addAction(tr("Duplicate"), this, &TimelineView::duplicateSelected);
         QMenu* g = m.addMenu(tr("Volume of the clip: %1 dB").arg(c->gainDb, 0, 'f', 1));
         for (const int db : {12, 9, 6, 3, 0, -3, -6, -9, -12}) g->addAction((db > 0 ? QStringLiteral("+%1 dB") : QStringLiteral("%1 dB")).arg(db), this, [this, db] { setGain(db); });
+        // The other takes of the same passage, where this clip is now.
+        const Take* now = m_arrange.takeOf(*c);
+        QMenu* others = nullptr;
+        if (now && now->at != Take::kNowhere)
+            for (const Take& t : m_arrange.takes()) {
+                const int64_t shift = c->start - c->from - now->at;
+                if (t.source != now->source || t.at == Take::kNowhere || t.at + shift >= c->end() || t.at + shift + t.frames <= c->start) continue;
+                if (!others) others = m.addMenu(tr("Take"));
+                QAction* a = others->addAction((t.star ? QStringLiteral("★ ") : QString()) + takeName(t), this, [this, track = h.track, id = t.id, from = c->start, to = c->end(), shift] { choose(track, id, from, to, shift); });
+                a->setCheckable(true);
+                a->setChecked(&t == now);
+            }
         m.addAction(tr("Correct the pitch..."), this, [this, t = h.track, k = h.clip] { emit pitchWanted(t, k); });
         m.addAction(tr("Remove the clip"), this, &TimelineView::removeSelected);
         m.addSeparator();
     }
     const int t = h.track;
+    if (h.part == TakeRow) if (const Take* k = m_arrange.take(h.take)) {
+        m.addAction(k->star ? tr("No longer a favourite") : tr("Mark as a favourite"), this, [this, id = h.take] {
+            if (const Take* now = m_arrange.take(id)) { Take n = *now; n.star = !n.star; m_arrange.changeTake(n); emit edited(); }
+        });
+        m.addSeparator();
+    }
     m.addAction(tr("Rename the track..."), this, [this, t] { emit renameWanted(t); });
     m.addAction(tr("Move the track up"), this, [this, t] { m_arrange.remember(); m_arrange.moveTrack(t, -1); emit edited(); });
     m.addAction(tr("Move the track down"), this, [this, t] { m_arrange.remember(); m_arrange.moveTrack(t, 1); emit edited(); });
@@ -424,4 +609,14 @@ void TimelineView::setGain(double db) {
     m_arrange.remember();
     m_arrange.setClip(track, n);
     emit edited();
+}
+
+void TimelineView::dragEnterEvent(QDragEnterEvent* e) { if (e->mimeData()->hasFormat(QLatin1String(kTakeMime))) e->acceptProposedAction(); else e->ignore(); }
+void TimelineView::dragMoveEvent(QDragMoveEvent* e) { if (e->mimeData()->hasFormat(QLatin1String(kTakeMime))) e->acceptProposedAction(); else e->ignore(); }
+void TimelineView::dropEvent(QDropEvent* e) {
+    if (!e->mimeData()->hasFormat(QLatin1String(kTakeMime))) return e->ignore();
+    const int lane = laneAt(e->position().y());
+    e->acceptProposedAction();
+    emit takeDropped(QString::fromUtf8(e->mimeData()->data(QLatin1String(kTakeMime))), lane < 0 ? 0 : m_arrange.tracks()[static_cast<size_t>(lane)].id,
+                     snapped(frame(std::max<double>(kHead, e->position().x())), e->modifiers() & Qt::AltModifier));
 }

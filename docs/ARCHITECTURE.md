@@ -28,8 +28,10 @@ src/arrange/      C++ pur, testé par tests/test_arrange.cpp
   Arrange         pistes, blocs, transport, annulation ; la console (Mixdown) sert en direct et à l'export
   AudioLoop       la boucle guitare / basse / chant (son, pas MIDI) : ordres et couches passés au fil audio sans verrou ;
                   "late" = retard aller-retour de la carte, retiré à l'écriture ; tests/test_audioloop.cpp simule un musicien
+  Take (Arrange.h)   tout ce qui a été enregistré, utilisé ou non ; useTake() pose une prise de A à B, makePlan() fait les raccords (10 ms)
+src/rig/Delay     mesure du retard aller-retour (sons brefs retrouvés par corrélation) ; Engine::roundTrip()
 src/audio/EngineArrange.cpp   prises et boucles du clavier -> piste ; l'arrangement dans les projets
-src/ui/ArrangePanel, TimelineView, Knob   la page des arrangements
+src/ui/ArrangePanel, TimelineView, TakesPanel, Knob   la page des arrangements
 src/ui/HomeView, InstrumentModels   l'accueil : instruments construits par le code, rendus en OpenGL 2 (shade() existe
                   en C++ et en GLSL : à garder identiques) ; sans OpenGL, les mêmes cartes en images
 ```

@@ -4,6 +4,14 @@
 <context>
     <name>ArrangePanel</name>
     <message>
+        <source>Takes</source>
+        <translation>Tomas</translation>
+    </message>
+    <message>
+        <source>This take cannot be used there: %1</source>
+        <translation>Esta toma no sirve ahí: %1</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>Arreglos</translation>
     </message>
@@ -66,6 +74,10 @@
     <message>
         <source>Export the mix...</source>
         <translation>Exportar la mezcla...</translation>
+    </message>
+    <message>
+        <source>The list of everything recorded with the instruments.</source>
+        <translation>La lista de todo lo grabado con los instrumentos.</translation>
     </message>
     <message>
         <source>Back to the &amp;start</source>
@@ -262,6 +274,10 @@ Limitador %2 dB</translation>
     <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>%1, corrected</source>
+        <translation>%1, corregida</translation>
     </message>
     <message>
         <source>The file could not be written: %1</source>
@@ -1929,8 +1945,53 @@ Sonoridad: %2 LUFS</translation>
         <translation>&amp;Con el arreglo</translation>
     </message>
     <message>
-        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead.</source>
-        <translation>Las pistas ya grabadas (y el metrónomo, si está activo) suenan mientras graba. La grabación siempre va a su propia pista, en el cursor.</translation>
+        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording goes to its track, at the playhead.</source>
+        <translation>Las pistas ya grabadas (y el metrónomo, si está activo) suenan mientras graba. La grabación va a su pista, en el cabezal.</translation>
+    </message>
+    <message>
+        <source>for:</source>
+        <translation>para:</translation>
+    </message>
+    <message>
+        <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
+        <translation>La pista del arreglo a la que va esta toma. Donde ya hay algo, se oye la nueva en su lugar; la anterior queda entre las tomas de la pista.</translation>
+    </message>
+    <message>
+        <source>Only bars</source>
+        <translation>Solo los compases</translation>
+    </message>
+    <message>
+        <source>Records a passage again: it plays from one bar before, what you play is kept between these bars, and it stops by itself. The part chosen on the ruler of the arrangements.</source>
+        <translation>Graba de nuevo un pasaje: suena desde un compás antes, se guarda lo que toque entre estos compases y se para solo. Es la parte elegida en la regla de los arreglos.</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <comment>from bar 3 to bar 5</comment>
+        <translation>a</translation>
+    </message>
+    <message>
+        <source>First bar</source>
+        <translation>Primer compás</translation>
+    </message>
+    <message>
+        <source>Last bar</source>
+        <translation>Último compás</translation>
+    </message>
+    <message>
+        <source>Timing...</source>
+        <translation>Ajuste...</translation>
+    </message>
+    <message>
+        <source>Measures the delay of the sound card, so that takes fall exactly on the tracks. To be done once for each card.</source>
+        <translation>Mide el retardo de la tarjeta de sonido, para que las tomas caigan justo sobre las pistas. Una vez por tarjeta.</translation>
+    </message>
+    <message>
+        <source>Take after take</source>
+        <translation>Toma tras toma</translation>
+    </message>
+    <message>
+        <source>Begins again until you press Stop. Every take is kept: choose the best parts in the arrangements.</source>
+        <translation>Vuelve a empezar hasta que pulse Parar. Se guardan todas las tomas: elija los mejores pasajes en los arreglos.</translation>
     </message>
     <message>
         <source>&amp;Preset:</source>
@@ -2001,12 +2062,20 @@ Sonoridad: %2 LUFS</translation>
         <translation>Elige primero uno de tus presets.</translation>
     </message>
     <message>
+        <source>New track</source>
+        <translation>Pista nueva</translation>
+    </message>
+    <message>
         <source>&amp;Stop</source>
         <translation>&amp;Detener</translation>
     </message>
     <message>
         <source>Re&amp;cord</source>
         <translation>&amp;Grabar</translation>
+    </message>
+    <message>
+        <source>Get ready...</source>
+        <translation>Prepárese...</translation>
     </message>
     <message>
         <source>Recording %1</source>
@@ -2021,6 +2090,18 @@ Sonoridad: %2 LUFS</translation>
         <translation>La entrada no está abierta. %1</translation>
     </message>
     <message>
+        <source>Recording</source>
+        <translation>Grabación</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>La grabación no puede empezar: %1</translation>
+    </message>
+    <message>
+        <source>%1 of %2 (%3 s): it is heard now, the others stay among the takes.</source>
+        <translation>%1 de %2 (%3 s): es la que se oye ahora, las otras quedan entre las tomas.</translation>
+    </message>
+    <message>
         <source>Recorded, %1 s: it is in the arrangement.</source>
         <translation>Grabado, %1 s: está en el arreglo.</translation>
     </message>
@@ -2029,12 +2110,52 @@ Sonoridad: %2 LUFS</translation>
         <translation>Grabado, pero no se puede leer %1: %2</translation>
     </message>
     <message>
-        <source>Recording</source>
-        <translation>Grabación</translation>
+        <source>Timing of the recordings</source>
+        <translation>Ajuste de las grabaciones</translation>
     </message>
     <message>
-        <source>The recording cannot start: %1</source>
-        <translation>La grabación no puede empezar: %1</translation>
+        <source>Turn the input on first.</source>
+        <translation>Active primero la entrada.</translation>
+    </message>
+    <message>
+        <source>SectorRig measures the time the sound takes to go out of the computer and come back, so that each take falls exactly on the tracks.
+
+Join an output of the sound card to its input with a cable, or put the microphone in front of a loudspeaker or the headphones. Take the headphones off your ears: short sounds will be played for 3 seconds.
+
+Now: %1 ms (%2).</source>
+        <translation>SectorRig mide el tiempo que tarda el sonido en salir del ordenador y volver, para que cada toma caiga justo sobre las pistas.
+
+Una una salida de la tarjeta de sonido con su entrada mediante un cable, o ponga el micrófono delante de un altavoz o de los auriculares. Quítese los auriculares: se oirán sonidos breves durante 3 segundos.
+
+Ahora: %1 ms (%2).</translation>
+    </message>
+    <message>
+        <source>measured</source>
+        <translation>medido</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>estimado</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation>Medir</translation>
+    </message>
+    <message>
+        <source>Listening...</source>
+        <translation>Escuchando...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>The sounds did not come back clearly. Turn the volume or the gain up a little, check the jack chosen, and try again. Nothing was changed.</source>
+        <translation>Los sonidos no volvieron con claridad. Suba un poco el volumen o la ganancia, compruebe la entrada elegida e inténtelo de nuevo. No se ha cambiado nada.</translation>
+    </message>
+    <message>
+        <source>Measured: %1 ms. The takes and the loop are now set by it, with this sound card and this buffer.</source>
+        <translation>Medido: %1 ms. Las tomas y el bucle se ajustan ahora a ello, con esta tarjeta y este búfer.</translation>
     </message>
 </context>
 <context>
@@ -4149,10 +4270,121 @@ Sonoridad: %2 LUFS</translation>
     </message>
 </context>
 <context>
+    <name>TakesPanel</name>
+    <message>
+        <source>Takes</source>
+        <translation>Tomas</translation>
+    </message>
+    <message>
+        <source>This project</source>
+        <translation>Este proyecto</translation>
+    </message>
+    <message>
+        <source>Earlier recordings</source>
+        <translation>Grabaciones anteriores</translation>
+    </message>
+    <message>
+        <source>Earlier recordings: those of the folder of SectorRig that this project does not use.</source>
+        <translation>Grabaciones anteriores: las de la carpeta de SectorRig que este proyecto no usa.</translation>
+    </message>
+    <message>
+        <source>Drag a take onto a track, or double-click it.</source>
+        <translation>Arrastre una toma a una pista o haga doble clic en ella.</translation>
+    </message>
+    <message>
+        <source>At the playhead</source>
+        <translation>En el cabezal</translation>
+    </message>
+    <message>
+        <source>Puts the take on a track of its instrument, at the playhead.</source>
+        <translation>Pone la toma en una pista de su instrumento, en el cabezal.</translation>
+    </message>
+    <message>
+        <source>In its place</source>
+        <translation>En su sitio</translation>
+    </message>
+    <message>
+        <source>Puts the take back where it was played, instead of what is there now.</source>
+        <translation>Devuelve la toma a donde se tocó, en lugar de lo que hay ahora.</translation>
+    </message>
+    <message>
+        <source>Loop of the instruments → tracks</source>
+        <translation>Bucle de los instrumentos → pistas</translation>
+    </message>
+    <message>
+        <source>Loop of the keyboard → track</source>
+        <translation>Bucle del teclado → pista</translation>
+    </message>
+    <message>
+        <source>No other recording in the folder of SectorRig.</source>
+        <translation>No hay otra grabación en la carpeta de SectorRig.</translation>
+    </message>
+    <message>
+        <source>What you record with each instrument comes here, even what the tracks do not use.</source>
+        <translation>Lo que graba con cada instrumento llega aquí, incluso lo que las pistas no usan.</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Parar</translation>
+    </message>
+    <message>
+        <source>▶ Listen</source>
+        <translation>▶ Escuchar</translation>
+    </message>
+    <message>
+        <source>This take cannot be read: %1</source>
+        <translation>No se puede leer esta toma: %1</translation>
+    </message>
+    <message>
+        <source>No longer a favourite</source>
+        <translation>Quitar de favoritas</translation>
+    </message>
+    <message>
+        <source>Mark as a favourite</source>
+        <translation>Marcar como favorita</translation>
+    </message>
+    <message>
+        <source>Rename the take...</source>
+        <translation>Cambiar el nombre de la toma...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nombre:</translation>
+    </message>
+    <message>
+        <source>Take it off the list</source>
+        <translation>Quitar de la lista</translation>
+    </message>
+    <message>
+        <source>Its file stays in the folder of SectorRig.</source>
+        <translation>Su archivo queda en la carpeta de SectorRig.</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar en la carpeta</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>El bucle en el arreglo</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>¿Cuántas veces seguidas?</translation>
+    </message>
+</context>
+<context>
     <name>TimelineView</name>
     <message>
         <source>Tracks</source>
         <translation>Pistas</translation>
+    </message>
+    <message>
+        <source>Take %1</source>
+        <translation>Toma %1</translation>
+    </message>
+    <message>
+        <source>Takes %1</source>
+        <translation>Tomas %1</translation>
     </message>
     <message>
         <source>Nothing here yet. What you record with an instrument comes here by itself, on its own track; you can also drop sound files here.</source>
@@ -4171,12 +4403,24 @@ Sonoridad: %2 LUFS</translation>
         <translation>Volumen del clip: %1 dB</translation>
     </message>
     <message>
+        <source>Take</source>
+        <translation>Toma</translation>
+    </message>
+    <message>
         <source>Correct the pitch...</source>
         <translation>Corregir la afinación...</translation>
     </message>
     <message>
         <source>Remove the clip</source>
         <translation>Quitar el clip</translation>
+    </message>
+    <message>
+        <source>No longer a favourite</source>
+        <translation>Quitar de favoritas</translation>
+    </message>
+    <message>
+        <source>Mark as a favourite</source>
+        <translation>Marcar como favorita</translation>
     </message>
     <message>
         <source>Rename the track...</source>

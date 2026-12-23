@@ -4,6 +4,14 @@
 <context>
     <name>ArrangePanel</name>
     <message>
+        <source>Takes</source>
+        <translation>录音版本</translation>
+    </message>
+    <message>
+        <source>This take cannot be used there: %1</source>
+        <translation>此版本不能用在那里：%1</translation>
+    </message>
+    <message>
         <source>Arrangements</source>
         <translation>编曲</translation>
     </message>
@@ -66,6 +74,10 @@
     <message>
         <source>Export the mix...</source>
         <translation>导出混音...</translation>
+    </message>
+    <message>
+        <source>The list of everything recorded with the instruments.</source>
+        <translation>所有乐器录音的列表。</translation>
     </message>
     <message>
         <source>Back to the &amp;start</source>
@@ -262,6 +274,10 @@ Limiter %2 dB</source>
     <message>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+    <message>
+        <source>%1, corrected</source>
+        <translation>%1（已修正）</translation>
     </message>
     <message>
         <source>The file could not be written: %1</source>
@@ -1929,8 +1945,53 @@ Loudness: %2 LUFS</source>
         <translation>与编曲一起(&amp;W)</translation>
     </message>
     <message>
-        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording always goes to its own track, at the playhead.</source>
-        <translation>录音时会播放已录好的音轨（以及开启的节拍器）。录音总是放到自己的音轨上，从播放头开始。</translation>
+        <source>The tracks already recorded (and the metronome, if it is on) play while you record. The recording goes to its track, at the playhead.</source>
+        <translation>录音时会播放已录的音轨（以及开启的节拍器）。录音放到它的音轨上，从播放头开始。</translation>
+    </message>
+    <message>
+        <source>for:</source>
+        <translation>用于：</translation>
+    </message>
+    <message>
+        <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
+        <translation>此次录音所属的编曲音轨。若该处已有内容，则改为播放新版本；旧版本仍保留在该音轨的版本中。</translation>
+    </message>
+    <message>
+        <source>Only bars</source>
+        <translation>仅小节</translation>
+    </message>
+    <message>
+        <source>Records a passage again: it plays from one bar before, what you play is kept between these bars, and it stops by itself. The part chosen on the ruler of the arrangements.</source>
+        <translation>重录一段：从前一小节开始播放，保留您在这些小节间的演奏，并自动停止。即编曲标尺上选定的部分。</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <comment>from bar 3 to bar 5</comment>
+        <translation>至</translation>
+    </message>
+    <message>
+        <source>First bar</source>
+        <translation>起始小节</translation>
+    </message>
+    <message>
+        <source>Last bar</source>
+        <translation>结束小节</translation>
+    </message>
+    <message>
+        <source>Timing...</source>
+        <translation>校准...</translation>
+    </message>
+    <message>
+        <source>Measures the delay of the sound card, so that takes fall exactly on the tracks. To be done once for each card.</source>
+        <translation>测量声卡的延迟，使录音与音轨精确对齐。每块声卡做一次。</translation>
+    </message>
+    <message>
+        <source>Take after take</source>
+        <translation>连续录制</translation>
+    </message>
+    <message>
+        <source>Begins again until you press Stop. Every take is kept: choose the best parts in the arrangements.</source>
+        <translation>不断重新开始，直到按下停止。每个版本都会保留：在编曲中选择最好的部分。</translation>
     </message>
     <message>
         <source>&amp;Preset:</source>
@@ -2001,12 +2062,20 @@ Loudness: %2 LUFS</source>
         <translation>请先选择您自己的预设。</translation>
     </message>
     <message>
+        <source>New track</source>
+        <translation>新音轨</translation>
+    </message>
+    <message>
         <source>&amp;Stop</source>
         <translation>停止(&amp;S)</translation>
     </message>
     <message>
         <source>Re&amp;cord</source>
         <translation>录音(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Get ready...</source>
+        <translation>准备...</translation>
     </message>
     <message>
         <source>Recording %1</source>
@@ -2021,6 +2090,18 @@ Loudness: %2 LUFS</source>
         <translation>输入未打开。%1</translation>
     </message>
     <message>
+        <source>Recording</source>
+        <translation>录音</translation>
+    </message>
+    <message>
+        <source>The recording cannot start: %1</source>
+        <translation>无法开始录音：%1</translation>
+    </message>
+    <message>
+        <source>%1 of %2 (%3 s): it is heard now, the others stay among the takes.</source>
+        <translation>%2 的 %1（%3 秒）：现在播放此版本，其他版本仍保留。</translation>
+    </message>
+    <message>
         <source>Recorded, %1 s: it is in the arrangement.</source>
         <translation>已录制 %1 秒：已放入编曲。</translation>
     </message>
@@ -2029,12 +2110,52 @@ Loudness: %2 LUFS</source>
         <translation>已录制，但无法读取 %1：%2</translation>
     </message>
     <message>
-        <source>Recording</source>
-        <translation>录音</translation>
+        <source>Timing of the recordings</source>
+        <translation>录音校准</translation>
     </message>
     <message>
-        <source>The recording cannot start: %1</source>
-        <translation>无法开始录音：%1</translation>
+        <source>Turn the input on first.</source>
+        <translation>请先打开输入。</translation>
+    </message>
+    <message>
+        <source>SectorRig measures the time the sound takes to go out of the computer and come back, so that each take falls exactly on the tracks.
+
+Join an output of the sound card to its input with a cable, or put the microphone in front of a loudspeaker or the headphones. Take the headphones off your ears: short sounds will be played for 3 seconds.
+
+Now: %1 ms (%2).</source>
+        <translation>SectorRig 测量声音离开电脑再返回所需的时间，使每次录音与音轨精确对齐。
+
+用线缆连接声卡的输出与输入，或把麦克风放在音箱或耳机前。请摘下耳机：将播放 3 秒短音。
+
+当前：%1 毫秒（%2）。</translation>
+    </message>
+    <message>
+        <source>measured</source>
+        <translation>已测量</translation>
+    </message>
+    <message>
+        <source>estimated</source>
+        <translation>估计</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation>测量</translation>
+    </message>
+    <message>
+        <source>Listening...</source>
+        <translation>正在聆听...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>The sounds did not come back clearly. Turn the volume or the gain up a little, check the jack chosen, and try again. Nothing was changed.</source>
+        <translation>返回的声音不清晰。请稍微调高音量或增益，检查所选插孔后重试。未作任何更改。</translation>
+    </message>
+    <message>
+        <source>Measured: %1 ms. The takes and the loop are now set by it, with this sound card and this buffer.</source>
+        <translation>测得：%1 毫秒。使用此声卡和此缓冲时，录音和循环将据此对齐。</translation>
     </message>
 </context>
 <context>
@@ -4149,10 +4270,121 @@ Loudness: %2 LUFS</source>
     </message>
 </context>
 <context>
+    <name>TakesPanel</name>
+    <message>
+        <source>Takes</source>
+        <translation>录音版本</translation>
+    </message>
+    <message>
+        <source>This project</source>
+        <translation>本项目</translation>
+    </message>
+    <message>
+        <source>Earlier recordings</source>
+        <translation>以前的录音</translation>
+    </message>
+    <message>
+        <source>Earlier recordings: those of the folder of SectorRig that this project does not use.</source>
+        <translation>以前的录音：SectorRig 文件夹中本项目未使用的录音。</translation>
+    </message>
+    <message>
+        <source>Drag a take onto a track, or double-click it.</source>
+        <translation>将版本拖到音轨上，或双击它。</translation>
+    </message>
+    <message>
+        <source>At the playhead</source>
+        <translation>播放头处</translation>
+    </message>
+    <message>
+        <source>Puts the take on a track of its instrument, at the playhead.</source>
+        <translation>把版本放到其乐器的音轨上，从播放头开始。</translation>
+    </message>
+    <message>
+        <source>In its place</source>
+        <translation>原位置</translation>
+    </message>
+    <message>
+        <source>Puts the take back where it was played, instead of what is there now.</source>
+        <translation>把版本放回演奏时的位置，替换现有内容。</translation>
+    </message>
+    <message>
+        <source>Loop of the instruments → tracks</source>
+        <translation>乐器循环 → 音轨</translation>
+    </message>
+    <message>
+        <source>Loop of the keyboard → track</source>
+        <translation>键盘循环 → 音轨</translation>
+    </message>
+    <message>
+        <source>No other recording in the folder of SectorRig.</source>
+        <translation>SectorRig 文件夹中没有其他录音。</translation>
+    </message>
+    <message>
+        <source>What you record with each instrument comes here, even what the tracks do not use.</source>
+        <translation>每种乐器的录音都会出现在这里，包括音轨未使用的。</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Listen</source>
+        <translation>▶ 试听</translation>
+    </message>
+    <message>
+        <source>This take cannot be read: %1</source>
+        <translation>无法读取此版本：%1</translation>
+    </message>
+    <message>
+        <source>No longer a favourite</source>
+        <translation>取消收藏</translation>
+    </message>
+    <message>
+        <source>Mark as a favourite</source>
+        <translation>标为收藏</translation>
+    </message>
+    <message>
+        <source>Rename the take...</source>
+        <translation>重命名版本...</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>Take it off the list</source>
+        <translation>从列表移除</translation>
+    </message>
+    <message>
+        <source>Its file stays in the folder of SectorRig.</source>
+        <translation>其文件仍保留在 SectorRig 文件夹中。</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+    <message>
+        <source>The loop in the arrangement</source>
+        <translation>将循环放入编曲</translation>
+    </message>
+    <message>
+        <source>How many times in a row?</source>
+        <translation>连续几次？</translation>
+    </message>
+</context>
+<context>
     <name>TimelineView</name>
     <message>
         <source>Tracks</source>
         <translation>音轨</translation>
+    </message>
+    <message>
+        <source>Take %1</source>
+        <translation>版本 %1</translation>
+    </message>
+    <message>
+        <source>Takes %1</source>
+        <translation>版本 %1</translation>
     </message>
     <message>
         <source>Nothing here yet. What you record with an instrument comes here by itself, on its own track; you can also drop sound files here.</source>
@@ -4171,12 +4403,24 @@ Loudness: %2 LUFS</source>
         <translation>片段音量：%1 dB</translation>
     </message>
     <message>
+        <source>Take</source>
+        <translation>版本</translation>
+    </message>
+    <message>
         <source>Correct the pitch...</source>
         <translation>校正音高...</translation>
     </message>
     <message>
         <source>Remove the clip</source>
         <translation>删除片段</translation>
+    </message>
+    <message>
+        <source>No longer a favourite</source>
+        <translation>取消收藏</translation>
+    </message>
+    <message>
+        <source>Mark as a favourite</source>
+        <translation>标为收藏</translation>
     </message>
     <message>
         <source>Rename the track...</source>

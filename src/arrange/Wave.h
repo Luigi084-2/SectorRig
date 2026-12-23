@@ -24,6 +24,7 @@ struct Wave {
         return static_cast<float>(static_cast<int32_t>((uint32_t(p[0]) << 8) | (uint32_t(p[1]) << 16) | (uint32_t(p[2]) << 24))) * (1.0f / 2147483648.0f);
     }
     static std::shared_ptr<const Wave> make(const std::vector<float>& interleaved, int channels, const std::string& path);
+    static int64_t length(const std::string& utf8Path);   // in frames at 48 kHz, without reading it; 0: not a sound
     // Any file libsndfile reads (WAV, FLAC, Ogg, MP3...), brought to 48 kHz. Null with a reason (English).
     static std::shared_ptr<const Wave> load(const std::string& utf8Path, std::string& error);
 };

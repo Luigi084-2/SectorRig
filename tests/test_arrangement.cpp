@@ -3,6 +3,7 @@
 // engine; a project of beta 0.1 (one rig) goes to the guitar; what the keyboard played goes to a track of its own.
 // No sound card needed.
 #include <QCoreApplication>
+#include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
@@ -123,7 +124,7 @@ int main(int argc, char** argv) {
             rt::rig::PitchCorrector::Settings s;
             s.scale = 0;
             s.speed = 10;
-            CHECK(e.correctPitch(t, k, s, why));
+            CHECK(e.correctPitch(t, k, s, QStringLiteral("corrigée"), why));
             const auto& c = arr.tracks()[0].clips[0];
             CHECK(c.wave != wave && c.start == 1000 && c.wave->frames == 96000 && c.wave->path.find("chant tuned") != std::string::npos);
             const auto start = [](const rt::arrange::Wave& w) { int64_t i = 0; while (i < w.frames && std::fabs(w.at(i, 0)) < .02f) ++i; return i; };
@@ -134,8 +135,63 @@ int main(int argc, char** argv) {
             std::printf("corrected clip: %.2f Hz (220)\n", hz);
             CHECK(std::fabs(hz - 220) < .5);
             QFile::remove(QString::fromStdString(c.wave->path));
-            CHECK(arr.undo() && arr.tracks()[0].clips[0].wave == wave && !e.correctPitch(t, 999, s, why));
+            CHECK(arr.undo() && arr.tracks()[0].clips[0].wave == wave && !e.correctPitch(t, 999, s, QString(), why));
             arr.clear();
+        }
+        {   // Takes: kept, heard in place of one another, found again in the project, those of earlier days too.
+            QDir().mkpath(Engine::recordingsFolder());
+            const auto file = [&](const char* name, float level) {
+                const QString f = QDir(Engine::recordingsFolder()).filePath(QString::fromUtf8(name));
+                std::vector<float> v;
+                for (int i = 0; i < 96000; ++i) { v.push_back(level); v.push_back(level); }
+                CHECK(rt::arrange::saveStereo(f.toStdString(), v, error));
+                return f;
+            };
+            using rt::arrange::Source;
+            using rt::arrange::Take;
+            e.newProject();
+            auto& arr = e.arrange();
+            const int one = e.keepRecording(file("2026-01-01 10-00-00 guitar.flac", .1f), Source::Guitar, QStringLiteral("Guitare"), -480, 0, 0, INT64_MAX, why);
+            CHECK(one && arr.tracks().size() == 1 && arr.tracks()[0].clips[0].start == 0 && arr.tracks()[0].clips[0].from == 480);
+            const int track = arr.tracks()[0].id;
+            // A passage again, begun a second before it.
+            const int two = e.keepRecording(file("2026-01-01 10-05-00 guitar.flac", .2f), Source::Guitar, QStringLiteral("Guitare"), 0, track, 48000, 72000, why);
+            CHECK(two && arr.tracks().size() == 1 && arr.tracks()[0].clips.size() == 3 && arr.tracks()[0].clips[1].start == 48000 && arr.tracks()[0].clips[1].length == 24000);
+            const int three = e.keepRecording(file("2026-01-01 10-06-00 guitar.flac", .3f), Source::Guitar, QStringLiteral("Guitare"), 0, 0, 0, INT64_MAX, why);
+            CHECK(three && arr.tracks().size() == 2 && arr.tracks()[1].name == "Guitare 2" && arr.take(three)->number == 3);
+            CHECK(arr.undo() && arr.tracks().size() == 1 && arr.takes().size() == 3);       // the take is still there
+            CHECK(e.putTake(three, 0, Take::kNowhere, QStringLiteral("Guitare"), why) && arr.tracks().size() == 2 && arr.take(three)->track == arr.tracks()[1].id);
+            CHECK(e.putTake(one, 0, 480000, QStringLiteral("Guitare"), why) && arr.tracks()[0].clips.back().start == 480000 && arr.take(one)->at == -480);
+            CHECK(e.putTake(one, 0, Take::kNowhere, QStringLiteral("Guitare"), why) && arr.takeOf(arr.tracks()[0].clips[0])->id == one);
+            Take star = *arr.take(two);
+            star.star = true;
+            star.name = "la bonne";
+            arr.changeTake(star);
+            arr.setPart(48000, 72000);
+            file("2026-01-01 09-00-00 bass.flac", .1f);
+            file("2026-01-01 09-00-00 bass dry.flac", .1f);
+            file("Mix.flac", .1f);
+            auto others = e.otherRecordings();
+            std::erase_if(others, [](const Take& t) { return t.name.starts_with("20") && !t.name.starts_with("2026-01-01"); });   // the loop of before
+            CHECK(others.size() == 1 && others[0].source == Source::Bass && others[0].frames == 96000);
+            const auto data = QJsonDocument::fromJson(QJsonDocument(e.projectData()).toJson()).object();
+            if (!others.empty()) { const int id = e.addOtherRecording(others[0]); CHECK(id && e.addOtherRecording(others[0]) == id && e.listen(id, why) && e.listening()); e.stopListening(); for (const Take& t : e.otherRecordings()) CHECK(t.file != others[0].file); }
+            Engine f;
+            CHECK(f.loadProject(data, why));
+            const auto& ts = f.arrange().takes();
+            CHECK(ts.size() == 3 && ts[1].star && ts[1].name == "la bonne" && ts[1].at == 0 && ts[1].number == 2 && ts[0].at == -480 && ts[0].frames == 96000);
+            CHECK(ts.size() == 3 && ts[0].track == f.arrange().tracks()[0].id && ts[2].track == f.arrange().tracks()[1].id && f.arrange().partFrom() == 48000 && f.arrange().partTo() == 72000);
+            std::string er;
+            CHECK(ts.size() == 3 && f.arrange().useTake(ts[1].track, ts[1].id, 0, 24000, er) && f.arrange().takeOf(f.arrange().tracks()[0].clips[0])->id == ts[1].id);
+            // Beta 0.4: no list of takes: made from the tracks.
+            QJsonObject before = data, tracks = data.value(QStringLiteral("arrangement")).toObject();
+            tracks.remove(QStringLiteral("takes"));
+            before.insert(QStringLiteral("arrangement"), tracks);
+            CHECK(f.loadProject(before, why) && f.arrange().takes().size() == 2 && f.arrange().takes()[0].at == -480);
+            f.newProject();
+            CHECK(f.arrange().takes().empty());
+            for (const QFileInfo& i : QDir(Engine::recordingsFolder()).entryInfoList({QStringLiteral("2026-01-01*"), QStringLiteral("Mix.flac")})) QFile::remove(i.filePath());
+            e.newProject();
         }
         // What the keyboard played.
         e.start();
@@ -159,6 +215,7 @@ int main(int argc, char** argv) {
                 for (float v : k.clips[0].wave->peaks) peak = std::max(peak, v);
                 std::printf("keyboard: %.2f s, peak %.3f\n", static_cast<double>(k.clips[0].length) / 48000, static_cast<double>(peak));
                 CHECK(peak > .001f);
+                CHECK(e.arrange().takes().size() == 1 && e.arrange().takeOf(k.clips[0]));
                 QFile::remove(QString::fromStdString(k.clips[0].wave->path));
             }
         }

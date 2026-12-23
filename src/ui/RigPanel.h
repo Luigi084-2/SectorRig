@@ -39,6 +39,12 @@ private:
     void applyInput();
     void showState();
     void toggleRecording();
+    void measureDelay();
+    void beginPass();                       // one take: played along, from a bar before when only a part is wanted
+    void endPass(bool stopped);
+    void fillTargets();
+    void showPart();                        // the bars chosen, as the arrangement has them
+    void partEdited();
     void savePreset();
     void removePreset();
     void openPreset(int index);
@@ -52,7 +58,10 @@ private:
     bool m_mine = false;                    // the recording under way was started here
     RigView* m_view;
     class QScrollArea* m_scroll;
-    class QCheckBox *m_on, *m_along;
+    class QCheckBox *m_on, *m_along, *m_punch, *m_again;
+    class QSpinBox *m_firstBar, *m_lastBar;
+    class QLabel *m_ontoLabel, *m_toLabel;
+    class QComboBox* m_onto;                // the track that gets the take
     class AudioLoopPanel* m_loop;
     class QPushButton* m_tunerButton = nullptr;
     class TunerView* m_tuner = nullptr;      // guitar and bass
@@ -65,12 +74,16 @@ private:
     class QToolButton *m_add, *m_save;
     class QPushButton *m_arrange, *m_record;
     class QMenu* m_addMenu;
+    class QToolButton* m_timing;            // measures the delay of the sound card
     class QAction *m_saveAs, *m_delete;
     QTimer m_timer;
     std::vector<float> m_tune;
     int m_ticks = 0;
     double m_shownLevel = 0;
     QString m_message, m_file;
-    qint64 m_startedAt = 0;
+    qint64 m_startedAt = 0, m_from = 0, m_to = 0;   // what the take is for, along the arrangement
+    int m_track = 0;                        // chosen in m_onto when it began
+    int m_pass = 0;                         // takes made in a row
+    bool m_waiting = false;                 // between two takes
     bool m_first = true, m_filling = false;
 };

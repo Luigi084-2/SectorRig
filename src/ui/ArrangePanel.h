@@ -16,6 +16,7 @@ class QPushButton;
 class QSlider;
 class QSpinBox;
 class QToolButton;
+class TakesPanel;
 class TimelineView;
 class VuMeter;
 
@@ -30,6 +31,7 @@ public:
 
 signals:
     void changed();
+    void keyboardLoopWanted();
 
 protected:
     void changeEvent(QEvent* e) override;
@@ -62,7 +64,8 @@ private:
     rt::arrange::Arrange& m_arrange;
     TimelineView* m_view;
     QMenu* m_menu;
-    QPushButton *m_play, *m_start, *m_export;
+    TakesPanel* m_takes;
+    QPushButton *m_play, *m_start, *m_export, *m_showTakes;
     QToolButton *m_zoomIn, *m_zoomOut, *m_zoomFit;
     QCheckBox *m_click, *m_snap, *m_cycle;
     QLabel *m_time, *m_tempoLabel, *m_loudness, *m_masterName;

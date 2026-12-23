@@ -335,6 +335,10 @@ void Engine::newProject() {
     m_looper.clear();
     m_arrange.clear();
     m_audioLoop.clear();
+    ++m_project;
+    m_jobs.clear();
+    m_lastTakeId = 0;
+    m_preview.stop();
     emit arrangementChanged();
     m_lastTake = Performance();
     resetSoundControls();

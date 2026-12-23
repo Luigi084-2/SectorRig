@@ -203,6 +203,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_pages->addWidget(central);
     m_arrangePanel = new ArrangePanel(m_engine);
     m_arrangePanel->setContentsMargins(14, 4, 14, 10);
+    connect(m_arrangePanel, &ArrangePanel::keyboardLoopWanted, this, [this] { sendToArrangement(true); });
     connect(m_arrangePanel, &ArrangePanel::changed, this, [this] { projectEdited(); });
     connect(m_engine, &Engine::arrangementChanged, this, &MainWindow::projectEdited);
     m_pages->addWidget(m_arrangePanel);

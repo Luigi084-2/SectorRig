@@ -2,8 +2,11 @@
 // The arrangement seen by the engine: what the instruments send to it, and its place in projects.
 #include <QDateTime>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
+#include <QJsonObject>
+#include <QMetaObject>
 #include <QStandardPaths>
 #include <map>
 
@@ -37,7 +40,7 @@ bool Engine::addFile(const QString& path, Source source, const QString& name, qi
     return true;
 }
 
-bool Engine::correctPitch(int track, int clip, const rig::PitchCorrector::Settings& settings, QString& error) {
+bool Engine::correctPitch(int track, int clip, const rig::PitchCorrector::Settings& settings, const QString& takeName, QString& error) {
     for (const Track& t : m_arrange.tracks()) if (t.id == track) for (const Clip& c : t.clips) if (c.id == clip) {
         rig::PitchCorrector p;
         p.prepare(arrange::kRate, settings.range);
@@ -63,6 +66,15 @@ bool Engine::correctPitch(int track, int clip, const rig::PitchCorrector::Settin
         changed.wave = Wave::make(all, 2, path.toStdString());
         m_arrange.remember();
         m_arrange.setClip(track, changed);
+        arrange::Take t;
+        const arrange::Take* first = m_arrange.takeOf(c);
+        t.source = Source::Voice;
+        for (const Track& k : m_arrange.tracks()) if (k.id == track) t.source = k.source;
+        t.name = takeName.toStdString();
+        t.file = changed.wave->path;
+        t.at = first ? first->at : c.start - c.from;
+        t.track = track;
+        m_arrange.addTake(t, changed.wave);
         emit arrangementChanged();
         return true;
     }
@@ -71,34 +83,171 @@ bool Engine::correctPitch(int track, int clip, const rig::PitchCorrector::Settin
 }
 
 void Engine::takeToArrangement(const Performance& p, uint64_t skip, const QString& name) {
-    if (m_rendering || p.empty()) return;
+    if (p.empty()) return;
+    const bool last = skip == 0;
+    QString e;
+    if (last && m_lastTakeId && m_arrange.take(m_lastTakeId)) {   // written already
+        if (!putTake(m_lastTakeId, 0, m_arrange.position(), name, e)) emit arrangementProblem(e);
+        return;
+    }
+    m_jobs.push_back({p, skip, name, m_arrange.position(), true, last});
+    nextJob();
+}
+
+static QString freeName(const QString& folder, const QString& base, const QString& end) {
+    QString path = QDir(folder).filePath(base + end);
+    for (int k = 2; QFileInfo::exists(path); ++k) path = QDir(folder).filePath(QStringLiteral("%1 (%2)%3").arg(base).arg(k).arg(end));
+    return path;
+}
+
+void Engine::nextJob() {
+    if (m_rendering || m_jobs.empty()) return;
+    const KeysJob job = std::move(m_jobs.front());
+    m_jobs.erase(m_jobs.begin());
     if (m_renderer.joinable()) m_renderer.join();
     QDir().mkpath(recordingsFolder());
-    const QString path = QDir(recordingsFolder()).filePath(QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss")) + QStringLiteral(" keys.flac"));
+    const QString path = freeName(recordingsFolder(), QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH-mm-ss")) + QStringLiteral(" keys"), QStringLiteral(".flac"));
     ExportOptions o;
     o.format = ExportOptions::Flac;
     o.rate = arrange::kRate;
     o.bits = 24;
-    o.skip = skip;
-    o.tail = skip == 0;   // a loop is cut on its bar, to be repeated
+    o.skip = job.skip;
+    o.tail = job.skip == 0;   // a loop is cut on its bar, to be repeated
     const std::u8string u8 = [&] { const QByteArray b = path.toUtf8(); return std::u8string(b.begin(), b.end()); }();
     o.path = std::filesystem::path(u8);
     std::vector<std::string> banks;
     for (const QString& b : bankPaths()) banks.push_back(QFile::encodeName(b).toStdString());
-    const qint64 at = m_arrange.position();
     m_rendering = true;
     emit arrangementChanged();
-    m_renderer = std::thread([this, p, o, banks, path, name, at] {
+    m_renderer = std::thread([this, job, o, banks, path, project = m_project] {
         std::string error;
-        const bool ok = Exporter::write(p, banks, o, nullptr, &m_renderCancel, error);
+        const bool ok = Exporter::write(job.p, banks, o, nullptr, &m_renderCancel, error);
         if (m_renderCancel.load()) return;   // the engine is going away
-        QMetaObject::invokeMethod(this, [this, ok, error, path, name, at] {
+        std::string e;
+        const auto wave = ok ? Wave::load(path.toStdString(), e) : nullptr;
+        if (error.empty()) error = e;
+        QMetaObject::invokeMethod(this, [this, wave, error, path, job, project] {
             m_rendering = false;
-            QString e = QString::fromStdString(error);
-            if (!ok || !addFile(path, Source::Keys, name, at, e)) emit arrangementProblem(e);
+            if (!wave) { if (project == m_project && (job.place || !error.empty())) emit arrangementProblem(QString::fromStdString(error)); }
+            else if (project == m_project) {        // else the project was changed meanwhile: the file stays on the disk
+                arrange::Take t;
+                t.source = Source::Keys;
+                t.file = path.toStdString();
+                if (job.skip == 0) t.at = job.last && !job.place ? job.at : arrange::Take::kNowhere;
+                const int id = m_arrange.addTake(t, wave);
+                if (job.last) m_lastTakeId = id;
+                QString why;
+                if (job.place && !putTake(id, 0, job.at, job.name, why)) emit arrangementProblem(why);
+            }
             emit arrangementChanged();
+            nextJob();
         }, Qt::QueuedConnection);
     });
+}
+
+// ---------------------------------------------------------------- takes
+
+int Engine::keepRecording(const QString& path, Source source, const QString& trackName, qint64 at, int track, qint64 from, qint64 to, QString& error) {
+    std::string e;
+    const auto wave = Wave::load(path.toStdString(), e);
+    if (!wave) { error = QString::fromStdString(e); return 0; }
+    m_arrange.remember();
+    if (std::none_of(m_arrange.tracks().begin(), m_arrange.tracks().end(), [track](const Track& t) { return t.id == track; })) {
+        // A new one, with a name of its own.
+        std::string name = trackName.toStdString();
+        for (int k = 2; std::any_of(m_arrange.tracks().begin(), m_arrange.tracks().end(), [&name](const Track& t) { return t.name == name; }); ++k) name = trackName.toStdString() + " " + std::to_string(k);
+        track = m_arrange.addTrack(name, source);
+    }
+    arrange::Take t;
+    t.source = source;
+    t.file = path.toStdString();
+    t.at = at;
+    t.track = track;
+    const int id = m_arrange.addTake(t, wave);
+    if (!m_arrange.useTake(track, id, from, to, e)) error = QString::fromStdString(e);   // kept all the same
+    emit arrangementChanged();
+    return id;
+}
+
+bool Engine::putTake(int id, int track, qint64 at, const QString& trackName, QString& error) {
+    std::string e;
+    const auto wave = m_arrange.waveOf(id, e);
+    if (!wave) { error = QString::fromStdString(e); return false; }
+    arrange::Take t = *m_arrange.take(id);
+    const auto exists = [this](int k) { return std::any_of(m_arrange.tracks().begin(), m_arrange.tracks().end(), [k](const Track& x) { return x.id == k; }); };
+    m_arrange.remember();
+    if (at == arrange::Take::kNowhere) {
+        at = t.at == arrange::Take::kNowhere ? m_arrange.position() : t.at;
+        if (exists(t.track) && t.at != arrange::Take::kNowhere) {
+            if (!m_arrange.useTake(t.track, id, 0, INT64_MAX, e)) { error = QString::fromStdString(e); return false; }
+            emit arrangementChanged();
+            return true;
+        }
+    }
+    if (!exists(track)) track = m_arrange.trackFor(t.source, trackName.toStdString(), at, wave->frames);
+    else m_arrange.carve(track, std::max<qint64>(0, at), at + wave->frames);   // dropped on a track: in place of what is there
+    m_arrange.addClip(track, wave, at);
+    if (!exists(t.track)) {   // its place, from now on
+        t.track = track;
+        t.at = at;
+        m_arrange.changeTake(t);
+    }
+    emit arrangementChanged();
+    return true;
+}
+
+std::vector<arrange::Take> Engine::otherRecordings() const {
+    std::vector<arrange::Take> all;
+    const QDir dir(recordingsFolder());
+    for (const QFileInfo& f : dir.entryInfoList({QStringLiteral("*.flac")}, QDir::Files, QDir::Name | QDir::Reversed)) {
+        const QString base = f.completeBaseName();
+        if (base.endsWith(QStringLiteral(" dry"))) continue;     // the instrument without its amplifier
+        arrange::Take t;
+        for (int i = 0; i < 4; ++i) if (base.section(QLatin1Char(' '), 2).contains(QLatin1String(kSources[i]))) t.source = static_cast<Source>(i);
+        if (t.source == Source::File) continue;                   // a mix, or something else
+        t.file = f.absoluteFilePath().toStdString();
+        t.name = base.toStdString();
+        if (std::any_of(m_arrange.takes().begin(), m_arrange.takes().end(), [&](const arrange::Take& o) { return QFileInfo(QString::fromStdString(o.file)) == f; })) continue;
+        t.frames = Wave::length(t.file);
+        if (t.frames > 0) all.push_back(std::move(t));
+    }
+    return all;
+}
+
+int Engine::addOtherRecording(const arrange::Take& t) {
+    for (const arrange::Take& o : m_arrange.takes()) if (o.file == t.file) return o.id;
+    return m_arrange.addTake(t);
+}
+
+bool Engine::listen(int id, QString& error) {
+    std::string e;
+    const auto wave = m_arrange.waveOf(id, e);
+    if (!wave) { error = QString::fromStdString(e); return false; }
+    listenTo(wave);
+    return true;
+}
+bool Engine::listenToFile(const QString& path, QString& error) {
+    std::string e;
+    const auto wave = Wave::load(path.toStdString(), e);
+    if (!wave) { error = QString::fromStdString(e); return false; }
+    listenTo(wave);
+    return true;
+}
+void Engine::listenTo(std::shared_ptr<const Wave> wave) {
+    m_arrange.stop();
+    m_preview.stop();
+    m_preview.clear();
+    m_preview.master().knob[Master::Glue].store(0);
+    m_preview.addClip(m_preview.addTrack("", Source::File), std::move(wave), 0);
+    m_preview.seek(0);
+    m_preview.play();
+}
+void Engine::stopListening() { m_preview.stop(); }
+double Engine::listenedTo() {
+    const int64_t n = m_preview.length();
+    if (!m_preview.playing() || n <= 0) return 0;
+    if (m_preview.position() >= n || m_arrange.playing()) { m_preview.stop(); return 0; }
+    return static_cast<double>(m_preview.position()) / static_cast<double>(n);
 }
 
 QJsonObject Engine::arrangeData() const {
@@ -116,13 +265,27 @@ QJsonObject Engine::arrangeData() const {
                                   {QStringLiteral("knobs"), knobs}, {QStringLiteral("mute"), t.strip->mute.load()}, {QStringLiteral("solo"), t.strip->solo.load()},
                                   {QStringLiteral("clips"), clips}});
     }
+    QJsonArray takes;
+    for (const arrange::Take& t : m_arrange.takes()) {
+        int track = -1;
+        for (size_t i = 0; i < m_arrange.tracks().size(); ++i) if (m_arrange.tracks()[i].id == t.track) track = static_cast<int>(i);
+        QJsonObject k{{QStringLiteral("file"), QString::fromStdString(t.file)}, {QStringLiteral("source"), QString::fromLatin1(kSources[static_cast<int>(t.source)])}, {QStringLiteral("number"), t.number},
+                      {QStringLiteral("name"), QString::fromStdString(t.name)}, {QStringLiteral("frames"), static_cast<qint64>(t.frames)}, {QStringLiteral("track"), track}, {QStringLiteral("star"), t.star}};
+        if (t.at != arrange::Take::kNowhere) k.insert(QStringLiteral("at"), static_cast<qint64>(t.at));
+        takes.append(k);
+    }
     QJsonObject master;
     for (int k = 0; k < Master::KnobCount; ++k) master.insert(QString::fromLatin1(Master::kKeys[k]), std::round(m_arrange.master().knob[k].load() * 100.0) / 100.0);
-    return {{QStringLiteral("tracks"), tracks}, {QStringLiteral("master"), master}, {QStringLiteral("tempo"), m_arrange.bpm()}, {QStringLiteral("beats"), m_arrange.beats()}};
+    return {{QStringLiteral("tracks"), tracks}, {QStringLiteral("takes"), takes}, {QStringLiteral("part"), QJsonArray{static_cast<qint64>(m_arrange.partFrom()), static_cast<qint64>(m_arrange.partTo())}},
+            {QStringLiteral("master"), master}, {QStringLiteral("tempo"), m_arrange.bpm()}, {QStringLiteral("beats"), m_arrange.beats()}};
 }
 
 void Engine::loadArrange(const QJsonObject& o) {
     m_arrange.clear();
+    ++m_project;
+    m_jobs.clear();
+    m_lastTakeId = 0;
+    std::vector<int> ids;
     std::map<QString, std::shared_ptr<const Wave>> waves;
     QStringList missing;
     for (const QJsonValue& v : o.value(QStringLiteral("tracks")).toArray()) {
@@ -130,6 +293,7 @@ void Engine::loadArrange(const QJsonObject& o) {
         int source = 4;
         for (int i = 0; i < 5; ++i) if (t.value(QStringLiteral("source")).toString() == QLatin1String(kSources[i])) source = i;
         const int id = m_arrange.addTrack(t.value(QStringLiteral("name")).toString().toStdString(), static_cast<Source>(source));
+        ids.push_back(id);
         const auto strip = m_arrange.tracks().back().strip;
         const QJsonObject knobs = t.value(QStringLiteral("knobs")).toObject();
         for (int k = 0; k < Strip::KnobCount; ++k)
@@ -159,6 +323,38 @@ void Engine::loadArrange(const QJsonObject& o) {
             m_arrange.setClip(id, n);
         }
     }
+    if (o.contains(QStringLiteral("takes")))
+        for (const QJsonValue& v : o.value(QStringLiteral("takes")).toArray()) {
+            const QJsonObject k = v.toObject();
+            arrange::Take t;
+            for (int i = 0; i < 5; ++i) if (k.value(QStringLiteral("source")).toString() == QLatin1String(kSources[i])) t.source = static_cast<Source>(i);
+            QString file = k.value(QStringLiteral("file")).toString();
+            const auto known = waves.find(file);
+            if (known == waves.end() || !known->second) {
+                const QString near = QDir(recordingsFolder()).filePath(QFileInfo(file).fileName());
+                if (!QFileInfo::exists(file) && QFileInfo::exists(near)) file = near;
+            }
+            t.file = known != waves.end() && known->second ? known->second->path : file.toStdString();
+            t.number = std::max(1, k.value(QStringLiteral("number")).toInt(1));
+            t.name = k.value(QStringLiteral("name")).toString().toStdString();
+            t.frames = std::max<qint64>(0, k.value(QStringLiteral("frames")).toInteger());
+            const int track = k.value(QStringLiteral("track")).toInt(-1);
+            if (track >= 0 && track < static_cast<int>(ids.size())) t.track = ids[static_cast<size_t>(track)];
+            t.star = k.value(QStringLiteral("star")).toBool();
+            if (k.contains(QStringLiteral("at"))) t.at = k.value(QStringLiteral("at")).toInteger();
+            m_arrange.addTake(t, known != waves.end() ? known->second : nullptr);
+        }
+    else   // before beta 0.5: what the tracks have
+        for (const Track& t : m_arrange.tracks()) for (const Clip& c : t.clips) if (t.source != Source::File && !m_arrange.takeOf(c)) {
+            arrange::Take k;
+            k.source = t.source;
+            k.file = c.wave->path;
+            k.at = c.start - c.from;
+            k.track = t.id;
+            m_arrange.addTake(k, c.wave);
+        }
+    const QJsonArray part = o.value(QStringLiteral("part")).toArray();
+    if (part.size() == 2) m_arrange.setPart(std::max<qint64>(0, part[0].toInteger()), std::max<qint64>(0, part[1].toInteger()));
     const QJsonObject master = o.value(QStringLiteral("master")).toObject();
     for (int k = 0; k < Master::KnobCount; ++k)
         m_arrange.master().knob[k].store(std::clamp(static_cast<float>(master.value(QString::fromLatin1(Master::kKeys[k])).toDouble(Master::kDefault[k])), Master::kMin[k], Master::kMax[k]));
@@ -176,7 +372,7 @@ void Engine::recordAudioLoop(const QString& name) {
     const int live = m_rigLive.load();
     if (live < 0) return;
     // There and back through the card, and what the rig holds back.
-    m_loopLate.store(static_cast<int>(2 * latencyMs() * arrange::kRate / 1000) + m_rigs[static_cast<size_t>(live)].latency());
+    m_loopLate.store(roundTrip() + m_rigs[static_cast<size_t>(live)].latency());
     auto g = m_audioLoop.grid();
     g.bpm = m_arrange.bpm();
     g.beats = m_arrange.beats();
@@ -205,7 +401,14 @@ bool Engine::audioLoopToArrangement(int turns, QString& error) {
         const int track = m_arrange.addTrack(l.name + " " + std::to_string(n), l.source);
         const float volume = l.sound->volume.load() / k;
         m_arrange.tracks().back().strip->knob[Strip::Volume].store(std::clamp(20 * std::log10(volume + 1e-6f), Strip::kMin[Strip::Volume], Strip::kMax[Strip::Volume]));
-        m_arrange.addClip(track, Wave::make(x, 2, path.toStdString()), at);
+        const auto wave = Wave::make(x, 2, path.toStdString());
+        m_arrange.addClip(track, wave, at);
+        arrange::Take t;
+        t.source = l.source;
+        t.file = wave->path;
+        t.at = at;
+        t.track = track;
+        m_arrange.addTake(t, wave);
     }
     emit arrangementChanged();
     return true;
