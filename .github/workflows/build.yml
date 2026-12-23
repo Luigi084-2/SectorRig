@@ -17,11 +17,6 @@ on:
 permissions:
   contents: write
 
-# Deux pushes rapprochés : le second attend la fin du premier (jamais deux publications en même temps).
-concurrency:
-  group: sectorrig-${{ github.ref }}
-  cancel-in-progress: false
-
 env:
   # vcpkg pinned to one commit: the same version of Qt for every build.
   VCPKG_COMMIT: ba33ef1a2fb3c6519e819cd767bb8fd1677f1323
@@ -179,11 +174,14 @@ jobs:
         include:
           - arch: arm64
             runner: macos-15
+            other: macos-26
             triplet: arm64-osx-sectorrig
           - arch: x86_64
             runner: macos-15-intel
+            other: macos-26-intel
             triplet: x64-osx-sectorrig
-    runs-on: ${{ matrix.runner }}
+    # GitHub manque de Mac : un essai sur deux (relance) en demande un d'une autre version. Même cible : macOS 14.4.
+    runs-on: ${{ contains(fromJSON('["2","4","6","8","10","12","14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50"]'), github.run_attempt) && matrix.other || matrix.runner }}
     timeout-minutes: 300
     env:
       VCPKG_ROOT: ${{ github.workspace }}/vcpkg
@@ -242,7 +240,7 @@ jobs:
     name: macOS universel (dmg)
     needs: [version, macos]
     if: ${{ needs.version.outputs.package == 'true' }}
-    runs-on: macos-15
+    runs-on: ${{ contains(fromJSON('["2","4","6","8","10","12","14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50"]'), github.run_attempt) && 'macos-26' || 'macos-15' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v7
@@ -262,6 +260,10 @@ jobs:
     name: Publication
     needs: [version, linux, windows]
     # macOS n'est pas attendu : son .dmg est ajouté ensuite (release-macos).
+    # Jamais deux publications en même temps ; la compilation d'une version n'attend plus les Mac de la précédente.
+    concurrency:
+      group: sectorrig-publication
+      cancel-in-progress: false
     if: ${{ always() && needs.version.outputs.publish == 'true' && needs.linux.result == 'success' && needs.windows.result == 'success' }}
     runs-on: ubuntu-24.04
     steps:
@@ -299,6 +301,10 @@ jobs:
   release-macos:
     name: Publication (macOS)
     needs: [version, macos-universal, release]
+    # Jamais deux publications en même temps ; la compilation d'une version n'attend plus les Mac de la précédente.
+    concurrency:
+      group: sectorrig-publication
+      cancel-in-progress: false
     if: ${{ always() && needs.release.result == 'success' && needs.macos-universal.result == 'success' }}
     runs-on: ubuntu-24.04
     steps:

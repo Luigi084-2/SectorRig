@@ -1,0 +1,27 @@
+# GitHub is short of Macs (since November 2026): a job that gets none within 15 minutes is cancelled. Every two hours,
+# those of the last release are started again, until its .dmg is published. Nothing is done once it is there.
+name: macOS, nouvel essai
+
+on:
+  schedule:
+    - cron: '41 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: macos-retry
+  cancel-in-progress: false
+
+jobs:
+  retry:
+    name: Relance si le .dmg manque
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/retry_macos.sh
