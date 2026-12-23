@@ -6,6 +6,7 @@
 #include <cstring>
 #include <map>
 
+#include "arrange/Loudness.h"
 #include "rig/Block.h"
 #include "rig/Dsp.h"
 #include "rig/Eq.h"
@@ -49,46 +50,6 @@ std::unique_ptr<rig::Block> block(const char* id, std::initializer_list<std::pai
     return b;
 }
 
-// Look-ahead limiter: the gain is lowest over the next 1.5 ms, then averaged over as long: never over the ceiling.
-struct Limiter {
-    static constexpr int N = 72;
-    float delay[2][N]{}, need[N]{}, low[N]{};
-    int i = 0;
-    double sum = N;
-    float held = 1;
-    Limiter() { std::fill_n(need, N, 1.0f); std::fill_n(low, N, 1.0f); }
-    float run(float& l, float& r, float ceiling) {
-        const float peak = std::max(std::fabs(l), std::fabs(r));
-        need[i] = peak > ceiling ? ceiling / peak : 1.0f;
-        float m = 1;
-        for (float v : need) m = std::min(m, v);
-        held = std::min(m, held + (1 - held) * .00025f);   // comes back in about 80 ms
-        sum += held - low[i];
-        low[i] = held;
-        const float g = static_cast<float>(sum / N);
-        std::swap(l, delay[0][i]);
-        std::swap(r, delay[1][i]);
-        l *= g;
-        r *= g;
-        i = (i + 1) % N;
-        if (i == 0) { sum = 0; for (float v : low) sum += v; }   // no drift
-        return g;
-    }
-};
-
-// Loudness as ITU-R BS.1770-4 measures it (K weighting at 48 kHz).
-struct KWeight {
-    Biquad a[2], b[2];
-    KWeight() {
-        for (int c = 0; c < 2; ++c) {
-            a[c].b0 = 1.53512485958697; a[c].b1 = -2.69169618940638; a[c].b2 = 1.19839281085285; a[c].a1 = -1.69065929318241; a[c].a2 = 0.73248077421585;
-            b[c].b0 = 1; b[c].b1 = -2; b[c].b2 = 1; b[c].a1 = -1.99004745483398; b[c].a2 = 0.99007225036621;
-        }
-    }
-    double run(float l, float r) { const double x = b[0].run(a[0].run(l)), y = b[1].run(a[1].run(r)); return x * x + y * y; }
-};
-double toLufs(double power) { return power > 1e-12 ? -.691 + 10 * std::log10(power) : -120; }
-
 } // namespace
 
 // The desk itself: the state of its filters and effects. One plays live, others are made to write files.
@@ -97,8 +58,8 @@ public:
     Mixdown() : m_reverb(block("reverb", {{"decay", 5}, {"size", 5}, {"tone", 6.5f}, {"mix", 100}, {"predelay", 18}})), m_delay(block("delay", {{"mix", 100}, {"feedback", 34}, {"tone", 5}, {"pingpong", 60}})),
                 m_glue(block("comp", {{"attack", 25}, {"release", 180}, {"ratio", 2}})) {}
 
-    // AT: the place on the timeline, or kStopped (the echoes die away). RAW: without the master.
-    void run(const Arrange::Plan& plan, const Master& master, int64_t at, const float* gate, float* out, int n, bool raw = false) {
+    // AT: the place on the timeline, or kStopped (the echoes die away). UPTO: how much of the master.
+    void run(const Arrange::Plan& plan, const Master& master, int64_t at, const float* gate, float* out, int n, Arrange::Upto upto = Arrange::Upto::All) {
         float reverb[2 * rig::kMaxFrames]{}, delay[2 * rig::kMaxFrames]{}, bus[2 * rig::kMaxFrames]{}, x[2 * rig::kMaxFrames], y[2 * rig::kMaxFrames];
         bool solo = false;
         for (const auto& l : plan.lanes) solo = solo || l.strip->solo.load(std::memory_order_relaxed);
@@ -140,7 +101,7 @@ public:
             // Its effects, one after the other. One that is off runs all the same: it comes back up to date.
             for (const Fx& f : l.fx) {
                 const float* in[1] = {x};
-                const float target = f.block->bypass.load(std::memory_order_relaxed) ? 0.0f : 1.0f;
+                const float target = f.block->bypass.load(std::memory_order_relaxed) || l.strip->bare.load(std::memory_order_relaxed) ? 0.0f : 1.0f;
                 f.block->process(in, y, n);
                 float& wet = f.live->wet;
                 for (int i = 0; i < n; ++i) {
@@ -163,7 +124,7 @@ public:
         in[0] = delay;
         m_delay->process(in, y, n);
         for (int i = 0; i < 2 * n; ++i) bus[i] += y[i] - delay[i];
-        if (raw) { std::copy_n(bus, 2 * n, out); return; }
+        if (upto == Arrange::Upto::Tracks) { std::copy_n(bus, 2 * n, out); return; }
         // Master.
         for (int c = 0; c < 2; ++c) {
             m_low[c].shelf(false, 110, master.knob[Master::Low].load(), kRate);
@@ -176,14 +137,16 @@ public:
         for (int i = 0; i < 2 * n; ++i) bus[i] = m_high[i & 1].run(m_low[i & 1].run(bus[i]));
         in[0] = bus;
         m_glue->process(in, out, n);
-        const float drive = dbToGain(master.knob[Master::Loudness].load()), volume = dbToGain(master.knob[Master::Volume].load());
+        const bool limit = upto == Arrange::Upto::All;
+        const float ceiling = dbToGain(master.ceiling.load(std::memory_order_relaxed));
+        const float drive = limit ? dbToGain(master.knob[Master::Loudness].load()) : 1.0f, volume = dbToGain(master.knob[Master::Volume].load());
         reduction = 1;
         for (int i = 0; i < n; ++i) {
             m_drive += .002f * (drive - m_drive);
             m_volume += .002f * (volume - m_volume);
             out[2 * i] *= m_drive * m_volume;
             out[2 * i + 1] *= m_drive * m_volume;
-            reduction = std::min(reduction, m_limiter.run(out[2 * i], out[2 * i + 1], .891f));   // -1 dB
+            if (limit) reduction = std::min(reduction, m_limiter.run(out[2 * i], out[2 * i + 1], ceiling));
         }
     }
     float reduction = 1;
@@ -881,23 +844,13 @@ void Arrange::render(float* out, unsigned frames) {
 }
 
 double Arrange::loudness(const std::vector<float>& x) {
-    KWeight k;
-    std::vector<double> tenth;   // power of each 100 ms
-    double sum = 0;
-    size_t i = 0;
-    for (; i + 1 < x.size(); i += 2) {
-        sum += k.run(x[i], x[i + 1]);
-        if ((i / 2 + 1) % (kRate / 10) == 0) { tenth.push_back(sum / (kRate / 10)); sum = 0; }
-    }
-    std::vector<double> blocks;
-    for (size_t b = 0; b + 4 <= tenth.size(); ++b) blocks.push_back((tenth[b] + tenth[b + 1] + tenth[b + 2] + tenth[b + 3]) / 4);
-    const auto mean = [&](double gate) { double s = 0; int n = 0; for (double b : blocks) if (toLufs(b) > gate) { s += b; ++n; } return n ? s / n : 0.0; };
-    const double first = mean(-70);
-    return first > 0 ? toLufs(mean(toLufs(first) - 10)) : -120;
+    LoudnessMeter m;
+    m.push(x.data(), x.size() / 2);
+    return m.integrated();
 }
 
 // Everything, from the beginning to the end of the echoes.
-std::vector<float> Arrange::run(Plan& plan, const Master& m, bool raw, std::atomic<double>* progress, double from, double part, const std::atomic<bool>* cancel) const {
+std::vector<float> Arrange::run(Plan& plan, const Master& m, Upto upto, std::atomic<double>* progress, double from, double part, const std::atomic<bool>* cancel) const {
     Mixdown desk;
     const int64_t end = length(), most = end + kRate * 10;
     int64_t early = 0;                               // effects that hold the sound back are fed that much before
@@ -907,11 +860,14 @@ std::vector<float> Arrange::run(Plan& plan, const Master& m, bool raw, std::atom
     std::fill_n(gate, rig::kMaxFrames, 1.0f);
     std::vector<float> out;
     int quiet = 0;
+    size_t late = upto == Upto::All ? Limiter::kLatency : 0;   // of the limiter: taken off, so that the first beat is where it should
     for (int64_t at = -early; at < most; at += rig::kMaxFrames) {
         if (cancel && cancel->load()) return {};
-        desk.run(plan, m, at < end ? at : kStopped, gate, o, rig::kMaxFrames, raw);
+        desk.run(plan, m, at < end ? at : kStopped, gate, o, rig::kMaxFrames, upto);
         if (at < 0) continue;
-        out.insert(out.end(), o, o + 2 * rig::kMaxFrames);
+        const size_t skip = std::min<size_t>(late, rig::kMaxFrames);
+        late -= skip;
+        out.insert(out.end(), o + 2 * skip, o + 2 * rig::kMaxFrames);
         if (progress && (at & 0xFFFF) == 0) progress->store(from + part * static_cast<double>(at) / static_cast<double>(most));
         float p = 0;
         for (float v : o) p = std::max(p, std::fabs(v));
@@ -925,7 +881,16 @@ std::vector<float> Arrange::stem(int track, std::atomic<double>* progress, const
     const auto plan = ownPlan(track);
     Master m;
     m.knob[Master::DelayTime].store(m_master.knob[Master::DelayTime].load());
-    auto x = run(*plan, m, true, progress, 0, 1, cancel);
+    auto x = run(*plan, m, Upto::Tracks, progress, 0, 1, cancel);
+    if (progress) progress->store(1);
+    return x;
+}
+
+std::vector<float> Arrange::premaster(std::atomic<double>* progress, const std::atomic<bool>* cancel) const {
+    Master m;
+    for (int i = 0; i < Master::KnobCount; ++i) m.knob[i].store(m_master.knob[i].load());
+    const auto plan = ownPlan();
+    auto x = run(*plan, m, Upto::Mix, progress, 0, 1, cancel);
     if (progress) progress->store(1);
     return x;
 }
@@ -938,7 +903,7 @@ std::vector<float> Arrange::mixdown(double lufs, double& measured, std::atomic<d
     if (lufs != 0) m.knob[Master::Volume].store(0);   // the loudness asked for decides
     for (int pass = 0; pass < passes; ++pass) {
         const auto plan = ownPlan();                 // new each time: nothing left from the pass before
-        out = run(*plan, m, false, progress, static_cast<double>(pass) / passes, 1.0 / passes, cancel);
+        out = run(*plan, m, Upto::All, progress, static_cast<double>(pass) / passes, 1.0 / passes, cancel);
         if (cancel && cancel->load()) return {};
         measured = loudness(out);
         if (lufs == 0 || std::fabs(measured - lufs) < .2 || measured < -69) break;

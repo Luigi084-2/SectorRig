@@ -16,6 +16,8 @@ public:
     EqView(rt::arrange::Arrange& a, MixHand* hand, int track, int fx, QWidget* parent = nullptr);
     ~EqView() override;
     void tick();                      // while it shows: the sound
+    // The whole song on average, with this curve, and another disc to compare it with (arrange::spectrum; empty: none).
+    void setAverages(const std::vector<float>& song, const std::vector<float>& reference) { m_song = song; m_reference = reference; update(); }
     QSize sizeHint() const override { return {560, 230}; }
 
 protected:
@@ -37,5 +39,6 @@ private:
     MixHand* m_hand;
     std::shared_ptr<rt::arrange::Strip> m_strip;
     int m_track, m_fx, m_drag = -1, m_over = -1;
+    std::vector<float> m_song, m_reference;
     std::vector<float> m_sound;                   // dB, one a bar of the drawing
 };

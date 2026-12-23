@@ -2,13 +2,17 @@
 #include "Dialogs.h"
 
 #include <algorithm>
+#include <thread>
 
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QEventLoop>
 #include <QLabel>
 #include <QMessageBox>
+#include <QProgressDialog>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QTimer>
 #include <QVBoxLayout>
 
 namespace {
@@ -64,4 +68,29 @@ bool Dialogs::askNumber(QWidget* parent, const QString& title, const QString& la
     if (d.exec() != QDialog::Accepted) return false;
     value = spin->value();
     return true;
+}
+
+// The window is modal: nothing changes meanwhile.
+bool Dialogs::work(QWidget* parent, const QString& title, const QString& label, const std::function<void(std::atomic<double>&, std::atomic<bool>&)>& what) {
+    std::atomic<double> progress{0};
+    std::atomic<bool> cancel{false}, done{false};
+    std::thread worker([&] { what(progress, cancel); done.store(true); });
+    QProgressDialog window(label, tr("Cancel"), 0, 1000, parent);
+    window.setWindowTitle(title);
+    window.setWindowModality(Qt::ApplicationModal);
+    window.setAutoReset(false);
+    window.setAutoClose(false);
+    window.show();
+    QEventLoop wait;
+    QTimer poll;
+    QObject::connect(&poll, &QTimer::timeout, &wait, [&] {
+        if (done.load()) return wait.quit();
+        if (window.wasCanceled()) cancel.store(true);
+        else window.setValue(std::min(999, static_cast<int>(progress.load() * 1000)));
+    });
+    poll.start(50);
+    wait.exec();
+    poll.stop();
+    worker.join();
+    return !cancel.load();
 }

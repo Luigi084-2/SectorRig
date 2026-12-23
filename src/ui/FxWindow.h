@@ -17,7 +17,9 @@ class QScrollArea;
 class FxWindow : public QWidget {
     Q_OBJECT
 public:
-    FxWindow(rt::arrange::Arrange& a, MixHand* hand, QWidget* parent);
+    // PART: of a page, not a window of its own (the master of the album).
+    FxWindow(rt::arrange::Arrange& a, MixHand* hand, QWidget* parent, bool part = false);
+    void setAverages(const std::vector<float>& song, const std::vector<float>& reference);   // see EqView
     void showTrack(int track);
     int track() const { return m_track; }
     void refresh();                       // effects added, taken away, another project
@@ -42,7 +44,8 @@ private:
     rt::arrange::Arrange& m_arrange;
     MixHand* m_hand;
     int m_track = 0;
-    bool m_placed = false;
+    bool m_placed = false, m_part = false;
+    std::vector<float> m_song, m_reference;
     QLabel *m_title, *m_empty;
     QPushButton* m_add;
     QMenu* m_menu;

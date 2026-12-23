@@ -14,6 +14,7 @@
 #include <cmath>
 #include <cstring>
 
+#include "audio/AlbumStudio.h"
 #include "audio/AudioOutput.h"
 #include "audio/SfzCatalog.h"
 #include "audio/SfzLibrary.h"
@@ -47,7 +48,13 @@ QString bankIn(const QString& path) {
 
 } // namespace
 
-Engine::Engine(QObject* parent) : QObject(parent) {
+Engine::Engine(QObject* parent) : QObject(parent), m_album(new AlbumStudio(this)) {
+    connect(m_album, &AlbumStudio::aboutToPlay, this, [this] {   // alone
+        m_arrange.stop();
+        m_preview.stop();
+        m_audioLoop.stop();
+        loopStop();
+    });
     m_scoreTimer.setTimerType(Qt::PreciseTimer);
     m_scoreTimer.setInterval(2);
     connect(&m_scoreTimer, &QTimer::timeout, this, &Engine::scoreTick);
@@ -254,13 +261,15 @@ void Engine::openOutput() {
                     m_probe.render(out, frames);
                 } else if (2 * frames <= m_tracks.size()) {
                     m_arrange.render(m_tracks.data(), frames);
+                    m_album->render(m_tracks.data(), frames, m_aside.data());
                     if (m_preview.playing() || m_previewTail > 0) {
                         m_previewTail = m_preview.playing() ? 9600 : m_previewTail - static_cast<int>(frames);
                         m_preview.render(m_aside.data(), frames);
                         for (unsigned i = 0; i < 2 * frames; ++i) m_tracks[i] += m_aside[i];
                     }
                     m_audioLoop.process(played ? m_wet.data() : nullptr, played ? m_dry.data() : nullptr, m_tracks.data(), frames, m_loopLate.load(std::memory_order_relaxed));
-                    for (unsigned i = 0; i < 2 * frames; ++i) {
+                    if (m_album->heard()) for (unsigned i = 0; i < 2 * frames; ++i) out[i] = std::clamp(out[i] + m_tracks[i], -1.0f, 1.0f);   // a master is heard as it is
+                    else for (unsigned i = 0; i < 2 * frames; ++i) {
                         const float x = out[i] + m_tracks[i], a = std::fabs(x);
                         out[i] = a <= .9f ? x : std::copysign(.9f + .1f * std::tanh((a - .9f) / .1f), x);
                     }

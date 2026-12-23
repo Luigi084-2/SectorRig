@@ -2,6 +2,622 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="fr" sourcelanguage="en">
 <context>
+    <name>AlbumPanel</name>
+    <message>
+        <source>Neutral</source>
+        <translation>Neutre</translation>
+    </message>
+    <message>
+        <source>Nothing but the loudness and the limiter.</source>
+        <translation>Rien d'autre que le volume et le limiteur.</translation>
+    </message>
+    <message>
+        <source>Clean</source>
+        <translation>Propre</translation>
+    </message>
+    <message>
+        <source>The rumble taken out, the three bands barely held.</source>
+        <translation>Les grondements retirés, les trois bandes à peine tenues.</translation>
+    </message>
+    <message>
+        <source>Rock</source>
+        <translation>Rock</translation>
+    </message>
+    <message>
+        <source>A firm bass, guitars that come forward, some air.</source>
+        <translation>Une basse ferme, des guitares qui avancent, un peu d'air.</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Chaud</translation>
+    </message>
+    <message>
+        <source>Rounder in the low, softer in the high.</source>
+        <translation>Plus rond dans le grave, plus doux dans l'aigu.</translation>
+    </message>
+    <message>
+        <source>Bright and open</source>
+        <translation>Clair et ouvert</translation>
+    </message>
+    <message>
+        <source>More air and more width, the low kept straight.</source>
+        <translation>Plus d'air et de largeur, le grave bien droit.</translation>
+    </message>
+    <message>
+        <source>Acoustic</source>
+        <translation>Acoustique</translation>
+    </message>
+    <message>
+        <source>Nearly nothing: the strength of the playing stays.</source>
+        <translation>Presque rien : la force du jeu reste.</translation>
+    </message>
+    <message>
+        <source>New album</source>
+        <translation>Nouvel album</translation>
+    </message>
+    <message>
+        <source>The album open now is saved: %1</source>
+        <translation>L'album ouvert est enregistré : %1</translation>
+    </message>
+    <message>
+        <source>Album</source>
+        <translation>Album</translation>
+    </message>
+    <message>
+        <source>Not found, or not readable:
+%1
+They keep their place in the album's file: put them back, and open it again.</source>
+        <translation>Introuvable ou illisible :
+%1
+Ces morceaux gardent leur place dans le fichier de l'album : remettez-les, puis ouvrez-le à nouveau.</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Titre :</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>Artiste :</translation>
+    </message>
+    <message>
+        <source>Silence before:</source>
+        <translation>Silence avant :</translation>
+    </message>
+    <message>
+        <source>Level:</source>
+        <translation>Niveau :</translation>
+    </message>
+    <message>
+        <source>Fades:</source>
+        <translation>Fondus :</translation>
+    </message>
+    <message>
+        <source>ISRC:</source>
+        <translation>ISRC :</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>Année :</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>Genre :</translation>
+    </message>
+    <message>
+        <source>Start from:</source>
+        <translation>Partir de :</translation>
+    </message>
+    <message>
+        <source>Compare with:</source>
+        <translation>Comparer à :</translation>
+    </message>
+    <message>
+        <source>Loudness:</source>
+        <translation>Puissance :</translation>
+    </message>
+    <message>
+        <source>True peak:</source>
+        <translation>Crête réelle :</translation>
+    </message>
+    <message>
+        <source>Quiet songs:</source>
+        <translation>Titres calmes :</translation>
+    </message>
+    <message>
+        <source>Al&amp;bum</source>
+        <translation>Al&amp;bum</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ Début</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>The album as it will be written.</source>
+        <translation>L'album tel qu'il sera écrit.</translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation>Avant</translation>
+    </message>
+    <message>
+        <source>The mixes without the mastering, brought to the same loudness: what is louder always seems better.</source>
+        <translation>Les mixages sans le mastering, ramenés au même volume : ce qui est plus fort semble toujours meilleur.</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>Référence</translation>
+    </message>
+    <message>
+        <source>Another disc you know well, as loud as the song it is compared with.</source>
+        <translation>Un autre disque que vous connaissez bien, au même volume que le titre auquel on le compare.</translation>
+    </message>
+    <message>
+        <source>Export the album...</source>
+        <translation>Exporter l'album...</translation>
+    </message>
+    <message>
+        <source>+ Mix of the project</source>
+        <translation>+ Mix du projet</translation>
+    </message>
+    <message>
+        <source>The arrangement of the project open now joins the album. Put it again after a change: it takes the place of the earlier one.</source>
+        <translation>L'arrangement du projet ouvert rejoint l'album. Remettez-le après une retouche : il prend la place du précédent.</translation>
+    </message>
+    <message>
+        <source>+ Files...</source>
+        <translation>+ Fichiers...</translation>
+    </message>
+    <message>
+        <source>Finished songs: WAV, FLAC, MP3...</source>
+        <translation>Morceaux terminés : WAV, FLAC, MP3...</translation>
+    </message>
+    <message>
+        <source>Earlier in the album</source>
+        <translation>Plus tôt dans l'album</translation>
+    </message>
+    <message>
+        <source>Later in the album</source>
+        <translation>Plus tard dans l'album</translation>
+    </message>
+    <message>
+        <source>Take the song out of the album</source>
+        <translation>Retirer le morceau de l'album</translation>
+    </message>
+    <message>
+        <source>No reference disc</source>
+        <translation>Pas de disque de référence</translation>
+    </message>
+    <message>
+        <source>The song</source>
+        <translation>Le morceau</translation>
+    </message>
+    <message>
+        <source>The album</source>
+        <translation>L'album</translation>
+    </message>
+    <message>
+        <source>Before this song. Below 0: it begins over the end of the one before.</source>
+        <translation>Avant ce morceau. Sous 0 : il commence par-dessus la fin du précédent.</translation>
+    </message>
+    <message>
+        <source>Louder or softer than the program would set it.</source>
+        <translation>Plus fort ou moins fort que ce que le programme choisirait.</translation>
+    </message>
+    <message>
+        <source>Fade in</source>
+        <translation>Fondu d'entrée</translation>
+    </message>
+    <message>
+        <source>Fade out</source>
+        <translation>Fondu de sortie</translation>
+    </message>
+    <message>
+        <source>The number that identifies this recording. It is given by your distributor or by the agency of your country: SectorRig does not make one up.</source>
+        <translation>Le numéro qui identifie cet enregistrement. Il est donné par votre distributeur ou par l'agence de votre pays : SectorRig n'en invente pas.</translation>
+    </message>
+    <message>
+        <source>Number the next songs</source>
+        <translation>Numéroter les suivants</translation>
+    </message>
+    <message>
+        <source>The songs after this one get the codes that follow.</source>
+        <translation>Les morceaux après celui-ci reçoivent les codes qui suivent.</translation>
+    </message>
+    <message>
+        <source>Cover: a square picture, JPEG or PNG (3000 x 3000 for the platforms)</source>
+        <translation>Pochette : une image carrée, JPEG ou PNG (3000 x 3000 pour les plateformes)</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>Pochette</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Titre</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Durée</translation>
+    </message>
+    <message>
+        <source>Silence</source>
+        <translation>Silence</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>Mix</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>Pointe</translation>
+    </message>
+    <message>
+        <source>Limiter</source>
+        <translation>Limiteur</translation>
+    </message>
+    <message>
+        <source>Before the song (s)</source>
+        <translation>Avant le morceau (s)</translation>
+    </message>
+    <message>
+        <source>Loudness of the mix (LUFS)</source>
+        <translation>Volume du mixage (LUFS)</translation>
+    </message>
+    <message>
+        <source>Loudness of the master (LUFS)</source>
+        <translation>Volume du master (LUFS)</translation>
+    </message>
+    <message>
+        <source>The highest the wave goes, between the samples too (dBTP)</source>
+        <translation>Le plus haut de l'onde, entre les échantillons aussi (dBTP)</translation>
+    </message>
+    <message>
+        <source>The most the limiter takes off (dB). Over 6: it is heard.</source>
+        <translation>Le plus que le limiteur retire (dB). Au-delà de 6 : cela s'entend.</translation>
+    </message>
+    <message>
+        <source>0 %: every song as loud as the others. 100 %: the differences between the mixes stay (12 dB at most).</source>
+        <translation>0 % : tous les titres aussi forts. 100 % : les écarts entre les mixages restent (12 dB au plus).</translation>
+    </message>
+    <message>
+        <source>How much quieter the quiet songs stay</source>
+        <translation>Combien les titres calmes restent moins forts</translation>
+    </message>
+    <message>
+        <source>A disc whose sound you like: heard as loud as yours, and its curve drawn with yours.</source>
+        <translation>Un disque dont vous aimez le son : entendu au même volume que le vôtre, et sa courbe dessinée avec la vôtre.</translation>
+    </message>
+    <message>
+        <source>-16 LUFS, calm (classical, folk)</source>
+        <translation>-16 LUFS, calme (classique, folk)</translation>
+    </message>
+    <message>
+        <source>-14 LUFS, streaming</source>
+        <translation>-14 LUFS, streaming</translation>
+    </message>
+    <message>
+        <source>-11 LUFS, strong (rock, pop)</source>
+        <translation>-11 LUFS, fort (rock, pop)</translation>
+    </message>
+    <message>
+        <source>-9 LUFS, very strong</source>
+        <translation>-9 LUFS, très fort</translation>
+    </message>
+    <message>
+        <source>-1 dB (platforms)</source>
+        <translation>-1 dB (plateformes)</translation>
+    </message>
+    <message>
+        <source>-2 dB (very safe)</source>
+        <translation>-2 dB (très prudent)</translation>
+    </message>
+    <message>
+        <source>-0.3 dB (CD only)</source>
+        <translation>-0,3 dB (CD seulement)</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>Retour au &amp;début</translation>
+    </message>
+    <message>
+        <source>&amp;Previous song</source>
+        <translation>Morceau &amp;précédent</translation>
+    </message>
+    <message>
+        <source>&amp;Next song</source>
+        <translation>Morceau &amp;suivant</translation>
+    </message>
+    <message>
+        <source>Put the &amp;mix of the project in the album</source>
+        <translation>&amp;Mettre le mixage du projet dans l'album</translation>
+    </message>
+    <message>
+        <source>Add &amp;files...</source>
+        <translation>Ajouter des &amp;fichiers...</translation>
+    </message>
+    <message>
+        <source>&amp;Export the album...</source>
+        <translation>&amp;Exporter l'album...</translation>
+    </message>
+    <message>
+        <source>Ne&amp;w album</source>
+        <translation>&amp;Nouvel album</translation>
+    </message>
+    <message>
+        <source>&amp;Open an album...</source>
+        <translation>&amp;Ouvrir un album...</translation>
+    </message>
+    <message>
+        <source>Save the album &amp;as...</source>
+        <translation>Enregistrer l'album &amp;sous...</translation>
+    </message>
+    <message>
+        <source>A place to start from: the equalizer, the three bands and the width are set again. Then trust your ears.</source>
+        <translation>Un point de départ : l'égaliseur, les trois bandes et la largeur sont réglés à nouveau. Ensuite, fiez-vous à vos oreilles.</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>Choisir...</translation>
+    </message>
+    <message>
+        <source>It cannot be made that loud without damage: turn its mix up, or ask for less.</source>
+        <translation>On ne peut pas le rendre si fort sans l'abîmer : montez son mixage, ou demandez moins.</translation>
+    </message>
+    <message>
+        <source>Opening the album...</source>
+        <translation>Ouverture de l'album...</translation>
+    </message>
+    <message>
+        <source>Measuring: %1 of %2</source>
+        <translation>Mesure : %1 sur %2</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>%1 morceaux, %2</translation>
+    </message>
+    <message>
+        <source>Choose a disc...</source>
+        <translation>Choisir un disque...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Arrêter</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Lire</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>Arrê&amp;ter</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>&amp;Lire</translation>
+    </message>
+    <message>
+        <source>%1 LUFS
+Limiter %2 dB</source>
+        <translation>%1 LUFS
+Limiteur %2 dB</translation>
+    </message>
+    <message>
+        <source>Add songs</source>
+        <translation>Ajouter des morceaux</translation>
+    </message>
+    <message>
+        <source>Reading...</source>
+        <translation>Lecture...</translation>
+    </message>
+    <message>
+        <source>These files could not be used:
+%1</source>
+        <translation>Ces fichiers n'ont pas pu être utilisés :
+%1</translation>
+    </message>
+    <message>
+        <source>Mix of the project</source>
+        <translation>Mixage du projet</translation>
+    </message>
+    <message>
+        <source>There is nothing in the arrangement yet.</source>
+        <translation>Il n'y a encore rien dans l'arrangement.</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>Morceau %1</translation>
+    </message>
+    <message>
+        <source>Mixing...</source>
+        <translation>Mixage en cours...</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Le fichier n'a pas pu être écrit : %1</translation>
+    </message>
+    <message>
+        <source>Take "%1" out of the album? Its file stays on the disk.</source>
+        <translation>Retirer « %1 » de l'album ? Son fichier reste sur le disque.</translation>
+    </message>
+    <message>
+        <source>Take out</source>
+        <translation>Retirer</translation>
+    </message>
+    <message>
+        <source>Sound files (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</source>
+        <translation>Fichiers son (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>Disque de référence</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 est inutilisable : %2</translation>
+    </message>
+    <message>
+        <source>Cover of the album</source>
+        <translation>Pochette de l'album</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>Images (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>Cette image ne peut pas être lue.</translation>
+    </message>
+    <message>
+        <source>This picture is %1 x %2. The platforms ask for a square one, 3000 x 3000 at best, 1400 x 1400 at least.</source>
+        <translation>Cette image fait %1 x %2. Les plateformes en demandent une carrée, 3000 x 3000 au mieux, 1400 x 1400 au moins.</translation>
+    </message>
+    <message>
+        <source>Open an album</source>
+        <translation>Ouvrir un album</translation>
+    </message>
+    <message>
+        <source>SectorRig album (*.srigalbum)</source>
+        <translation>Album SectorRig (*.srigalbum)</translation>
+    </message>
+    <message>
+        <source>Save the album</source>
+        <translation>Enregistrer l'album</translation>
+    </message>
+    <message>
+        <source>Export the album</source>
+        <translation>Exporter l'album</translation>
+    </message>
+    <message>
+        <source>For the platforms</source>
+        <translation>Pour les plateformes</translation>
+    </message>
+    <message>
+        <source>A file for each song, for your distributor.</source>
+        <translation>Un fichier par morceau, pour votre distributeur.</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 48 kHz</source>
+        <translation>WAV, 24 bits, 48 kHz</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 44.1 kHz</source>
+        <translation>WAV, 24 bits, 44,1 kHz</translation>
+    </message>
+    <message>
+        <source>WAV, 16 bits, 44.1 kHz (accepted everywhere)</source>
+        <translation>WAV, 16 bits, 44,1 kHz (accepté partout)</translation>
+    </message>
+    <message>
+        <source>FLAC, 24 bits, 48 kHz (with titles and cover)</source>
+        <translation>FLAC, 24 bits, 48 kHz (avec titres et pochette)</translation>
+    </message>
+    <message>
+        <source>The silence before the next song at the end of each file</source>
+        <translation>Le silence avant le morceau suivant à la fin de chaque fichier</translation>
+    </message>
+    <message>
+        <source>Played one after the other, the files then make the album as you hear it here.</source>
+        <translation>Joués à la suite, les fichiers refont alors l'album tel que vous l'entendez ici.</translation>
+    </message>
+    <message>
+        <source>For a CD</source>
+        <translation>Pour un CD</translation>
+    </message>
+    <message>
+        <source>One file at 44.1 kHz, 16 bits, and its sheet (CUE) with the titles, the silences and the ISRC codes: a burning program makes the disc of it (ImgBurn, K3b, XLD...).</source>
+        <translation>Un seul fichier à 44,1 kHz, 16 bits, et sa feuille (CUE) avec les titres, les silences et les codes ISRC : un logiciel de gravure en fait le disque (ImgBurn, K3b, XLD...).</translation>
+    </message>
+    <message>
+        <source>To listen and to send</source>
+        <translation>Pour écouter et envoyer</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, with titles and cover.</source>
+        <translation>MP3 à 320 kbit/s, avec titres et pochette.</translation>
+    </message>
+    <message>
+        <source>The album has no title or no artist.</source>
+        <translation>L'album n'a pas de titre ou pas d'artiste.</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>Morceaux sans titre : %1</translation>
+    </message>
+    <message>
+        <source>Songs without an ISRC code: %1 (your distributor can give them)</source>
+        <translation>Morceaux sans code ISRC : %1 (votre distributeur peut les donner)</translation>
+    </message>
+    <message>
+        <source>Songs the limiter presses hard: %1</source>
+        <translation>Morceaux que le limiteur écrase beaucoup : %1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>Il n'y a pas de pochette.</translation>
+    </message>
+    <message>
+        <source>%1 minutes: too long for a CD (80 minutes).</source>
+        <translation>%1 minutes : trop long pour un CD (80 minutes).</translation>
+    </message>
+    <message>
+        <source>Over 74 minutes: a CD of 80 minutes is needed.</source>
+        <translation>Plus de 74 minutes : il faut un CD de 80 minutes.</translation>
+    </message>
+    <message>
+        <source>A CD holds 99 songs at most.</source>
+        <translation>Un CD contient 99 morceaux au plus.</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>À savoir :</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>Choisir le dossier...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation>Plateformes</translation>
+    </message>
+    <message>
+        <source>Mastering...</source>
+        <translation>Mastering...</translation>
+    </message>
+    <message>
+        <source>Measured on the master as it was written (ITU-R BS.1770-4):</source>
+        <translation>Mesuré sur le master tel qu'il est écrit (ITU-R BS.1770-4) :</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Rapport</translation>
+    </message>
+    <message>
+        <source>The album is in %1
+Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
+        <translation>L'album est dans %1
+Morceau le plus fort : %2 LUFS. Plus haute crête réelle : %3 dB.</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Afficher dans le dossier</translation>
+    </message>
+</context>
+<context>
+    <name>AlbumView</name>
+    <message>
+        <source>The album is empty. Put the mix of a project in it, or add finished songs.</source>
+        <translation>L'album est vide. Mettez-y le mixage d'un projet, ou ajoutez des morceaux terminés.</translation>
+    </message>
+</context>
+<context>
     <name>ArrangePanel</name>
     <message>
         <source>Takes</source>
@@ -750,6 +1366,14 @@ Puissance : %2 LUFS</translation>
         <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
         <translation>Glissez un point : fréquence et niveau. Molette : sa largeur. Double-clic : retour à 0 dB.</translation>
     </message>
+    <message>
+        <source>This song</source>
+        <translation>Ce morceau</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>Disque de référence</translation>
+    </message>
 </context>
 <context>
     <name>ExportDialog</name>
@@ -963,6 +1587,10 @@ Puissance : %2 LUFS</translation>
         <translation>Ajouter un effet</translation>
     </message>
     <message>
+        <source>No effect on the album. The sound goes through them from top to bottom, then to the limiter.</source>
+        <translation>Aucun effet sur l'album. Le son les traverse de haut en bas, puis va au limiteur.</translation>
+    </message>
+    <message>
         <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
         <translation>Pas encore d'effet sur cette piste. Le son les traverse de haut en bas, avant les potentiomètres de la table.</translation>
     </message>
@@ -1063,6 +1691,10 @@ Puissance : %2 LUFS</translation>
         <translation>Arrangements</translation>
     </message>
     <message>
+        <source>Album</source>
+        <translation>Album</translation>
+    </message>
+    <message>
         <source>Amplifiers, cabinets and pedals to wire as you like, tuner, recording</source>
         <translation>Amplis, baffles et pédales à câbler à votre idée, accordeur, enregistrement</translation>
     </message>
@@ -1081,6 +1713,10 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>Les pistes enregistrées, la table de mixage et le master final</translation>
+    </message>
+    <message>
+        <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
+        <translation>Vos morceaux terminés, dans l'ordre et masterisés ensemble, pour les plateformes et le CD</translation>
     </message>
     <message>
         <source>What are you playing?</source>
@@ -1535,6 +2171,10 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>Arrangements ▶</source>
         <translation>Arrangements ▶</translation>
+    </message>
+    <message>
+        <source>Put the mix in the album ▶</source>
+        <translation>Mettre le mixage dans l'album ▶</translation>
     </message>
     <message>
         <source>Loop → arrangement</source>
@@ -2375,6 +3015,70 @@ Actuellement : %1 ms (%2).</translation>
     <message>
         <source>Replace with</source>
         <translation>Remplacer par</translation>
+    </message>
+    <message>
+        <source>Three-band compressor</source>
+        <translation>Compresseur trois bandes</translation>
+    </message>
+    <message>
+        <source>The low, the middle and the high, each with its compressor</source>
+        <translation>Le grave, le médium et l'aigu, chacun avec son compresseur</translation>
+    </message>
+    <message>
+        <source>Low split</source>
+        <translation>Coupe gr.</translation>
+    </message>
+    <message>
+        <source>High split</source>
+        <translation>Coupe aig.</translation>
+    </message>
+    <message>
+        <source>Low thr.</source>
+        <translation>Seuil gr.</translation>
+    </message>
+    <message>
+        <source>Low ratio</source>
+        <translation>Taux gr.</translation>
+    </message>
+    <message>
+        <source>Low gain</source>
+        <translation>Gain gr.</translation>
+    </message>
+    <message>
+        <source>Mid thr.</source>
+        <translation>Seuil méd.</translation>
+    </message>
+    <message>
+        <source>Mid ratio</source>
+        <translation>Taux méd.</translation>
+    </message>
+    <message>
+        <source>Mid gain</source>
+        <translation>Gain méd.</translation>
+    </message>
+    <message>
+        <source>High thr.</source>
+        <translation>Seuil aig.</translation>
+    </message>
+    <message>
+        <source>High ratio</source>
+        <translation>Taux aig.</translation>
+    </message>
+    <message>
+        <source>High gain</source>
+        <translation>Gain aig.</translation>
+    </message>
+    <message>
+        <source>Stereo width</source>
+        <translation>Largeur stéréo</translation>
+    </message>
+    <message>
+        <source>Wider or narrower, the bass kept in the middle</source>
+        <translation>Plus large ou plus étroit, le grave gardé au milieu</translation>
+    </message>
+    <message>
+        <source>Mono under</source>
+        <translation>Mono sous</translation>
     </message>
     <message>
         <source>Precise EQ</source>

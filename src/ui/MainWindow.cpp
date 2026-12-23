@@ -46,6 +46,7 @@
 #include "Dialogs.h"
 #include "LoopPanel.h"
 #include "TrackView.h"
+#include "AlbumPanel.h"
 #include "ArrangePanel.h"
 #include "HomeView.h"
 #include "RigPanel.h"
@@ -115,13 +116,14 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_takeToArrange = new QPushButton;
     m_playTracks = new QPushButton;
     m_toArrange = new QPushButton;
+    m_toAlbum = new QPushButton;
     hl->addWidget(m_back);
     hl->addSpacing(8);
     hl->addWidget(m_pageIcon);
     hl->addWidget(m_pageName);
     hl->addSpacing(8);
     hl->addWidget(m_pageInfo, 1);
-    for (QPushButton* b : {m_stopLoop, m_loopToArrange, m_takeToArrange, m_playTracks, m_toArrange}) hl->addWidget(b);
+    for (QPushButton* b : {m_stopLoop, m_loopToArrange, m_takeToArrange, m_playTracks, m_toArrange, m_toAlbum}) hl->addWidget(b);
     all->addWidget(m_header);
     m_pages = new QStackedWidget;
     all->addWidget(m_pages, 1);
@@ -207,11 +209,16 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(m_arrangePanel, &ArrangePanel::changed, this, [this] { projectEdited(); });
     connect(m_engine, &Engine::arrangementChanged, this, &MainWindow::projectEdited);
     m_pages->addWidget(m_arrangePanel);
+    m_albumPanel = new AlbumPanel(m_engine);
+    m_albumPanel->setContentsMargins(14, 4, 14, 10);
+    connect(m_albumPanel, &AlbumPanel::mixWanted, this, &MainWindow::mixToAlbum);
+    m_pages->addWidget(m_albumPanel);
     setCentralWidget(whole);
 
     buildMenus();
     connect(m_back, &QPushButton::clicked, this, [this] { goTo(-1); });
     connect(m_toArrange, &QPushButton::clicked, this, [this] { goTo(static_cast<int>(Place::Arrange)); });
+    connect(m_toAlbum, &QPushButton::clicked, this, &MainWindow::mixToAlbum);
     connect(m_loopToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(true); });
     connect(m_takeToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(false); });
     connect(m_stopLoop, &QPushButton::clicked, this, [this] { m_engine->loopStop(); m_engine->audioLoop().stop(); tickHeader(); });
@@ -520,7 +527,7 @@ void MainWindow::goTo(int page) {
     else m_engine->playRig(-1);   // the input is heard on the pages of its instruments only
     m_header->setVisible(page >= 0);
     m_pages->setCurrentIndex(page + 1);
-    const bool keys = page == static_cast<int>(Place::Keys), arrange = page == static_cast<int>(Place::Arrange);
+    const bool keys = page == static_cast<int>(Place::Keys), arrange = page == static_cast<int>(Place::Arrange), album = page == static_cast<int>(Place::Album);
     if (page >= 0) {
         const QSize icon(38, 46);
         static std::array<QPixmap, kPlaces> icons;
@@ -535,8 +542,10 @@ void MainWindow::goTo(int page) {
     m_loopMenu->menuAction()->setVisible(keys);
     m_keyboardMenu->menuAction()->setVisible(keys);
     m_arrangePanel->menu()->menuAction()->setVisible(arrange);
+    m_albumPanel->menu()->menuAction()->setVisible(album);
     for (QAction* a : m_loopMenu->actions()) a->setEnabled(keys);
     for (QAction* a : m_arrangePanel->menu()->actions()) a->setEnabled(arrange);
+    for (QAction* a : m_albumPanel->menu()->actions()) a->setEnabled(album);
     for (QAction* a : {m_takeAction, m_exportTake, m_exportLoop, m_exportMidi, m_importPiece, m_importFolder, m_sfzInstruments, m_sfzLibraryAction}) {
         a->setVisible(keys);
         a->setEnabled(keys);
@@ -550,7 +559,7 @@ void MainWindow::goTo(int page) {
 void MainWindow::tickHeader() {
     if (m_page < 0) return;
     using State = rt::audio::Looper::State;
-    const bool keys = m_page == static_cast<int>(Place::Keys), arrange = m_page == static_cast<int>(Place::Arrange);
+    const bool keys = m_page == static_cast<int>(Place::Keys), arrange = m_page == static_cast<int>(Place::Arrange), album = m_page == static_cast<int>(Place::Album);
     const auto& a = m_engine->arrange();
     const bool rig = m_page < 3;
     auto& audio = m_engine->audioLoop();
@@ -560,7 +569,9 @@ void MainWindow::tickHeader() {
     m_takeToArrange->setVisible(keys);
     m_loopToArrange->setEnabled(!m_engine->rendering() && !m_engine->looper().layers().empty());
     m_takeToArrange->setEnabled(!m_engine->rendering() && !m_engine->takeRecording() && !m_engine->lastTake().empty());
-    m_playTracks->setVisible(!arrange && a.length() > 0);
+    m_playTracks->setVisible(!arrange && !album && a.length() > 0);
+    m_toAlbum->setVisible(arrange);
+    m_toAlbum->setEnabled(a.length() > 0);
     const QString text = a.playing() ? tr("■ Stop the tracks") : tr("▶ Play the tracks");
     if (m_playTracks->text() != text) m_playTracks->setText(text);
     m_toArrange->setVisible(!arrange);
@@ -711,6 +722,13 @@ bool MainWindow::saveProject(bool choosePath) {
     return true;
 }
 
+// The mix joins the album, under the name of its project.
+void MainWindow::mixToAlbum() {
+    if (m_engine->rendering()) return;
+    goTo(static_cast<int>(Place::Album));
+    m_albumPanel->addMix(m_projectPath);
+}
+
 MainWindow::~MainWindow() {
     // What is there now comes back at the next launch.
     if (m_autosave) m_autosave->stop();
@@ -727,6 +745,8 @@ MainWindow::~MainWindow() {
     for (auto& rig : m_rigs) { delete rig; rig = nullptr; }   // their timers read the input
     delete m_arrangePanel;  // its timer reads the arrangement
     m_arrangePanel = nullptr;
+    delete m_albumPanel;
+    m_albumPanel = nullptr;
     delete m_scores;        // its timer reads the score being played
     m_scores = nullptr;
     delete m_sfzLibrary;    // stops what it was installing (it adds to the engine's list)
@@ -892,6 +912,7 @@ void MainWindow::buildMenus() {
     m_loopRemoveBlock->setShortcut(QKeySequence::Delete);
 
     menuBar()->addMenu(m_arrangePanel->menu());
+    menuBar()->addMenu(m_albumPanel->menu());
 
     // Language: "Automatic" (the system's) then every language in its own name.
     m_languageMenu = menuBar()->addMenu(QString());
@@ -939,6 +960,7 @@ void MainWindow::retranslate() {
     m_back->setText(tr("◀ Instruments"));
     m_back->setToolTip(tr("Back to the choice of the instrument (Esc)"));
     m_toArrange->setText(tr("Arrangements ▶"));
+    m_toAlbum->setText(tr("Put the mix in the album ▶"));
     m_loopToArrange->setText(tr("Loop → arrangement"));
     m_loopToArrange->setToolTip(tr("Puts the loop, played as many times as you say, on a track of the arrangement."));
     m_takeToArrange->setText(tr("Recording → arrangement"));
@@ -1295,6 +1317,7 @@ void MainWindow::dropEvent(QDropEvent* e) {
     }
     if (scores.isEmpty() && sounds.isEmpty()) return;
     e->acceptProposedAction();
+    if (!sounds.isEmpty() && m_page == static_cast<int>(Place::Album)) return m_albumPanel->addFiles(sounds);
     if (!sounds.isEmpty()) {
         goTo(static_cast<int>(Place::Arrange));
         m_arrangePanel->importFiles(sounds);

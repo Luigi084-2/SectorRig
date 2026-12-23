@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.6.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.7.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "beta 0.6")
+set(SECTORRIG_VERSION_LABEL "beta 0.7")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -222,7 +222,8 @@ else()
 endif()
 
 # --- The arrangement: tracks, clips, mixing desk, master (C++ only) ---
-add_library(rt_arrange STATIC src/arrange/AudioLoop.cpp src/arrange/AudioLoop.h src/arrange/Arrange.cpp src/arrange/Arrange.h src/arrange/Wave.cpp src/arrange/Wave.h)
+add_library(rt_arrange STATIC src/arrange/AudioLoop.cpp src/arrange/AudioLoop.h src/arrange/Arrange.cpp src/arrange/Arrange.h src/arrange/Wave.cpp src/arrange/Wave.h src/arrange/Loudness.h
+    src/arrange/Album.cpp src/arrange/Album.h src/arrange/AlbumFiles.cpp src/arrange/AlbumFiles.h)
 target_include_directories(rt_arrange PUBLIC src)
 target_link_libraries(rt_arrange PUBLIC rt_rig PRIVATE ${SECTORRIG_SNDFILE})
 if(NOT MSVC)
@@ -234,7 +235,7 @@ endif()
 add_library(rt_score STATIC src/score/Score.cpp src/score/Score.h)
 target_link_libraries(rt_score PUBLIC rt_audio_core)
 
-add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/EngineProject.cpp src/audio/EngineLists.cpp src/audio/EngineRig.cpp src/audio/EngineArrange.cpp
+add_library(rt_audio STATIC src/audio/Engine.cpp src/audio/Engine.h src/audio/EngineProject.cpp src/audio/EngineLists.cpp src/audio/EngineRig.cpp src/audio/EngineArrange.cpp src/audio/AlbumStudio.cpp src/audio/AlbumStudio.h
     src/audio/SfzCatalog.cpp src/audio/SfzCatalog.h
     src/score/ScoreFiles.cpp src/score/ScoreFiles.h src/score/Mutopia.cpp src/score/Mutopia.h)
 target_link_libraries(rt_audio PUBLIC rt_audio_core rt_score rt_rig rt_arrange Qt6::Core ZLIB::ZLIB)
@@ -255,6 +256,7 @@ add_executable(sectorrig WIN32 MACOSX_BUNDLE
     src/ui/TunerView.cpp src/ui/TunerView.h
     src/ui/AudioLoopPanel.cpp src/ui/AudioLoopPanel.h
     src/ui/InstrumentModels.cpp src/ui/InstrumentModels.h
+    src/ui/AlbumPanel.cpp src/ui/AlbumPanel.h src/ui/AlbumView.cpp src/ui/AlbumView.h
     src/ui/ArrangePanel.cpp src/ui/ArrangePanel.h
     src/ui/TakesPanel.cpp src/ui/TakesPanel.h
     src/ui/MixHand.cpp src/ui/MixHand.h src/ui/EqView.cpp src/ui/EqView.h src/ui/FxWindow.cpp src/ui/FxWindow.h
@@ -396,6 +398,9 @@ add_test(NAME test_audioloop COMMAND test_audioloop)
 add_executable(test_arrange tests/test_arrange.cpp)
 target_link_libraries(test_arrange PRIVATE rt_arrange ${SECTORRIG_SNDFILE} Threads::Threads)
 add_test(NAME test_arrange COMMAND test_arrange)
+add_executable(test_album tests/test_album.cpp)
+target_link_libraries(test_album PRIVATE rt_arrange ${SECTORRIG_SNDFILE} Threads::Threads)
+add_test(NAME test_album COMMAND test_album)
 
 # labsupport's own test vectors (every byte of every message, checked against the device's measurements).
 add_executable(test_labsupport third_party/labsupport/tests/test_labsupport.c)

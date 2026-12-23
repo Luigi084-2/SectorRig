@@ -85,6 +85,7 @@ int main(int argc, char** argv) {
                 auto c = s.make(s);
                 c->prepare(rate);
                 if (std::strcmp(s.params[k].key, "rate") == 0 && c->indexOf("wave") >= 0) c->setValue(static_cast<size_t>(c->indexOf("wave")), 5);
+                if (std::strcmp(s.id, "studio.bands") == 0) for (size_t g : {2u, 5u, 8u}) { c->setValue(g, -45); c->setValue(g + 1, 3); c->setValue(g + 2, 2); }   // it does nothing until it is asked to
                 if (std::strcmp(s.id, "studio.eq") == 0) for (int g : {EqKnobs::LowGain, EqKnobs::Gain1, EqKnobs::Gain2, EqKnobs::Gain3, EqKnobs::HighGain}) c->setValue(static_cast<size_t>(g), 6);   // flat, a frequency does nothing
                 c->setValue(k, e ? s.params[k].max : s.params[k].min);
                 std::vector<float> shortIn(guitar.begin(), guitar.begin() + 60000);
@@ -100,7 +101,8 @@ int main(int argc, char** argv) {
             double diff = 0;
             for (size_t i = 0; i < ends[0].size(); ++i) diff = std::max<double>(diff, std::fabs(ends[0][i] - ends[1][i]));
             const bool mixerB = std::strcmp(s.id, "mixer") == 0 && k >= 2;   // nothing plugged there
-            if (diff < 1e-4 && !mixerB && !s.file) { std::printf("FAILED: %s, knob %s does nothing\n", s.id, s.params[k].key); ++failures; }
+            const bool narrow = std::strcmp(s.id, "studio.width") == 0 && k < 2;   // this sound has no width: see test_album
+            if (diff < 1e-4 && !mixerB && !narrow && !s.file) { std::printf("FAILED: %s, knob %s does nothing\n", s.id, s.params[k].key); ++failures; }
         }
     }
     {   // The precise equalizer does what its curve shows.

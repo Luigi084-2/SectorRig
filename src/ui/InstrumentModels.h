@@ -6,8 +6,8 @@
 #include <vector>
 
 // What the home screen offers, in the order of its cards.
-enum class Place { Guitar, Bass, Voice, Keys, Arrange };
-constexpr int kPlaces = 5;
+enum class Place { Guitar, Bass, Voice, Keys, Arrange, Album };
+constexpr int kPlaces = 6;
 
 // The instruments of the home screen, built from shapes when the program starts (no model file).
 namespace models {

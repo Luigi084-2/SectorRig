@@ -25,6 +25,7 @@ struct Strip {
     std::atomic<float> knob[KnobCount]{};
     std::atomic<bool> mute{false}, solo{false};
     std::atomic<float> peakL{0}, peakR{0};       // since the interface last took them
+    std::atomic<bool> bare{false};               // heard without its effects, whatever each of them says
     std::atomic<uint64_t> held{0};               // one bit a knob: in the hand, its automation waits
     // The last sound after the effects, for the drawing of the equalizer, while it is wanted.
     static constexpr unsigned kScope = 4096;
@@ -40,6 +41,7 @@ struct Master {
     static constexpr float kMax[KnobCount] = {6, 9, 9, 10, 18, 1200};
     static constexpr float kDefault[KnobCount] = {0, 0, 0, 2, 0, 375};
     std::atomic<float> knob[KnobCount];
+    std::atomic<float> ceiling{-1};              // dB, true peak: the wave between the samples too
     std::atomic<float> peakL{0}, peakR{0}, reduction{0}, loudness{-70};   // limiter (dB), short-term LUFS
     Master() { for (int i = 0; i < KnobCount; ++i) knob[i].store(kDefault[i]); }
 };
@@ -193,6 +195,10 @@ public:
     std::vector<float> mixdown(double lufs, double& measured, std::atomic<double>* progress, const std::atomic<bool>* cancel) const;
     // One track alone with its effects and its group, all of them (0), without the master: to be mixed elsewhere.
     std::vector<float> stem(int track, std::atomic<double>* progress, const std::atomic<bool>* cancel) const;
+    // The mix as the album takes it: with the master's equalizer and glue, not its loudness nor its limiter. It may go
+    // over 0 dB.
+    std::vector<float> premaster(std::atomic<double>* progress, const std::atomic<bool>* cancel) const;
+    enum class Upto { Tracks, Mix, All };                // how much of the master
     static double loudness(const std::vector<float>& stereo);   // integrated, ITU-R BS.1770-4
 
 private:
@@ -200,7 +206,7 @@ private:
     struct Plan;
     std::unique_ptr<Plan> makePlan() const;
     std::unique_ptr<Plan> ownPlan(int only = 0) const;   // with knobs and effects of its own: to write files
-    std::vector<float> run(Plan& plan, const Master& m, bool raw, std::atomic<double>* progress, double from, double part, const std::atomic<bool>* cancel) const;
+    std::vector<float> run(Plan& plan, const Master& m, Upto upto, std::atomic<double>* progress, double from, double part, const std::atomic<bool>* cancel) const;
     struct Hand { int track = 0, fx = 0, param = 0; bool write = false; int64_t from = 0, last = 0; std::vector<Point> points; float before = 0; };
     std::vector<Hand> m_hands;
     const Track* seen(int id) const { for (const Track& t : m_tracks) if (t.id == id) return &t; return nullptr; }

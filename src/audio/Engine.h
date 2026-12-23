@@ -26,6 +26,7 @@
 
 namespace rt::audio {
 
+class AlbumStudio;
 class AudioOutput;
 class Synth;
 
@@ -100,6 +101,7 @@ public:
     void playRig(int instrument);                          // -1: none
     // The arrangement: what the instruments recorded, its mixing desk.
     arrange::Arrange& arrange() { return m_arrange; }
+    AlbumStudio& album() { return *m_album; }
     // A recording of the rig joins the takes, and is heard on TRACK (0: a new one, named so) from FROM to TO, in place
     // of what was there. AT: where its first sample belongs. Its id, or 0.
     int keepRecording(const QString& path, arrange::Source source, const QString& trackName, qint64 at, int track, qint64 from, qint64 to, QString& error);
@@ -354,6 +356,7 @@ private:
     qint64 m_takeStart = 0;                                // where the arrangement was when it began
     std::vector<float> m_tracks, m_aside;                  // audio thread: what the arrangement and the take listened to give
     rig::DelayProbe m_probe;
+    AlbumStudio* m_album;                                  // a child; gone once the output is closed
     QString roundTripKey() const;
     int m_previewTail = 0;                                 // audio thread
     std::atomic<qint64> m_recordedAt{-1};

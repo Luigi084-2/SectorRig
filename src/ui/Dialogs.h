@@ -2,6 +2,8 @@
 #pragma once
 #include <QCoreApplication>
 #include <QString>
+#include <atomic>
+#include <functional>
 
 class QWidget;
 
@@ -16,4 +18,6 @@ public:
     static bool confirm(QWidget* parent, const QString& title, const QString& text, const QString& yes);
     // A whole number between min and max; false when cancelled.
     static bool askNumber(QWidget* parent, const QString& title, const QString& label, int& value, int min, int max);
+    // WHAT on a thread of its own, behind a window with its progress (0 to 1). False: cancelled.
+    static bool work(QWidget* parent, const QString& title, const QString& label, const std::function<void(std::atomic<double>&, std::atomic<bool>&)>& what);
 };

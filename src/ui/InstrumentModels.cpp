@@ -366,6 +366,33 @@ Mesh desk() {
     return b.out;
 }
 
+// A record half out of its sleeve.
+Mesh record() {
+    Builder b;
+    b.box({-.2f, 0, .03f}, {1.24f, 1.24f, .035f}, rgb(0x7a45c8), .5f, .008f);
+    // The picture of the sleeve: a sun over lines.
+    b.box({-.2f, 0, .0495f}, {1.18f, 1.18f, .004f}, rgb(0x241a3d), .35f, .001f);
+    for (int i = 0; i < 7; ++i) b.box({-.2f, -.12f - float(i * i) * .009f - float(i) * .012f, .053f}, {1.12f, .008f + float(i) * .0022f, .003f}, rgb(i % 2 ? 0xb06bff : 0xff5fa2), .3f, .0005f);
+    for (int i = 0; i < 16; ++i) {
+        const float y = -.06f + float(i) * .0325f, half = std::sqrt(std::max(0.f, .27f * .27f - (y - .17f) * (y - .17f)));
+        if (half > .02f) b.box({-.2f, y, .053f}, {2 * half, .0225f, .003f}, rgb(i < 5 ? 0xff5fa2 : i < 10 ? 0xff8a5c : 0xffd14d), .3f, .0005f);
+    }
+    // The disc behind it, its grooves and its label.
+    const float cx = .4f, r = .58f, z = -.005f;
+    const auto disc = [&](float radius, float front, const V& c, float gloss) {
+        std::vector<QPointF> o;
+        for (int i = 0; i < 72; ++i) { const double a = 2 * kPi * i / 72; o.push_back({radius * std::cos(a), radius * std::sin(a)}); }
+        for (QPointF& q : o) q += QPointF(cx, 0);
+        b.plate(o, front - .012f, front, .002f, nullptr, c, gloss);
+    };
+    disc(r, z, rgb(0x101114), .35f);
+    for (int i = 0; i < 9; ++i) disc(r - .03f - float(i) * .036f, z + .0012f * float(i + 1), rgb(i % 2 ? 0x17181c : 0x0c0d0f), .35f);
+    disc(.19f, z + .014f, rgb(0xffd14d), .4f);
+    disc(.13f, z + .016f, rgb(0xff8a5c), .4f);
+    disc(.018f, z + .018f, rgb(0x0c0d0f), .2f);
+    return b.out;
+}
+
 } // namespace
 
 Mesh instrument(Place p) {
@@ -374,7 +401,8 @@ Mesh instrument(Place p) {
     case Place::Bass: return bass();
     case Place::Voice: return voice();
     case Place::Keys: return keys();
-    default: return desk();
+    case Place::Arrange: return desk();
+    default: return record();
     }
 }
 
@@ -385,6 +413,7 @@ QMatrix4x4 pose(Place p) {
     case Place::Bass: m.translate(-.02f, .17f, 0); m.rotate(13, 0, 0, 1); break;
     case Place::Voice: m.translate(-.03f, .27f, 0); m.rotate(-24, 0, 0, 1); m.rotate(14, 1, 0, 0); m.scale(.95f); break;
     case Place::Keys: m.translate(0, .2f, .26f); m.rotate(-38, 1, 0, 0); m.rotate(20, 0, 0, 1); m.scale(.94f); break;
+    case Place::Album: m.translate(-.02f, .25f, .2f); m.rotate(-12, 1, 0, 0); m.rotate(-16, 0, 1, 0); m.rotate(5, 0, 0, 1); m.scale(.88f); break;
     default: m.translate(0, .22f, .46f); m.rotate(-34, 1, 0, 0); m.rotate(-14, 0, 0, 1); m.scale(.9f); break;
     }
     return m;

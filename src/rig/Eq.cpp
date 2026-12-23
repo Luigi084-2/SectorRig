@@ -75,6 +75,94 @@ private:
     std::array<Biquad, kEqFilters> m_f[2];
 };
 
+// Three bands, each with its compressor (24 dB per octave crossovers of Linkwitz and Riley: added up again, they give
+// the sound back, only its phase turned).
+class Bands : public Block {
+public:
+    enum { LowSplit, HighSplit, Threshold, Ratio, Gain, Mix = 11, Count };   // threshold, ratio, gain: three times
+    explicit Bands(const Spec& s) : Block(s) {}
+    void prepare(double rate) override {
+        m_rate = rate;
+        for (Side& s : m_side) s = Side();
+        const double up[3] = {30, 14, 5}, down[3] = {220, 130, 80};
+        for (int b = 0; b < 3; ++b) { m_env[b] = Envelope(); m_env[b].set(up[b], down[b], rate); m_gain[b] = 1; }
+        m_low = m_high = 0;
+    }
+    void process(const float* const* in, float* out, int frames) override {
+        if (value(LowSplit) != m_low || value(HighSplit) != m_high) {
+            m_low = value(LowSplit);
+            m_high = value(HighSplit);
+            constexpr double q = .70710678;
+            for (Side& s : m_side) {
+                for (int i = 0; i < 2; ++i) { s.lp1[i].lowpass(m_low, q, m_rate); s.hp1[i].highpass(m_low, q, m_rate); s.lp2[i].lowpass(m_high, q, m_rate); s.hp2[i].highpass(m_high, q, m_rate); }
+                s.turn.allpass(m_high, q, m_rate);
+            }
+        }
+        float threshold[3], slope[3], make[3];
+        for (size_t b = 0; b < 3; ++b) {
+            threshold[b] = value(Threshold + 3 * b);
+            slope[b] = 1 - 1 / value(Ratio + 3 * b);
+            make[b] = value(Gain + 3 * b);
+        }
+        const float mix = value(Mix) / 100;
+        for (int i = 0; i < frames; ++i) {
+            float x[3][2], dry[2];
+            for (size_t c = 0; c < 2; ++c) {
+                Side& s = m_side[c];
+                const float v = in[0][2 * i + static_cast<int>(c)], rest = s.hp1[1].run(s.hp1[0].run(v));
+                x[0][c] = s.turn.run(s.lp1[1].run(s.lp1[0].run(v)));
+                x[1][c] = s.lp2[1].run(s.lp2[0].run(rest));
+                x[2][c] = s.hp2[1].run(s.hp2[0].run(rest));
+                dry[c] = x[0][c] + x[1][c] + x[2][c];
+            }
+            float sum[2] = {0, 0};
+            for (size_t b = 0; b < 3; ++b) {
+                const float over = 20 * std::log10(m_env[b].run(std::max(std::fabs(x[b][0]), std::fabs(x[b][1]))) + 1e-7f) - threshold[b];
+                // A knee of 8 dB.
+                const float less = over <= -4 ? 0 : over >= 4 ? over * slope[b] : slope[b] * (over + 4) * (over + 4) / 16;
+                m_gain[b] += .02f * (dbToGain(make[b] - less) - m_gain[b]);
+                sum[0] += x[b][0] * m_gain[b];
+                sum[1] += x[b][1] * m_gain[b];
+            }
+            out[2 * i] = dry[0] + (sum[0] - dry[0]) * mix;
+            out[2 * i + 1] = dry[1] + (sum[1] - dry[1]) * mix;
+        }
+    }
+
+private:
+    struct Side { Biquad lp1[2], hp1[2], lp2[2], hp2[2], turn; } m_side[2];
+    Envelope m_env[3];
+    float m_gain[3] = {1, 1, 1}, m_low = 0, m_high = 0;
+    double m_rate = 48000;
+};
+
+// The width: what differs between left and right, more or less of it, and none in the bass.
+class Width : public Block {
+public:
+    explicit Width(const Spec& s) : Block(s) {}
+    void prepare(double rate) override { m_rate = rate; m_cut = 0; for (Biquad& f : m_f) f = Biquad(); m_width = value(0) / 100; m_level = dbToGain(value(2)); }
+    void process(const float* const* in, float* out, int frames) override {
+        if (value(1) != m_cut) {
+            m_cut = value(1);
+            if (m_cut > 20.5f) { m_f[0].highpass(m_cut, .5411961, m_rate); m_f[1].highpass(m_cut, 1.3065630, m_rate); }
+            else for (Biquad& f : m_f) f.set(1, 0, 0, 1, 0, 0);
+        }
+        const float width = value(0) / 100, level = dbToGain(value(2));
+        for (int i = 0; i < frames; ++i) {
+            m_width += .002f * (width - m_width);
+            m_level += .002f * (level - m_level);
+            const float m = (in[0][2 * i] + in[0][2 * i + 1]) * .5f, s = m_f[1].run(m_f[0].run((in[0][2 * i] - in[0][2 * i + 1]) * .5f)) * m_width;
+            out[2 * i] = (m + s) * m_level;
+            out[2 * i + 1] = (m - s) * m_level;
+        }
+    }
+
+private:
+    Biquad m_f[2];
+    float m_cut = 0, m_width = 1, m_level = 1;
+    double m_rate = 48000;
+};
+
 } // namespace
 
 std::shared_ptr<Block> sameBlock(const Block& b, double rate) {
@@ -96,6 +184,16 @@ void addStudio(std::vector<Spec>& out) {
                     {"highfreq", "High freq", 1000, 18000, 8000, "Hz"}, {"high", "High", -18, 18, 0, "dB"}, {"highcut", "High cut", 1000, 20000, 20000, "Hz"},
                     {"level", "Level", -18, 18, 0, "dB"}},
                    [](const Spec& s) -> std::unique_ptr<Block> { return std::make_unique<StudioEq>(s); }});
+    out.push_back({"studio.bands", "Three-band compressor", "The low, the middle and the high, each with its compressor", Kind::Dynamics, 0x5a4a86, 1,
+                   {{"lowsplit", "Low split", 40, 500, 140, "Hz"}, {"highsplit", "High split", 1200, 12000, 4500, "Hz"},
+                    {"lowthreshold", "Low thr.", -48, 0, -24, "dB"}, {"lowratio", "Low ratio", 1, 6, 1, ""}, {"lowgain", "Low gain", -9, 9, 0, "dB"},
+                    {"midthreshold", "Mid thr.", -48, 0, -24, "dB"}, {"midratio", "Mid ratio", 1, 6, 1, ""}, {"midgain", "Mid gain", -9, 9, 0, "dB"},
+                    {"highthreshold", "High thr.", -48, 0, -30, "dB"}, {"highratio", "High ratio", 1, 6, 1, ""}, {"highgain", "High gain", -9, 9, 0, "dB"},
+                    {"mix", "Mix", 0, 100, 100, "%"}},
+                   [](const Spec& s) -> std::unique_ptr<Block> { return std::make_unique<Bands>(s); }});
+    out.push_back({"studio.width", "Stereo width", "Wider or narrower, the bass kept in the middle", Kind::Tool, 0x3f6b4a, 1,
+                   {{"width", "Width", 0, 200, 100, "%"}, {"mono", "Mono under", 20, 400, 20, "Hz"}, {"level", "Level", -18, 18, 0, "dB"}},
+                   [](const Spec& s) -> std::unique_ptr<Block> { return std::make_unique<Width>(s); }});
 }
 
 } // namespace rt::rig

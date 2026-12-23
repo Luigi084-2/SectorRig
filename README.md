@@ -5,11 +5,11 @@
 **A free musical Swiss army knife: choose your instrument, choose its sound, record it, arrange it, mix it, master it.**
 By **Luigi LAPLACE**. *[Version française plus bas](#français).*
 
-## Download: beta 0.6
+## Download: beta 0.7
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.6.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done |
+| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.7.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.7-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.7-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done |
 
 [All versions and what changed](https://github.com/Luigi084-2/SectorRig/releases) · Linux: make the file executable, then run it · macOS: not notarised, so the first
 time open it from *System Settings > Privacy & Security > Open Anyway*, and allow the microphone
@@ -62,6 +62,15 @@ WAV, MP3 or Opus, as mixed or at -14 or -9 LUFS.
 
 ![The arrangement and the mixing desk](docs/images/en-mix.png)
 
+**Album**: put the mix of each project in the album (again after a change, it takes the place of the earlier one), or add
+finished songs. Set their order, the silences, the fades, or let one begin over the end of another. One mastering for all:
+precise equalizer, three-band compressor, stereo width, limiter on the true peak. The songs come to one loudness while the
+quiet ones stay a little quieter, as much as you wish. Compare with *before* at the same loudness, or with a disc you like,
+its curve drawn over yours. Then everything to give out in one go: a file a song for the platforms (24 or 16 bits, or FLAC
+with titles and cover), an image of the CD with its CUE sheet, MP3 files, and a report of the loudness really measured.
+
+![The album and its mastering](docs/images/en-album.png)
+
 The amplifiers are simplified models inspired by families of amplifiers, under names of our own: they are not
 measurements of a given one. For that, load a NAM capture.
 
@@ -85,8 +94,9 @@ ASIO is a trademark and software of Steinberg Media Technologies GmbH.
 | beta 0.3 | ASIO on Windows, pitch correction, tuner |
 | beta 0.4 | Loops with the guitar, the bass and the voice |
 | beta 0.5 | Takes: the best of each, passages again, timing measured |
-| **beta 0.6** | Mixing: automation, precise equalizer, effects on the tracks, groups |
-| Next | The album: order, one loudness, mastering, files for streaming and CD |
+| beta 0.6 | Mixing: automation, precise equalizer, effects on the tracks, groups |
+| **beta 0.7** | The album: order, one loudness, mastering, files for streaming and CD |
+| Next | Towards 1.0: what you report, the Mac builds, the keyboard's loop in step with the others |
 
 ## Build
 
@@ -108,11 +118,11 @@ MiniLab, KeyLab and Arturia are trademarks of Arturia; SectorRig is not affiliat
 
 **Un couteau suisse musical libre : choisissez votre instrument, son son, enregistrez, arrangez, mixez, masterisez.**
 
-### Télécharger la bêta 0.6
+### Télécharger la bêta 0.7
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.6.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.6-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie |
+| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.7.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.7-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.7-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie |
 
 [Toutes les versions et leurs nouveautés](https://github.com/Luigi084-2/SectorRig/releases) · Linux : rendez le fichier exécutable, puis lancez-le · macOS : application
 non notariée, à ouvrir la première fois par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*
@@ -140,6 +150,14 @@ page, avec seulement le matériel fait pour lui.
   blocs, puis on mixe (volume, panoramique, égaliseur, compresseur, réverbe, écho) et on finit au master (égaliseur,
   compresseur, limiteur, LUFS). Export en FLAC, WAV, MP3 ou Opus.
 
+- **Album** : mettez-y le mixage de chaque projet (à nouveau après une retouche, il remplace le précédent) ou des morceaux
+  terminés. Ordre, silences, fondus, enchaînements. Un mastering pour tous : égaliseur précis, compresseur trois bandes,
+  largeur stéréo, limiteur sur la crête réelle. Les morceaux arrivent au même volume, les titres calmes restant un peu plus
+  calmes, à votre goût. Comparaison avec *avant* à volume égal, ou avec un disque que vous aimez, sa courbe par-dessus la
+  vôtre. Puis tout sort en une fois : un fichier par morceau pour les plateformes, l'image du CD et sa feuille CUE, des MP3,
+  et un rapport du volume réellement mesuré.
+
+![L'album et son mastering](docs/images/fr-album.png)
 ![L'égaliseur précis](docs/images/fr-eq.png)
 ![Les prises](docs/images/fr-takes.png)
 ![La boucle](docs/images/fr-loop.png)

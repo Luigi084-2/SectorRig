@@ -2,6 +2,622 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ru" sourcelanguage="en">
 <context>
+    <name>AlbumPanel</name>
+    <message>
+        <source>Neutral</source>
+        <translation>Нейтрально</translation>
+    </message>
+    <message>
+        <source>Nothing but the loudness and the limiter.</source>
+        <translation>Только громкость и лимитер.</translation>
+    </message>
+    <message>
+        <source>Clean</source>
+        <translation>Чисто</translation>
+    </message>
+    <message>
+        <source>The rumble taken out, the three bands barely held.</source>
+        <translation>Гул убран, три полосы едва придержаны.</translation>
+    </message>
+    <message>
+        <source>Rock</source>
+        <translation>Рок</translation>
+    </message>
+    <message>
+        <source>A firm bass, guitars that come forward, some air.</source>
+        <translation>Плотный бас, гитары впереди, немного воздуха.</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>Тепло</translation>
+    </message>
+    <message>
+        <source>Rounder in the low, softer in the high.</source>
+        <translation>Круглее внизу, мягче вверху.</translation>
+    </message>
+    <message>
+        <source>Bright and open</source>
+        <translation>Ярко и открыто</translation>
+    </message>
+    <message>
+        <source>More air and more width, the low kept straight.</source>
+        <translation>Больше воздуха и ширины, низ на месте.</translation>
+    </message>
+    <message>
+        <source>Acoustic</source>
+        <translation>Акустика</translation>
+    </message>
+    <message>
+        <source>Nearly nothing: the strength of the playing stays.</source>
+        <translation>Почти ничего: сила игры остаётся.</translation>
+    </message>
+    <message>
+        <source>New album</source>
+        <translation>Новый альбом</translation>
+    </message>
+    <message>
+        <source>The album open now is saved: %1</source>
+        <translation>Открытый альбом сохранён: %1</translation>
+    </message>
+    <message>
+        <source>Album</source>
+        <translation>Альбом</translation>
+    </message>
+    <message>
+        <source>Not found, or not readable:
+%1
+They keep their place in the album's file: put them back, and open it again.</source>
+        <translation>Не найдено или не читается:
+%1
+Их место в файле альбома сохранено: верните их и откройте альбом снова.</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>Исполнитель:</translation>
+    </message>
+    <message>
+        <source>Silence before:</source>
+        <translation>Пауза перед:</translation>
+    </message>
+    <message>
+        <source>Level:</source>
+        <translation>Уровень:</translation>
+    </message>
+    <message>
+        <source>Fades:</source>
+        <translation>Фейды:</translation>
+    </message>
+    <message>
+        <source>ISRC:</source>
+        <translation>ISRC:</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>Год:</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>Жанр:</translation>
+    </message>
+    <message>
+        <source>Start from:</source>
+        <translation>Начать с:</translation>
+    </message>
+    <message>
+        <source>Compare with:</source>
+        <translation>Сравнить с:</translation>
+    </message>
+    <message>
+        <source>Loudness:</source>
+        <translation>Громкость:</translation>
+    </message>
+    <message>
+        <source>True peak:</source>
+        <translation>Истинный пик:</translation>
+    </message>
+    <message>
+        <source>Quiet songs:</source>
+        <translation>Тихие треки:</translation>
+    </message>
+    <message>
+        <source>Al&amp;bum</source>
+        <translation>Аль&amp;бом</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ В начало</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>The album as it will be written.</source>
+        <translation>Альбом таким, каким он будет записан.</translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation>До</translation>
+    </message>
+    <message>
+        <source>The mixes without the mastering, brought to the same loudness: what is louder always seems better.</source>
+        <translation>Миксы без мастеринга на той же громкости: что громче, то всегда кажется лучше.</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>Эталон</translation>
+    </message>
+    <message>
+        <source>Another disc you know well, as loud as the song it is compared with.</source>
+        <translation>Другой, хорошо знакомый диск на громкости сравниваемого трека.</translation>
+    </message>
+    <message>
+        <source>Export the album...</source>
+        <translation>Экспорт альбома...</translation>
+    </message>
+    <message>
+        <source>+ Mix of the project</source>
+        <translation>+ Микс проекта</translation>
+    </message>
+    <message>
+        <source>The arrangement of the project open now joins the album. Put it again after a change: it takes the place of the earlier one.</source>
+        <translation>Аранжировка открытого проекта попадает в альбом. После правки добавьте снова: она заменит прежнюю.</translation>
+    </message>
+    <message>
+        <source>+ Files...</source>
+        <translation>+ Файлы...</translation>
+    </message>
+    <message>
+        <source>Finished songs: WAV, FLAC, MP3...</source>
+        <translation>Готовые треки: WAV, FLAC, MP3...</translation>
+    </message>
+    <message>
+        <source>Earlier in the album</source>
+        <translation>Раньше в альбоме</translation>
+    </message>
+    <message>
+        <source>Later in the album</source>
+        <translation>Позже в альбоме</translation>
+    </message>
+    <message>
+        <source>Take the song out of the album</source>
+        <translation>Убрать трек из альбома</translation>
+    </message>
+    <message>
+        <source>No reference disc</source>
+        <translation>Без эталонного диска</translation>
+    </message>
+    <message>
+        <source>The song</source>
+        <translation>Трек</translation>
+    </message>
+    <message>
+        <source>The album</source>
+        <translation>Альбом</translation>
+    </message>
+    <message>
+        <source>Before this song. Below 0: it begins over the end of the one before.</source>
+        <translation>Перед этим треком. Ниже 0: начинается поверх конца предыдущего.</translation>
+    </message>
+    <message>
+        <source>Louder or softer than the program would set it.</source>
+        <translation>Громче или тише, чем выбрала бы программа.</translation>
+    </message>
+    <message>
+        <source>Fade in</source>
+        <translation>Плавное начало</translation>
+    </message>
+    <message>
+        <source>Fade out</source>
+        <translation>Плавный конец</translation>
+    </message>
+    <message>
+        <source>The number that identifies this recording. It is given by your distributor or by the agency of your country: SectorRig does not make one up.</source>
+        <translation>Номер, определяющий эту запись. Его даёт ваш дистрибьютор или агентство вашей страны: SectorRig ничего не придумывает.</translation>
+    </message>
+    <message>
+        <source>Number the next songs</source>
+        <translation>Нумеровать следующие</translation>
+    </message>
+    <message>
+        <source>The songs after this one get the codes that follow.</source>
+        <translation>Следующие треки получают идущие далее коды.</translation>
+    </message>
+    <message>
+        <source>Cover: a square picture, JPEG or PNG (3000 x 3000 for the platforms)</source>
+        <translation>Обложка: квадратное изображение JPEG или PNG (3000 x 3000 для площадок)</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>Обложка</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Длина</translation>
+    </message>
+    <message>
+        <source>Silence</source>
+        <translation>Пауза</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>Микс</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>Пик</translation>
+    </message>
+    <message>
+        <source>Limiter</source>
+        <translation>Лимитер</translation>
+    </message>
+    <message>
+        <source>Before the song (s)</source>
+        <translation>Перед треком (с)</translation>
+    </message>
+    <message>
+        <source>Loudness of the mix (LUFS)</source>
+        <translation>Громкость микса (LUFS)</translation>
+    </message>
+    <message>
+        <source>Loudness of the master (LUFS)</source>
+        <translation>Громкость мастера (LUFS)</translation>
+    </message>
+    <message>
+        <source>The highest the wave goes, between the samples too (dBTP)</source>
+        <translation>Высшая точка волны, в том числе между отсчётами (dBTP)</translation>
+    </message>
+    <message>
+        <source>The most the limiter takes off (dB). Over 6: it is heard.</source>
+        <translation>Наибольшее ослабление лимитером (дБ). Больше 6: слышно.</translation>
+    </message>
+    <message>
+        <source>0 %: every song as loud as the others. 100 %: the differences between the mixes stay (12 dB at most).</source>
+        <translation>0 %: все треки одинаково громкие. 100 %: разница между миксами сохраняется (не более 12 дБ).</translation>
+    </message>
+    <message>
+        <source>How much quieter the quiet songs stay</source>
+        <translation>Насколько тише остаются тихие треки</translation>
+    </message>
+    <message>
+        <source>A disc whose sound you like: heard as loud as yours, and its curve drawn with yours.</source>
+        <translation>Диск, звук которого вам нравится: слышен на той же громкости, его кривая рисуется рядом с вашей.</translation>
+    </message>
+    <message>
+        <source>-16 LUFS, calm (classical, folk)</source>
+        <translation>-16 LUFS, спокойно (классика, фолк)</translation>
+    </message>
+    <message>
+        <source>-14 LUFS, streaming</source>
+        <translation>-14 LUFS, стриминг</translation>
+    </message>
+    <message>
+        <source>-11 LUFS, strong (rock, pop)</source>
+        <translation>-11 LUFS, громко (рок, поп)</translation>
+    </message>
+    <message>
+        <source>-9 LUFS, very strong</source>
+        <translation>-9 LUFS, очень громко</translation>
+    </message>
+    <message>
+        <source>-1 dB (platforms)</source>
+        <translation>-1 дБ (площадки)</translation>
+    </message>
+    <message>
+        <source>-2 dB (very safe)</source>
+        <translation>-2 дБ (с запасом)</translation>
+    </message>
+    <message>
+        <source>-0.3 dB (CD only)</source>
+        <translation>-0,3 дБ (только CD)</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>В &amp;начало</translation>
+    </message>
+    <message>
+        <source>&amp;Previous song</source>
+        <translation>&amp;Предыдущий трек</translation>
+    </message>
+    <message>
+        <source>&amp;Next song</source>
+        <translation>&amp;Следующий трек</translation>
+    </message>
+    <message>
+        <source>Put the &amp;mix of the project in the album</source>
+        <translation>Поместить &amp;микс проекта в альбом</translation>
+    </message>
+    <message>
+        <source>Add &amp;files...</source>
+        <translation>Добавить &amp;файлы...</translation>
+    </message>
+    <message>
+        <source>&amp;Export the album...</source>
+        <translation>&amp;Экспорт альбома...</translation>
+    </message>
+    <message>
+        <source>Ne&amp;w album</source>
+        <translation>&amp;Новый альбом</translation>
+    </message>
+    <message>
+        <source>&amp;Open an album...</source>
+        <translation>&amp;Открыть альбом...</translation>
+    </message>
+    <message>
+        <source>Save the album &amp;as...</source>
+        <translation>Сохранить альбом &amp;как...</translation>
+    </message>
+    <message>
+        <source>A place to start from: the equalizer, the three bands and the width are set again. Then trust your ears.</source>
+        <translation>Отправная точка: эквалайзер, три полосы и ширина настраиваются заново. Дальше доверьтесь ушам.</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>Выбрать...</translation>
+    </message>
+    <message>
+        <source>It cannot be made that loud without damage: turn its mix up, or ask for less.</source>
+        <translation>Так громко без ущерба не сделать: поднимите микс или попросите меньше.</translation>
+    </message>
+    <message>
+        <source>Opening the album...</source>
+        <translation>Открытие альбома...</translation>
+    </message>
+    <message>
+        <source>Measuring: %1 of %2</source>
+        <translation>Измерение: %1 из %2</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>Треков: %1, %2</translation>
+    </message>
+    <message>
+        <source>Choose a disc...</source>
+        <translation>Выбрать диск...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Стоп</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Играть</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>Сто&amp;п</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>&amp;Играть</translation>
+    </message>
+    <message>
+        <source>%1 LUFS
+Limiter %2 dB</source>
+        <translation>%1 LUFS
+Лимитер %2 дБ</translation>
+    </message>
+    <message>
+        <source>Add songs</source>
+        <translation>Добавить треки</translation>
+    </message>
+    <message>
+        <source>Reading...</source>
+        <translation>Чтение...</translation>
+    </message>
+    <message>
+        <source>These files could not be used:
+%1</source>
+        <translation>Эти файлы не удалось использовать:
+%1</translation>
+    </message>
+    <message>
+        <source>Mix of the project</source>
+        <translation>Микс проекта</translation>
+    </message>
+    <message>
+        <source>There is nothing in the arrangement yet.</source>
+        <translation>В аранжировке пока ничего нет.</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>Трек %1</translation>
+    </message>
+    <message>
+        <source>Mixing...</source>
+        <translation>Сведение...</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Не удалось записать файл: %1</translation>
+    </message>
+    <message>
+        <source>Take "%1" out of the album? Its file stays on the disk.</source>
+        <translation>Убрать "%1" из альбома? Файл останется на диске.</translation>
+    </message>
+    <message>
+        <source>Take out</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>Sound files (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</source>
+        <translation>Звуковые файлы (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>Эталонный диск</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>Нельзя использовать %1: %2</translation>
+    </message>
+    <message>
+        <source>Cover of the album</source>
+        <translation>Обложка альбома</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>Изображения (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>Это изображение не читается.</translation>
+    </message>
+    <message>
+        <source>This picture is %1 x %2. The platforms ask for a square one, 3000 x 3000 at best, 1400 x 1400 at least.</source>
+        <translation>Размер изображения %1 x %2. Площадкам нужно квадратное, лучше 3000 x 3000, не меньше 1400 x 1400.</translation>
+    </message>
+    <message>
+        <source>Open an album</source>
+        <translation>Открыть альбом</translation>
+    </message>
+    <message>
+        <source>SectorRig album (*.srigalbum)</source>
+        <translation>Альбом SectorRig (*.srigalbum)</translation>
+    </message>
+    <message>
+        <source>Save the album</source>
+        <translation>Сохранить альбом</translation>
+    </message>
+    <message>
+        <source>Export the album</source>
+        <translation>Экспорт альбома</translation>
+    </message>
+    <message>
+        <source>For the platforms</source>
+        <translation>Для площадок</translation>
+    </message>
+    <message>
+        <source>A file for each song, for your distributor.</source>
+        <translation>По файлу на трек, для вашего дистрибьютора.</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 48 kHz</source>
+        <translation>WAV, 24 бита, 48 кГц</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 44.1 kHz</source>
+        <translation>WAV, 24 бита, 44,1 кГц</translation>
+    </message>
+    <message>
+        <source>WAV, 16 bits, 44.1 kHz (accepted everywhere)</source>
+        <translation>WAV, 16 бит, 44,1 кГц (принимают везде)</translation>
+    </message>
+    <message>
+        <source>FLAC, 24 bits, 48 kHz (with titles and cover)</source>
+        <translation>FLAC, 24 бита, 48 кГц (с названиями и обложкой)</translation>
+    </message>
+    <message>
+        <source>The silence before the next song at the end of each file</source>
+        <translation>Пауза перед следующим треком в конце каждого файла</translation>
+    </message>
+    <message>
+        <source>Played one after the other, the files then make the album as you hear it here.</source>
+        <translation>При воспроизведении подряд файлы дают альбом таким, как вы слышите его здесь.</translation>
+    </message>
+    <message>
+        <source>For a CD</source>
+        <translation>Для CD</translation>
+    </message>
+    <message>
+        <source>One file at 44.1 kHz, 16 bits, and its sheet (CUE) with the titles, the silences and the ISRC codes: a burning program makes the disc of it (ImgBurn, K3b, XLD...).</source>
+        <translation>Один файл 44,1 кГц, 16 бит, и лист (CUE) с названиями, паузами и кодами ISRC: программа записи делает из них диск (ImgBurn, K3b, XLD...).</translation>
+    </message>
+    <message>
+        <source>To listen and to send</source>
+        <translation>Чтобы слушать и отправлять</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, with titles and cover.</source>
+        <translation>MP3 320 кбит/с, с названиями и обложкой.</translation>
+    </message>
+    <message>
+        <source>The album has no title or no artist.</source>
+        <translation>У альбома нет названия или исполнителя.</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>Треков без названия: %1</translation>
+    </message>
+    <message>
+        <source>Songs without an ISRC code: %1 (your distributor can give them)</source>
+        <translation>Треков без кода ISRC: %1 (их может дать дистрибьютор)</translation>
+    </message>
+    <message>
+        <source>Songs the limiter presses hard: %1</source>
+        <translation>Треков, сильно сжатых лимитером: %1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>Обложки нет.</translation>
+    </message>
+    <message>
+        <source>%1 minutes: too long for a CD (80 minutes).</source>
+        <translation>%1 мин: слишком долго для CD (80 минут).</translation>
+    </message>
+    <message>
+        <source>Over 74 minutes: a CD of 80 minutes is needed.</source>
+        <translation>Больше 74 минут: нужен диск на 80 минут.</translation>
+    </message>
+    <message>
+        <source>A CD holds 99 songs at most.</source>
+        <translation>На CD не больше 99 треков.</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>Обратите внимание:</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>Выбрать папку...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation>Площадки</translation>
+    </message>
+    <message>
+        <source>Mastering...</source>
+        <translation>Мастеринг...</translation>
+    </message>
+    <message>
+        <source>Measured on the master as it was written (ITU-R BS.1770-4):</source>
+        <translation>Измерено на записанном мастере (ITU-R BS.1770-4):</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>Отчёт</translation>
+    </message>
+    <message>
+        <source>The album is in %1
+Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
+        <translation>Альбом в папке %1
+Самый громкий трек: %2 LUFS. Высший истинный пик: %3 дБ.</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Показать в папке</translation>
+    </message>
+</context>
+<context>
+    <name>AlbumView</name>
+    <message>
+        <source>The album is empty. Put the mix of a project in it, or add finished songs.</source>
+        <translation>Альбом пуст. Поместите в него микс проекта или добавьте готовые треки.</translation>
+    </message>
+</context>
+<context>
     <name>ArrangePanel</name>
     <message>
         <source>Takes</source>
@@ -750,6 +1366,14 @@ Loudness: %2 LUFS</source>
         <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
         <translation>Перетащите точку: частота и уровень. Колесо: ширина. Двойной щелчок: возврат к 0 дБ.</translation>
     </message>
+    <message>
+        <source>This song</source>
+        <translation>Этот трек</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>Эталонный диск</translation>
+    </message>
 </context>
 <context>
     <name>ExportDialog</name>
@@ -963,6 +1587,10 @@ Loudness: %2 LUFS</source>
         <translation>Добавить эффект</translation>
     </message>
     <message>
+        <source>No effect on the album. The sound goes through them from top to bottom, then to the limiter.</source>
+        <translation>На альбоме нет эффектов. Звук проходит их сверху вниз, затем лимитер.</translation>
+    </message>
+    <message>
         <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
         <translation>На этой дорожке пока нет эффектов. Звук проходит через них сверху вниз, до ручек микшера.</translation>
     </message>
@@ -1063,6 +1691,10 @@ Loudness: %2 LUFS</source>
         <translation>Аранжировка</translation>
     </message>
     <message>
+        <source>Album</source>
+        <translation>Альбом</translation>
+    </message>
+    <message>
         <source>Amplifiers, cabinets and pedals to wire as you like, tuner, recording</source>
         <translation>Усилители, кабинеты и педали, соединяйте как угодно; тюнер, запись</translation>
     </message>
@@ -1081,6 +1713,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>Записанные дорожки, микшерный пульт и финальный мастер</translation>
+    </message>
+    <message>
+        <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
+        <translation>Готовые треки по порядку, с общим мастерингом, для площадок и CD</translation>
     </message>
     <message>
         <source>What are you playing?</source>
@@ -1535,6 +2171,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Arrangements ▶</source>
         <translation>Аранжировка ▶</translation>
+    </message>
+    <message>
+        <source>Put the mix in the album ▶</source>
+        <translation>Микс в альбом ▶</translation>
     </message>
     <message>
         <source>Loop → arrangement</source>
@@ -2375,6 +3015,70 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Replace with</source>
         <translation>Заменить на</translation>
+    </message>
+    <message>
+        <source>Three-band compressor</source>
+        <translation>Трёхполосный компрессор</translation>
+    </message>
+    <message>
+        <source>The low, the middle and the high, each with its compressor</source>
+        <translation>Низ, середина и верх, у каждого свой компрессор</translation>
+    </message>
+    <message>
+        <source>Low split</source>
+        <translation>Раздел НЧ</translation>
+    </message>
+    <message>
+        <source>High split</source>
+        <translation>Раздел ВЧ</translation>
+    </message>
+    <message>
+        <source>Low thr.</source>
+        <translation>Порог НЧ</translation>
+    </message>
+    <message>
+        <source>Low ratio</source>
+        <translation>Степ. НЧ</translation>
+    </message>
+    <message>
+        <source>Low gain</source>
+        <translation>Усил. НЧ</translation>
+    </message>
+    <message>
+        <source>Mid thr.</source>
+        <translation>Порог СЧ</translation>
+    </message>
+    <message>
+        <source>Mid ratio</source>
+        <translation>Степ. СЧ</translation>
+    </message>
+    <message>
+        <source>Mid gain</source>
+        <translation>Усил. СЧ</translation>
+    </message>
+    <message>
+        <source>High thr.</source>
+        <translation>Порог ВЧ</translation>
+    </message>
+    <message>
+        <source>High ratio</source>
+        <translation>Степ. ВЧ</translation>
+    </message>
+    <message>
+        <source>High gain</source>
+        <translation>Усил. ВЧ</translation>
+    </message>
+    <message>
+        <source>Stereo width</source>
+        <translation>Ширина стерео</translation>
+    </message>
+    <message>
+        <source>Wider or narrower, the bass kept in the middle</source>
+        <translation>Шире или уже, бас остаётся в центре</translation>
+    </message>
+    <message>
+        <source>Mono under</source>
+        <translation>Моно ниже</translation>
     </message>
     <message>
         <source>Precise EQ</source>

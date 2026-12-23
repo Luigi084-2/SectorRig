@@ -658,30 +658,7 @@ void ArrangePanel::dropEvent(QDropEvent* e) {
     if (!files.isEmpty()) { e->acceptProposedAction(); importFiles(files); }
 }
 
-// The window is modal: the tracks do not change meanwhile.
-bool ArrangePanel::work(const QString& title, const std::function<void(std::atomic<double>&, std::atomic<bool>&)>& what) {
-    std::atomic<double> progress{0};
-    std::atomic<bool> cancel{false}, done{false};
-    std::thread worker([&] { what(progress, cancel); done.store(true); });
-    QProgressDialog window(tr("Mixing..."), tr("Cancel"), 0, 1000, this);
-    window.setWindowTitle(title);
-    window.setWindowModality(Qt::ApplicationModal);
-    window.setAutoReset(false);
-    window.setAutoClose(false);
-    window.show();
-    QEventLoop wait;
-    QTimer poll;
-    connect(&poll, &QTimer::timeout, &wait, [&] {
-        if (done.load()) return wait.quit();
-        if (window.wasCanceled()) cancel.store(true);
-        else window.setValue(std::min(999, static_cast<int>(progress.load() * 1000)));
-    });
-    poll.start(50);
-    wait.exec();
-    poll.stop();
-    worker.join();
-    return !cancel.load();
-}
+bool ArrangePanel::work(const QString& title, const std::function<void(std::atomic<double>&, std::atomic<bool>&)>& what) { return Dialogs::work(this, title, tr("Mixing..."), what); }
 
 // Every track in a file of its own, with its effects, its group and its automation, from the same beginning.
 void ArrangePanel::exportStems() {

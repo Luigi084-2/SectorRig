@@ -38,6 +38,10 @@ struct Biquad {
         const double c = std::cos(w(f, rate)), al = std::sin(w(f, rate)) / (2 * q);
         set(al, 0, -al, 1 + al, -2 * c, 1 - al);
     }
+    void allpass(double f, double q, double rate) {
+        const double c = std::cos(w(f, rate)), al = std::sin(w(f, rate)) / (2 * q);
+        set(1 - al, -2 * c, 1 + al, 1 + al, -2 * c, 1 - al);
+    }
     void peak(double f, double q, double db, double rate) {
         const double A = std::pow(10, db / 40), c = std::cos(w(f, rate)), al = std::sin(w(f, rate)) / (2 * q);
         set(1 + al * A, -2 * c, 1 - al * A, 1 + al / A, -2 * c, 1 - al / A);

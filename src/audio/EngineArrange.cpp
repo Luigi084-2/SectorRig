@@ -10,6 +10,7 @@
 #include <QStandardPaths>
 #include <map>
 
+#include "AlbumStudio.h"
 #include "Engine.h"
 #include "audio/Exporter.h"
 
@@ -262,16 +263,8 @@ QJsonObject Engine::arrangeData() const {
         QJsonObject knobs;
         for (int k = 0; k < Strip::KnobCount; ++k) knobs.insert(QString::fromLatin1(Strip::kKeys[k]), std::round(t.strip->knob[k].load() * 100.0) / 100.0);
         // The effects, then the knobs that move by themselves: those of the strip by name, those of an effect by its rank.
-        QJsonArray fx, curves;
-        for (const arrange::Fx& f : t.fx) {
-            const rig::Spec& s = f.block->spec();
-            QJsonObject values;
-            for (size_t i = 0; i < s.params.size(); ++i) values.insert(QString::fromLatin1(s.params[i].key), std::round(f.block->value(i) * 1000.0) / 1000.0);
-            QJsonObject b{{QStringLiteral("id"), QString::fromLatin1(s.id)}, {QStringLiteral("knobs"), values}};
-            if (f.block->bypass.load()) b.insert(QStringLiteral("off"), true);
-            if (!f.block->file().empty()) b.insert(QStringLiteral("file"), QString::fromStdString(f.block->file()));
-            fx.append(b);
-        }
+        const QJsonArray fx = fxData(t);
+        QJsonArray curves;
         for (const arrange::Curve& c : t.curves) {
             QJsonArray points;
             for (const arrange::Point& p : c.points) points.append(QJsonArray{static_cast<qint64>(p.at), std::round(p.value * 1000.0) / 1000.0});
@@ -346,21 +339,7 @@ void Engine::loadArrange(const QJsonObject& o) {
             n.gainDb = std::clamp(static_cast<float>(c.value(QStringLiteral("gain")).toDouble()), -60.0f, 24.0f);
             m_arrange.setClip(id, n);
         }
-        std::vector<int> effects;          // 0: unknown here (a later version, perhaps)
-        for (const QJsonValue& w : t.value(QStringLiteral("fx")).toArray()) {
-            const QJsonObject b = w.toObject();
-            const int k = m_arrange.addFx(id, b.value(QStringLiteral("id")).toString().toStdString());
-            effects.push_back(k);
-            if (!k) continue;
-            const QJsonObject values = b.value(QStringLiteral("knobs")).toObject();
-            const rig::Block& block = *m_arrange.tracks().back().fx.back().block;
-            for (auto i = values.begin(); i != values.end(); ++i)
-                if (const int p = block.indexOf(i.key().toStdString()); p >= 0) m_arrange.setKnob(id, k, p, static_cast<float>(i.value().toDouble()));
-            m_arrange.tracks().back().fx.back().block->bypass.store(b.value(QStringLiteral("off")).toBool());
-            const QString file = b.value(QStringLiteral("file")).toString();
-            std::string error;
-            if (!file.isEmpty() && !m_arrange.loadFx(id, k, file.toStdString(), error) && !missing.contains(file)) missing << file;
-        }
+        const std::vector<int> effects = loadFx(m_arrange, id, t.value(QStringLiteral("fx")).toArray(), missing);   // 0: unknown here (a later version, perhaps)
         for (const QJsonValue& w : t.value(QStringLiteral("curves")).toArray()) {
             const QJsonObject k = w.toObject();
             arrange::Curve c;

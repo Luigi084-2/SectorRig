@@ -202,6 +202,16 @@ pas empaqueté.
 7. **Plus tard** : Ableton Link, effets (réverbération, délai), autres claviers Arturia gérés par labsupport
    (KeyLab mk2), arabe (écriture de droite à gauche), chinois traditionnel.
 
+## L'album (SectorRig, bêta 0.7)
+
+`src/arrange/Album` (C++ pur) : les morceaux sont des WAV 24 bits/48 kHz lus dans leur fichier (`openMapped`, aucune copie en
+mémoire). Un `Arrange` à une seule piste les joue : chaque morceau entre dans la chaîne à -18 LUFS, puis une courbe de volume
+l'amène à sa puissance, puis le limiteur (`Loudness.h`, crête réelle). `Mastered` est une copie figée qui mesure et écrit sur
+un autre fil, avec le même son (`test_album` compare les deux). Les morceaux commencent sur un multiple de 640 images : 588 à
+44,1 kHz, un secteur de CD. `AlbumFiles` : passage à 44,1 kHz, bruit de dispersion en 16 bits, étiquettes FLAC et ID3, feuille
+CUE. `src/audio/AlbumStudio` : mesures en arrière-plan, lecture, disque de référence, fichier `.srigalbum` enregistré tout seul.
+`src/ui/AlbumPanel` et `AlbumView` : la page.
+
 ## Langues
 
 Texte source en anglais dans le code (`tr()`), un fichier `.ts` par langue, lu directement par

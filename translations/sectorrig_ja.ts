@@ -2,6 +2,622 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja" sourcelanguage="en">
 <context>
+    <name>AlbumPanel</name>
+    <message>
+        <source>Neutral</source>
+        <translation>ニュートラル</translation>
+    </message>
+    <message>
+        <source>Nothing but the loudness and the limiter.</source>
+        <translation>音量とリミッターだけ。</translation>
+    </message>
+    <message>
+        <source>Clean</source>
+        <translation>クリーン</translation>
+    </message>
+    <message>
+        <source>The rumble taken out, the three bands barely held.</source>
+        <translation>低域のうなりを除き、3バンドは軽く抑えます。</translation>
+    </message>
+    <message>
+        <source>Rock</source>
+        <translation>ロック</translation>
+    </message>
+    <message>
+        <source>A firm bass, guitars that come forward, some air.</source>
+        <translation>締まった低音、前に出るギター、少しの空気感。</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>ウォーム</translation>
+    </message>
+    <message>
+        <source>Rounder in the low, softer in the high.</source>
+        <translation>低域は丸く、高域はやわらかく。</translation>
+    </message>
+    <message>
+        <source>Bright and open</source>
+        <translation>明るく開放的</translation>
+    </message>
+    <message>
+        <source>More air and more width, the low kept straight.</source>
+        <translation>空気感と広がりを増し、低域はまっすぐに。</translation>
+    </message>
+    <message>
+        <source>Acoustic</source>
+        <translation>アコースティック</translation>
+    </message>
+    <message>
+        <source>Nearly nothing: the strength of the playing stays.</source>
+        <translation>ほとんど何もせず、演奏の強弱を残します。</translation>
+    </message>
+    <message>
+        <source>New album</source>
+        <translation>新しいアルバム</translation>
+    </message>
+    <message>
+        <source>The album open now is saved: %1</source>
+        <translation>開いているアルバムは保存済みです：%1</translation>
+    </message>
+    <message>
+        <source>Album</source>
+        <translation>アルバム</translation>
+    </message>
+    <message>
+        <source>Not found, or not readable:
+%1
+They keep their place in the album's file: put them back, and open it again.</source>
+        <translation>見つからないか、読み取れません：
+%1
+アルバムのファイル内の位置は残ります。元に戻してから開き直してください。</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>タイトル：</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>アーティスト：</translation>
+    </message>
+    <message>
+        <source>Silence before:</source>
+        <translation>前の無音：</translation>
+    </message>
+    <message>
+        <source>Level:</source>
+        <translation>レベル：</translation>
+    </message>
+    <message>
+        <source>Fades:</source>
+        <translation>フェード：</translation>
+    </message>
+    <message>
+        <source>ISRC:</source>
+        <translation>ISRC：</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>年：</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>ジャンル：</translation>
+    </message>
+    <message>
+        <source>Start from:</source>
+        <translation>出発点：</translation>
+    </message>
+    <message>
+        <source>Compare with:</source>
+        <translation>比較対象：</translation>
+    </message>
+    <message>
+        <source>Loudness:</source>
+        <translation>ラウドネス：</translation>
+    </message>
+    <message>
+        <source>True peak:</source>
+        <translation>トゥルーピーク：</translation>
+    </message>
+    <message>
+        <source>Quiet songs:</source>
+        <translation>静かな曲：</translation>
+    </message>
+    <message>
+        <source>Al&amp;bum</source>
+        <translation>アルバム(&amp;B)</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ 先頭</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>The album as it will be written.</source>
+        <translation>書き出されるとおりのアルバム。</translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation>処理前</translation>
+    </message>
+    <message>
+        <source>The mixes without the mastering, brought to the same loudness: what is louder always seems better.</source>
+        <translation>マスタリング前のミックスを同じ音量で。大きい音はいつも良く聞こえるためです。</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>リファレンス</translation>
+    </message>
+    <message>
+        <source>Another disc you know well, as loud as the song it is compared with.</source>
+        <translation>よく知っている別のディスクを、比較する曲と同じ音量で。</translation>
+    </message>
+    <message>
+        <source>Export the album...</source>
+        <translation>アルバムを書き出す...</translation>
+    </message>
+    <message>
+        <source>+ Mix of the project</source>
+        <translation>+ プロジェクトのミックス</translation>
+    </message>
+    <message>
+        <source>The arrangement of the project open now joins the album. Put it again after a change: it takes the place of the earlier one.</source>
+        <translation>開いているプロジェクトのアレンジをアルバムに入れます。直した後にもう一度入れると、前のものと入れ替わります。</translation>
+    </message>
+    <message>
+        <source>+ Files...</source>
+        <translation>+ ファイル...</translation>
+    </message>
+    <message>
+        <source>Finished songs: WAV, FLAC, MP3...</source>
+        <translation>完成した曲：WAV、FLAC、MP3...</translation>
+    </message>
+    <message>
+        <source>Earlier in the album</source>
+        <translation>アルバムの前の方へ</translation>
+    </message>
+    <message>
+        <source>Later in the album</source>
+        <translation>アルバムの後ろの方へ</translation>
+    </message>
+    <message>
+        <source>Take the song out of the album</source>
+        <translation>曲をアルバムから外す</translation>
+    </message>
+    <message>
+        <source>No reference disc</source>
+        <translation>リファレンスなし</translation>
+    </message>
+    <message>
+        <source>The song</source>
+        <translation>曲</translation>
+    </message>
+    <message>
+        <source>The album</source>
+        <translation>アルバム</translation>
+    </message>
+    <message>
+        <source>Before this song. Below 0: it begins over the end of the one before.</source>
+        <translation>この曲の前。0未満：前の曲の終わりに重なって始まります。</translation>
+    </message>
+    <message>
+        <source>Louder or softer than the program would set it.</source>
+        <translation>プログラムが決める音量より大きく、または小さく。</translation>
+    </message>
+    <message>
+        <source>Fade in</source>
+        <translation>フェードイン</translation>
+    </message>
+    <message>
+        <source>Fade out</source>
+        <translation>フェードアウト</translation>
+    </message>
+    <message>
+        <source>The number that identifies this recording. It is given by your distributor or by the agency of your country: SectorRig does not make one up.</source>
+        <translation>この録音を識別する番号です。配信業者または国の機関から与えられます。SectorRig が勝手に作ることはありません。</translation>
+    </message>
+    <message>
+        <source>Number the next songs</source>
+        <translation>次の曲に番号を付ける</translation>
+    </message>
+    <message>
+        <source>The songs after this one get the codes that follow.</source>
+        <translation>この後の曲に続きのコードが付きます。</translation>
+    </message>
+    <message>
+        <source>Cover: a square picture, JPEG or PNG (3000 x 3000 for the platforms)</source>
+        <translation>ジャケット：正方形の画像、JPEG または PNG（配信向けは 3000 x 3000）</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>ジャケット</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>タイトル</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>長さ</translation>
+    </message>
+    <message>
+        <source>Silence</source>
+        <translation>無音</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>ミックス</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>ピーク</translation>
+    </message>
+    <message>
+        <source>Limiter</source>
+        <translation>リミッター</translation>
+    </message>
+    <message>
+        <source>Before the song (s)</source>
+        <translation>曲の前（秒）</translation>
+    </message>
+    <message>
+        <source>Loudness of the mix (LUFS)</source>
+        <translation>ミックスの音量（LUFS）</translation>
+    </message>
+    <message>
+        <source>Loudness of the master (LUFS)</source>
+        <translation>マスターの音量（LUFS）</translation>
+    </message>
+    <message>
+        <source>The highest the wave goes, between the samples too (dBTP)</source>
+        <translation>サンプル間も含めた波形の最大値（dBTP）</translation>
+    </message>
+    <message>
+        <source>The most the limiter takes off (dB). Over 6: it is heard.</source>
+        <translation>リミッターが下げる最大量（dB）。6を超えると聞こえます。</translation>
+    </message>
+    <message>
+        <source>0 %: every song as loud as the others. 100 %: the differences between the mixes stay (12 dB at most).</source>
+        <translation>0 %：全曲を同じ音量に。100 %：ミックス間の差を残します（最大12 dB）。</translation>
+    </message>
+    <message>
+        <source>How much quieter the quiet songs stay</source>
+        <translation>静かな曲をどれだけ小さいままにするか</translation>
+    </message>
+    <message>
+        <source>A disc whose sound you like: heard as loud as yours, and its curve drawn with yours.</source>
+        <translation>音が好きなディスク。同じ音量で聞き、その曲線を自分の曲線と一緒に表示します。</translation>
+    </message>
+    <message>
+        <source>-16 LUFS, calm (classical, folk)</source>
+        <translation>-16 LUFS、静か（クラシック、フォーク）</translation>
+    </message>
+    <message>
+        <source>-14 LUFS, streaming</source>
+        <translation>-14 LUFS、ストリーミング</translation>
+    </message>
+    <message>
+        <source>-11 LUFS, strong (rock, pop)</source>
+        <translation>-11 LUFS、力強い（ロック、ポップ）</translation>
+    </message>
+    <message>
+        <source>-9 LUFS, very strong</source>
+        <translation>-9 LUFS、とても力強い</translation>
+    </message>
+    <message>
+        <source>-1 dB (platforms)</source>
+        <translation>-1 dB（配信）</translation>
+    </message>
+    <message>
+        <source>-2 dB (very safe)</source>
+        <translation>-2 dB（とても安全）</translation>
+    </message>
+    <message>
+        <source>-0.3 dB (CD only)</source>
+        <translation>-0.3 dB（CDのみ）</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>先頭に戻る(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Previous song</source>
+        <translation>前の曲(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Next song</source>
+        <translation>次の曲(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Put the &amp;mix of the project in the album</source>
+        <translation>プロジェクトのミックスをアルバムに入れる(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Add &amp;files...</source>
+        <translation>ファイルを追加(&amp;F)...</translation>
+    </message>
+    <message>
+        <source>&amp;Export the album...</source>
+        <translation>アルバムを書き出す(&amp;E)...</translation>
+    </message>
+    <message>
+        <source>Ne&amp;w album</source>
+        <translation>新しいアルバム(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Open an album...</source>
+        <translation>アルバムを開く(&amp;O)...</translation>
+    </message>
+    <message>
+        <source>Save the album &amp;as...</source>
+        <translation>アルバムに名前を付けて保存(&amp;A)...</translation>
+    </message>
+    <message>
+        <source>A place to start from: the equalizer, the three bands and the width are set again. Then trust your ears.</source>
+        <translation>出発点です。イコライザー、3バンド、広がりを設定し直します。あとは耳を信じてください。</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>選択...</translation>
+    </message>
+    <message>
+        <source>It cannot be made that loud without damage: turn its mix up, or ask for less.</source>
+        <translation>音を損なわずにそこまで大きくはできません。ミックスを上げるか、目標を下げてください。</translation>
+    </message>
+    <message>
+        <source>Opening the album...</source>
+        <translation>アルバムを開いています...</translation>
+    </message>
+    <message>
+        <source>Measuring: %1 of %2</source>
+        <translation>測定中：%1 / %2</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>%1曲、%2</translation>
+    </message>
+    <message>
+        <source>Choose a disc...</source>
+        <translation>ディスクを選択...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 再生</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>停止(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>再生(&amp;P)</translation>
+    </message>
+    <message>
+        <source>%1 LUFS
+Limiter %2 dB</source>
+        <translation>%1 LUFS
+リミッター %2 dB</translation>
+    </message>
+    <message>
+        <source>Add songs</source>
+        <translation>曲を追加</translation>
+    </message>
+    <message>
+        <source>Reading...</source>
+        <translation>読み込み中...</translation>
+    </message>
+    <message>
+        <source>These files could not be used:
+%1</source>
+        <translation>次のファイルは使えませんでした：
+%1</translation>
+    </message>
+    <message>
+        <source>Mix of the project</source>
+        <translation>プロジェクトのミックス</translation>
+    </message>
+    <message>
+        <source>There is nothing in the arrangement yet.</source>
+        <translation>アレンジにはまだ何もありません。</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>曲 %1</translation>
+    </message>
+    <message>
+        <source>Mixing...</source>
+        <translation>ミックス中...</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>ファイルを書き込めませんでした：%1</translation>
+    </message>
+    <message>
+        <source>Take "%1" out of the album? Its file stays on the disk.</source>
+        <translation>「%1」をアルバムから外しますか？ファイルはディスクに残ります。</translation>
+    </message>
+    <message>
+        <source>Take out</source>
+        <translation>外す</translation>
+    </message>
+    <message>
+        <source>Sound files (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</source>
+        <translation>音声ファイル (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>リファレンスディスク</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>%1 は使用できません：%2</translation>
+    </message>
+    <message>
+        <source>Cover of the album</source>
+        <translation>アルバムのジャケット</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>画像 (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>この画像は読み取れません。</translation>
+    </message>
+    <message>
+        <source>This picture is %1 x %2. The platforms ask for a square one, 3000 x 3000 at best, 1400 x 1400 at least.</source>
+        <translation>この画像は %1 x %2 です。配信サービスは正方形（理想は 3000 x 3000、最低 1400 x 1400）を求めます。</translation>
+    </message>
+    <message>
+        <source>Open an album</source>
+        <translation>アルバムを開く</translation>
+    </message>
+    <message>
+        <source>SectorRig album (*.srigalbum)</source>
+        <translation>SectorRig アルバム (*.srigalbum)</translation>
+    </message>
+    <message>
+        <source>Save the album</source>
+        <translation>アルバムを保存</translation>
+    </message>
+    <message>
+        <source>Export the album</source>
+        <translation>アルバムの書き出し</translation>
+    </message>
+    <message>
+        <source>For the platforms</source>
+        <translation>配信サービス用</translation>
+    </message>
+    <message>
+        <source>A file for each song, for your distributor.</source>
+        <translation>1曲ごとに1ファイル、配信業者向け。</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 48 kHz</source>
+        <translation>WAV、24ビット、48 kHz</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 44.1 kHz</source>
+        <translation>WAV、24ビット、44.1 kHz</translation>
+    </message>
+    <message>
+        <source>WAV, 16 bits, 44.1 kHz (accepted everywhere)</source>
+        <translation>WAV、16ビット、44.1 kHz（どこでも受け付け）</translation>
+    </message>
+    <message>
+        <source>FLAC, 24 bits, 48 kHz (with titles and cover)</source>
+        <translation>FLAC、24ビット、48 kHz（タイトルとジャケット付き）</translation>
+    </message>
+    <message>
+        <source>The silence before the next song at the end of each file</source>
+        <translation>次の曲の前の無音を各ファイルの末尾に入れる</translation>
+    </message>
+    <message>
+        <source>Played one after the other, the files then make the album as you hear it here.</source>
+        <translation>続けて再生すると、ここで聞いたとおりのアルバムになります。</translation>
+    </message>
+    <message>
+        <source>For a CD</source>
+        <translation>CD用</translation>
+    </message>
+    <message>
+        <source>One file at 44.1 kHz, 16 bits, and its sheet (CUE) with the titles, the silences and the ISRC codes: a burning program makes the disc of it (ImgBurn, K3b, XLD...).</source>
+        <translation>44.1 kHz・16ビットの1ファイルと、タイトル・無音・ISRCコード入りのCUEシート。書き込みソフトでディスクになります（ImgBurn、K3b、XLD...）。</translation>
+    </message>
+    <message>
+        <source>To listen and to send</source>
+        <translation>試聴・送付用</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, with titles and cover.</source>
+        <translation>320 kbit/s の MP3、タイトルとジャケット付き。</translation>
+    </message>
+    <message>
+        <source>The album has no title or no artist.</source>
+        <translation>アルバムのタイトルまたはアーティストがありません。</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>タイトルのない曲：%1</translation>
+    </message>
+    <message>
+        <source>Songs without an ISRC code: %1 (your distributor can give them)</source>
+        <translation>ISRCコードのない曲：%1（配信業者が発行できます）</translation>
+    </message>
+    <message>
+        <source>Songs the limiter presses hard: %1</source>
+        <translation>リミッターが強くかかる曲：%1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>ジャケットがありません。</translation>
+    </message>
+    <message>
+        <source>%1 minutes: too long for a CD (80 minutes).</source>
+        <translation>%1分：CD（80分）には長すぎます。</translation>
+    </message>
+    <message>
+        <source>Over 74 minutes: a CD of 80 minutes is needed.</source>
+        <translation>74分超：80分のCDが必要です。</translation>
+    </message>
+    <message>
+        <source>A CD holds 99 songs at most.</source>
+        <translation>CDは最大99曲です。</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>確認事項：</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>フォルダーを選択...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation>配信</translation>
+    </message>
+    <message>
+        <source>Mastering...</source>
+        <translation>マスタリング中...</translation>
+    </message>
+    <message>
+        <source>Measured on the master as it was written (ITU-R BS.1770-4):</source>
+        <translation>書き出したマスターでの測定値（ITU-R BS.1770-4）：</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>レポート</translation>
+    </message>
+    <message>
+        <source>The album is in %1
+Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
+        <translation>アルバムの場所：%1
+最も大きい曲：%2 LUFS。最大トゥルーピーク：%3 dB。</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>フォルダーで表示</translation>
+    </message>
+</context>
+<context>
+    <name>AlbumView</name>
+    <message>
+        <source>The album is empty. Put the mix of a project in it, or add finished songs.</source>
+        <translation>アルバムは空です。プロジェクトのミックスを入れるか、完成した曲を追加してください。</translation>
+    </message>
+</context>
+<context>
     <name>ArrangePanel</name>
     <message>
         <source>Takes</source>
@@ -750,6 +1366,14 @@ Loudness: %2 LUFS</source>
         <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
         <translation>点をドラッグ：周波数とレベル。ホイール：幅。ダブルクリック：0 dB に戻す。</translation>
     </message>
+    <message>
+        <source>This song</source>
+        <translation>この曲</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>リファレンスディスク</translation>
+    </message>
 </context>
 <context>
     <name>ExportDialog</name>
@@ -963,6 +1587,10 @@ Loudness: %2 LUFS</source>
         <translation>エフェクトを追加</translation>
     </message>
     <message>
+        <source>No effect on the album. The sound goes through them from top to bottom, then to the limiter.</source>
+        <translation>アルバムにエフェクトはありません。音は上から下へ通り、リミッターに入ります。</translation>
+    </message>
+    <message>
         <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
         <translation>このトラックにはまだエフェクトがありません。音は上から下へ通り、その後ミキサーのつまみに入ります。</translation>
     </message>
@@ -1063,6 +1691,10 @@ Loudness: %2 LUFS</source>
         <translation>アレンジ</translation>
     </message>
     <message>
+        <source>Album</source>
+        <translation>アルバム</translation>
+    </message>
+    <message>
         <source>Amplifiers, cabinets and pedals to wire as you like, tuner, recording</source>
         <translation>アンプ、キャビネット、ペダルを自由に接続、チューナー、録音</translation>
     </message>
@@ -1081,6 +1713,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>録音したトラック、ミキサー、最終マスター</translation>
+    </message>
+    <message>
+        <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
+        <translation>完成した曲を並べて一緒にマスタリング。配信とCD用に</translation>
     </message>
     <message>
         <source>What are you playing?</source>
@@ -1535,6 +2171,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Arrangements ▶</source>
         <translation>アレンジ ▶</translation>
+    </message>
+    <message>
+        <source>Put the mix in the album ▶</source>
+        <translation>ミックスをアルバムに入れる ▶</translation>
     </message>
     <message>
         <source>Loop → arrangement</source>
@@ -2375,6 +3015,70 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Replace with</source>
         <translation>置き換える</translation>
+    </message>
+    <message>
+        <source>Three-band compressor</source>
+        <translation>3バンドコンプレッサー</translation>
+    </message>
+    <message>
+        <source>The low, the middle and the high, each with its compressor</source>
+        <translation>低域・中域・高域それぞれにコンプレッサー</translation>
+    </message>
+    <message>
+        <source>Low split</source>
+        <translation>低域分割</translation>
+    </message>
+    <message>
+        <source>High split</source>
+        <translation>高域分割</translation>
+    </message>
+    <message>
+        <source>Low thr.</source>
+        <translation>低閾値</translation>
+    </message>
+    <message>
+        <source>Low ratio</source>
+        <translation>低レシオ</translation>
+    </message>
+    <message>
+        <source>Low gain</source>
+        <translation>低ゲイン</translation>
+    </message>
+    <message>
+        <source>Mid thr.</source>
+        <translation>中閾値</translation>
+    </message>
+    <message>
+        <source>Mid ratio</source>
+        <translation>中レシオ</translation>
+    </message>
+    <message>
+        <source>Mid gain</source>
+        <translation>中ゲイン</translation>
+    </message>
+    <message>
+        <source>High thr.</source>
+        <translation>高閾値</translation>
+    </message>
+    <message>
+        <source>High ratio</source>
+        <translation>高レシオ</translation>
+    </message>
+    <message>
+        <source>High gain</source>
+        <translation>高ゲイン</translation>
+    </message>
+    <message>
+        <source>Stereo width</source>
+        <translation>ステレオ幅</translation>
+    </message>
+    <message>
+        <source>Wider or narrower, the bass kept in the middle</source>
+        <translation>広くも狭くも、低音は中央のまま</translation>
+    </message>
+    <message>
+        <source>Mono under</source>
+        <translation>モノ境界</translation>
     </message>
     <message>
         <source>Precise EQ</source>

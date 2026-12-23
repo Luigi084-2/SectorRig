@@ -41,8 +41,9 @@
 using namespace rt::arrange;
 using rt::rig::Kind;
 
-FxWindow::FxWindow(Arrange& a, MixHand* hand, QWidget* parent) : QWidget(parent, Qt::Tool), m_arrange(a), m_hand(hand) {
+FxWindow::FxWindow(Arrange& a, MixHand* hand, QWidget* parent, bool part) : QWidget(parent, part ? Qt::Widget : Qt::Tool), m_arrange(a), m_hand(hand), m_part(part) {
     auto* lay = new QVBoxLayout(this);
+    if (part) lay->setContentsMargins(0, 0, 0, 0);
     auto* top = new QHBoxLayout;
     m_title = new QLabel;
     m_add = new QPushButton;
@@ -75,14 +76,14 @@ void FxWindow::hideEvent(QHideEvent* e) {
 
 // Escape closes this window; without this it would leave the page under it.
 bool FxWindow::event(QEvent* e) {
-    if (e->type() == QEvent::ShortcutOverride && static_cast<QKeyEvent*>(e)->key() == Qt::Key_Escape) { e->accept(); return true; }
+    if (!m_part && e->type() == QEvent::ShortcutOverride && static_cast<QKeyEvent*>(e)->key() == Qt::Key_Escape) { e->accept(); return true; }
     return QWidget::event(e);
 }
-void FxWindow::keyPressEvent(QKeyEvent* e) { if (e->key() == Qt::Key_Escape) hide(); else QWidget::keyPressEvent(e); }
+void FxWindow::keyPressEvent(QKeyEvent* e) { if (!m_part && e->key() == Qt::Key_Escape) hide(); else QWidget::keyPressEvent(e); }
 
 void FxWindow::retranslate() {
     m_add->setText(tr("Add an effect"));
-    m_empty->setText(tr("No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk."));
+    m_empty->setText(m_part ? tr("No effect on the album. The sound goes through them from top to bottom, then to the limiter.") : tr("No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk."));
     fillMenu(m_menu);
     m_built.clear();
     refresh();
@@ -96,6 +97,7 @@ void FxWindow::fillMenu(QMenu* menu) {
         a->setToolTip(RigView::text(s.info));
     };
     // What a mix needs most, first; then everything, as on the pages of the instruments.
+    if (m_part) for (const char* id : {"studio.bands", "studio.width"}) action(menu, *rt::rig::findSpec(id));
     for (const char* id : {"studio.eq", "comp", "voice.deesser", "gate", "reverb", "voice.plate", "delay", "chorus"}) if (const auto* s = rt::rig::findSpec(id)) action(menu, *s);
     menu->addSeparator();
     const std::pair<QString, std::vector<Kind>> groups[] = {
@@ -116,13 +118,19 @@ void FxWindow::showTrack(int track) {
     m_track = track;
     m_built.clear();
     refresh();
-    if (!m_placed && parentWidget()) {             // over the timeline, the desk stays in sight; then where it was put
+    if (!m_part && !m_placed && parentWidget()) {             // over the timeline, the desk stays in sight; then where it was put
         const QRect w(parentWidget()->window()->geometry());
         move(w.center().x() - width() / 2, w.top() + 70);
         m_placed = true;
     }
     show();
-    raise();
+    if (!m_part) raise();
+}
+
+void FxWindow::setAverages(const std::vector<float>& song, const std::vector<float>& reference) {
+    m_song = song;
+    m_reference = reference;
+    for (EqView* e : m_curves) e->setAverages(song, reference);
 }
 
 void FxWindow::add(const std::string& id) {
@@ -183,6 +191,7 @@ QWidget* FxWindow::box(const Fx& f, int index, int count) {
     lay->addLayout(head);
     if (std::strcmp(s.id, "studio.eq") == 0) {
         m_curves.push_back(new EqView(m_arrange, m_hand, m_track, id));
+        m_curves.back()->setAverages(m_song, m_reference);
         lay->addWidget(m_curves.back());
     }
     auto* grid = new QGridLayout;
@@ -225,6 +234,7 @@ void FxWindow::refresh() {
     const Track* t = now();
     if (!t) { m_built.clear(); m_show.clear(); m_curves.clear(); delete m_scroll->takeWidget(); hide(); return; }
     setWindowTitle(tr("Effects - %1").arg(QString::fromStdString(t->name)));
+    m_title->setVisible(!m_part);
     m_title->setText(QString::fromStdString(t->name));
     m_title->setStyleSheet(QStringLiteral("background:%1; color:#141414; border-radius:3px; padding:4px 8px; font-weight:bold;").arg(sourceColor(t->source).name()));
     QString is = QString::number(m_track);

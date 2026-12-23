@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstring>
 #include <filesystem>
 #ifdef _WIN32
 #ifndef NOMINMAX
@@ -10,6 +11,11 @@
 #endif
 #include <windows.h>
 #define ENABLE_SNDFILE_WINDOWS_PROTOTYPES 1
+#else
+#include <fcntl.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <unistd.h>
 #endif
 #include <sndfile.h>
 
@@ -64,6 +70,7 @@ std::shared_ptr<const Wave> Wave::make(const std::vector<float>& x, int channels
     w->channels = channels;
     w->frames = static_cast<int64_t>(x.size() / static_cast<size_t>(channels));
     w->data.resize(x.size() * 3);
+    w->bytes = w->data.data();
     w->peaks.assign(static_cast<size_t>((w->frames + kPeak - 1) / kPeak), 0.0f);
     for (size_t i = 0; i < x.size(); ++i) {
         const auto v = static_cast<int32_t>(std::lround(std::clamp(x[i], -1.0f, 1.0f) * 8388607.0f));
@@ -100,6 +107,88 @@ std::shared_ptr<const Wave> Wave::load(const std::string& path, std::string& err
     if (all.empty()) { error = "nothing could be read"; return nullptr; }
     if (info.samplerate != kRate) all = resample(all, channels, info.samplerate);
     return make(all, channels, path);
+}
+
+namespace {
+
+struct Mapped {                       // a whole file seen as memory
+    const uint8_t* p = nullptr;
+    size_t size = 0;
+#ifdef _WIN32
+    HANDLE file = INVALID_HANDLE_VALUE, map = nullptr;
+    explicit Mapped(const std::filesystem::path& path) {
+        file = CreateFileW(path.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+        LARGE_INTEGER n{};
+        if (file == INVALID_HANDLE_VALUE || !GetFileSizeEx(file, &n) || n.QuadPart < 1) return;
+        map = CreateFileMappingW(file, nullptr, PAGE_READONLY, 0, 0, nullptr);
+        if (!map) return;
+        p = static_cast<const uint8_t*>(MapViewOfFile(map, FILE_MAP_READ, 0, 0, 0));
+        size = p ? static_cast<size_t>(n.QuadPart) : 0;
+    }
+    ~Mapped() {
+        if (p) UnmapViewOfFile(p);
+        if (map) CloseHandle(map);
+        if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
+    }
+#else
+    explicit Mapped(const std::filesystem::path& path) {
+        const int f = ::open(path.c_str(), O_RDONLY | O_CLOEXEC);
+        struct stat s {};
+        if (f >= 0 && ::fstat(f, &s) == 0 && s.st_size > 0) {
+            void* m = ::mmap(nullptr, static_cast<size_t>(s.st_size), PROT_READ, MAP_PRIVATE, f, 0);
+            if (m != MAP_FAILED) { p = static_cast<const uint8_t*>(m); size = static_cast<size_t>(s.st_size); }
+        }
+        if (f >= 0) ::close(f);
+    }
+    ~Mapped() { if (p) ::munmap(const_cast<uint8_t*>(p), size); }
+#endif
+    Mapped(const Mapped&) = delete;
+    Mapped& operator=(const Mapped&) = delete;
+};
+
+} // namespace
+
+std::shared_ptr<const Wave> openMapped(const std::string& path, std::string& error) {
+    const auto m = std::make_shared<const Mapped>(std::filesystem::path(std::u8string(path.begin(), path.end())));
+    if (!m->p) { error = "the file cannot be read"; return nullptr; }
+    error = "not a WAV of 24 bits at 48 kHz";
+    const auto u16 = [&](size_t i) { return static_cast<uint32_t>(m->p[i] | (m->p[i + 1] << 8)); };
+    const auto u32 = [&](size_t i) { return u16(i) | (u16(i + 2) << 16); };
+    if (m->size < 44 || std::memcmp(m->p, "RIFF", 4) != 0 || std::memcmp(m->p + 8, "WAVE", 4) != 0) return nullptr;
+    int channels = 0;
+    for (size_t i = 12; i + 8 <= m->size;) {
+        const size_t n = u32(i + 4);
+        if (std::memcmp(m->p + i, "fmt ", 4) == 0 && n >= 16 && i + 24 <= m->size) {
+            const uint32_t kind = u16(i + 8);
+            if ((kind != 1 && kind != 0xFFFE) || u32(i + 12) != static_cast<uint32_t>(kRate) || u16(i + 22) != 24) return nullptr;
+            channels = static_cast<int>(u16(i + 10));
+        }
+        if (std::memcmp(m->p + i, "data", 4) == 0) {
+            if (channels != 1 && channels != 2) return nullptr;
+            const size_t bytes = std::min(n, m->size - i - 8);
+            auto w = std::make_shared<Wave>();
+            w->path = path;
+            w->channels = channels;
+            w->frames = static_cast<int64_t>(bytes / static_cast<size_t>(3 * channels));
+            if (w->frames < 1) return nullptr;
+            w->bytes = m->p + i + 8;
+            w->map = m;
+            w->peaks.assign(static_cast<size_t>((w->frames + Wave::kPeak - 1) / Wave::kPeak), 0.0f);
+            for (int64_t f = 0; f < w->frames; ++f)
+                for (int c = 0; c < channels; ++c) { float& p = w->peaks[static_cast<size_t>(f / Wave::kPeak)]; p = std::max(p, std::fabs(w->at(f, c))); }
+            error.clear();
+            return w;
+        }
+        i += 8 + n + (n & 1);
+    }
+    return nullptr;
+}
+
+void readAhead(const Wave& w, int64_t from, int64_t frames) {
+    if (!w.map) return;
+    const int64_t a = std::clamp<int64_t>(from, 0, w.frames), b = std::clamp<int64_t>(from + frames, a, w.frames);
+    volatile uint8_t seen = 0;
+    for (int64_t i = a * 3 * w.channels; i < b * 3 * w.channels; i += 4096) seen = static_cast<uint8_t>(seen + w.bytes[i]);
 }
 
 bool saveStereo(const std::string& path, const std::vector<float>& x, std::string& error, bool floating) {

@@ -253,7 +253,7 @@ private:
         g.setColorAt(1, QColor(0x0b, 0x0c, 0x10));
         p.fillRect(rect(), g);
         const QMatrix4x4 camera = m_home->camera(size());
-        std::array<int, kPlaces> order{0, 1, 2, 3, 4};
+        std::array<int, kPlaces> order{0, 1, 2, 3, 4, 5};
         std::sort(order.begin(), order.end(), [this](int a, int b) { return m_home->card(a).matrix(2, 3) < m_home->card(b).matrix(2, 3); });
         for (const int i : order) {
             const auto c = m_home->card(i);
@@ -313,7 +313,8 @@ QString HomeView::placeName(int i) {
     case Place::Bass: return tr("Bass", "the instrument");
     case Place::Voice: return tr("Vocals");
     case Place::Keys: return tr("Keyboard");
-    default: return tr("Arrangements");
+    case Place::Arrange: return tr("Arrangements");
+    default: return tr("Album");
     }
 }
 QString HomeView::placeInfo(int i) {
@@ -322,11 +323,12 @@ QString HomeView::placeInfo(int i) {
     case Place::Bass: return tr("Its own amplifiers, cabinets and pedals, tuner, recording");
     case Place::Voice: return tr("Microphone preamps, de-esser, compressor, doubler, reverbs, recording");
     case Place::Keys: return tr("The sounds, the loops and the scores, with your MIDI keyboard");
-    default: return tr("The tracks you recorded, the mixing desk and the final master");
+    case Place::Arrange: return tr("The tracks you recorded, the mixing desk and the final master");
+    default: return tr("Your finished songs in order, mastered together, for the platforms and the CD");
     }
 }
 QColor HomeView::placeColor(int i) {
-    static const QRgb colors[] = {0xffff8a1f, 0xff3d8bff, 0xfff04f8b, 0xff22c38e, 0xffffd14d};
+    static const QRgb colors[] = {0xffff8a1f, 0xff3d8bff, 0xfff04f8b, 0xff22c38e, 0xffffd14d, 0xffb06bff};
     return QColor(colors[i]);
 }
 

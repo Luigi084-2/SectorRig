@@ -115,6 +115,26 @@ void EqView::paintEvent(QPaintEvent*) {
     p.fillPath(sound, QColor(0x5a, 0xa9, 0xc9, 60));
     const auto k = knobs();
     if (k.empty()) return;
+    const auto average = [&](const std::vector<float>& a, bool curve, const QPen& pen) {
+        QPainterPath path;
+        for (size_t i = 0; i < a.size(); ++i) {    // a third of an octave each, on the scale of the sound; a little higher, to be seen
+            const double hz = 20 * std::pow(2, (static_cast<double>(i) + .5) / 3);
+            const QPointF q(xOf(hz), H - H * std::clamp((a[i] + 84 + 6 + (curve ? rt::rig::eqResponse(k.data(), hz, kRate) : 0)) / 84, 0.0, 1.0));
+            if (i) path.lineTo(q); else path.moveTo(q);
+        }
+        p.setBrush(Qt::NoBrush);
+        p.setPen(pen);
+        p.drawPath(path);
+    };
+    if (!m_reference.empty()) average(m_reference, false, QPen(QColor(0xff, 0xd1, 0x4d, 220), 1.6, Qt::DashLine));
+    if (!m_song.empty()) average(m_song, true, QPen(QColor(0x7f, 0xdc, 0xff, 230), 1.6));
+    if (!m_song.empty()) {
+        p.setPen(QColor(0x7f, 0xdc, 0xff));
+        const QString mine = tr("This song"), other = tr("Reference disc");
+        p.drawText(QPointF(30, 14), mine);
+        p.setPen(QColor(0xff, 0xd1, 0x4d));
+        if (!m_reference.empty()) p.drawText(QPointF(44 + p.fontMetrics().horizontalAdvance(mine), 14), other);
+    }
     QPainterPath line;
     for (int x = 0; x <= width(); x += 2) {
         const double y = std::clamp(yOf(rt::rig::eqResponse(k.data(), hzOf(x), kRate)), -20.0, H + 20);

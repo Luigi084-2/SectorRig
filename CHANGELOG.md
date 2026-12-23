@@ -3,6 +3,24 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.7 — 2026-12-24
+
+- A sixth card, *Album*: the finished mixes in their order, with silences, fades and overlaps. *Put the mix in the album*, on
+  the *Arrangements* page, adds the project open now; again after a change, it takes the place of the earlier mix. WAV, FLAC
+  and MP3 files too. / Une sixième carte, *Album* : les mixages terminés, dans l'ordre, avec silences, fondus et
+  enchaînements. *Mettre le mixage dans l'album* y envoie le projet ouvert, et le remplace après une retouche.
+- One mastering for all the songs: precise equalizer, three-band compressor, stereo width, any other effect, and a limiter
+  that holds the true peak. Six styles to start from. / Un mastering commun : égaliseur, compresseur trois bandes, largeur
+  stéréo, limiteur sur la crête réelle. Six styles de départ.
+- Each song is measured and brought to its loudness (-16 to -9 LUFS); the quiet ones stay quieter, as much as you choose. /
+  Chaque morceau est mesuré et amené à son volume ; les titres calmes restent plus calmes, à votre goût.
+- *Before* and *Reference*: compare with the mixes alone, or with a disc you like, always as loud. / *Avant* et *Référence* :
+  comparer avec les mixages seuls ou avec un disque, toujours à volume égal.
+- *Export the album*: a file a song for the platforms, the image of the CD and its CUE sheet (titles, ISRC), MP3 with cover, and a
+  report of what was measured. / *Exporter l'album* : plateformes, image CD et feuille CUE, MP3, et un rapport des mesures.
+- The three-band compressor and the stereo width are also there for the tracks of a project. The limiter of the mix now holds
+  the true peak too. / Ces deux effets servent aussi sur les pistes d'un projet.
+
 ## beta 0.6 — 2026-12-23
 
 - Effects on every track: the button *FX* of the mixing desk. All those of the instruments, and a new precise equalizer: two

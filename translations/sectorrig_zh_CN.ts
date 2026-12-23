@@ -2,6 +2,622 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en">
 <context>
+    <name>AlbumPanel</name>
+    <message>
+        <source>Neutral</source>
+        <translation>中性</translation>
+    </message>
+    <message>
+        <source>Nothing but the loudness and the limiter.</source>
+        <translation>仅响度和限制器。</translation>
+    </message>
+    <message>
+        <source>Clean</source>
+        <translation>干净</translation>
+    </message>
+    <message>
+        <source>The rumble taken out, the three bands barely held.</source>
+        <translation>去除低频轰鸣，三个频段轻微控制。</translation>
+    </message>
+    <message>
+        <source>Rock</source>
+        <translation>摇滚</translation>
+    </message>
+    <message>
+        <source>A firm bass, guitars that come forward, some air.</source>
+        <translation>低音扎实，吉他靠前，略带空气感。</translation>
+    </message>
+    <message>
+        <source>Warm</source>
+        <translation>温暖</translation>
+    </message>
+    <message>
+        <source>Rounder in the low, softer in the high.</source>
+        <translation>低频更圆润，高频更柔和。</translation>
+    </message>
+    <message>
+        <source>Bright and open</source>
+        <translation>明亮开阔</translation>
+    </message>
+    <message>
+        <source>More air and more width, the low kept straight.</source>
+        <translation>更多空气感和宽度，低频保持稳定。</translation>
+    </message>
+    <message>
+        <source>Acoustic</source>
+        <translation>原声</translation>
+    </message>
+    <message>
+        <source>Nearly nothing: the strength of the playing stays.</source>
+        <translation>几乎不处理：保留演奏的力度。</translation>
+    </message>
+    <message>
+        <source>New album</source>
+        <translation>新建专辑</translation>
+    </message>
+    <message>
+        <source>The album open now is saved: %1</source>
+        <translation>当前打开的专辑已保存：%1</translation>
+    </message>
+    <message>
+        <source>Album</source>
+        <translation>专辑</translation>
+    </message>
+    <message>
+        <source>Not found, or not readable:
+%1
+They keep their place in the album's file: put them back, and open it again.</source>
+        <translation>找不到或无法读取：
+%1
+它们在专辑文件中的位置会保留：放回后再次打开即可。</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>标题：</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>艺人：</translation>
+    </message>
+    <message>
+        <source>Silence before:</source>
+        <translation>前面的静音：</translation>
+    </message>
+    <message>
+        <source>Level:</source>
+        <translation>电平：</translation>
+    </message>
+    <message>
+        <source>Fades:</source>
+        <translation>淡入淡出：</translation>
+    </message>
+    <message>
+        <source>ISRC:</source>
+        <translation>ISRC：</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>年份：</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>流派：</translation>
+    </message>
+    <message>
+        <source>Start from:</source>
+        <translation>起点：</translation>
+    </message>
+    <message>
+        <source>Compare with:</source>
+        <translation>对比：</translation>
+    </message>
+    <message>
+        <source>Loudness:</source>
+        <translation>响度：</translation>
+    </message>
+    <message>
+        <source>True peak:</source>
+        <translation>真峰值：</translation>
+    </message>
+    <message>
+        <source>Quiet songs:</source>
+        <translation>安静的曲目：</translation>
+    </message>
+    <message>
+        <source>Al&amp;bum</source>
+        <translation>专辑(&amp;B)</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ 开头</translation>
+    </message>
+    <message>
+        <source>Master</source>
+        <translation>Master</translation>
+    </message>
+    <message>
+        <source>The album as it will be written.</source>
+        <translation>专辑最终导出的样子。</translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation>处理前</translation>
+    </message>
+    <message>
+        <source>The mixes without the mastering, brought to the same loudness: what is louder always seems better.</source>
+        <translation>未做母带处理的混音，响度相同：更响的总显得更好。</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>参考</translation>
+    </message>
+    <message>
+        <source>Another disc you know well, as loud as the song it is compared with.</source>
+        <translation>您熟悉的另一张唱片，与所比较的曲目响度相同。</translation>
+    </message>
+    <message>
+        <source>Export the album...</source>
+        <translation>导出专辑...</translation>
+    </message>
+    <message>
+        <source>+ Mix of the project</source>
+        <translation>+ 项目混音</translation>
+    </message>
+    <message>
+        <source>The arrangement of the project open now joins the album. Put it again after a change: it takes the place of the earlier one.</source>
+        <translation>当前项目的编排加入专辑。修改后再次加入：会取代之前的版本。</translation>
+    </message>
+    <message>
+        <source>+ Files...</source>
+        <translation>+ 文件...</translation>
+    </message>
+    <message>
+        <source>Finished songs: WAV, FLAC, MP3...</source>
+        <translation>已完成的曲目：WAV、FLAC、MP3...</translation>
+    </message>
+    <message>
+        <source>Earlier in the album</source>
+        <translation>在专辑中前移</translation>
+    </message>
+    <message>
+        <source>Later in the album</source>
+        <translation>在专辑中后移</translation>
+    </message>
+    <message>
+        <source>Take the song out of the album</source>
+        <translation>从专辑中移除曲目</translation>
+    </message>
+    <message>
+        <source>No reference disc</source>
+        <translation>不使用参考唱片</translation>
+    </message>
+    <message>
+        <source>The song</source>
+        <translation>曲目</translation>
+    </message>
+    <message>
+        <source>The album</source>
+        <translation>专辑</translation>
+    </message>
+    <message>
+        <source>Before this song. Below 0: it begins over the end of the one before.</source>
+        <translation>此曲目之前。小于 0：与上一首的结尾重叠。</translation>
+    </message>
+    <message>
+        <source>Louder or softer than the program would set it.</source>
+        <translation>比程序设定的更响或更轻。</translation>
+    </message>
+    <message>
+        <source>Fade in</source>
+        <translation>淡入</translation>
+    </message>
+    <message>
+        <source>Fade out</source>
+        <translation>淡出</translation>
+    </message>
+    <message>
+        <source>The number that identifies this recording. It is given by your distributor or by the agency of your country: SectorRig does not make one up.</source>
+        <translation>标识此录音的编号，由您的发行商或所在国家的机构提供：SectorRig 不会自行编造。</translation>
+    </message>
+    <message>
+        <source>Number the next songs</source>
+        <translation>为后续曲目编号</translation>
+    </message>
+    <message>
+        <source>The songs after this one get the codes that follow.</source>
+        <translation>此后的曲目依次获得后续编码。</translation>
+    </message>
+    <message>
+        <source>Cover: a square picture, JPEG or PNG (3000 x 3000 for the platforms)</source>
+        <translation>封面：正方形图片，JPEG 或 PNG（平台要求 3000 x 3000）</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>封面</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>时长</translation>
+    </message>
+    <message>
+        <source>Silence</source>
+        <translation>静音</translation>
+    </message>
+    <message>
+        <source>Mix</source>
+        <translation>混合</translation>
+    </message>
+    <message>
+        <source>Peak</source>
+        <translation>峰值</translation>
+    </message>
+    <message>
+        <source>Limiter</source>
+        <translation>限制器</translation>
+    </message>
+    <message>
+        <source>Before the song (s)</source>
+        <translation>曲目之前（秒）</translation>
+    </message>
+    <message>
+        <source>Loudness of the mix (LUFS)</source>
+        <translation>混音响度（LUFS）</translation>
+    </message>
+    <message>
+        <source>Loudness of the master (LUFS)</source>
+        <translation>母带响度（LUFS）</translation>
+    </message>
+    <message>
+        <source>The highest the wave goes, between the samples too (dBTP)</source>
+        <translation>波形的最高点，包括采样点之间（dBTP）</translation>
+    </message>
+    <message>
+        <source>The most the limiter takes off (dB). Over 6: it is heard.</source>
+        <translation>限制器的最大衰减量（dB）。超过 6 就能听出来。</translation>
+    </message>
+    <message>
+        <source>0 %: every song as loud as the others. 100 %: the differences between the mixes stay (12 dB at most).</source>
+        <translation>0 %：所有曲目同样响。100 %：保留各混音之间的差异（最多 12 dB）。</translation>
+    </message>
+    <message>
+        <source>How much quieter the quiet songs stay</source>
+        <translation>安静曲目保留多少轻柔程度</translation>
+    </message>
+    <message>
+        <source>A disc whose sound you like: heard as loud as yours, and its curve drawn with yours.</source>
+        <translation>您喜欢其声音的唱片：以相同响度播放，其曲线与您的一同绘出。</translation>
+    </message>
+    <message>
+        <source>-16 LUFS, calm (classical, folk)</source>
+        <translation>-16 LUFS，平静（古典、民谣）</translation>
+    </message>
+    <message>
+        <source>-14 LUFS, streaming</source>
+        <translation>-14 LUFS，流媒体</translation>
+    </message>
+    <message>
+        <source>-11 LUFS, strong (rock, pop)</source>
+        <translation>-11 LUFS，强劲（摇滚、流行）</translation>
+    </message>
+    <message>
+        <source>-9 LUFS, very strong</source>
+        <translation>-9 LUFS，非常强劲</translation>
+    </message>
+    <message>
+        <source>-1 dB (platforms)</source>
+        <translation>-1 dB（平台）</translation>
+    </message>
+    <message>
+        <source>-2 dB (very safe)</source>
+        <translation>-2 dB（非常稳妥）</translation>
+    </message>
+    <message>
+        <source>-0.3 dB (CD only)</source>
+        <translation>-0.3 dB（仅 CD）</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>回到开头(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Previous song</source>
+        <translation>上一首(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Next song</source>
+        <translation>下一首(&amp;N)</translation>
+    </message>
+    <message>
+        <source>Put the &amp;mix of the project in the album</source>
+        <translation>将项目混音放入专辑(&amp;M)</translation>
+    </message>
+    <message>
+        <source>Add &amp;files...</source>
+        <translation>添加文件(&amp;F)...</translation>
+    </message>
+    <message>
+        <source>&amp;Export the album...</source>
+        <translation>导出专辑(&amp;E)...</translation>
+    </message>
+    <message>
+        <source>Ne&amp;w album</source>
+        <translation>新建专辑(&amp;W)</translation>
+    </message>
+    <message>
+        <source>&amp;Open an album...</source>
+        <translation>打开专辑(&amp;O)...</translation>
+    </message>
+    <message>
+        <source>Save the album &amp;as...</source>
+        <translation>专辑另存为(&amp;A)...</translation>
+    </message>
+    <message>
+        <source>A place to start from: the equalizer, the three bands and the width are set again. Then trust your ears.</source>
+        <translation>一个起点：均衡器、三个频段和宽度会重新设置。之后请相信您的耳朵。</translation>
+    </message>
+    <message>
+        <source>Choose...</source>
+        <translation>选择...</translation>
+    </message>
+    <message>
+        <source>It cannot be made that loud without damage: turn its mix up, or ask for less.</source>
+        <translation>无法在不损伤声音的情况下达到该响度：请提高混音音量，或降低要求。</translation>
+    </message>
+    <message>
+        <source>Opening the album...</source>
+        <translation>正在打开专辑...</translation>
+    </message>
+    <message>
+        <source>Measuring: %1 of %2</source>
+        <translation>正在测量：%1 / %2</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>%1 首曲目，%2</translation>
+    </message>
+    <message>
+        <source>Choose a disc...</source>
+        <translation>选择唱片...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 播放</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>停止(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>播放(&amp;P)</translation>
+    </message>
+    <message>
+        <source>%1 LUFS
+Limiter %2 dB</source>
+        <translation>%1 LUFS
+限制器 %2 dB</translation>
+    </message>
+    <message>
+        <source>Add songs</source>
+        <translation>添加曲目</translation>
+    </message>
+    <message>
+        <source>Reading...</source>
+        <translation>正在读取...</translation>
+    </message>
+    <message>
+        <source>These files could not be used:
+%1</source>
+        <translation>无法使用这些文件：
+%1</translation>
+    </message>
+    <message>
+        <source>Mix of the project</source>
+        <translation>项目混音</translation>
+    </message>
+    <message>
+        <source>There is nothing in the arrangement yet.</source>
+        <translation>编曲中还没有内容。</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>曲目 %1</translation>
+    </message>
+    <message>
+        <source>Mixing...</source>
+        <translation>正在混音...</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>无法写入文件：%1</translation>
+    </message>
+    <message>
+        <source>Take "%1" out of the album? Its file stays on the disk.</source>
+        <translation>从专辑中移除"%1"？其文件仍保留在磁盘上。</translation>
+    </message>
+    <message>
+        <source>Take out</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Sound files (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</source>
+        <translation>声音文件 (*.wav *.flac *.ogg *.opus *.mp3 *.aif *.aiff)</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>参考唱片</translation>
+    </message>
+    <message>
+        <source>%1 cannot be used: %2</source>
+        <translation>无法使用 %1：%2</translation>
+    </message>
+    <message>
+        <source>Cover of the album</source>
+        <translation>专辑封面</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>图片 (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>无法读取此图片。</translation>
+    </message>
+    <message>
+        <source>This picture is %1 x %2. The platforms ask for a square one, 3000 x 3000 at best, 1400 x 1400 at least.</source>
+        <translation>此图片为 %1 x %2。平台要求正方形，最好 3000 x 3000，至少 1400 x 1400。</translation>
+    </message>
+    <message>
+        <source>Open an album</source>
+        <translation>打开专辑</translation>
+    </message>
+    <message>
+        <source>SectorRig album (*.srigalbum)</source>
+        <translation>SectorRig 专辑 (*.srigalbum)</translation>
+    </message>
+    <message>
+        <source>Save the album</source>
+        <translation>保存专辑</translation>
+    </message>
+    <message>
+        <source>Export the album</source>
+        <translation>导出专辑</translation>
+    </message>
+    <message>
+        <source>For the platforms</source>
+        <translation>用于平台</translation>
+    </message>
+    <message>
+        <source>A file for each song, for your distributor.</source>
+        <translation>每首曲目一个文件，供发行商使用。</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 48 kHz</source>
+        <translation>WAV，24 位，48 kHz</translation>
+    </message>
+    <message>
+        <source>WAV, 24 bits, 44.1 kHz</source>
+        <translation>WAV，24 位，44.1 kHz</translation>
+    </message>
+    <message>
+        <source>WAV, 16 bits, 44.1 kHz (accepted everywhere)</source>
+        <translation>WAV，16 位，44.1 kHz（处处通用）</translation>
+    </message>
+    <message>
+        <source>FLAC, 24 bits, 48 kHz (with titles and cover)</source>
+        <translation>FLAC，24 位，48 kHz（含标题和封面）</translation>
+    </message>
+    <message>
+        <source>The silence before the next song at the end of each file</source>
+        <translation>将下一首之前的静音放在每个文件末尾</translation>
+    </message>
+    <message>
+        <source>Played one after the other, the files then make the album as you hear it here.</source>
+        <translation>依次播放这些文件，即为您在此听到的专辑。</translation>
+    </message>
+    <message>
+        <source>For a CD</source>
+        <translation>用于 CD</translation>
+    </message>
+    <message>
+        <source>One file at 44.1 kHz, 16 bits, and its sheet (CUE) with the titles, the silences and the ISRC codes: a burning program makes the disc of it (ImgBurn, K3b, XLD...).</source>
+        <translation>一个 44.1 kHz、16 位的文件及其 CUE 表，含标题、静音和 ISRC 编码：用刻录软件即可制成光盘（ImgBurn、K3b、XLD...）。</translation>
+    </message>
+    <message>
+        <source>To listen and to send</source>
+        <translation>用于聆听和发送</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, with titles and cover.</source>
+        <translation>320 kbit/s 的 MP3，含标题和封面。</translation>
+    </message>
+    <message>
+        <source>The album has no title or no artist.</source>
+        <translation>专辑缺少标题或艺人。</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>没有标题的曲目：%1</translation>
+    </message>
+    <message>
+        <source>Songs without an ISRC code: %1 (your distributor can give them)</source>
+        <translation>没有 ISRC 编码的曲目：%1（可由发行商提供）</translation>
+    </message>
+    <message>
+        <source>Songs the limiter presses hard: %1</source>
+        <translation>被限制器压得较重的曲目：%1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>没有封面。</translation>
+    </message>
+    <message>
+        <source>%1 minutes: too long for a CD (80 minutes).</source>
+        <translation>%1 分钟：对 CD 来说太长（80 分钟）。</translation>
+    </message>
+    <message>
+        <source>Over 74 minutes: a CD of 80 minutes is needed.</source>
+        <translation>超过 74 分钟：需要 80 分钟的 CD。</translation>
+    </message>
+    <message>
+        <source>A CD holds 99 songs at most.</source>
+        <translation>一张 CD 最多 99 首曲目。</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>请注意：</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>选择文件夹...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Platforms</source>
+        <translation>平台</translation>
+    </message>
+    <message>
+        <source>Mastering...</source>
+        <translation>正在母带处理...</translation>
+    </message>
+    <message>
+        <source>Measured on the master as it was written (ITU-R BS.1770-4):</source>
+        <translation>在写出的母带上测得（ITU-R BS.1770-4）：</translation>
+    </message>
+    <message>
+        <source>Report</source>
+        <translation>报告</translation>
+    </message>
+    <message>
+        <source>The album is in %1
+Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
+        <translation>专辑位于 %1
+最响的曲目：%2 LUFS。最高真峰值：%3 dB。</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+</context>
+<context>
+    <name>AlbumView</name>
+    <message>
+        <source>The album is empty. Put the mix of a project in it, or add finished songs.</source>
+        <translation>专辑为空。请放入项目的混音，或添加已完成的曲目。</translation>
+    </message>
+</context>
+<context>
     <name>ArrangePanel</name>
     <message>
         <source>Takes</source>
@@ -750,6 +1366,14 @@ Loudness: %2 LUFS</source>
         <source>Drag a point: frequency and level. Wheel: its width. Double click: back to 0 dB.</source>
         <translation>拖动点：频率和电平。滚轮：宽度。双击：回到 0 dB。</translation>
     </message>
+    <message>
+        <source>This song</source>
+        <translation>此曲目</translation>
+    </message>
+    <message>
+        <source>Reference disc</source>
+        <translation>参考唱片</translation>
+    </message>
 </context>
 <context>
     <name>ExportDialog</name>
@@ -963,6 +1587,10 @@ Loudness: %2 LUFS</source>
         <translation>添加效果</translation>
     </message>
     <message>
+        <source>No effect on the album. The sound goes through them from top to bottom, then to the limiter.</source>
+        <translation>专辑上没有效果。声音自上而下经过它们，然后进入限制器。</translation>
+    </message>
+    <message>
         <source>No effect on this track yet. The sound goes through them from top to bottom, before the knobs of the desk.</source>
         <translation>此音轨还没有效果。声音自上而下依次经过效果，然后到调音台旋钮。</translation>
     </message>
@@ -1063,6 +1691,10 @@ Loudness: %2 LUFS</source>
         <translation>编曲</translation>
     </message>
     <message>
+        <source>Album</source>
+        <translation>专辑</translation>
+    </message>
+    <message>
         <source>Amplifiers, cabinets and pedals to wire as you like, tuner, recording</source>
         <translation>音箱头、箱体和踏板任意连接，调音器，录音</translation>
     </message>
@@ -1081,6 +1713,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>您录制的音轨、调音台和最终母带</translation>
+    </message>
+    <message>
+        <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
+        <translation>将完成的曲目排序并统一做母带处理，用于平台和 CD</translation>
     </message>
     <message>
         <source>What are you playing?</source>
@@ -1535,6 +2171,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>Arrangements ▶</source>
         <translation>编曲 ▶</translation>
+    </message>
+    <message>
+        <source>Put the mix in the album ▶</source>
+        <translation>将混音放入专辑 ▶</translation>
     </message>
     <message>
         <source>Loop → arrangement</source>
@@ -2375,6 +3015,70 @@ Now: %1 ms (%2).</source>
     <message>
         <source>Replace with</source>
         <translation>替换为</translation>
+    </message>
+    <message>
+        <source>Three-band compressor</source>
+        <translation>三段压缩器</translation>
+    </message>
+    <message>
+        <source>The low, the middle and the high, each with its compressor</source>
+        <translation>低频、中频和高频，各有自己的压缩器</translation>
+    </message>
+    <message>
+        <source>Low split</source>
+        <translation>低分频</translation>
+    </message>
+    <message>
+        <source>High split</source>
+        <translation>高分频</translation>
+    </message>
+    <message>
+        <source>Low thr.</source>
+        <translation>低阈值</translation>
+    </message>
+    <message>
+        <source>Low ratio</source>
+        <translation>低比率</translation>
+    </message>
+    <message>
+        <source>Low gain</source>
+        <translation>低增益</translation>
+    </message>
+    <message>
+        <source>Mid thr.</source>
+        <translation>中阈值</translation>
+    </message>
+    <message>
+        <source>Mid ratio</source>
+        <translation>中比率</translation>
+    </message>
+    <message>
+        <source>Mid gain</source>
+        <translation>中增益</translation>
+    </message>
+    <message>
+        <source>High thr.</source>
+        <translation>高阈值</translation>
+    </message>
+    <message>
+        <source>High ratio</source>
+        <translation>高比率</translation>
+    </message>
+    <message>
+        <source>High gain</source>
+        <translation>高增益</translation>
+    </message>
+    <message>
+        <source>Stereo width</source>
+        <translation>立体声宽度</translation>
+    </message>
+    <message>
+        <source>Wider or narrower, the bass kept in the middle</source>
+        <translation>更宽或更窄，低音保持居中</translation>
+    </message>
+    <message>
+        <source>Mono under</source>
+        <translation>单声道低于</translation>
     </message>
     <message>
         <source>Precise EQ</source>
