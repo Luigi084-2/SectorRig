@@ -65,7 +65,12 @@ class Fake : public IASIO {
 public:
     Fake() { ++g_alive; }
     virtual ~Fake() { --g_alive; }
-    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID, void** p) override { *p = this; AddRef(); return S_OK; }
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID id, void** p) override {
+        *p = id == kFake || id == IID_IUnknown ? this : nullptr;
+        if (!*p) return E_NOINTERFACE;
+        AddRef();
+        return S_OK;
+    }
     ULONG STDMETHODCALLTYPE AddRef() override { return ++m_refs; }
     ULONG STDMETHODCALLTYPE Release() override { const ULONG n = --m_refs; if (!n) delete this; return n; }
     ASIOBool init(void*) override { return g_mode == NoStart ? ASIOFalse : ASIOTrue; }
@@ -81,12 +86,12 @@ public:
                 std::vector<float> x(static_cast<size_t>(2 * m_size));
                 for (long c = 0; c < m_count; ++c) if (m_info[c].isInput) {   // input n: a sine of 0.1 x (n + 1)
                     for (long i = 0; i < m_size; ++i) x[static_cast<size_t>(2 * i)] = .1f * static_cast<float>(m_info[c].channelNum + 1) * static_cast<float>(std::sin(phase + i * .05));
-                    asio::write(g_type, x.data(), m_buf[c][half].data(), static_cast<int>(m_size));
+                    asio::write(m_type, x.data(), m_buf[c][half].data(), static_cast<int>(m_size));
                 }
                 phase += static_cast<double>(m_size) * .05;
                 m_calls->bufferSwitch(half, ASIOTrue);
                 for (long c = 0; c < m_count; ++c) if (!m_info[c].isInput) {
-                    asio::read(g_type, m_buf[c][half].data(), x.data(), static_cast<int>(m_size));
+                    asio::read(m_type, m_buf[c][half].data(), x.data(), static_cast<int>(m_size));
                     for (long i = 0; i < m_size; ++i) if (std::fabs(x[static_cast<size_t>(2 * i)]) > g_peakOut) g_peakOut = std::fabs(x[static_cast<size_t>(2 * i)]);
                 }
                 half = 1 - half;
@@ -108,7 +113,7 @@ public:
     ASIOError getClockSources(ASIOClockSource*, long* n) override { *n = 0; return ASE_OK; }
     ASIOError setClockSource(long) override { return ASE_OK; }
     ASIOError getSamplePosition(ASIOSamples*, ASIOTimeStamp*) override { return ASE_NotPresent; }
-    ASIOError getChannelInfo(ASIOChannelInfo* i) override { i->type = g_type; i->isActive = ASIOFalse; i->channelGroup = 0; std::strcpy(i->name, i->isInput ? "Mic" : "Out"); return ASE_OK; }
+    ASIOError getChannelInfo(ASIOChannelInfo* i) override { i->type = m_type; i->isActive = ASIOFalse; i->channelGroup = 0; std::strcpy(i->name, i->isInput ? "Mic" : "Out"); return ASE_OK; }
     ASIOError createBuffers(ASIOBufferInfo* infos, long n, long size, ASIOCallbacks* c) override {
         m_calls = g_calls = c;
         m_count = n;
@@ -131,6 +136,7 @@ private:
     std::atomic<bool> m_on{false};
     std::thread m_thread;
     double m_rate = 44100;
+    const long m_type = g_type;           // the test chooses the next one while this one still plays
     long m_count = 0, m_size = 0;
     ASIOBufferInfo m_info[4]{};
     std::vector<unsigned char> m_buf[4][2];
@@ -138,10 +144,20 @@ private:
 };
 class Factory : public IClassFactory {
 public:
-    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID, void** p) override { *p = this; return S_OK; }
+    // Windows also asks a factory whether it is agile, how it is marshalled...: "no", or it would call what is not there.
+    HRESULT STDMETHODCALLTYPE QueryInterface(REFIID id, void** p) override {
+        *p = id == IID_IClassFactory || id == IID_IUnknown ? this : nullptr;
+        return *p ? S_OK : E_NOINTERFACE;
+    }
     ULONG STDMETHODCALLTYPE AddRef() override { return 2; }
     ULONG STDMETHODCALLTYPE Release() override { return 1; }
-    HRESULT STDMETHODCALLTYPE CreateInstance(IUnknown*, REFIID id, void** p) override { return (new Fake)->QueryInterface(id, p); }
+    HRESULT STDMETHODCALLTYPE CreateInstance(IUnknown*, REFIID id, void** p) override {
+        auto* f = new Fake;
+        f->AddRef();
+        const HRESULT h = f->QueryInterface(id, p);
+        f->Release();
+        return h;
+    }
     HRESULT STDMETHODCALLTYPE LockServer(BOOL) override { return S_OK; }
 };
 
@@ -180,6 +196,7 @@ static void driver() {
         left = right = 0;
         g_peakOut = 0;
         c.bufferFrames = 128;
+        std::printf("format %ld\n", type);
         CHECK(out.open(error, c, notes) && notes.empty());
         CHECK(out.asio() && out.apiName() == "ASIO" && out.sampleRate() == 48000 && out.inputOpen());
         wait();
@@ -188,6 +205,7 @@ static void driver() {
         CHECK(std::fabs(out.latencyMs() - 5) < .01);
     }
     CHECK(out.asioInputs().size() == 2 && out.asioInputs()[1].id == "asio:2" && out.asioInputs()[1].name == "3 + 4: Mic, Mic");
+    std::printf("pairs of inputs\n");
     c.inputId = "asio:2";                       // the second pair
     left = right = 0;
     CHECK(out.open(error, c, notes));
@@ -203,6 +221,7 @@ static void driver() {
     g_mode = FixedSize;
     CHECK(out.open(error, c, notes) && out.periodFrames() == 192);
     CHECK(AsioDevice::active() && AsioDevice::controlPanel());
+    std::printf("asks to start again\n");
     // Its settings were changed: it asks to start again, once.
     CHECK(problems == 0 && g_calls->asioMessage(kAsioSelectorSupported, kAsioResetRequest, nullptr, nullptr) == 1);
     g_calls->asioMessage(kAsioResetRequest, 0, nullptr, nullptr);
@@ -210,6 +229,7 @@ static void driver() {
     CHECK(problems == 1);
     out.close();
     CHECK(!out.isOpen() && !AsioDevice::active() && g_alive == 0 && g_made == 0);
+    std::printf("closed\n");
     // Refusals: the reason is told, nothing stays behind, and the system's output is tried (there may be none here).
     for (const auto& [mode, word] : {std::pair{NoStart, "card unplugged"}, {NoRate, "48 kHz"}}) {
         g_mode = mode;
@@ -222,6 +242,7 @@ static void driver() {
     out.open(error, c, notes);
     CHECK(!out.asio() && notes.find("cannot be loaded") != std::string::npos);
     out.close();
+    std::printf("unknown driver: refused\n");
     if (listed) RegDeleteKeyW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\ASIO\\SectorRig test");
     CoRevokeClassObject(token);
     CoUninitialize();
@@ -231,7 +252,9 @@ static void driver() { CHECK(AsioDevice::drivers().empty() && !AsioDevice::avail
 #endif
 
 int main() {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);   // what was done is known even after a crash
     samples();
+    std::printf("samples: done\n");
     driver();
     std::printf(failures ? "%d FAILED\n" : "all good\n", failures);
     return failures ? 1 : 0;
