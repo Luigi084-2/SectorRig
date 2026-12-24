@@ -249,6 +249,56 @@ int main() {
         b.clear();
         CHECK(b.takes().empty() && !b.hasPart());
     }
+    {   // Time to get ready: from a bar before the start of everything, with the metronome, off all the same.
+        Arrange b;
+        const int t = b.addTrack("a", Source::File);
+        std::vector<float> one(static_cast<size_t>(2 * kRate), .25f);
+        b.addClip(t, Wave::make(one, 2, "one"), 0);
+        b.setClick(false, 120, 4);                        // a beat: 24000 frames
+        b.seekBefore(0, 96000, 0);
+        CHECK(b.position() == -96000);
+        b.play();
+        std::vector<float> all, o(960);
+        while (b.position() < 48000) { b.render(o.data(), 480); all.insert(all.end(), o.begin(), o.end()); }
+        const auto peak = [&](int64_t from, int64_t to) { float p = 0; for (int64_t i = from + 96000; i < to + 96000; ++i) p = std::max(p, std::fabs(all[static_cast<size_t>(2 * i)])); return p; };
+        for (int beat = 1; beat < 4; ++beat) CHECK(peak(-96000 + beat * 24000, -96000 + beat * 24000 + 400) > .08f && peak(-96000 + beat * 24000 + 5000, -96000 + beat * 24000 + 23000) < 1e-3f);
+        CHECK(peak(1000, 40000) > .05f && std::fabs(all[static_cast<size_t>(2 * (96000 + 30000))] - all[static_cast<size_t>(2 * (96000 + 24100))]) < .02f);    // the music, no click on its beats
+        b.stop();
+        for (int i = 0; i < 4; ++i) b.render(o.data(), 480);
+        b.seek(0);
+        CHECK(b.position() == 0);
+        b.play();
+        for (int i = 0; i < 3; ++i) b.render(o.data(), 480);
+        CHECK(b.position() > 0 && b.position() <= 1440);
+    }
+    {   // The automation goes with its clip.
+        Arrange b;
+        const int t = b.addTrack("a", Source::File);
+        const auto at = [&](double s) { return b.tracks()[0].curve(0, Strip::Volume)->value(static_cast<int64_t>(s * kRate)); };
+        const auto near2 = [](float x, float y) { return std::fabs(x - y) < .02f; };
+        b.setCurve(t, {0, Strip::Volume, {{0, -3}, {10 * kRate, 0}, {11 * kRate, -12}, {12 * kRate, 0}, {20 * kRate, 0}}});
+        b.setCurve(t, {0, Strip::Pan, {{0, -.5f}, {30 * kRate, .5f}}});
+        const auto before = b.tracks()[0].curves;
+        const auto same = [&] { for (size_t i = 0; i < before.size(); ++i) for (int64_t f = 0; f < 32 * kRate; f += 4800) if (std::fabs(before[i].value(f) - b.tracks()[0].curve(before[i].fx, before[i].param)->value(f)) > 1e-3f) return false; return true; };
+        b.moveCurves(t, before, 9 * kRate + kRate / 2, 13 * kRate, 4 * kRate);
+        CHECK(near2(at(15), -12) && near2(at(14.5), -6) && at(11) > -.5f && near2(at(20), 0) && near2(at(2), before[0].value(2 * kRate)));
+        CHECK(std::fabs(b.tracks()[0].curve(0, Strip::Pan)->value(11 * kRate) - before[1].value(11 * kRate)) < 1e-4f);     // nothing drawn there: not moved
+        // Dragged on, and back: as if nothing had been done.
+        for (int k = -9; k <= 9; ++k) b.moveCurves(t, before, 9 * kRate + kRate / 2, 13 * kRate, k * kRate);
+        b.moveCurves(t, before, 9 * kRate + kRate / 2, 13 * kRate, 0);
+        CHECK(same() && b.tracks()[0].curve(0, Strip::Volume)->points.size() == 5);
+        // To the very start; and a copy leaves the first where it is.
+        b.moveCurves(t, before, 10 * kRate, 13 * kRate, -10 * kRate);
+        CHECK(near2(at(1), -12) && at(11) > -.5f);
+        b.moveCurves(t, before, 10 * kRate, 12 * kRate + 1, 2 * kRate + 1, true);
+        CHECK(near2(at(11), -12) && near2(at(13), -12) && near2(at(16), 0));
+        // All of it over the clip: it goes whole.
+        b.setCurve(t, {0, Strip::Volume, {{2 * kRate, -60}, {3 * kRate, 0}}});
+        b.moveCurves(t, b.tracks()[0].curves, 2 * kRate, 6 * kRate, 5 * kRate);
+        CHECK(near2(at(7), -60) && near2(at(7.5), -30) && near2(at(8), 0));
+        // Edited by hand after that: always in order, one value at a time.
+        for (const Curve& c : b.tracks()[0].curves) for (size_t i = 1; i < c.points.size(); ++i) CHECK(c.points[i].at > c.points[i - 1].at);
+    }
     {   // A file at 44.1 kHz comes in at the right pitch and level; written and read again the same.
         const auto p = std::filesystem::temp_directory_path() / u8"sectorrig-é.wav";
         const auto u = p.u8string();

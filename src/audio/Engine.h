@@ -365,7 +365,8 @@ private:
     AlbumStudio* m_album;                                  // a child; gone once the output is closed
     QString roundTripKey() const;
     int m_previewTail = 0;                                 // audio thread
-    std::atomic<qint64> m_recordedAt{-1};
+    static constexpr qint64 kNotYet = INT64_MIN;
+    std::atomic<qint64> m_recordedAt{kNotYet};             // may be below 0: before the first bar
     bool m_rendering = false;
     std::thread m_renderer;
     std::atomic<bool> m_renderCancel{false};

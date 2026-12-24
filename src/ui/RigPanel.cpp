@@ -188,6 +188,8 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     m_onto = new QComboBox;
     m_onto->setMinimumWidth(130);
     m_ontoLabel->setBuddy(m_onto);
+    m_count = new QCheckBox;
+    m_count->setChecked(QSettings().value(QStringLiteral("rig/countIn"), false).toBool());
     m_punch = new QCheckBox;
     m_firstBar = new QSpinBox;
     m_lastBar = new QSpinBox;
@@ -198,7 +200,7 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     rec->addWidget(m_ontoLabel);
     rec->addWidget(m_onto);
     rec->addSpacing(8);
-    for (QWidget* w : std::initializer_list<QWidget*>{m_along, m_punch, m_firstBar, m_toLabel, m_lastBar, m_again}) rec->addWidget(w);
+    for (QWidget* w : std::initializer_list<QWidget*>{m_along, m_count, m_punch, m_firstBar, m_toLabel, m_lastBar, m_again}) rec->addWidget(w);
     rec->addSpacing(8);
     rec->addWidget(m_state, 1);
     m_timing = new QToolButton;
@@ -226,6 +228,8 @@ RigPanel::RigPanel(Engine* engine, rt::rig::Instrument instrument, QWidget* pare
     connect(m_arrange, &QPushButton::clicked, this, [this] { m_view->arrange(m_scroll->viewport()->width()); emit changed(); });
     connect(m_presets, &QComboBox::activated, this, &RigPanel::openPreset);
     connect(m_record, &QPushButton::clicked, this, &RigPanel::toggleRecording);
+    connect(m_count, &QCheckBox::toggled, this, [](bool on) { QSettings().setValue(QStringLiteral("rig/countIn"), on); });
+    connect(m_along, &QCheckBox::toggled, this, &RigPanel::showState);
     connect(m_punch, &QCheckBox::toggled, this, [this](bool on) {
         if (on && !m_engine->arrange().hasPart()) partEdited();      // the bars shown
         showState();
@@ -268,6 +272,7 @@ void RigPanel::activate() {
     const QSettings s;
     m_filling = true;
     m_on->setChecked(s.value(QStringLiteral("rig/input"), false).toBool());
+    m_count->setChecked(s.value(QStringLiteral("rig/countIn"), false).toBool());
     m_channel->setCurrentIndex(std::clamp(s.value(key("channel"), 0).toInt(), 0, 2));
     m_gain->setValue(std::clamp(s.value(key("gain"), 0).toInt(), -20, 40));
     fillInputs();
@@ -329,6 +334,8 @@ void RigPanel::retranslate() {
     m_along->setToolTip(tr("The tracks already recorded (and the metronome, if it is on) play while you record. The recording goes to its track, at the playhead."));
     m_ontoLabel->setText(tr("for:"));
     m_onto->setToolTip(tr("The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track."));
+    m_count->setText(tr("Count-in"));
+    m_count->setToolTip(tr("One bar of metronome to get ready, then the recording begins at the playhead, even at the very start."));
     m_punch->setText(tr("Only bars"));
     m_punch->setToolTip(tr("Records a passage again: it plays from one bar before, what you play is kept between these bars, and it stops by itself. The part chosen on the ruler of the arrangements."));
     m_toLabel->setText(tr("to", "from bar 3 to bar 5"));
@@ -544,6 +551,7 @@ void RigPanel::showState() {
     m_record->setEnabled(m_engine->inputOpen() || on);
     QString t = m_message;
     m_along->setEnabled(!on && !punch);       // a passage has to be heard coming
+    m_count->setEnabled(!on && !punch && m_along->isChecked());
     m_onto->setEnabled(!on);
     m_punch->setEnabled(!on);
     m_again->setEnabled(punch);
@@ -552,7 +560,7 @@ void RigPanel::showState() {
     if (recording()) {
         const int s = static_cast<int>(m_engine->rigSeconds());
         const auto at = m_engine->arrange().position();
-        t = m_to && at < m_from ? tr("Get ready...") : tr("Recording %1").arg(QStringLiteral("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0')));
+        t = (m_to || m_counted) && at < m_from ? tr("Get ready...") + QStringLiteral("  %1").arg(static_cast<int>(std::ceil(static_cast<double>(m_from - at) / m_engine->arrange().frame(1)))) : tr("Recording %1").arg(QStringLiteral("%1:%2").arg(s / 60).arg(s % 60, 2, 10, QLatin1Char('0')));
         if (m_pass > 1) t += QStringLiteral("  (%1)").arg(m_pass);
     } else if (t.isEmpty() && m_on->isChecked())
         t = m_engine->inputOpen() ? tr("%1, buffer %2 ms").arg(m_engine->inputName()).arg(m_engine->latencyMs(), 0, 'f', 1)
@@ -574,7 +582,8 @@ void RigPanel::toggleRecording() {
     if (m_tunerButton) m_tunerButton->setChecked(false);   // heard again
     m_from = m_punch->isChecked() ? a.partFrom() : a.position();
     m_to = m_punch->isChecked() ? a.partTo() : 0;
-    if (m_to && a.playing()) {                // it has to stop before it goes back
+    m_counted = !m_to && m_along->isChecked() && m_count->isChecked();
+    if ((m_to || m_counted) && a.playing()) {                // it has to stop before it goes back
         a.stop();
         m_waiting = true;
         QTimer::singleShot(200, this, [this] { if (m_waiting) { m_waiting = false; beginPass(); } });
@@ -594,7 +603,8 @@ void RigPanel::beginPass() {
     ++m_pass;
     const bool along = m_to || m_along->isChecked();
     a.beginRecording(along ? m_track : 0, m_from, m_to ? m_to : INT64_MAX);
-    if (m_to) a.seek(std::max<int64_t>(0, m_from - std::llround(a.frame(a.beats()))));
+    // A bar to get ready: the music, and the metronome where there is none yet (before the first bar).
+    if (m_to || m_counted) a.seekBefore(m_from, std::llround(a.frame(a.beats())), m_counted ? m_from : std::min<int64_t>(0, m_from));
     if (along) a.play(); else a.stop();
     if (!m_engine->startRigRecording(m_file, base + QStringLiteral(" dry.flac"), error)) {
         a.endRecording();
@@ -616,7 +626,7 @@ void RigPanel::endPass(bool stopped) {
     a.endRecording();
     const auto back = [this, &a] { a.seek(m_startedAt); showState(); };
     if (length <= 0) return back();
-    if (m_to && reached < m_from + rt::arrange::kRate / 5) {   // stopped before the passage: nothing to keep
+    if ((m_to || m_counted) && reached < m_from + rt::arrange::kRate / 5) {   // stopped before the passage: nothing to keep
         QFile::remove(m_file);
         QFile::remove(m_file.chopped(5) + QStringLiteral(" dry.flac"));
         return back();
@@ -625,7 +635,7 @@ void RigPanel::endPass(bool stopped) {
     const qint64 began = m_engine->rigRecordedAt();
     const qint64 at = (along ? began - m_engine->roundTrip() : began) - m_engine->rig(m_instrument).latency();
     QString error;
-    const int id = m_engine->keepRecording(m_file, sourceOf(m_instrument), instrumentName(m_instrument), at, m_track, m_to ? m_from : 0, m_to ? m_to : INT64_MAX, error);
+    const int id = m_engine->keepRecording(m_file, sourceOf(m_instrument), instrumentName(m_instrument), at, m_track, m_to || m_counted ? m_from : 0, m_to ? m_to : INT64_MAX, error);
     if (const auto* t = a.take(id)) {
         m_track = t->track;                   // the next ones too
         QString track;

@@ -664,6 +664,10 @@ Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
         <translation>メトロノーム</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>オートメーションをクリップに追従(&amp;F)</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>スナップ</translation>
     </message>
@@ -2763,6 +2767,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>このテイクを入れるアレンジのトラック。既に音がある所では新しいテイクが鳴り、前のものはトラックのテイクに残ります。</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>カウントイン</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>準備のためにメトロノームを1小節鳴らしてから、再生位置で録音を始めます。先頭でも使えます。</translation>
     </message>
     <message>
         <source>Only bars</source>

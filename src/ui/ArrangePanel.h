@@ -88,7 +88,7 @@ private:
     std::vector<Knob*> m_masterKnobs;
     QSlider* m_masterFader;
     std::vector<Channel> m_channels;
-    class QAction *m_actPlay, *m_actStart, *m_actSplit, *m_actDuplicate, *m_actRemove, *m_actUndo, *m_actRedo, *m_actImport, *m_actExport, *m_actStems, *m_actGroup;
+    class QAction *m_actPlay, *m_actStart, *m_actSplit, *m_actDuplicate, *m_actRemove, *m_actUndo, *m_actRedo, *m_actFollow, *m_actImport, *m_actExport, *m_actStems, *m_actGroup;
     std::vector<int> m_built;                     // the tracks the desk shows, in order
     QTimer m_timer;
     bool m_filling = false;

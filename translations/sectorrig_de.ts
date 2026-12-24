@@ -664,6 +664,10 @@ Lautester Titel: %2 LUFS. Höchster True Peak: %3 dB.</translation>
         <translation>Metronom</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>&amp;Automation folgt den Clips</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>Einrasten</translation>
     </message>
@@ -2763,6 +2767,14 @@ Lautheit: %2 LUFS</translation>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>Die Spur des Arrangements, für die dieser Take ist. Wo sie schon etwas hat, hört man stattdessen den neuen; der alte bleibt unter den Takes der Spur.</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>Einzähler</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>Ein Takt Metronom zur Vorbereitung, dann beginnt die Aufnahme an der Abspielposition, auch ganz am Anfang.</translation>
     </message>
     <message>
         <source>Only bars</source>

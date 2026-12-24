@@ -664,6 +664,10 @@ Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
         <translation>Метроном</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>&amp;Автоматизация следует за клипами</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>Привязка</translation>
     </message>
@@ -2763,6 +2767,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>Дорожка аранжировки, для которой этот дубль. Где уже что-то есть, вместо него звучит новый; прежний остаётся среди дублей дорожки.</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>Отсчёт</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>Такт метронома на подготовку, затем запись начинается с курсора, даже в самом начале.</translation>
     </message>
     <message>
         <source>Only bars</source>

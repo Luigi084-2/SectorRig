@@ -139,6 +139,10 @@ public:
 
     // Automation. A curve without points is taken away.
     void setCurve(int track, Curve c);
+    // What moves by itself in [FROM, TO) of a track goes BY frames later, over what is there (COPY: it stays where it was
+    // too). BEFORE: the curves as they were, so that a clip can be dragged about without a trace. Curves without a point
+    // in this part do not change.
+    void moveCurves(int track, const std::vector<Curve>& before, int64_t from, int64_t to, int64_t by, bool copy = false);
     bool range(int track, int fx, int param, float& min, float& max) const;
     float knob(int track, int fx, int param) const;      // as it is now
     void setKnob(int track, int fx, int param, float value);
@@ -182,6 +186,9 @@ public:
     void stop();
     bool playing() const { return m_wanted.load(); }
     void seek(int64_t frame);
+    // A recording that needs time to get ready: from COUNT frames before FROM, below 0 if it must; the metronome is heard
+    // until TO, whether it is on or not.
+    void seekBefore(int64_t from, int64_t count, int64_t to);
     int64_t position() const { return m_shown.load(std::memory_order_relaxed); }
     void setCycle(bool on, int64_t from, int64_t to);
     void setClick(bool on, double bpm, int beatsPerBar);
@@ -229,7 +236,8 @@ private:
     float m_gate = 0;
     int m_tail = 0;
     std::atomic<bool> m_wanted{false};
-    std::atomic<int64_t> m_seek{-1}, m_shown{0}, m_cycleFrom{0}, m_cycleTo{0};
+    static constexpr int64_t kNoSeek = INT64_MIN;
+    std::atomic<int64_t> m_seek{kNoSeek}, m_shown{0}, m_countTo{INT64_MIN}, m_cycleFrom{0}, m_cycleTo{0};
     std::atomic<bool> m_cycle{false}, m_clickOn{false};
     std::atomic<double> m_bpm{100};
     std::atomic<int> m_beats{4};

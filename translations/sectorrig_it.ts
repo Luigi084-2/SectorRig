@@ -664,6 +664,10 @@ Brano più forte: %2 LUFS. Picco reale più alto: %3 dB.</translation>
         <translation>Metronomo</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>L'automazione se&amp;gue le clip</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>Aggancia</translation>
     </message>
@@ -2763,6 +2767,14 @@ Loudness: %2 LUFS</translation>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>La traccia dell'arrangiamento a cui è destinata la take. Dove c'è già qualcosa si sente la nuova; quella di prima resta tra le take della traccia.</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>Conteggio</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>Una battuta di metronomo per prepararsi, poi la registrazione comincia dalla testina, anche proprio all'inizio.</translation>
     </message>
     <message>
         <source>Only bars</source>

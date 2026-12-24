@@ -61,7 +61,7 @@ void Engine::onInput(const float* in, unsigned frames) {
     m_rigs[static_cast<size_t>(live)].process(m_dry.data(), m_wet.data(), frames);
     m_wetFrames = frames;
     if (m_rigRec.load(std::memory_order_acquire)) {
-        qint64 none = -1;
+        qint64 none = kNotYet;
         m_recordedAt.compare_exchange_strong(none, m_arrange.position());   // the first buffer: where it goes
         float block[3 * 64];
         for (unsigned at = 0; at < frames; at += 64) {
@@ -151,7 +151,7 @@ bool Engine::startRigRecording(const QString& wet, const QString& dry, QString& 
     std::vector<float> old(4096);
     while (m_rigRing.read(old.data(), old.size())) {}
     m_rigLost.store(false);
-    m_recordedAt.store(-1);
+    m_recordedAt.store(kNotYet);
     m_rigFile = std::move(f);
     m_rigDrain.setInterval(50);
     m_rigDrain.disconnect(this);

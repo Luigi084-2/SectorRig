@@ -58,7 +58,7 @@ private:
     bool m_mine = false;                    // the recording under way was started here
     RigView* m_view;
     class QScrollArea* m_scroll;
-    class QCheckBox *m_on, *m_along, *m_punch, *m_again;
+    class QCheckBox *m_on, *m_along, *m_count, *m_punch, *m_again;
     class QSpinBox *m_firstBar, *m_lastBar;
     class QLabel *m_ontoLabel, *m_toLabel;
     class QComboBox* m_onto;                // the track that gets the take
@@ -81,6 +81,7 @@ private:
     int m_ticks = 0;
     double m_shownLevel = 0;
     QString m_message, m_file;
+    bool m_counted = false;                         // a bar of metronome before it
     qint64 m_startedAt = 0, m_from = 0, m_to = 0;   // what the take is for, along the arrangement
     int m_track = 0;                        // chosen in m_onto when it began
     int m_pass = 0;                         // takes made in a row

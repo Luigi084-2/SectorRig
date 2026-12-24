@@ -664,6 +664,10 @@ Morceau le plus fort : %2 LUFS. Plus haute crête réelle : %3 dB.</translation>
         <translation>Métronome</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>L'automation s&amp;uit les clips</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>Aimanter</translation>
     </message>
@@ -2763,6 +2767,14 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>La piste de l'arrangement à qui cette prise est destinée. Là où elle a déjà quelque chose, on entend la nouvelle prise à la place ; l'ancienne reste parmi les prises de la piste.</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>Décompte</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>Une mesure de métronome pour se préparer, puis l'enregistrement commence à la tête de lecture, même tout au début.</translation>
     </message>
     <message>
         <source>Only bars</source>

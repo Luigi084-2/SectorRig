@@ -664,6 +664,10 @@ Tema más fuerte: %2 LUFS. Pico real más alto: %3 dB.</translation>
         <translation>Metrónomo</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>La automatización si&amp;gue a los clips</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>Ajustar</translation>
     </message>
@@ -2763,6 +2767,14 @@ Sonoridad: %2 LUFS</translation>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>La pista del arreglo a la que va esta toma. Donde ya hay algo, se oye la nueva en su lugar; la anterior queda entre las tomas de la pista.</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>Cuenta atrás</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>Un compás de metrónomo para prepararse; luego la grabación empieza en el cabezal, incluso al principio del todo.</translation>
     </message>
     <message>
         <source>Only bars</source>

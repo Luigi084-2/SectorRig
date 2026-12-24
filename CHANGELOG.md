@@ -3,6 +3,18 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.9 — 2026-12-25
+
+- *Count-in*, next to *With the arrangement*: a bar of metronome to get ready, then the recording begins at the playhead, even
+  at the very start of the song. / *Décompte*, à côté de *Avec l'arrangement* : une mesure de métronome pour se préparer, puis
+  l'enregistrement commence à la tête de lecture, même au tout début du morceau.
+- *Only bars* from bar 1: there is now a bar of metronome before it too. / *Seulement les mesures*, à partir de la mesure 1 :
+  il y a maintenant une mesure de métronome avant, là aussi.
+- A clip moved or duplicated on its track takes its automation with it (volume, effects...). *Arrangement* menu to turn it
+  off. / Un clip déplacé ou dupliqué sur sa piste emporte son automation. Menu *Arrangement* pour s'en passer.
+- macOS: the builds ask for the kind of Mac that GitHub does lend. / macOS : les compilations demandent le type de Mac que
+  GitHub prête vraiment.
+
 ## beta 0.8 — 2026-12-24
 
 - The loop of the keyboard and that of the guitar, the bass and the voice now play as one: started and stopped together,

@@ -664,6 +664,10 @@ Faixa mais alta: %2 LUFS. Maior pico real: %3 dB.</translation>
         <translation>Metrônomo</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>A automação se&amp;gue os clipes</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>Encaixar</translation>
     </message>
@@ -2763,6 +2767,14 @@ Intensidade: %2 LUFS</translation>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>A pista do arranjo para a qual é este take. Onde já há algo, ouve-se o novo no lugar; o anterior fica entre os takes da pista.</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>Contagem</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>Um compasso de metrônomo para se preparar; depois a gravação começa no cursor, mesmo bem no início.</translation>
     </message>
     <message>
         <source>Only bars</source>

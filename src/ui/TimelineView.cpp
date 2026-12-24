@@ -597,6 +597,12 @@ void TimelineView::drawTakes(QPainter& p, const Track& t, double top) {
     }
 }
 
+const std::vector<Curve>& TimelineView::curvesOf(int track) const {
+    static const std::vector<Curve> none;
+    for (const Track& t : m_arrange.tracks()) if (t.id == track) return t.curves;
+    return none;
+}
+
 void TimelineView::mousePressEvent(QMouseEvent* e) {
     if (e->button() != Qt::LeftButton && e->button() != Qt::RightButton) return;
     const Hit h = hit(e->position());
@@ -676,9 +682,14 @@ void TimelineView::mouseMoveEvent(QMouseEvent* e) {
         viewport()->update();
         return;
     }
-    if (!m_moved) { m_arrange.remember(); m_moved = true; }
     int track = 0;
     if (!clip(m_drag.clip, &track)) return;
+    if (!m_moved) {
+        m_arrange.remember();
+        m_moved = true;
+        m_curvesTrack = track;
+        m_curvesBefore = curvesOf(track);
+    }
     const auto by = static_cast<int64_t>((p.x() - m_from.x()) / m_scale);
     Clip c = m_before;
     const int64_t least = kRate / 50;
@@ -705,6 +716,8 @@ void TimelineView::mouseMoveEvent(QMouseEvent* e) {
     default: break;
     }
     m_arrange.setClip(track, c);
+    // On another track, its effects are not there to follow: the automation stays where it was.
+    if (m_drag.part == Body && m_follow) m_arrange.moveCurves(m_curvesTrack, m_curvesBefore, m_before.start, m_before.end(), track == m_curvesTrack ? c.start - m_before.start : 0);
     layoutBars();
     viewport()->update();
 }
@@ -828,8 +841,11 @@ void TimelineView::keyPressEvent(QKeyEvent* e) {
         const auto by = static_cast<int64_t>(m_snap ? m_arrange.frame(1) : kRate / 100.0);
         Clip n = *c;
         n.start = std::max<int64_t>(0, n.start + (e->key() == Qt::Key_Left ? -by : by));
+        const Clip was = *c;
+        const std::vector<Curve> curves = curvesOf(track);
         m_arrange.remember();
         m_arrange.setClip(track, n);
+        if (m_follow) m_arrange.moveCurves(track, curves, was.start, was.end(), n.start - was.start);
         emit edited();
     } else if (e->key() == Qt::Key_Plus) zoom(1.25);
     else if (e->key() == Qt::Key_Minus) zoom(.8);
@@ -851,8 +867,11 @@ void TimelineView::splitSelected() {
 void TimelineView::duplicateSelected() {
     int track = 0;
     if (!m_clip || !clip(m_clip, &track)) return;
+    const Clip was = *clip(m_clip);
+    const std::vector<Curve> curves = curvesOf(track);
     m_arrange.remember();
     m_clip = m_arrange.duplicateClip(track, m_clip);
+    if (m_follow) m_arrange.moveCurves(track, curves, was.start, was.end(), was.length, true);
     emit edited();
 }
 void TimelineView::removeSelected() {

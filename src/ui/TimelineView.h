@@ -24,6 +24,7 @@ public:
     void refresh();                       // tracks or clips changed
     void showPlayhead();                  // called while it plays
     void setSnap(bool on) { m_snap = on; }
+    void setFollow(bool on) { m_follow = on; }   // a clip moved or duplicated takes its automation with it
     void zoom(double by, int around = -1);
     void zoomToFit();
     int selectedClip() const { return m_clip; }
@@ -98,11 +99,14 @@ private:
 
     rt::arrange::Arrange& m_arrange;
     double m_scale = 100.0 / rt::arrange::kRate;   // pixels a frame
-    bool m_snap = true;
+    bool m_snap = true, m_follow = true;
     int m_clip = 0, m_track = 0;
     Hit m_drag;
     QPointF m_from;
     rt::arrange::Clip m_before;
+    std::vector<rt::arrange::Curve> m_curvesBefore;      // of the track the clip comes from
+    int m_curvesTrack = 0;
+    const std::vector<rt::arrange::Curve>& curvesOf(int track) const;
     bool m_moved = false;
     double m_headX = -1;
 };

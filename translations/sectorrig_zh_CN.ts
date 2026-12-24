@@ -664,6 +664,10 @@ Loudest song: %2 LUFS. Highest true peak: %3 dB.</source>
         <translation>节拍器</translation>
     </message>
     <message>
+        <source>Automation &amp;follows the clips</source>
+        <translation>自动化跟随片段(&amp;F)</translation>
+    </message>
+    <message>
         <source>Snap</source>
         <translation>吸附</translation>
     </message>
@@ -2763,6 +2767,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The track of the arrangement this take is for. Where it already has something, the new take is heard instead; the one before stays among the takes of the track.</source>
         <translation>此次录音所属的编曲音轨。若该处已有内容，则改为播放新版本；旧版本仍保留在该音轨的版本中。</translation>
+    </message>
+    <message>
+        <source>Count-in</source>
+        <translation>预备拍</translation>
+    </message>
+    <message>
+        <source>One bar of metronome to get ready, then the recording begins at the playhead, even at the very start.</source>
+        <translation>先响一小节节拍器做准备，然后从播放头开始录音，即使在最开头也可以。</translation>
     </message>
     <message>
         <source>Only bars</source>

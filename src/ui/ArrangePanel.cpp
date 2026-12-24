@@ -175,6 +175,12 @@ ArrangePanel::ArrangePanel(Engine* engine, QWidget* parent) : QWidget(parent), m
     m_actRemove = m_menu->addAction(QString(), m_view, &TimelineView::removeSelected);
     m_actRemove->setShortcut(QKeySequence::Delete);
     m_menu->addSeparator();
+    m_actFollow = m_menu->addAction(QString());
+    m_actFollow->setCheckable(true);
+    m_actFollow->setChecked(QSettings().value(QStringLiteral("arrange/follow"), true).toBool());
+    m_view->setFollow(m_actFollow->isChecked());
+    connect(m_actFollow, &QAction::toggled, this, [this](bool on) { m_view->setFollow(on); QSettings().setValue(QStringLiteral("arrange/follow"), on); });
+    m_menu->addSeparator();
     m_actImport = m_menu->addAction(QString(), this, &ArrangePanel::askImport);
     m_actImport->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_I));
     m_actExport = m_menu->addAction(QString(), this, &ArrangePanel::exportMix);
@@ -250,6 +256,7 @@ void ArrangePanel::retranslate() {
     m_beats->setSuffix(tr(" beats/bar"));
     m_beats->setAccessibleName(tr("Beats in a bar"));
     m_click->setText(tr("Metronome"));
+    m_actFollow->setText(tr("Automation &follows the clips"));
     m_snap->setText(tr("Snap"));
     m_snap->setToolTip(tr("Clips and the playhead go to the nearest beat (hold Alt: they do not)."));
     m_cycle->setText(tr("Repeat"));
@@ -532,7 +539,8 @@ void ArrangePanel::tick() {
     m_fx->tick();
     m_view->showPlayhead();
     showState();
-    const double s = static_cast<double>(m_arrange.position()) / kRate, beat = static_cast<double>(m_arrange.position()) / m_arrange.frame(1);
+    const auto now = static_cast<double>(std::max<int64_t>(0, m_arrange.position()));      // below 0 during a count-in
+    const double s = now / kRate, beat = now / m_arrange.frame(1);
     const int beats = m_arrange.beats();
     m_time->setText(QStringLiteral("%1:%2   %3.%4").arg(static_cast<int>(s) / 60, 2, 10, QLatin1Char('0')).arg(std::floor(std::fmod(s, 60) * 10) / 10, 4, 'f', 1, QLatin1Char('0'))
                         .arg(static_cast<int>(beat) / beats + 1).arg(static_cast<int>(beat) % beats + 1));

@@ -405,6 +405,55 @@ void Arrange::setCurve(int track, Curve c) {
     publish();
 }
 
+void Arrange::moveCurves(int track, const std::vector<Curve>& before, int64_t from, int64_t to, int64_t by, bool copy) {
+    Track* t = find(track);
+    if (!t) return;
+    const auto put = [](std::vector<Point>& p, int64_t at, float v) {
+        p.insert(std::upper_bound(p.begin(), p.end(), at, [](int64_t f, const Point& q) { return f < q.at; }), Point{at, v});
+    };
+    for (const Curve& c : before) {
+        const auto inside = [&](const Point& p) { return p.at >= from && p.at < to; };
+        if (std::none_of(c.points.begin(), c.points.end(), inside)) continue;
+        // Takes the points of [A, B) out; the rest of the curve does not move.
+        const auto cut = [&put](Curve o, int64_t a, int64_t b) {
+            const float left = o.value(a - 1), right = o.value(b);
+            std::erase_if(o.points, [&](const Point& p) { return p.at >= a && p.at < b; });
+            if (o.points.empty()) return o;
+            if (o.points.front().at < a && std::fabs(o.value(a - 1) - left) > 1e-4f) put(o.points, a - 1, left);
+            if (o.points.back().at >= b && std::fabs(o.value(b) - right) > 1e-4f) put(o.points, b, right);
+            return o;
+        };
+        Curve piece;                                 // what goes with the clip, its ends included
+        piece.points.push_back({from, c.value(from)});
+        for (const Point& p : c.points) if (p.at > from && p.at < to) piece.points.push_back(p);
+        piece.points.push_back({to - 1, c.value(to - 1)});
+        Curve n = c;
+        if (by != 0) {
+            if (!copy) n = cut(n, from, to);
+            const int64_t a = std::max<int64_t>(0, from + by), b = to + by;
+            const bool had = !n.points.empty();
+            const float left = had ? n.value(a - 1) : 0, right = had ? n.value(b) : 0;
+            n = cut(n, a, b);
+            // Whole on each side, then the piece.
+            if (had && a > 0) { std::erase_if(n.points, [&](const Point& p) { return p.at == a - 1; }); put(n.points, a - 1, left); }
+            if (had) { std::erase_if(n.points, [&](const Point& p) { return p.at == b; }); put(n.points, b, right); }
+            for (const Point& p : piece.points) if (p.at + by >= 0) put(n.points, p.at + by, p.value);
+            // Points that say nothing: on the line between their neighbours.
+            for (size_t i = 1; i + 1 < n.points.size();) {
+                const Point &p = n.points[i - 1], &q = n.points[i], &r = n.points[i + 1];
+                const double w = r.at > p.at ? static_cast<double>(q.at - p.at) / static_cast<double>(r.at - p.at) : 0;
+                const bool added = q.at == a - 1 || q.at == b || q.at == a || q.at == b - 1 || q.at == from - 1 || q.at == to;
+                if (added && r.at > p.at && std::fabs(p.value + (r.value - p.value) * w - q.value) < 1e-3) n.points.erase(n.points.begin() + static_cast<std::ptrdiff_t>(i)); else ++i;
+            }
+            while (n.points.size() > 1 && n.points.front().value == n.points[1].value && (n.points.front().at == a || n.points.front().at == a - 1)) n.points.erase(n.points.begin());
+            while (n.points.size() > 1 && n.points.back().value == n.points[n.points.size() - 2].value && (n.points.back().at == b || n.points.back().at == b - 1)) n.points.pop_back();
+        }
+        for (Curve& k : t->curves) if (k.fx == c.fx && k.param == c.param) k.points = n.points;
+        if (!m_wanted.load()) setKnob(track, c.fx, c.param, n.value(position()));
+    }
+    publish();
+}
+
 void Arrange::setHeld(const Hand& h, bool on) {
     const Track* t = seen(h.track);
     if (!t) return;
@@ -781,7 +830,8 @@ bool Arrange::redo() {
 
 void Arrange::play() { m_wanted.store(true); }
 void Arrange::stop() { m_wanted.store(false); }
-void Arrange::seek(int64_t f) { f = std::max<int64_t>(0, f); m_seek.store(f); m_shown.store(f); }
+void Arrange::seek(int64_t f) { f = std::max<int64_t>(0, f); m_countTo.store(INT64_MIN); m_seek.store(f); m_shown.store(f); }
+void Arrange::seekBefore(int64_t from, int64_t count, int64_t to) { m_countTo.store(to); m_seek.store(from - count); m_shown.store(from - count); }
 void Arrange::setCycle(bool on, int64_t from, int64_t to) { m_cycleFrom.store(from); m_cycleTo.store(to); m_cycle.store(on && to > from + kRate / 10); }
 void Arrange::setClick(bool on, double bpm, int beats) { m_bpm.store(std::clamp(bpm, 20.0, 400.0)); m_beats.store(std::max(1, beats)); m_clickOn.store(on); }
 
@@ -800,12 +850,12 @@ void Arrange::render(float* out, unsigned frames) {
         const bool wanted = m_wanted.load(std::memory_order_relaxed);
         // A jump waits for the sound to have faded; the end of the cycle is a jump.
         if (m_gate <= 0) {
-            const int64_t s = m_seek.exchange(-1);
-            if (s >= 0) m_at = s;
+            const int64_t s = m_seek.exchange(kNoSeek);
+            if (s != kNoSeek) m_at = s;
         }
-        const bool jumping = m_seek.load(std::memory_order_relaxed) >= 0;
+        const bool jumping = m_seek.load(std::memory_order_relaxed) != kNoSeek;
         if (wanted && !jumping && m_cycle.load(std::memory_order_relaxed) && !m_recording.load(std::memory_order_relaxed) && m_at + 240 >= m_cycleTo.load() && m_at < m_cycleTo.load() + n) {
-            int64_t none = -1;
+            int64_t none = kNoSeek;
             m_seek.compare_exchange_strong(none, m_cycleFrom.load());
         }
         for (int i = 0; i < n; ++i) { m_gate = std::clamp(m_gate + (wanted && !jumping ? .005f : -.005f), 0.0f, 1.0f); gate[i] = m_gate; }
@@ -823,14 +873,17 @@ void Arrange::render(float* out, unsigned frames) {
         if (pl > m_master.peakL.load(std::memory_order_relaxed)) m_master.peakL.store(pl, std::memory_order_relaxed);
         if (pr > m_master.peakR.load(std::memory_order_relaxed)) m_master.peakR.store(pr, std::memory_order_relaxed);
         if (running) {
-            if (m_clickOn.load(std::memory_order_relaxed) && wanted) {
+            const bool click = m_clickOn.load(std::memory_order_relaxed);
+            const int64_t counted = m_countTo.load(std::memory_order_relaxed);
+            if ((click || m_at < counted) && wanted) {
                 const double beat = kRate * 60.0 / m_bpm.load(std::memory_order_relaxed);
                 for (int i = 0; i < n; ++i) {
                     const int64_t t = m_at + i;
-                    const auto b = static_cast<int64_t>(static_cast<double>(t) / beat);
+                    if (!click && t >= counted) break;
+                    const auto b = static_cast<int64_t>(std::floor(static_cast<double>(t) / beat + 1e-9));
                     const double in = static_cast<double>(t) - static_cast<double>(b) * beat;
                     if (in > 2400) continue;
-                    const bool first = b % m_beats.load(std::memory_order_relaxed) == 0;
+                    const bool first = b % m_beats.load(std::memory_order_relaxed) == 0;     // below 0 too
                     const float v = gate[i] * .28f * static_cast<float>(std::exp(-in / 420) * std::sin(2 * rig::kPi * (first ? 1760 : 1175) * in / kRate));
                     o[2 * i] += v;
                     o[2 * i + 1] += v;

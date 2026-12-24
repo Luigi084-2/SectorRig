@@ -173,14 +173,15 @@ jobs:
       matrix:
         include:
           - arch: arm64
-            runner: macos-15
-            other: macos-26
+            runner: macos-26
+            other: macos-15
             triplet: arm64-osx-sectorrig
           - arch: x86_64
-            runner: macos-15-intel
+            runner: macos-26-intel
             other: macos-26-intel
             triplet: x64-osx-sectorrig
     # GitHub manque de Mac : un essai sur deux (relance) en demande un d'une autre version. Même cible : macOS 14.4.
+    # Intel : seules des machines macos-26-intel ont répondu jusqu'ici (décembre 2026), on ne demande plus qu'elles.
     runs-on: ${{ contains(fromJSON('["2","4","6","8","10","12","14","16","18","20","22","24","26","28","30","32","34","36","38","40","42","44","46","48","50"]'), github.run_attempt) && matrix.other || matrix.runner }}
     timeout-minutes: 300
     env:
