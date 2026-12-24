@@ -47,43 +47,48 @@ private:
     int m_count = 0;
 };
 
-// The highest the wave goes between the samples too, four points for each (BS.1770-4, annex 2; a longer filter).
+// The highest the wave goes between the samples too: eight points for each, by a filter long enough for the highest
+// notes a cymbal has (BS.1770-4 asks for four, with a shorter one, and misses up to 0.8 dB there).
 class PeakBetween {
 public:
-    static constexpr int kTaps = 16, kDelay = kTaps / 2;
+    static constexpr int kTaps = 64, kDelay = kTaps / 2;
     // The highest near the frame given kDelay calls before.
     float run(float x) {
         m_i = (m_i + kTaps - 1) % kTaps;
         m_x[static_cast<size_t>(m_i)] = m_x[static_cast<size_t>(m_i + kTaps)] = x;
         const float* z = &m_x[static_cast<size_t>(m_i)];
-        float p = std::fabs(z[kDelay]);
-        for (const auto& h : table()) {
-            float s = 0;
-            for (int k = 0; k < kTaps; ++k) s += h[static_cast<size_t>(k)] * z[k];
-            p = std::max(p, std::fabs(s));
-        }
-        return p;
+        float s[kPoints]{};
+        const Table& h = *m_table;
+        for (size_t k = 0; k < kTaps; k += 8)              // the eight points side by side: what processors do well
+            for (size_t p = 0; p < kPoints; ++p)
+                s[p] += (h[k][p] * z[k] + h[k + 1][p] * z[k + 1]) + (h[k + 2][p] * z[k + 2] + h[k + 3][p] * z[k + 3])
+                      + ((h[k + 4][p] * z[k + 4] + h[k + 5][p] * z[k + 5]) + (h[k + 6][p] * z[k + 6] + h[k + 7][p] * z[k + 7]));
+        float top = 0;
+        for (float v : s) top = std::max(top, std::fabs(v));
+        return top;
     }
 private:
-    using Table = std::array<std::array<float, kTaps>, 3>;
+    static constexpr int kPoints = 8;
+    using Table = std::array<std::array<float, kPoints>, kTaps>;
     static const Table& table() {
         static const Table t = [] {
             Table h{};
             const auto bessel = [](double x) { double s = 1, u = 1; for (int k = 1; k < 30; ++k) { u *= (x / (2 * k)) * (x / (2 * k)); s += u; } return s; };
-            for (int p = 0; p < 3; ++p) {
+            for (int p = 0; p < kPoints; ++p) {
                 double sum = 0;
                 double c[kTaps];
                 for (int k = 0; k < kTaps; ++k) {
-                    const double d = k - kDelay + (p + 1) / 4.0, w = 1 - (d / kDelay) * (d / kDelay);
-                    c[k] = std::sin(rig::kPi * d) / (rig::kPi * d) * (w > 0 ? bessel(5 * std::sqrt(w)) / bessel(5) : 0);
+                    const double d = k - kDelay + static_cast<double>(p) / kPoints, w = 1 - (d / kDelay) * (d / kDelay);
+                    c[k] = (std::fabs(d) < 1e-9 ? 1 : std::sin(rig::kPi * d) / (rig::kPi * d)) * (w > 0 ? bessel(5 * std::sqrt(w)) / bessel(5) : 0);
                     sum += c[k];
                 }
-                for (int k = 0; k < kTaps; ++k) h[static_cast<size_t>(p)][static_cast<size_t>(k)] = static_cast<float>(c[k] / sum);
+                for (int k = 0; k < kTaps; ++k) h[static_cast<size_t>(k)][static_cast<size_t>(p)] = static_cast<float>(c[k] / sum);
             }
             return h;
         }();
         return t;
     }
+    const Table* m_table = &table();                       // made before any sound
     std::array<float, 2 * kTaps> m_x{};
     int m_i = 0;
 };

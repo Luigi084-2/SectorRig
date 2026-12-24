@@ -29,9 +29,10 @@ constexpr double kPi = 3.14159265358979323846;
 double db(double x) { return 20 * std::log10(std::fabs(x) + 1e-15); }
 
 // Music of a kind: a beat, a bass, chords and a hiss, with a quiet beginning.
-std::vector<float> music(double seconds, float level, unsigned seed) {
+std::vector<float> music(double seconds, float level, unsigned seed, float breath = .04f) {
     std::mt19937 g(seed);
-    std::normal_distribution<float> hiss(0, 1);
+    // Not std::normal_distribution: each system has its own, and the sound would not be the same everywhere.
+    const auto hiss = [](std::mt19937& r) { float s = 0; for (int k = 0; k < 12; ++k) s += static_cast<float>(r() >> 8) / 16777216.0f; return s - 6; };
     std::vector<float> x;
     const auto n = static_cast<size_t>(seconds * kRate);
     x.reserve(2 * n);
@@ -39,7 +40,7 @@ std::vector<float> music(double seconds, float level, unsigned seed) {
         const double t = static_cast<double>(i) / kRate, beat = std::fmod(t, .5);
         const double kick = .8 * std::exp(-beat * 18) * std::sin(2 * kPi * (50 + 80 * std::exp(-beat * 40)) * beat);
         const double bass = .3 * std::sin(2 * kPi * 73.4 * t), pad = .08 * (std::sin(2 * kPi * 440 * t) + std::sin(2 * kPi * 554.4 * t + 1) + std::sin(2 * kPi * 659.3 * t + 2));
-        const float air = .04f * hiss(g) * static_cast<float>(std::exp(-std::fmod(t, .25) * 20));
+        const float air = breath * hiss(g) * static_cast<float>(std::exp(-std::fmod(t, .25) * 20));
         const double rise = std::min(1.0, .3 + t / 3);
         x.push_back(level * static_cast<float>(rise * (kick + bass + pad * 1.3 + air)));
         x.push_back(level * static_cast<float>(rise * (kick + bass + pad * .7 - air)));
@@ -82,15 +83,13 @@ int main() {
     {   // The limiter: the wave between the samples stays under the ceiling, what is under it is left alone.
         std::vector<float> x;
         for (int i = 0; i < kRate; ++i) { const float v = static_cast<float>(std::sin(kPi / 2 * i + kPi / 4)) * (i > 24000 ? 1.6f : .5f); x.push_back(v); x.push_back(-v); }   // samples at .707 of the wave
-        const auto loud = music(3, 2.5f, 5);
-        for (const auto& in : {x, loud}) {
+        for (const auto& in : {x, music(3, 2.5f, 5), music(2, 5, 6, .12f), music(2, 2.5f, 7, .3f), music(2, 5, 8, .3f)}) {      // the last ones: far more hiss than any cymbal
             Limiter l;
             std::vector<float> o = in;
             for (size_t i = 0; i + 1 < o.size(); i += 2) l.run(o[i], o[i + 1], rt::rig::dbToGain(-1));
             const double top = db(truePeak(o, 0, o.size() / 2));
             std::printf("limiter at -1: true peak %.2f dB\n", top);
-            CHECK(top < -.93 && top > -1.3);
-            if (&in == &loud) continue;
+            CHECK(top < -.99 && top > -1.3);
         }
         Limiter l;
         std::vector<float> o = x;
@@ -209,7 +208,7 @@ int main() {
     for (int i = 0; i < 3; ++i) {
         const Song& s = a.songs()[static_cast<size_t>(i)];
         std::printf("song %d: mix %.1f LUFS, master %.2f (wanted %.2f), true peak %.2f, limited %.1f dB\n", i + 1, s.lufs, s.masterLufs, a.wanted(i), s.peak, s.limited);
-        CHECK(s.measured && std::fabs(s.masterLufs - a.wanted(i)) < .15 && s.peak < -.9);
+        CHECK(s.measured && std::fabs(s.masterLufs - a.wanted(i)) < .15 && s.peak < -.98);
     }
     // Written whole: the same loudness, song by song; the ceiling; the length.
     std::vector<float> out;
@@ -219,7 +218,7 @@ int main() {
         const std::vector<float> part(out.begin() + 2 * a.start(i), out.begin() + 2 * a.end(i));
         CHECK(std::fabs(Arrange::loudness(part) - a.wanted(i)) < .3);
     }
-    CHECK(db(truePeak(out, 0, out.size() / 2)) < -.9);
+    CHECK(db(truePeak(out, 0, out.size() / 2)) < -.98);
     for (int64_t i = a.end(0) + 4800; i < a.start(1); ++i) if (std::fabs(out[static_cast<size_t>(2 * i)]) > 1e-4f) { CHECK(!"the gap is silent"); break; }
     {   // Heard: the same sound as written.
         desk.seek(0);
@@ -244,7 +243,7 @@ int main() {
     a.setLevels(-9, 0, -1);
     CHECK(!a.songs()[0].measured && a.wanted(1) == -9);
     measure();
-    CHECK(std::fabs(a.songs()[1].masterLufs + 9) < .4 && a.songs()[1].limited > .5 && a.songs()[1].peak < -.9);
+    CHECK(std::fabs(a.songs()[1].masterLufs + 9) < .4 && a.songs()[1].limited > .5 && a.songs()[1].peak < -.98);
     // Moved, over one another, by hand.
     a.move(ids[2], -2);
     CHECK(a.songs()[0].id == ids[2] && a.songs()[0].measured);

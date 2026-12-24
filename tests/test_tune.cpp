@@ -72,7 +72,7 @@ static double band(const std::vector<float>& x, double from, double to) {
     const size_t a = x.size() / 3, n = 16384;
     for (double f = from; f < to; f += 25) {
         std::complex<double> z;
-        for (size_t i = 0; i < n; ++i) z += std::polar(x[a + i] * (.5 - .5 * std::cos(2 * kPi * i / n)), -2 * kPi * f * i / kRate);
+        for (size_t i = 0; i < n; ++i) z += x[a + i] * (.5 - .5 * std::cos(2 * kPi * i / n)) * std::polar(1.0, -2 * kPi * f * i / kRate);   // a negative length is not allowed there
         s += std::norm(z);
     }
     return 10 * std::log10(s + 1e-12);
