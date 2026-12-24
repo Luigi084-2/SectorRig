@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
-project(SectorRig VERSION 0.7.0 LANGUAGES C CXX)
+project(SectorRig VERSION 0.8.0 LANGUAGES C CXX)
 # Label shown to the user (title, About, installer, file names). Raise both lines for each release.
-set(SECTORRIG_VERSION_LABEL "beta 0.7")
+set(SECTORRIG_VERSION_LABEL "beta 0.8")
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -394,6 +394,9 @@ add_test(NAME test_tune COMMAND test_tune)
 add_executable(test_audioloop tests/test_audioloop.cpp)
 target_link_libraries(test_audioloop PRIVATE rt_arrange Threads::Threads)
 add_test(NAME test_audioloop COMMAND test_audioloop)
+add_executable(test_together tests/test_together.cpp)
+target_link_libraries(test_together PRIVATE rt_arrange rt_audio_core Threads::Threads)
+add_test(NAME test_together COMMAND test_together)
 
 add_executable(test_arrange tests/test_arrange.cpp)
 target_link_libraries(test_arrange PRIVATE rt_arrange ${SECTORRIG_SNDFILE} Threads::Threads)

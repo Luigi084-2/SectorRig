@@ -48,19 +48,22 @@ bool parseRelease(const QByteArray& json, Platform platform, ReleaseInfo& out, Q
     for (const QJsonValue& a : o.value(QStringLiteral("assets")).toArray()) {
         const QJsonObject ao = a.toObject();
         const QString name = ao.value(QStringLiteral("name")).toString();
-        bool match = false;
+        bool match = false, instead = false;       // INSTEAD: while the right one is missing
         switch (platform) {
         case Platform::Windows:
             match = name.startsWith(QStringLiteral("SectorRig-Setup-"), Qt::CaseInsensitive) && name.endsWith(QStringLiteral(".exe"), Qt::CaseInsensitive);
             break;
         case Platform::Linux: match = name.endsWith(QStringLiteral("-x86_64.AppImage")); break;
-        case Platform::MacOS: match = name.endsWith(QStringLiteral("-macos-universal.dmg"), Qt::CaseInsensitive); break;
+        case Platform::MacOS:
+            instead = name.endsWith(QStringLiteral("-macos-intel.dmg"), Qt::CaseInsensitive);     // Rosetta 2 runs it too
+            match = instead || name.endsWith(QStringLiteral("-macos-universal.dmg"), Qt::CaseInsensitive);
+            break;
         }
-        if (!match) continue;
+        if (!match || (instead && !r.assetName.isEmpty())) continue;
         r.assetName = name;
         r.assetUrl = ao.value(QStringLiteral("browser_download_url")).toString();
         r.assetSize = static_cast<qint64>(ao.value(QStringLiteral("size")).toDouble());
-        break;
+        if (!instead) break;
     }
     out = r;
     return true;

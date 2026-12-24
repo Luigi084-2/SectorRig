@@ -1111,6 +1111,14 @@ Loudness: %2 LUFS</source>
         <translation>按 Rec 后，等您开始演奏才录音。</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>与键盘同步</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>两个循环协同：一起开始和停止，新循环按已有循环的小节或圈数录制。</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>循环 → 编曲</translation>
     </message>
@@ -1812,6 +1820,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>按小节的循环播放时每拍一声</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>与乐器同步(&amp;I)</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>两个循环协同：一起开始和停止，新循环按已有循环的小节或圈数录制。</translation>
     </message>
     <message>
         <source>Recording to a file</source>

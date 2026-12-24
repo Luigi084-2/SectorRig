@@ -1111,6 +1111,14 @@ Loudness: %2 LUFS</source>
         <translation>Rec の後、演奏が始まるまで録音を待ちます。</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>キーボードと一緒に</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>2つのループを連動：同時に開始・停止し、新しいループは既にあるループの小節や周回に合わせて作られます。</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>ループ → アレンジ</translation>
     </message>
@@ -1812,6 +1820,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>小節単位のループの再生中、毎拍クリック</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>楽器と一緒に(&amp;I)</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>2つのループを連動：同時に開始・停止し、新しいループは既にあるループの小節や周回に合わせて作られます。</translation>
     </message>
     <message>
         <source>Recording to a file</source>

@@ -227,6 +227,16 @@ jobs:
           key: vcpkg-${{ matrix.triplet }}-${{ env.VCPKG_COMMIT }}-${{ hashFiles('triplets/*.cmake') }}-${{ github.run_id }}
       - name: Compilation, tests, application autonome (auto-test inclus)
         run: ./package_macos.sh ${{ matrix.arch }}
+      # Sans attendre le Mac Apple Silicon, que GitHub ne prête presque jamais : la version Intel a sa propre image.
+      - name: Image disque Intel
+        if: ${{ matrix.arch == 'x86_64' }}
+        run: ./package_macos_dmg.sh dist/macos-x86_64/SectorRig.app intel
+      - uses: actions/upload-artifact@v6
+        if: ${{ matrix.arch == 'x86_64' }}
+        with:
+          name: sectorrig-dmg-intel
+          path: dist/SectorRig-*-macos-intel.dmg
+          if-no-files-found: error
       - name: Journaux vcpkg (en cas d'échec)
         if: failure()
         run: find "$VCPKG_ROOT/buildtrees" -name '*-err.log' -size +0 -exec sh -c 'echo "=== $1"; tail -n 60 "$1"' _ {} \; || true
@@ -275,7 +285,7 @@ jobs:
       - name: Fichiers publiés
         # Les deux applications macOS mono-architecture servent seulement à fabriquer l'universelle.
         run: |
-          rm -f artefacts/SectorRig-arm64.app.tar.gz artefacts/SectorRig-x86_64.app.tar.gz
+          rm -f artefacts/SectorRig-arm64.app.tar.gz artefacts/SectorRig-x86_64.app.tar.gz artefacts/*.dmg
       - name: Liste
         run: ls -l artefacts
       - name: Publier la version
@@ -286,7 +296,7 @@ jobs:
         run: |
           # Notes : section correspondante du CHANGELOG (de « ## <label> » à la section suivante).
           awk -v l="## $LABEL" 'index($0,l)==1{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > notes.md
-          printf '\n---\nWindows: SectorRig-Setup-*.exe - Linux: *.AppImage - macOS: *-macos-universal.dmg\n' >> notes.md
+          printf '\n---\nWindows: SectorRig-Setup-*.exe - Linux: *.AppImage - macOS: *.dmg (intel: also on Apple Silicon, with Rosetta 2)\n' >> notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             # Version déjà publiée (relance de la compilation) : fichiers et texte remplacés.
             gh release upload "$TAG" artefacts/* --clobber
@@ -317,4 +327,34 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: gh release upload "$TAG" artefacts/*.dmg --clobber
+        # L'image Intel publiée en attendant n'a plus de raison d'être.
+        run: |
+          gh release upload "$TAG" artefacts/*.dmg --clobber
+          for old in $(gh release view "$TAG" --json assets --jq '.assets[].name | select(endswith("-macos-intel.dmg"))'); do gh release delete-asset "$TAG" "$old" --yes; done
+
+  release-macos-intel:
+    name: Publication (macOS Intel)
+    needs: [version, macos, release]
+    concurrency:
+      group: sectorrig-publication
+      cancel-in-progress: false
+    # Même si l'autre architecture n'a pas eu de Mac (« macos » est alors annulé dans son ensemble).
+    if: ${{ always() && needs.release.result == 'success' && needs.macos.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: sectorrig-dmg-intel
+          path: artefacts
+          merge-multiple: true
+      - name: Ajouter l'image Intel à la version, tant que l'universelle n'y est pas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          shopt -s nullglob
+          files=(artefacts/*-macos-intel.dmg)
+          if [ ${#files[@]} -eq 0 ]; then echo "Pas encore d'image Intel."; exit 0; fi
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -q -- '-macos-universal.dmg$'; then echo "L'universelle est publiée."; exit 0; fi
+          gh release upload "$TAG" "${files[@]}" --clobber

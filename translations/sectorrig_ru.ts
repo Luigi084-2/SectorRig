@@ -1111,6 +1111,14 @@ Loudness: %2 LUFS</source>
         <translation>После Rec запись ждёт, пока вы заиграете.</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>Вместе с клавиатурой</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Одна петля вместе с другой: они запускаются и останавливаются вместе, а новая строится по тактам или оборотам уже имеющейся.</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>Луп → аранжировка</translation>
     </message>
@@ -1812,6 +1820,14 @@ Loudness: %2 LUFS</source>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>Щелчок на каждую долю, пока играет луп в тактах</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>Вместе с &amp;инструментами</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Одна петля вместе с другой: они запускаются и останавливаются вместе, а новая строится по тактам или оборотам уже имеющейся.</translation>
     </message>
     <message>
         <source>Recording to a file</source>

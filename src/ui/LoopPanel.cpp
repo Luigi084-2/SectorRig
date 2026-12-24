@@ -74,12 +74,14 @@ LoopPanel::LoopPanel(Engine* engine, QWidget* parent) : QWidget(parent), m_engin
     m_tempoLabel->setBuddy(m_tempo);
     m_bars = new QComboBox;
     m_metronome = new QCheckBox;
+    m_together = new QCheckBox;
     row->addWidget(m_modeLabel);
     row->addWidget(m_mode);
     row->addWidget(m_tempoLabel);
     row->addWidget(m_tempo);
     row->addWidget(m_bars);
     row->addWidget(m_metronome);
+    row->addWidget(m_together);
     row->addStretch(1);
     lay->addLayout(row);
 
@@ -123,6 +125,9 @@ LoopPanel::LoopPanel(Engine* engine, QWidget* parent) : QWidget(parent), m_engin
     connect(m_mode, &QComboBox::currentIndexChanged, this, &LoopPanel::gridEdited);
     connect(m_tempo, &QSpinBox::valueChanged, this, &LoopPanel::gridEdited);
     connect(m_bars, &QComboBox::currentIndexChanged, this, &LoopPanel::gridEdited);
+    connect(m_together, &QCheckBox::toggled, this, [this](bool on) {
+        if (!m_updating) m_engine->setLoopsTogether(on);
+    });
     connect(m_metronome, &QCheckBox::toggled, this, [this](bool on) {
         if (!m_updating) m_engine->setMetronome(on);
     });
@@ -190,6 +195,8 @@ void LoopPanel::retranslate() {
     for (int b : kBarChoices) m_bars->addItem(b == 1 ? tr("1 bar") : tr("%1 bars").arg(b));
     m_metronome->setText(tr("&Metronome"));
     m_metronome->setToolTip(tr("A click on every beat while a loop in bars plays"));
+    m_together->setText(tr("With the &instruments"));
+    m_together->setToolTip(tr("One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there."));
     m_takeBox->setTitle(tr("Recording to a file"));
     m_take->setToolTip(tr("Records everything you play (keys, pads and loop) until you click again (Ctrl+R)"));
     m_exportTake->setText(tr("Export the recording..."));
@@ -397,6 +404,7 @@ void LoopPanel::refresh() {
     for (int i = 0; i < static_cast<int>(std::size(kBarChoices)); ++i)
         if (kBarChoices[i] == g.barCount) m_bars->setCurrentIndex(i);
     m_metronome->setChecked(lp.metronome());
+    m_together->setChecked(m_engine->loopsTogether());
     m_updating = false;
     m_mode->setEnabled(empty);
     m_tempo->setEnabled(empty && g.bars);

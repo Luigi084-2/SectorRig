@@ -1111,6 +1111,14 @@ Lautheit: %2 LUFS</translation>
         <translation>Nach Rec wartet die Aufnahme, bis Sie spielen.</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>Mit dem Keyboard</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Eine Schleife mit der anderen: Sie starten und stoppen gemeinsam, und eine neue richtet sich nach den Takten oder Runden der vorhandenen.</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>Loop → Arrangement</translation>
     </message>
@@ -1812,6 +1820,14 @@ Lautheit: %2 LUFS</translation>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>Ein Klick auf jeden Schlag, während ein Loop in Takten spielt</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>Mit den &amp;Instrumenten</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Eine Schleife mit der anderen: Sie starten und stoppen gemeinsam, und eine neue richtet sich nach den Takten oder Runden der vorhandenen.</translation>
     </message>
     <message>
         <source>Recording to a file</source>

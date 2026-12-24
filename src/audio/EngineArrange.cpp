@@ -417,7 +417,23 @@ void Engine::recordAudioLoop(const QString& name) {
     g.beats = m_arrange.beats();
     m_audioLoop.setGrid(g);
     static const Source sources[] = {Source::Guitar, Source::Bass, Source::Voice};
-    m_audioLoop.record(sources[live], name.toStdString());
+    // With the keyboard's loop, when there is one: on its bars, or its turns.
+    arrange::AudioLoop::Follow follow;
+    const Looper::State keys = m_looper.state();
+    const auto state = m_audioLoop.state();
+    const bool rests = state == arrange::AudioLoop::State::Empty || state == arrange::AudioLoop::State::Stopped;
+    if (canStep() && rests && m_looper.length() > 0 && !m_looper.layers().empty() && !m_looper.overdubbing() && (keys == Looper::State::Playing || keys == Looper::State::Stopped)) {
+        const int units = std::max(1, m_looper.unitCount());
+        follow.unit = static_cast<double>(m_looper.length()) / units;
+        follow.beats = m_looper.hasGrid() ? m_looper.loopGrid().beatsPerBar : 0;
+        follow.units = g.on ? (m_looper.hasGrid() ? g.bars : 1) : 0;
+        if (keys == Looper::State::Stopped) {
+            m_looper.play();
+            m_audioLoop.expect();
+            emit loopChanged();
+        }
+    }
+    m_audioLoop.record(sources[live], name.toStdString(), follow);
 }
 
 bool Engine::audioLoopToArrangement(int turns, QString& error) {
@@ -482,7 +498,7 @@ QJsonObject Engine::audioLoopData() const {
                                   {QStringLiteral("volume"), std::round(l.sound->volume.load() * 1000.0) / 1000.0}, {QStringLiteral("mute"), l.sound->mute.load()}});
     }
     if (layers.isEmpty()) return {};
-    return {{QStringLiteral("length"), static_cast<qint64>(n)}, {QStringLiteral("layers"), layers}};
+    return {{QStringLiteral("length"), static_cast<qint64>(n)}, {QStringLiteral("bars"), m_audioLoop.bars()}, {QStringLiteral("beats"), m_audioLoop.beats()}, {QStringLiteral("layers"), layers}};
 }
 
 void Engine::loadAudioLoop(const QJsonObject& o) {
@@ -516,7 +532,7 @@ void Engine::loadAudioLoop(const QJsonObject& o) {
         l.sound->mute.store(d.value(QStringLiteral("mute")).toBool());
         layers.push_back(std::move(l));
     }
-    m_audioLoop.restore(n, std::move(layers));
+    m_audioLoop.restore(n, std::move(layers), std::clamp(o.value(QStringLiteral("bars")).toInt(), 0, 1000), std::clamp(o.value(QStringLiteral("beats")).toInt(), 0, 12));
     if (!missing.isEmpty()) emit arrangementProblem(QStringLiteral("not found: ") + missing.join(QStringLiteral(", ")));
 }
 

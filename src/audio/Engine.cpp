@@ -95,6 +95,7 @@ Engine::Engine(QObject* parent) : QObject(parent), m_album(new AlbumStudio(this)
         }
     });
     m_loopPoll.start();
+    m_together.store(QSettings().value(QStringLiteral("loop/together"), true).toBool());
     QSettings s;
     s.beginGroup(QStringLiteral("sound"));
     static const char* keys[LevelCount] = {"master", "reverb", "chorus", "drums", "keysVolume", "keysPan"};
@@ -243,6 +244,7 @@ void Engine::openOutput() {
                 Synth* s = m_live.load(std::memory_order_acquire);
                 if (s) {
                     m_tap.synth = s;
+                    m_looper.setLead(m_together.load(std::memory_order_relaxed) ? m_audioLoop.framesTo(m_looper.wantedLength()) : -1);
                     m_looper.render(m_tap, out, frames);   // the loop's messages, then the synthesizer
                 } else {
                     std::memset(out, 0, sizeof(float) * frames * 2);
@@ -267,7 +269,13 @@ void Engine::openOutput() {
                         m_preview.render(m_aside.data(), frames);
                         for (unsigned i = 0; i < 2 * frames; ++i) m_tracks[i] += m_aside[i];
                     }
-                    m_audioLoop.process(played ? m_wet.data() : nullptr, played ? m_dry.data() : nullptr, m_tracks.data(), frames, m_loopLate.load(std::memory_order_relaxed));
+                    arrange::AudioLoop::Pace pace;
+                    if (s && m_looper.sampleRate() == static_cast<unsigned>(arrange::kRate)) {
+                        const Looper::Pace p = m_looper.pace();
+                        pace.on = m_together.load(std::memory_order_relaxed);
+                        pace.playing = p.playing; pace.at = p.at; pace.length = p.length; pace.units = p.units; pace.started = p.started;
+                    }
+                    m_audioLoop.process(played ? m_wet.data() : nullptr, played ? m_dry.data() : nullptr, m_tracks.data(), frames, m_loopLate.load(std::memory_order_relaxed), pace);
                     if (m_album->heard()) for (unsigned i = 0; i < 2 * frames; ++i) out[i] = std::clamp(out[i] + m_tracks[i], -1.0f, 1.0f);   // a master is heard as it is
                     else for (unsigned i = 0; i < 2 * frames; ++i) {
                         const float x = out[i] + m_tracks[i], a = std::fabs(x);
@@ -589,6 +597,7 @@ void Engine::takePeaks(float& left, float& right) {
 Looper::PadAction Engine::loopPadPress(int slot) {
     const auto& list = sounds();
     const Sound keys = m_sound >= 0 && m_sound < static_cast<int>(list.size()) ? list[m_sound] : Sound();
+    prepareKeysLoop(m_looper.state() == Looper::State::Empty);
     const Looper::PadAction a = m_looper.padPress(slot, keys);
     applyLayers();
     emit loopChanged();
@@ -596,6 +605,7 @@ Looper::PadAction Engine::loopPadPress(int slot) {
 }
 
 Looper::PadAction Engine::loopPadRelease(int slot, int heldMs) {
+    prepareKeysLoop(false);
     const Looper::PadAction a = m_looper.padRelease(slot, heldMs);
     if (a != Looper::PadAction::None) emit loopChanged();
     return a;
@@ -656,8 +666,69 @@ void Engine::applyLayers() {
 void Engine::loopRecord() {
     const auto& list = sounds();
     const Sound keys = m_sound >= 0 && m_sound < static_cast<int>(list.size()) ? list[m_sound] : Sound();
+    prepareKeysLoop(true);
     m_looper.record(keys);
     applyLayers();
+    emit loopChanged();
+}
+
+// ---------------------------------------------------------------- one loop with the other
+
+void Engine::setLoopsTogether(bool on) {
+    m_together.store(on);
+    QSettings().setValue(QStringLiteral("loop/together"), on);
+    emit loopChanged();
+}
+bool Engine::canStep() const { return m_together.load() && m_synth && m_looper.sampleRate() == static_cast<unsigned>(arrange::kRate); }
+
+// Before the keyboard's loop records or plays: with the instruments' one, when it plays or is there to be followed.
+void Engine::prepareKeysLoop(bool recording) {
+    using State = Looper::State;
+    using Other = arrange::AudioLoop::State;
+    const State s = m_looper.state();
+    const Other o = m_audioLoop.state();
+    const int64_t n = m_audioLoop.length();
+    m_looper.join(false);
+    m_looper.follow({});
+    if (!canStep() || n <= 0 || (s != State::Empty && s != State::Stopped)) return;
+    const bool plays = o == Other::Playing || o == Other::Overdub;
+    if (s == State::Stopped) return m_looper.join(plays);       // stopped too: it will start with this one
+    if (!recording) return;
+    const LoopGrid next = m_looper.grid();
+    Looper::Follow f;
+    const int bars = m_audioLoop.bars();
+    f.unit = static_cast<double>(n) / std::max(1, bars);
+    f.hasGrid = bars > 0;
+    f.units = bars > 0 ? (next.bars ? next.barCount : bars) : 1;
+    if (bars > 0) {
+        f.grid.bars = true;
+        f.grid.beatsPerBar = std::clamp(m_audioLoop.beats(), 1, 12);
+        f.grid.barCount = f.units;
+        f.grid.beat = f.unit / f.grid.beatsPerBar / arrange::kRate;
+        f.grid.bpm = std::clamp(static_cast<int>(std::lround(60 / f.grid.beat)), 40, 240);
+    }
+    if (!plays) m_audioLoop.play();
+    m_looper.follow(f);
+}
+
+void Engine::audioLoopPlay() {
+    using State = Looper::State;
+    using Other = arrange::AudioLoop::State;
+    const Other o = m_audioLoop.state();
+    if (!canStep() || o == Other::First || o == Other::Overdub) return m_audioLoop.play();
+    if (o == Other::Playing) return audioLoopStop();
+    // Both are there: the keyboard's gives the start.
+    if (m_looper.state() == State::Stopped && m_looper.length() > 0) {
+        m_looper.play();
+        emit loopChanged();
+        return;
+    }
+    m_audioLoop.play();
+}
+void Engine::audioLoopStop() {
+    m_audioLoop.stop();
+    if (!canStep() || m_looper.state() != Looper::State::Playing) return;
+    m_looper.stop();
     emit loopChanged();
 }
 
@@ -695,12 +766,18 @@ bool Engine::loopRemoveClip(int layer, int clip) {
 }
 
 void Engine::loopTogglePlay() {
+    using State = Looper::State;
+    const State s = m_looper.state();
+    if (canStep() && s == State::Playing) return loopStop();
+    if (canStep() && s == State::Empty && m_audioLoop.length() > 0) return audioLoopPlay();   // the only one there is
+    prepareKeysLoop(false);
     m_looper.togglePlay();
     emit loopChanged();
 }
 
 void Engine::loopStop() {
     m_looper.stop();
+    if (canStep()) m_audioLoop.stop();
     emit loopChanged();
 }
 

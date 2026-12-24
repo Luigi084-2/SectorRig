@@ -59,6 +59,7 @@ private:
     QSpinBox* m_tempo = nullptr;
     QComboBox* m_bars = nullptr;
     QCheckBox* m_metronome = nullptr;
+    QCheckBox* m_together = nullptr;
     QLabel* m_state = nullptr;
     TrackView* m_tracks = nullptr;
     VuMeter* m_meter = nullptr;

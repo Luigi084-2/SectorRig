@@ -23,7 +23,9 @@ proposée à tous ceux qui ont SectorRig installé. Aucune étiquette à créer 
    tous les tests et l'auto-test des paquets, puis crée l'étiquette `v0.0.2` sur ce commit et publie la version
    avec `SectorRig-Setup-alpha-0.02.exe`, le zip portable, `SectorRig-alpha-0.02-x86_64.AppImage` et
    `SectorRig-0.0.2-macos-universal.dmg`. La publication n'attend pas macOS : le .dmg est ajouté à la
-   version quand il est prêt (les machines macOS de GitHub se font parfois attendre des heures).
+   version quand il est prêt (les machines macOS de GitHub se font parfois attendre des heures). Dès que la version Intel
+   est compilée, `SectorRig-0.0.2-macos-intel.dmg` est publiée seule (un Mac Apple Silicon la lance avec Rosetta 2) ;
+   l'universelle prend sa place quand elle arrive.
    Suivi : onglet **Actions** du dépôt. Si un test échoue, rien n'est publié.
 
 Un push **sans changement de numéro** ne fait que compiler et tester sous Linux : les utilisateurs ne voient rien.

@@ -51,7 +51,7 @@ private:
     QComboBox* m_length;
     QLabel *m_title, *m_state, *m_tempoLabel;
     QDoubleSpinBox* m_tempo;
-    QCheckBox *m_click, *m_onSound;
+    QCheckBox *m_click, *m_onSound, *m_together;
     QScrollArea* m_scroll;
     Lanes* m_lanes;
     QTimer m_timer;

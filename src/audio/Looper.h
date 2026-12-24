@@ -52,6 +52,7 @@ struct LoopGrid {
     int bpm = 100;           // 40..240
     int beatsPerBar = 4;
     int barCount = 2;        // 1, 2, 4 or 8
+    double beat = 0;         // seconds of a beat, when the tempo is not a whole number (made on the instruments' loop); 0: from bpm
 };
 
 // A loop as it can be kept in a file and given back (Looper::saved / restore).
@@ -137,6 +138,12 @@ public:
     const LoopGrid& grid() const { return m_grid; }
     bool hasGrid() const { return m_loopHasGrid; }           // the current loop is made of bars
     const LoopGrid& loopGrid() const { return m_loopGrid; }
+    // In step with another loop that plays (the instruments'). FOLLOW: what the next loop is made of, begun with a turn
+    // of that one and closed by itself; JOIN: a stopped loop starts with its next turn instead of at once. Set before
+    // record(), play() or a pad; both forgotten by it.
+    struct Follow { double unit = 0; int units = 1; bool hasGrid = false; LoopGrid grid; };
+    void follow(const Follow& f) { m_follow = f; m_hasFollow = f.unit > 0; }
+    void join(bool on) { m_join = on; }
     void setMetronome(bool on) { m_metronome.store(on, std::memory_order_relaxed); }
     bool metronome() const { return m_metronome.load(std::memory_order_relaxed); }
     bool countingIn() const { return m_countingIn.load(std::memory_order_relaxed); }
@@ -191,6 +198,14 @@ public:
     // --- audio thread ---
     void render(MidiTarget& target, float* out, unsigned frames);
 
+    // Before render: the frames until a loop of wantedLength() can begin with the other one, -1 when that one does not play.
+    void setLead(int64_t frames) { m_leadIn = frames; }
+    double wantedLength() const { return m_wantedLength.load(std::memory_order_relaxed); }
+    // After it, for the other loop. AT: the place in the loop of the first frame of the buffer (below 0: before its
+    // start, or at the end of the turn before). STARTED: where in the buffer it began from its start, else -1.
+    struct Pace { bool playing = false; int64_t at = 0, length = 0; int units = 1; int started = -1; };
+    Pace pace() const { return m_pace; }
+
     // Tests: the clock (nanoseconds) used to place what is played between two buffers.
     using ClockFn = int64_t (*)();
     static void setTestClock(ClockFn clock);   // nullptr: the steady clock again
@@ -202,6 +217,7 @@ private:
         std::vector<uint32_t> beats;    // loops in bars: the frame of every beat
         size_t beatsPerBar = 4;
         uint32_t barFrames = 0;         // the count-in
+        int units = 1;                  // of the loop
         uint16_t silence = 0;           // channels whose notes stop when this version arrives (blocks moved)
     };
 
@@ -210,6 +226,8 @@ private:
     int freeChannel() const;
     void closeFirstLoop();
     int startGridLoop(const Sound& keysSound, int channel);
+    int startFollowing(const Sound& keysSound, int channel);
+    void startCommand(bool countIn);   // from the start: at once, after a bar, or with the other loop
     double beatFrames() const;
     void finishOverdub();
     void releaseHeld(uint32_t frame);  // note-offs for the notes still held in the layer being recorded
@@ -246,6 +264,8 @@ private:
     bool m_autoFinish = false;         // the first recording of a loop in bars ends by itself
     int64_t m_firstStart = 0;          // RecordingFirst: audible frame of the first note
     std::set<std::pair<uint8_t, uint8_t>> m_held;   // (status channel, note) held in the recording
+    Follow m_follow;
+    bool m_hasFollow = false, m_join = false, m_following = false;   // FOLLOWING: the recording waits for the other loop
     unsigned m_rate = 48000;
     unsigned m_latency = 0;
 
@@ -257,6 +277,8 @@ private:
     enum Command { None = 0, PlayFromStart = 1, Stop = 2 };
     std::atomic<int> m_command{None};
     std::atomic<bool> m_countInRequest{false};   // with PlayFromStart: a bar of count-in first
+    std::atomic<bool> m_leadRequest{false};      // with PlayFromStart: with the next turn of the other loop
+    std::atomic<double> m_wantedLength{0};
     std::atomic<bool> m_metronome{true};
 
     // audio -> GUI
@@ -280,6 +302,10 @@ private:
     uint32_t m_countLeft = 0;          // frames of count-in still to play
     uint32_t m_countPos = 0;
     size_t m_countBeat = 0;
+    int64_t m_leadIn = -1;
+    uint32_t m_leadWait = 0;           // frames left to wait for the other loop to play at all
+    bool m_fresh = false;              // starts from its start
+    Pace m_pace;
 
     static ClockFn s_clock;
 };

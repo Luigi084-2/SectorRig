@@ -164,9 +164,10 @@ AudioLoopPanel::AudioLoopPanel(rt::audio::Engine* engine, QWidget* parent) : QWi
     m_tempoLabel->setBuddy(m_tempo);
     m_click = new QCheckBox;
     m_onSound = new QCheckBox;
+    m_together = new QCheckBox;
     m_state = new QLabel;
     m_send = new QPushButton;
-    for (QWidget* w : std::initializer_list<QWidget*>{m_title, m_record, m_play, m_undo, m_redo, m_clear, m_length, m_tempoLabel, m_tempo, m_click, m_onSound}) bar->addWidget(w);
+    for (QWidget* w : std::initializer_list<QWidget*>{m_title, m_record, m_play, m_undo, m_redo, m_clear, m_length, m_tempoLabel, m_tempo, m_click, m_onSound, m_together}) bar->addWidget(w);
     bar->addWidget(m_state, 1);
     bar->addWidget(m_send);
     lay->addLayout(bar);
@@ -187,6 +188,7 @@ AudioLoopPanel::AudioLoopPanel(rt::audio::Engine* engine, QWidget* parent) : QWi
     connect(m_tempo, &QDoubleSpinBox::valueChanged, this, &AudioLoopPanel::gridEdited);
     connect(m_click, &QCheckBox::toggled, this, &AudioLoopPanel::gridEdited);
     connect(m_onSound, &QCheckBox::toggled, this, &AudioLoopPanel::gridEdited);
+    connect(m_together, &QCheckBox::toggled, this, [this](bool on) { if (!m_filling) m_engine->setLoopsTogether(on); refresh(); });
     // Only on this page (the children of the page have them too): see RigPanel.
     const auto key = [this](const QKeySequence& k, void (AudioLoopPanel::*what)()) {
         auto* s = new QShortcut(k, parentWidget() ? parentWidget() : this);
@@ -234,6 +236,7 @@ void AudioLoopPanel::showEvent(QShowEvent* e) {
     m_click->setChecked(s.value(QStringLiteral("loop/click"), true).toBool());
     m_onSound->setChecked(s.value(QStringLiteral("loop/onSound"), false).toBool());
     m_tempo->setValue(m_engine->arrange().bpm());
+    m_together->setChecked(m_engine->loopsTogether());
     m_filling = false;
     gridEdited();
     refresh();
@@ -262,6 +265,8 @@ void AudioLoopPanel::retranslate() {
     m_click->setText(tr("Metronome"));
     m_onSound->setText(tr("At the first note"));
     m_onSound->setToolTip(tr("After Rec, the recording waits for you to play."));
+    m_together->setText(tr("With the keyboard"));
+    m_together->setToolTip(tr("One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there."));
     m_send->setText(tr("Loop → arrangement"));
     m_send->setToolTip(tr("Puts each layer on a track of the arrangement, as many times in a row as you say."));
     refresh();
@@ -297,8 +302,8 @@ void AudioLoopPanel::record() {
     m_engine->recordAudioLoop(m_name);
     refresh();
 }
-void AudioLoopPanel::play() { m_loop.play(); refresh(); }
-void AudioLoopPanel::stop() { m_loop.stop(); refresh(); }
+void AudioLoopPanel::play() { m_engine->audioLoopPlay(); refresh(); }
+void AudioLoopPanel::stop() { m_engine->audioLoopStop(); refresh(); }
 void AudioLoopPanel::undo() { m_loop.undo(); refresh(); emit changed(); }
 void AudioLoopPanel::redo() { m_loop.redo(); refresh(); emit changed(); }
 
@@ -348,7 +353,7 @@ void AudioLoopPanel::refresh() {
     QString t;
     switch (s) {
     case State::Waiting: t = tr("Play: it begins with you"); break;
-    case State::Counting: t = QString::number(m_loop.countIn()); break;
+    case State::Counting: t = m_loop.countIn() > 0 ? QString::number(m_loop.countIn()) : QStringLiteral("..."); break;
     case State::First: t = tr("%1 s").arg(seconds, 0, 'f', 1); break;
     case State::Empty: t = m_engine->inputOpen() ? QString() : tr("Turn the input on first."); break;
     default: t = tr("%1 s").arg(seconds, 0, 'f', 2);

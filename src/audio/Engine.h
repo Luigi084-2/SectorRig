@@ -124,6 +124,12 @@ public:
     bool correctPitch(int track, int clip, const rig::PitchCorrector::Settings& s, const QString& takeName, QString& error);
     // The loop of the instruments: a layer from the rig that is heard. Its tempo is the arrangement's.
     arrange::AudioLoop& audioLoop() { return m_audioLoop; }
+    // The loop of the keyboard and that of the instruments as one: started and stopped together, a new one made on the
+    // turns (or the bars) of the other.
+    void setLoopsTogether(bool on);
+    bool loopsTogether() const { return m_together.load(); }
+    void audioLoopPlay();
+    void audioLoopStop();
     void recordAudioLoop(const QString& name);
     // Each layer that is heard, TURNS times, on a new track at the playhead.
     bool audioLoopToArrangement(int turns, QString& error);
@@ -364,6 +370,9 @@ private:
     std::thread m_renderer;
     std::atomic<bool> m_renderCancel{false};
     mutable arrange::AudioLoop m_audioLoop;                // its layers get their files when a project is written
+    std::atomic<bool> m_together{true};
+    bool canStep() const;
+    void prepareKeysLoop(bool recording);
     std::atomic<int> m_loopLate{1};
     QJsonObject audioLoopData() const;
     void loadAudioLoop(const QJsonObject& o);

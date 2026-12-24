@@ -1111,6 +1111,14 @@ Sonoridad: %2 LUFS</translation>
         <translation>Tras Rec, la grabación espera a que toque.</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>Con el teclado</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Un bucle con el otro: empiezan y paran juntos, y uno nuevo se ajusta a los compases o las vueltas del que ya existe.</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>Bucle → arreglo</translation>
     </message>
@@ -1812,6 +1820,14 @@ Sonoridad: %2 LUFS</translation>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>Un clic en cada pulso mientras suena un bucle en compases</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>Con los &amp;instrumentos</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Un bucle con el otro: empiezan y paran juntos, y uno nuevo se ajusta a los compases o las vueltas del que ya existe.</translation>
     </message>
     <message>
         <source>Recording to a file</source>

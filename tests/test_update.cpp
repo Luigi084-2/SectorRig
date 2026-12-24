@@ -55,6 +55,17 @@ void TestUpdate::releaseForEachPlatform() {
     QVERIFY(parseRelease(R"({"tag_name":"v0.0.20","assets":[{"name":"SectorRig-Setup-alpha-0.20.exe","size":1,"browser_download_url":"https://x/s"}]})",
                          Platform::MacOS, none));
     QVERIFY(none.assetUrl.isEmpty());
+    // The Intel image while there is no universal one; the universal one as soon as it is there, in any order.
+    const auto two = [](const char* a, const char* b) {
+        return QByteArray(R"({"tag_name":"v0.8.0","assets":[)") + R"({"name":"SectorRig-0.8.0-macos-)" + a + R"(.dmg","size":1,"browser_download_url":"https://x/)" + a + R"("},{"name":")" + b + R"(","size":1,"browser_download_url":"https://x/other"}]})";
+    };
+    ReleaseInfo mac;
+    QVERIFY(parseRelease(two("intel", "x.exe"), Platform::MacOS, mac));
+    QCOMPARE(mac.assetUrl, QStringLiteral("https://x/intel"));
+    QVERIFY(parseRelease(two("intel", "SectorRig-0.8.0-macos-universal.dmg"), Platform::MacOS, mac));
+    QCOMPARE(mac.assetName, QStringLiteral("SectorRig-0.8.0-macos-universal.dmg"));
+    QVERIFY(parseRelease(two("universal", "SectorRig-0.8.0-macos-intel.dmg"), Platform::MacOS, mac));
+    QCOMPARE(mac.assetUrl, QStringLiteral("https://x/universal"));
 }
 
 void TestUpdate::invalidReplies() {

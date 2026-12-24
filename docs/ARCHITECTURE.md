@@ -212,6 +212,14 @@ un autre fil, avec le même son (`test_album` compare les deux). Les morceaux co
 CUE. `src/audio/AlbumStudio` : mesures en arrière-plan, lecture, disque de référence, fichier `.srigalbum` enregistré tout seul.
 `src/ui/AlbumPanel` et `AlbumView` : la page.
 
+## Les deux boucles ensemble (SectorRig, bêta 0.8)
+
+`audio/Looper` (messages du clavier) et `arrange/AudioLoop` (son des instruments) tournent dans le même appel de la sortie son.
+À chaque tampon, `Engine` donne au premier le temps qui reste avant que l'autre puisse donner le départ (`setLead`), puis au
+second la place du premier (`Pace`). Une nouvelle boucle suit l'autre (`Follow` : une unité, mesure ou tour). La boucle de son
+compte ses tours en fraction exacte de celle du clavier : un tour dure une image de plus ou de moins de temps en temps, sans
+jamais dériver (`test_together`).
+
 ## Langues
 
 Texte source en anglais dans le code (`tr()`), un fichier `.ts` par langue, lu directement par

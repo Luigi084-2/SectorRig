@@ -3,6 +3,21 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.8 — 2026-12-24
+
+- The loop of the keyboard and that of the guitar, the bass and the voice now play as one: started and stopped together,
+  whichever page you are on. / La boucle du clavier et celle de la guitare, de la basse et du chant n'en font plus qu'une :
+  elles partent et s'arrêtent ensemble, quelle que soit la page.
+- A new loop is made on the one that is there, in either order: it begins with it and lasts a whole number of its bars, or of
+  its turns when it is free; press Rec a little early or late, it closes in the right place. / Une nouvelle boucle se cale
+  sur celle qui existe, dans un sens comme dans l'autre : mêmes mesures, ou tours entiers ; Rec un peu trop tôt ou trop
+  tard, elle se ferme au bon endroit.
+- They do not drift apart, even at a tempo that is not a whole number. *With the keyboard* / *With the instruments* turns this
+  off. / Elles ne se décalent pas avec le temps. *Avec le clavier* / *Avec les instruments* pour les séparer.
+- macOS: the Intel image is published as soon as it is ready; it also runs on Apple Silicon, with Rosetta 2. The universal one
+  takes its place when it comes. / macOS : l'image Intel est publiée dès qu'elle est prête ; elle marche aussi sur Apple
+  Silicon grâce à Rosetta 2.
+
 ## beta 0.7 — 2026-12-24
 
 - A sixth card, *Album*: the finished mixes in their order, with silences, fades and overlaps. *Put the mix in the album*, on

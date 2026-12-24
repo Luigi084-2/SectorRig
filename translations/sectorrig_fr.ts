@@ -1111,6 +1111,14 @@ Puissance : %2 LUFS</translation>
         <translation>Après Rec, l'enregistrement attend que vous jouiez.</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>Avec le clavier</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Une boucle avec l'autre : elles partent et s'arrêtent ensemble, et une nouvelle se cale sur les mesures ou les tours de celle qui est déjà là.</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>Boucle → arrangement</translation>
     </message>
@@ -1812,6 +1820,14 @@ Puissance : %2 LUFS</translation>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>Un clic à chaque temps pendant la lecture d’une boucle en mesures</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>Avec les &amp;instruments</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Une boucle avec l'autre : elles partent et s'arrêtent ensemble, et une nouvelle se cale sur les mesures ou les tours de celle qui est déjà là.</translation>
     </message>
     <message>
         <source>Recording to a file</source>

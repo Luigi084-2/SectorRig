@@ -221,7 +221,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(m_toAlbum, &QPushButton::clicked, this, &MainWindow::mixToAlbum);
     connect(m_loopToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(true); });
     connect(m_takeToArrange, &QPushButton::clicked, this, [this] { sendToArrangement(false); });
-    connect(m_stopLoop, &QPushButton::clicked, this, [this] { m_engine->loopStop(); m_engine->audioLoop().stop(); tickHeader(); });
+    connect(m_stopLoop, &QPushButton::clicked, this, [this] { m_engine->loopStop(); m_engine->audioLoopStop(); tickHeader(); });
     connect(m_playTracks, &QPushButton::clicked, this, [this] {
         auto& a = m_engine->arrange();
         a.playing() ? a.stop() : a.play();

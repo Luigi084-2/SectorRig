@@ -1111,6 +1111,14 @@ Intensidade: %2 LUFS</translation>
         <translation>Depois de Rec, a gravação espera você tocar.</translation>
     </message>
     <message>
+        <source>With the keyboard</source>
+        <translation>Com o teclado</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Um loop com o outro: começam e param juntos, e um novo segue os compassos ou as voltas do que já existe.</translation>
+    </message>
+    <message>
         <source>Loop → arrangement</source>
         <translation>Loop → arranjo</translation>
     </message>
@@ -1812,6 +1820,14 @@ Intensidade: %2 LUFS</translation>
     <message>
         <source>A click on every beat while a loop in bars plays</source>
         <translation>Um clique em cada tempo enquanto um loop em compassos toca</translation>
+    </message>
+    <message>
+        <source>With the &amp;instruments</source>
+        <translation>Com os &amp;instrumentos</translation>
+    </message>
+    <message>
+        <source>One loop with the other: they start and stop together, and a new one is made on the bars or the turns of the one that is there.</source>
+        <translation>Um loop com o outro: começam e param juntos, e um novo segue os compassos ou as voltas do que já existe.</translation>
     </message>
     <message>
         <source>Recording to a file</source>

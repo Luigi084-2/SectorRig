@@ -41,8 +41,10 @@ namespace {
 constexpr int kFormat = 1;
 
 QJsonObject gridJson(const LoopGrid& g) {
-    return {{QStringLiteral("bars"), g.bars}, {QStringLiteral("bpm"), g.bpm}, {QStringLiteral("beatsPerBar"), g.beatsPerBar},
+    QJsonObject o{{QStringLiteral("bars"), g.bars}, {QStringLiteral("bpm"), g.bpm}, {QStringLiteral("beatsPerBar"), g.beatsPerBar},
             {QStringLiteral("barCount"), g.barCount}};
+    if (g.beat > 0) o.insert(QStringLiteral("beat"), g.beat);
+    return o;
 }
 
 LoopGrid gridFrom(const QJsonObject& o, const LoopGrid& fallback) {
@@ -51,6 +53,8 @@ LoopGrid gridFrom(const QJsonObject& o, const LoopGrid& fallback) {
     g.bpm = std::clamp(o.value(QStringLiteral("bpm")).toInt(g.bpm), 40, 240);
     g.beatsPerBar = std::clamp(o.value(QStringLiteral("beatsPerBar")).toInt(g.beatsPerBar), 1, 12);
     g.barCount = std::clamp(o.value(QStringLiteral("barCount")).toInt(g.barCount), 1, 16);
+    const double beat = o.value(QStringLiteral("beat")).toDouble();
+    g.beat = beat >= .1 && beat <= 4 ? beat : 0;
     return g;
 }
 
