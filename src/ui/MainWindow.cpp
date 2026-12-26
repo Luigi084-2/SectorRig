@@ -47,6 +47,7 @@
 #include "LoopPanel.h"
 #include "TrackView.h"
 #include "AlbumPanel.h"
+#include "VinylPanel.h"
 #include "ArrangePanel.h"
 #include "HomeView.h"
 #include "RigPanel.h"
@@ -213,6 +214,9 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     m_albumPanel->setContentsMargins(14, 4, 14, 10);
     connect(m_albumPanel, &AlbumPanel::mixWanted, this, &MainWindow::mixToAlbum);
     m_pages->addWidget(m_albumPanel);
+    m_vinylPanel = new VinylPanel(m_engine);
+    m_vinylPanel->setContentsMargins(14, 4, 14, 10);
+    m_pages->addWidget(m_vinylPanel);
     setCentralWidget(whole);
 
     buildMenus();
@@ -514,6 +518,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
 }
 
 void MainWindow::goTo(int page) {
+    if (m_page == static_cast<int>(Place::Vinyl) && page != m_page && !m_vinylPanel->mayLeave()) {
+        for (int i = -1; i < kPlaces; ++i) m_places[static_cast<size_t>(i + 1)]->setChecked(i == m_page);
+        return;
+    }
     if (m_page >= 0 && m_page < 3) {
         m_rigs[static_cast<size_t>(m_page)]->stopRecording();   // it goes to the arrangement
         m_engine->audioLoop().finish();                         // the layer under way is kept, the loop goes on
@@ -527,7 +535,7 @@ void MainWindow::goTo(int page) {
     else m_engine->playRig(-1);   // the input is heard on the pages of its instruments only
     m_header->setVisible(page >= 0);
     m_pages->setCurrentIndex(page + 1);
-    const bool keys = page == static_cast<int>(Place::Keys), arrange = page == static_cast<int>(Place::Arrange), album = page == static_cast<int>(Place::Album);
+    const bool keys = page == static_cast<int>(Place::Keys), arrange = page == static_cast<int>(Place::Arrange), album = page == static_cast<int>(Place::Album), vinyl = page == static_cast<int>(Place::Vinyl);
     if (page >= 0) {
         const QSize icon(38, 46);
         static std::array<QPixmap, kPlaces> icons;
@@ -543,9 +551,12 @@ void MainWindow::goTo(int page) {
     m_keyboardMenu->menuAction()->setVisible(keys);
     m_arrangePanel->menu()->menuAction()->setVisible(arrange);
     m_albumPanel->menu()->menuAction()->setVisible(album);
+    m_vinylPanel->menu()->menuAction()->setVisible(vinyl);
     for (QAction* a : m_loopMenu->actions()) a->setEnabled(keys);
     for (QAction* a : m_arrangePanel->menu()->actions()) a->setEnabled(arrange);
     for (QAction* a : m_albumPanel->menu()->actions()) a->setEnabled(album);
+    for (QAction* a : m_vinylPanel->menu()->actions()) a->setEnabled(vinyl);
+    if (vinyl) m_vinylPanel->refresh();        // some of them wait for a side
     for (QAction* a : {m_takeAction, m_exportTake, m_exportLoop, m_exportMidi, m_importPiece, m_importFolder, m_sfzInstruments, m_sfzLibraryAction}) {
         a->setVisible(keys);
         a->setEnabled(keys);
@@ -559,7 +570,7 @@ void MainWindow::goTo(int page) {
 void MainWindow::tickHeader() {
     if (m_page < 0) return;
     using State = rt::audio::Looper::State;
-    const bool keys = m_page == static_cast<int>(Place::Keys), arrange = m_page == static_cast<int>(Place::Arrange), album = m_page == static_cast<int>(Place::Album);
+    const bool keys = m_page == static_cast<int>(Place::Keys), arrange = m_page == static_cast<int>(Place::Arrange), album = m_page == static_cast<int>(Place::Album), vinyl = m_page == static_cast<int>(Place::Vinyl);
     const auto& a = m_engine->arrange();
     const bool rig = m_page < 3;
     auto& audio = m_engine->audioLoop();
@@ -569,12 +580,12 @@ void MainWindow::tickHeader() {
     m_takeToArrange->setVisible(keys);
     m_loopToArrange->setEnabled(!m_engine->rendering() && !m_engine->looper().layers().empty());
     m_takeToArrange->setEnabled(!m_engine->rendering() && !m_engine->takeRecording() && !m_engine->lastTake().empty());
-    m_playTracks->setVisible(!arrange && !album && a.length() > 0);
+    m_playTracks->setVisible(!arrange && !album && !vinyl && a.length() > 0);
     m_toAlbum->setVisible(arrange);
     m_toAlbum->setEnabled(a.length() > 0);
     const QString text = a.playing() ? tr("■ Stop the tracks") : tr("▶ Play the tracks");
     if (m_playTracks->text() != text) m_playTracks->setText(text);
-    m_toArrange->setVisible(!arrange);
+    m_toArrange->setVisible(!arrange && !vinyl);
     if (keys) m_pageInfo->setText(m_engine->rendering() ? tr("Writing it for the arrangement...") : QString());
 }
 
@@ -747,6 +758,8 @@ MainWindow::~MainWindow() {
     m_arrangePanel = nullptr;
     delete m_albumPanel;
     m_albumPanel = nullptr;
+    delete m_vinylPanel;
+    m_vinylPanel = nullptr;
     delete m_scores;        // its timer reads the score being played
     m_scores = nullptr;
     delete m_sfzLibrary;    // stops what it was installing (it adds to the engine's list)
@@ -913,6 +926,7 @@ void MainWindow::buildMenus() {
 
     menuBar()->addMenu(m_arrangePanel->menu());
     menuBar()->addMenu(m_albumPanel->menu());
+    menuBar()->addMenu(m_vinylPanel->menu());
 
     // Language: "Automatic" (the system's) then every language in its own name.
     m_languageMenu = menuBar()->addMenu(QString());
@@ -1318,6 +1332,7 @@ void MainWindow::dropEvent(QDropEvent* e) {
     if (scores.isEmpty() && sounds.isEmpty()) return;
     e->acceptProposedAction();
     if (!sounds.isEmpty() && m_page == static_cast<int>(Place::Album)) return m_albumPanel->addFiles(sounds);
+    if (!sounds.isEmpty() && m_page == static_cast<int>(Place::Vinyl)) return m_vinylPanel->addFiles(sounds);
     if (!sounds.isEmpty()) {
         goTo(static_cast<int>(Place::Arrange));
         m_arrangePanel->importFiles(sounds);

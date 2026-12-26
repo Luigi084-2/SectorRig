@@ -1703,6 +1703,10 @@ Loudness: %2 LUFS</source>
         <translation>Аранжировка</translation>
     </message>
     <message>
+        <source>Vinyl</source>
+        <translation>Винил</translation>
+    </message>
+    <message>
         <source>Album</source>
         <translation>Альбом</translation>
     </message>
@@ -1725,6 +1729,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>Записанные дорожки, микшерный пульт и финальный мастер</translation>
+    </message>
+    <message>
+        <source>Your records turned into files: recorded, cut in songs, cleaned of their clicks</source>
+        <translation>Ваши пластинки в файлах: записаны, разрезаны на песни, очищены от щелчков</translation>
     </message>
     <message>
         <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
@@ -5712,6 +5720,546 @@ SectorRig сейчас закроется: перетащите новый Secto
     <message>
         <source>New version downloaded but it could not be started: %1</source>
         <translation>Новая версия загружена, но её не удалось запустить: %1</translation>
+    </message>
+</context>
+<context>
+    <name>VinylPanel</name>
+    <message>
+        <source>A song lasts a second at least: move the white line.</source>
+        <translation>Песня длится не меньше секунды: передвиньте белую линию.</translation>
+    </message>
+    <message>
+        <source>New disc</source>
+        <translation>Новая пластинка</translation>
+    </message>
+    <message>
+        <source>The disc open now is saved: %1</source>
+        <translation>Открытая пластинка сохранена: %1</translation>
+    </message>
+    <message>
+        <source>The disk is full, or the recording cannot be written.</source>
+        <translation>Диск заполнен, или запись невозможно сохранить.</translation>
+    </message>
+    <message>
+        <source>The computer was too busy, and a little of the sound was missed.</source>
+        <translation>Компьютер был слишком занят, и часть звука пропала.</translation>
+    </message>
+    <message>
+        <source>The sound card or its settings changed.</source>
+        <translation>Звуковая карта или её настройки изменились.</translation>
+    </message>
+    <message>
+        <source>The recording stopped</source>
+        <translation>Запись остановилась</translation>
+    </message>
+    <message>
+        <source>What came before is kept.</source>
+        <translation>Всё записанное до этого сохранено.</translation>
+    </message>
+    <message>
+        <source>Take the side out of the disc</source>
+        <translation>Убрать сторону из пластинки</translation>
+    </message>
+    <message>
+        <source>Its recording stays on your disk: %1</source>
+        <translation>Её запись остаётся на вашем компьютере: %1</translation>
+    </message>
+    <message>
+        <source>Take it out</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>Исполнитель:</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>Год:</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>Жанр:</translation>
+    </message>
+    <message>
+        <source>Clicks and crackles:</source>
+        <translation>Щелчки и треск:</translation>
+    </message>
+    <message>
+        <source>A side is being recorded</source>
+        <translation>Идёт запись стороны</translation>
+    </message>
+    <message>
+        <source>The recording stops here if you go on. What came before is kept.</source>
+        <translation>Если продолжить, запись остановится здесь. Всё записанное до этого сохранится.</translation>
+    </message>
+    <message>
+        <source>Stop the recording</source>
+        <translation>Остановить запись</translation>
+    </message>
+    <message>
+        <source>&amp;Vinyl</source>
+        <translation>&amp;Винил</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ В начало</translation>
+    </message>
+    <message>
+        <source>Cleaned</source>
+        <translation>Очищенное</translation>
+    </message>
+    <message>
+        <source>As it will be written.</source>
+        <translation>Так, как будет записано в файлы.</translation>
+    </message>
+    <message>
+        <source>As recorded</source>
+        <translation>Как записано</translation>
+    </message>
+    <message>
+        <source>What came from the turntable. The recording itself is never changed.</source>
+        <translation>То, что пришло с проигрывателя. Сама запись никогда не меняется.</translation>
+    </message>
+    <message>
+        <source>Make the files...</source>
+        <translation>Создать файлы...</translation>
+    </message>
+    <message>
+        <source>Once every side is cleaned.</source>
+        <translation>Когда все стороны очищены.</translation>
+    </message>
+    <message>
+        <source>+ Side from a file...</source>
+        <translation>+ Сторона из файла...</translation>
+    </message>
+    <message>
+        <source>A side recorded elsewhere: WAV, FLAC...</source>
+        <translation>Сторона, записанная в другом месте: WAV, FLAC...</translation>
+    </message>
+    <message>
+        <source>Paste the titles</source>
+        <translation>Вставить названия</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs from a web page or a text, one a line, then press here. Numbers and lengths are taken out.</source>
+        <translation>Скопируйте список песен с веб-страницы или из текста, по одной в строке, и нажмите здесь. Номера и длительности убираются.</translation>
+    </message>
+    <message>
+        <source>Cut here</source>
+        <translation>Разрезать здесь</translation>
+    </message>
+    <message>
+        <source>Two songs from one, at the white line (S).</source>
+        <translation>Две песни из одной, по белой линии (S).</translation>
+    </message>
+    <message>
+        <source>Join with the next</source>
+        <translation>Соединить со следующей</translation>
+    </message>
+    <message>
+        <source>Find the songs</source>
+        <translation>Найти песни</translation>
+    </message>
+    <message>
+        <source>Looks for the silences again.</source>
+        <translation>Снова ищет паузы.</translation>
+    </message>
+    <message>
+        <source>As heard</source>
+        <translation>На слух</translation>
+    </message>
+    <message>
+        <source> songs</source>
+        <translation> песен</translation>
+    </message>
+    <message>
+        <source>How many songs the sleeve says there are on this side: the best places are then chosen, even for songs without a silence between them.</source>
+        <translation>Сколько песен на этой стороне, судя по конверту: тогда выбираются лучшие места, даже если между песнями нет пауз.</translation>
+    </message>
+    <message>
+        <source>This side earlier in the disc</source>
+        <translation>Эту сторону раньше</translation>
+    </message>
+    <message>
+        <source>This side later in the disc</source>
+        <translation>Эту сторону позже</translation>
+    </message>
+    <message>
+        <source>This is not a song: it is left out of the files</source>
+        <translation>Это не песня: в файлы она не попадёт</translation>
+    </message>
+    <message>
+        <source>Click: listen from there. Drag the edge of a song to move it. Wheel: nearer or further, with Shift: along. Double-click: the whole side.</source>
+        <translation>Щелчок: слушать отсюда. Тяните край песни, чтобы его передвинуть. Колесо: ближе или дальше, с Shift: вдоль. Двойной щелчок: вся сторона.</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Название</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Начало</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Длина</translation>
+    </message>
+    <message>
+        <source>The disc</source>
+        <translation>Пластинка</translation>
+    </message>
+    <message>
+        <source>Record a side</source>
+        <translation>Запись стороны</translation>
+    </message>
+    <message>
+        <source>Cleaning</source>
+        <translation>Очистка</translation>
+    </message>
+    <message>
+        <source>The front of the sleeve: a photo or a scan, JPEG or PNG</source>
+        <translation>Лицевая сторона конверта: фото или скан, JPEG или PNG</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>Обложка</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>A turntable needs a phono preamplifier, in it or between it and the sound card: without one, the sound is very soft and has no bass.</source>
+        <translation>Проигрывателю нужен фонокорректор, встроенный или между ним и звуковой картой: без него звук очень тихий и без басов.</translation>
+    </message>
+    <message>
+        <source>Hear the turntable through the computer</source>
+        <translation>Слышать проигрыватель через компьютер</translation>
+    </message>
+    <message>
+        <source>Stop by itself at the end of the side</source>
+        <translation>Останавливаться самостоятельно в конце стороны</translation>
+    </message>
+    <message>
+        <source>After half a minute in the last groove.</source>
+        <translation>Через полминуты в последней канавке.</translation>
+    </message>
+    <message>
+        <source>Take out the rumble of the motor (under 20 Hz)</source>
+        <translation>Убрать гул мотора (ниже 20 Гц)</translation>
+    </message>
+    <message>
+        <source>Bring the disc to full level</source>
+        <translation>Довести пластинку до полного уровня</translation>
+    </message>
+    <message>
+        <source>The whole disc louder by the same amount, until its highest peak is at -1 dB. The differences between the songs stay.</source>
+        <translation>Вся пластинка громче на одну и ту же величину, пока самый высокий пик не достигнет -1 дБ. Различия между песнями остаются.</translation>
+    </message>
+    <message>
+        <source>Leave them</source>
+        <translation>Оставить</translation>
+    </message>
+    <message>
+        <source>Light: the clear clicks</source>
+        <translation>Слегка: явные щелчки</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Средне</translation>
+    </message>
+    <message>
+        <source>Strong: the small crackles too</source>
+        <translation>Сильно: и мелкий треск</translation>
+    </message>
+    <message>
+        <source>Only the few samples under a click are drawn again, from the music around them. All the others stay as they were.</source>
+        <translation>Заново рисуются только несколько отсчётов под щелчком, по окружающей музыке. Все остальные остаются как были.</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>В &amp;начало</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>&amp;Отменить</translation>
+    </message>
+    <message>
+        <source>&amp;Cut the song at the white line</source>
+        <translation>&amp;Разрезать песню по белой линии</translation>
+    </message>
+    <message>
+        <source>Paste the &amp;titles</source>
+        <translation>Вставить &amp;названия</translation>
+    </message>
+    <message>
+        <source>Add a side from a &amp;file...</source>
+        <translation>Добавить сторону из &amp;файла...</translation>
+    </message>
+    <message>
+        <source>&amp;Make the files...</source>
+        <translation>&amp;Создать файлы...</translation>
+    </message>
+    <message>
+        <source>&amp;New disc</source>
+        <translation>Нова&amp;я пластинка</translation>
+    </message>
+    <message>
+        <source>&amp;Open a disc...</source>
+        <translation>&amp;Открыть пластинку...</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>Вход системы по умолчанию</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in, and does the system let SectorRig use the microphone?</source>
+        <translation>Вход не открывается. Подключена ли звуковая карта и разрешает ли система SectorRig использовать микрофон?</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Не удалось записать файл: %1</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in?</source>
+        <translation>Вход не открывается. Подключена ли звуковая карта?</translation>
+    </message>
+    <message>
+        <source>Turn the input on, then play the loudest song of the side to set the level on the sound card.</source>
+        <translation>Включите вход и поставьте самую громкую песню стороны, чтобы настроить уровень на звуковой карте.</translation>
+    </message>
+    <message>
+        <source>Nothing comes in. A turntable needs a phono preamplifier; then its two leads go in the two line inputs of the sound card.</source>
+        <translation>Ничего не поступает. Проигрывателю нужен фонокорректор; два его провода идут в два линейных входа звуковой карты.</translation>
+    </message>
+    <message>
+        <source>Highest: %1 dB.</source>
+        <translation>Максимум: %1 дБ.</translation>
+    </message>
+    <message>
+        <source>Too loud: it is cut off. Turn the input of the sound card down.</source>
+        <translation>Слишком громко: звук обрезается. Убавьте вход звуковой карты.</translation>
+    </message>
+    <message>
+        <source>A little too loud: turn the input down slightly.</source>
+        <translation>Чуть громковато: слегка убавьте вход.</translation>
+    </message>
+    <message>
+        <source>The level is right.</source>
+        <translation>Уровень правильный.</translation>
+    </message>
+    <message>
+        <source>Quiet: turn the input up, until the loudest moments reach about -6 dB.</source>
+        <translation>Тихо: прибавьте вход, чтобы самые громкие места достигали примерно -6 дБ.</translation>
+    </message>
+    <message>
+        <source>Side %1</source>
+        <translation>Сторона %1</translation>
+    </message>
+    <message>
+        <source>■ Stop the recording</source>
+        <translation>■ Остановить запись</translation>
+    </message>
+    <message>
+        <source>● Record side %1</source>
+        <translation>● Записать сторону %1</translation>
+    </message>
+    <message>
+        <source>Stop the &amp;recording</source>
+        <translation>Остановить &amp;запись</translation>
+    </message>
+    <message>
+        <source>&amp;Record a side</source>
+        <translation>&amp;Записать сторону</translation>
+    </message>
+    <message>
+        <source>There is no room on the disk for the cleaned copy: it is heard as recorded.</source>
+        <translation>На диске нет места для очищенной копии: сторона звучит так, как записана.</translation>
+    </message>
+    <message>
+        <source>Clicks taken out of this side: %1</source>
+        <translation>Убрано щелчков на этой стороне: %1</translation>
+    </message>
+    <message>
+        <source>Lower the needle.</source>
+        <translation>Опустите иглу.</translation>
+    </message>
+    <message>
+        <source>Recording side %1...</source>
+        <translation>Запись стороны %1...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Стоп</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Играть</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>Сто&amp;п</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>&amp;Играть</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>Чтение стороны...</translation>
+    </message>
+    <message>
+        <source>Looking for the songs...</source>
+        <translation>Поиск песен...</translation>
+    </message>
+    <message>
+        <source>Cleaning: %1 %</source>
+        <translation>Очистка: %1 %</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>Треков: %1, %2</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs first, from a web page or a text: one song a line.</source>
+        <translation>Сначала скопируйте список песен с веб-страницы или из текста: по одной песне в строке.</translation>
+    </message>
+    <message>
+        <source>The list has %1 titles, the disc has %2 songs. The titles are given in order, from the first song.</source>
+        <translation>В списке %1 названий, на пластинке %2 песен. Названия даются по порядку, с первой песни.</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Вставить</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>Изображения (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>Это изображение не читается.</translation>
+    </message>
+    <message>
+        <source>Side from a file</source>
+        <translation>Сторона из файла</translation>
+    </message>
+    <message>
+        <source>This is not a sound that can be read:
+%1</source>
+        <translation>Это не звук, который можно прочитать:
+%1</translation>
+    </message>
+    <message>
+        <source>Sounds (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</source>
+        <translation>Звуки (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</translation>
+    </message>
+    <message>
+        <source>Open a disc</source>
+        <translation>Открыть пластинку</translation>
+    </message>
+    <message>
+        <source>SectorRig vinyl (*.srigvinyl)</source>
+        <translation>Винил SectorRig (*.srigvinyl)</translation>
+    </message>
+    <message>
+        <source>This file is not a disc of SectorRig.</source>
+        <translation>Этот файл не является пластинкой SectorRig.</translation>
+    </message>
+    <message>
+        <source>Make the files</source>
+        <translation>Создать файлы</translation>
+    </message>
+    <message>
+        <source>A file for each song, with its title, its number and the cover:</source>
+        <translation>По файлу на песню, с названием, номером и обложкой:</translation>
+    </message>
+    <message>
+        <source>Nothing is lost: the format to keep.</source>
+        <translation>Ничего не теряется: формат для хранения.</translation>
+    </message>
+    <message>
+        <source>24 bits, 48 kHz (as recorded)</source>
+        <translation>24 бита, 48 кГц (как записано)</translation>
+    </message>
+    <message>
+        <source>16 bits, 44.1 kHz (as a CD, half the size)</source>
+        <translation>16 бит, 44,1 кГц (как CD, вдвое меньше)</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, for the car or the phone</source>
+        <translation>MP3 320 кбит/с, для машины или телефона</translation>
+    </message>
+    <message>
+        <source>Keep the silences between the songs, as on the disc</source>
+        <translation>Сохранить паузы между песнями, как на пластинке</translation>
+    </message>
+    <message>
+        <source>The disc has no title or no artist.</source>
+        <translation>У пластинки нет названия или исполнителя.</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>Треков без названия: %1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>Обложки нет.</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Не найдено: %1</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>Обратите внимание:</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>Выбрать папку...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Disc</source>
+        <translation>Пластинка</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>Трек %1</translation>
+    </message>
+    <message>
+        <source>Writing the songs...</source>
+        <translation>Запись песен в файлы...</translation>
+    </message>
+    <message>
+        <source>%1 songs are in %2</source>
+        <translation>Песни (%1) находятся в %2</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Показать в папке</translation>
+    </message>
+</context>
+<context>
+    <name>VinylView</name>
+    <message>
+        <source>No side yet. Put the record on, press Record, then lower the needle. At the end of the side, the songs are found by themselves.</source>
+        <translation>Пока ни одной стороны. Поставьте пластинку, нажмите запись и опустите иглу. В конце стороны песни найдутся сами.</translation>
+    </message>
+    <message>
+        <source>The recording of this side is not there any more: %1</source>
+        <translation>Записи этой стороны больше нет на месте: %1</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>Чтение стороны...</translation>
     </message>
 </context>
 <context>

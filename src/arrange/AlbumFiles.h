@@ -34,6 +34,7 @@ public:
     ~SoundWriter();
     bool open(const std::string& utf8Path, FileKind kind, int rate, std::string& error);
     bool write(const float* stereo, int frames);
+    void keep();                                                              // readable as it is now, should the program stop
     bool close(std::string& error);
     int64_t frames() const { return m_frames; }
 private:

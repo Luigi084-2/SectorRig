@@ -124,6 +124,7 @@ bool SoundWriter::write(const float* x, int frames) {
     return sf_writef_int(f, m_ints.data(), frames) == frames;
 }
 
+void SoundWriter::keep() { if (m_file) sf_command(static_cast<SNDFILE*>(m_file), SFC_UPDATE_HEADER_NOW, nullptr, 0); }
 bool SoundWriter::close(std::string& error) {
     auto* f = static_cast<SNDFILE*>(m_file);
     if (!f) return true;

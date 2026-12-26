@@ -1703,6 +1703,10 @@ Intensidade: %2 LUFS</translation>
         <translation>Arranjos</translation>
     </message>
     <message>
+        <source>Vinyl</source>
+        <translation>Vinis</translation>
+    </message>
+    <message>
         <source>Album</source>
         <translation>Álbum</translation>
     </message>
@@ -1725,6 +1729,10 @@ Intensidade: %2 LUFS</translation>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>As pistas gravadas, a mesa de mixagem e o master final</translation>
+    </message>
+    <message>
+        <source>Your records turned into files: recorded, cut in songs, cleaned of their clicks</source>
+        <translation>Seus discos em arquivos: gravados, cortados em músicas, limpos dos estalos</translation>
     </message>
     <message>
         <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
@@ -5712,6 +5720,546 @@ O SectorRig será fechado: arraste o novo SectorRig para a pasta Aplicativos (es
     <message>
         <source>New version downloaded but it could not be started: %1</source>
         <translation>Nova versão baixada, mas não foi possível iniciá-la: %1</translation>
+    </message>
+</context>
+<context>
+    <name>VinylPanel</name>
+    <message>
+        <source>A song lasts a second at least: move the white line.</source>
+        <translation>Uma música dura pelo menos um segundo: mova a linha branca.</translation>
+    </message>
+    <message>
+        <source>New disc</source>
+        <translation>Novo disco</translation>
+    </message>
+    <message>
+        <source>The disc open now is saved: %1</source>
+        <translation>O disco aberto está salvo: %1</translation>
+    </message>
+    <message>
+        <source>The disk is full, or the recording cannot be written.</source>
+        <translation>O disco rígido está cheio ou a gravação não pode ser escrita.</translation>
+    </message>
+    <message>
+        <source>The computer was too busy, and a little of the sound was missed.</source>
+        <translation>O computador estava ocupado demais e um pouco do som se perdeu.</translation>
+    </message>
+    <message>
+        <source>The sound card or its settings changed.</source>
+        <translation>A placa de som ou suas configurações mudaram.</translation>
+    </message>
+    <message>
+        <source>The recording stopped</source>
+        <translation>A gravação parou</translation>
+    </message>
+    <message>
+        <source>What came before is kept.</source>
+        <translation>O que veio antes foi mantido.</translation>
+    </message>
+    <message>
+        <source>Take the side out of the disc</source>
+        <translation>Tirar o lado do disco</translation>
+    </message>
+    <message>
+        <source>Its recording stays on your disk: %1</source>
+        <translation>A gravação fica no seu computador: %1</translation>
+    </message>
+    <message>
+        <source>Take it out</source>
+        <translation>Tirar</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>Título:</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>Artista:</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>Ano:</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>Gênero:</translation>
+    </message>
+    <message>
+        <source>Clicks and crackles:</source>
+        <translation>Cliques e estalos:</translation>
+    </message>
+    <message>
+        <source>A side is being recorded</source>
+        <translation>Um lado está sendo gravado</translation>
+    </message>
+    <message>
+        <source>The recording stops here if you go on. What came before is kept.</source>
+        <translation>Se você continuar, a gravação para aqui. O que veio antes é mantido.</translation>
+    </message>
+    <message>
+        <source>Stop the recording</source>
+        <translation>Parar a gravação</translation>
+    </message>
+    <message>
+        <source>&amp;Vinyl</source>
+        <translation>&amp;Vinis</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ Início</translation>
+    </message>
+    <message>
+        <source>Cleaned</source>
+        <translation>Limpo</translation>
+    </message>
+    <message>
+        <source>As it will be written.</source>
+        <translation>Como será escrito.</translation>
+    </message>
+    <message>
+        <source>As recorded</source>
+        <translation>Como gravado</translation>
+    </message>
+    <message>
+        <source>What came from the turntable. The recording itself is never changed.</source>
+        <translation>O que veio do toca-discos. A gravação em si nunca é alterada.</translation>
+    </message>
+    <message>
+        <source>Make the files...</source>
+        <translation>Criar os arquivos...</translation>
+    </message>
+    <message>
+        <source>Once every side is cleaned.</source>
+        <translation>Quando todos os lados estiverem limpos.</translation>
+    </message>
+    <message>
+        <source>+ Side from a file...</source>
+        <translation>+ Lado de um arquivo...</translation>
+    </message>
+    <message>
+        <source>A side recorded elsewhere: WAV, FLAC...</source>
+        <translation>Um lado gravado em outro lugar: WAV, FLAC...</translation>
+    </message>
+    <message>
+        <source>Paste the titles</source>
+        <translation>Colar os títulos</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs from a web page or a text, one a line, then press here. Numbers and lengths are taken out.</source>
+        <translation>Copie a lista das músicas de uma página ou de um texto, uma por linha, e clique aqui. Os números e as durações são retirados.</translation>
+    </message>
+    <message>
+        <source>Cut here</source>
+        <translation>Cortar aqui</translation>
+    </message>
+    <message>
+        <source>Two songs from one, at the white line (S).</source>
+        <translation>Duas músicas a partir de uma, na linha branca (S).</translation>
+    </message>
+    <message>
+        <source>Join with the next</source>
+        <translation>Juntar com a próxima</translation>
+    </message>
+    <message>
+        <source>Find the songs</source>
+        <translation>Encontrar as músicas</translation>
+    </message>
+    <message>
+        <source>Looks for the silences again.</source>
+        <translation>Procura de novo os silêncios.</translation>
+    </message>
+    <message>
+        <source>As heard</source>
+        <translation>De ouvido</translation>
+    </message>
+    <message>
+        <source> songs</source>
+        <translation> músicas</translation>
+    </message>
+    <message>
+        <source>How many songs the sleeve says there are on this side: the best places are then chosen, even for songs without a silence between them.</source>
+        <translation>Quantas músicas há neste lado segundo a capa: os melhores pontos são então escolhidos, mesmo sem silêncio entre elas.</translation>
+    </message>
+    <message>
+        <source>This side earlier in the disc</source>
+        <translation>Este lado mais cedo no disco</translation>
+    </message>
+    <message>
+        <source>This side later in the disc</source>
+        <translation>Este lado mais tarde no disco</translation>
+    </message>
+    <message>
+        <source>This is not a song: it is left out of the files</source>
+        <translation>Não é uma música: fica fora dos arquivos</translation>
+    </message>
+    <message>
+        <source>Click: listen from there. Drag the edge of a song to move it. Wheel: nearer or further, with Shift: along. Double-click: the whole side.</source>
+        <translation>Clique: ouvir a partir dali. Arraste a borda de uma música para movê-la. Roda: mais perto ou mais longe, com Shift: ao longo. Clique duplo: o lado inteiro.</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Início</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Duração</translation>
+    </message>
+    <message>
+        <source>The disc</source>
+        <translation>O disco</translation>
+    </message>
+    <message>
+        <source>Record a side</source>
+        <translation>Gravar um lado</translation>
+    </message>
+    <message>
+        <source>Cleaning</source>
+        <translation>Limpeza</translation>
+    </message>
+    <message>
+        <source>The front of the sleeve: a photo or a scan, JPEG or PNG</source>
+        <translation>A frente da capa: uma foto ou digitalização, JPEG ou PNG</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>Capa</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>Entrada</translation>
+    </message>
+    <message>
+        <source>A turntable needs a phono preamplifier, in it or between it and the sound card: without one, the sound is very soft and has no bass.</source>
+        <translation>Um toca-discos precisa de um pré-amplificador phono, embutido ou entre ele e a placa de som: sem ele, o som é muito fraco e sem graves.</translation>
+    </message>
+    <message>
+        <source>Hear the turntable through the computer</source>
+        <translation>Ouvir o toca-discos pelo computador</translation>
+    </message>
+    <message>
+        <source>Stop by itself at the end of the side</source>
+        <translation>Parar sozinho no fim do lado</translation>
+    </message>
+    <message>
+        <source>After half a minute in the last groove.</source>
+        <translation>Depois de meio minuto no último sulco.</translation>
+    </message>
+    <message>
+        <source>Take out the rumble of the motor (under 20 Hz)</source>
+        <translation>Tirar o ronco do motor (abaixo de 20 Hz)</translation>
+    </message>
+    <message>
+        <source>Bring the disc to full level</source>
+        <translation>Levar o disco ao nível máximo</translation>
+    </message>
+    <message>
+        <source>The whole disc louder by the same amount, until its highest peak is at -1 dB. The differences between the songs stay.</source>
+        <translation>O disco inteiro mais alto na mesma medida, até o pico mais alto ficar em -1 dB. As diferenças entre as músicas ficam.</translation>
+    </message>
+    <message>
+        <source>Leave them</source>
+        <translation>Deixar</translation>
+    </message>
+    <message>
+        <source>Light: the clear clicks</source>
+        <translation>Leve: os cliques claros</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>Médio</translation>
+    </message>
+    <message>
+        <source>Strong: the small crackles too</source>
+        <translation>Forte: os pequenos estalos também</translation>
+    </message>
+    <message>
+        <source>Only the few samples under a click are drawn again, from the music around them. All the others stay as they were.</source>
+        <translation>Só as poucas amostras sob um clique são redesenhadas, a partir da música ao redor. Todas as outras ficam como estavam.</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>Voltar ao &amp;início</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>&amp;Desfazer</translation>
+    </message>
+    <message>
+        <source>&amp;Cut the song at the white line</source>
+        <translation>&amp;Cortar a música na linha branca</translation>
+    </message>
+    <message>
+        <source>Paste the &amp;titles</source>
+        <translation>Colar os &amp;títulos</translation>
+    </message>
+    <message>
+        <source>Add a side from a &amp;file...</source>
+        <translation>Adicionar um lado de um &amp;arquivo...</translation>
+    </message>
+    <message>
+        <source>&amp;Make the files...</source>
+        <translation>C&amp;riar os arquivos...</translation>
+    </message>
+    <message>
+        <source>&amp;New disc</source>
+        <translation>&amp;Novo disco</translation>
+    </message>
+    <message>
+        <source>&amp;Open a disc...</source>
+        <translation>A&amp;brir um disco...</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>Entrada padrão do sistema</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in, and does the system let SectorRig use the microphone?</source>
+        <translation>A entrada não abre. A placa de som está conectada, e o sistema permite que o SectorRig use o microfone?</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>Não foi possível gravar o arquivo: %1</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in?</source>
+        <translation>A entrada não abre. A placa de som está conectada?</translation>
+    </message>
+    <message>
+        <source>Turn the input on, then play the loudest song of the side to set the level on the sound card.</source>
+        <translation>Ligue a entrada e toque a música mais alta do lado para ajustar o nível na placa de som.</translation>
+    </message>
+    <message>
+        <source>Nothing comes in. A turntable needs a phono preamplifier; then its two leads go in the two line inputs of the sound card.</source>
+        <translation>Nada chega. Um toca-discos precisa de um pré-amplificador phono; os dois cabos vão depois nas duas entradas de linha da placa de som.</translation>
+    </message>
+    <message>
+        <source>Highest: %1 dB.</source>
+        <translation>Máximo: %1 dB.</translation>
+    </message>
+    <message>
+        <source>Too loud: it is cut off. Turn the input of the sound card down.</source>
+        <translation>Alto demais: o som é cortado. Abaixe a entrada da placa de som.</translation>
+    </message>
+    <message>
+        <source>A little too loud: turn the input down slightly.</source>
+        <translation>Um pouco alto demais: abaixe levemente a entrada.</translation>
+    </message>
+    <message>
+        <source>The level is right.</source>
+        <translation>O nível está bom.</translation>
+    </message>
+    <message>
+        <source>Quiet: turn the input up, until the loudest moments reach about -6 dB.</source>
+        <translation>Fraco: aumente a entrada até os momentos mais altos chegarem a cerca de -6 dB.</translation>
+    </message>
+    <message>
+        <source>Side %1</source>
+        <translation>Lado %1</translation>
+    </message>
+    <message>
+        <source>■ Stop the recording</source>
+        <translation>■ Parar a gravação</translation>
+    </message>
+    <message>
+        <source>● Record side %1</source>
+        <translation>● Gravar o lado %1</translation>
+    </message>
+    <message>
+        <source>Stop the &amp;recording</source>
+        <translation>Parar a &amp;gravação</translation>
+    </message>
+    <message>
+        <source>&amp;Record a side</source>
+        <translation>&amp;Gravar um lado</translation>
+    </message>
+    <message>
+        <source>There is no room on the disk for the cleaned copy: it is heard as recorded.</source>
+        <translation>Não há espaço para a cópia limpa: o lado é ouvido como foi gravado.</translation>
+    </message>
+    <message>
+        <source>Clicks taken out of this side: %1</source>
+        <translation>Cliques tirados deste lado: %1</translation>
+    </message>
+    <message>
+        <source>Lower the needle.</source>
+        <translation>Abaixe a agulha.</translation>
+    </message>
+    <message>
+        <source>Recording side %1...</source>
+        <translation>Gravando o lado %1...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ Parar</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ Tocar</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>&amp;Parar</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>&amp;Tocar</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>Lendo o lado...</translation>
+    </message>
+    <message>
+        <source>Looking for the songs...</source>
+        <translation>Procurando as músicas...</translation>
+    </message>
+    <message>
+        <source>Cleaning: %1 %</source>
+        <translation>Limpeza: %1 %</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>%1 faixas, %2</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs first, from a web page or a text: one song a line.</source>
+        <translation>Copie primeiro a lista das músicas, de uma página ou de um texto: uma música por linha.</translation>
+    </message>
+    <message>
+        <source>The list has %1 titles, the disc has %2 songs. The titles are given in order, from the first song.</source>
+        <translation>A lista tem %1 títulos, o disco tem %2 músicas. Os títulos são dados em ordem, a partir da primeira música.</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Colar</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>Imagens (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>Esta imagem não pode ser lida.</translation>
+    </message>
+    <message>
+        <source>Side from a file</source>
+        <translation>Lado de um arquivo</translation>
+    </message>
+    <message>
+        <source>This is not a sound that can be read:
+%1</source>
+        <translation>Não é um som que se possa ler:
+%1</translation>
+    </message>
+    <message>
+        <source>Sounds (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</source>
+        <translation>Sons (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</translation>
+    </message>
+    <message>
+        <source>Open a disc</source>
+        <translation>Abrir um disco</translation>
+    </message>
+    <message>
+        <source>SectorRig vinyl (*.srigvinyl)</source>
+        <translation>Vinil do SectorRig (*.srigvinyl)</translation>
+    </message>
+    <message>
+        <source>This file is not a disc of SectorRig.</source>
+        <translation>Este arquivo não é um disco do SectorRig.</translation>
+    </message>
+    <message>
+        <source>Make the files</source>
+        <translation>Criar os arquivos</translation>
+    </message>
+    <message>
+        <source>A file for each song, with its title, its number and the cover:</source>
+        <translation>Um arquivo por música, com título, número e capa:</translation>
+    </message>
+    <message>
+        <source>Nothing is lost: the format to keep.</source>
+        <translation>Nada se perde: o formato para guardar.</translation>
+    </message>
+    <message>
+        <source>24 bits, 48 kHz (as recorded)</source>
+        <translation>24 bits, 48 kHz (como gravado)</translation>
+    </message>
+    <message>
+        <source>16 bits, 44.1 kHz (as a CD, half the size)</source>
+        <translation>16 bits, 44,1 kHz (como um CD, metade do tamanho)</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, for the car or the phone</source>
+        <translation>MP3 a 320 kbit/s, para o carro ou o telefone</translation>
+    </message>
+    <message>
+        <source>Keep the silences between the songs, as on the disc</source>
+        <translation>Manter os silêncios entre as músicas, como no disco</translation>
+    </message>
+    <message>
+        <source>The disc has no title or no artist.</source>
+        <translation>O disco não tem título ou artista.</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>Faixas sem título: %1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>Não há capa.</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>Não encontrado: %1</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>Para saber:</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>Escolher a pasta...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Disc</source>
+        <translation>Disco</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>Faixa %1</translation>
+    </message>
+    <message>
+        <source>Writing the songs...</source>
+        <translation>Escrevendo as músicas...</translation>
+    </message>
+    <message>
+        <source>%1 songs are in %2</source>
+        <translation>%1 músicas estão em %2</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>Mostrar na pasta</translation>
+    </message>
+</context>
+<context>
+    <name>VinylView</name>
+    <message>
+        <source>No side yet. Put the record on, press Record, then lower the needle. At the end of the side, the songs are found by themselves.</source>
+        <translation>Nenhum lado ainda. Ponha o disco, clique em Gravar e abaixe a agulha. No fim do lado, as músicas são encontradas sozinhas.</translation>
+    </message>
+    <message>
+        <source>The recording of this side is not there any more: %1</source>
+        <translation>A gravação deste lado não está mais lá: %1</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>Lendo o lado...</translation>
     </message>
 </context>
 <context>

@@ -3,6 +3,21 @@
 Each section `## <label> — <date>` becomes the text of the GitHub release and of the "Update available"
 window. / Chaque section devient le texte de la version sur GitHub et de la fenêtre « Mise à jour disponible ».
 
+## beta 0.10 — 2026-12-26
+
+- New page, *Vinyl*: record a side of a record in stereo, straight from the input, with advice on the level. / Nouvelle page
+  *Vinyles* : on enregistre une face en stéréo, directement depuis l'entrée, avec des conseils sur le niveau.
+- The songs are found by themselves; drag their edges, cut, join, or say how many the sleeve lists. / Les morceaux sont trouvés
+  tout seuls ; on tire leurs bords, on coupe, on joint, ou on dit combien la pochette en annonce.
+- *Paste the titles*: the list copied from a page, numbers and lengths taken out. / *Coller les titres* : la liste copiée
+  depuis une page, sans les numéros ni les durées.
+- Clicks and crackles redrawn from the music around them (three strengths), rumble under 20 Hz removed; compare with *As
+  recorded* while it plays. The recording is never changed. / Clics et craquements redessinés d'après la musique autour (trois
+  forces), grondement sous 20 Hz retiré ; comparaison avec *Tel qu'enregistré* pendant l'écoute. L'enregistrement n'est jamais
+  modifié.
+- Files: FLAC (24 bits/48 kHz or 16 bits/44.1 kHz) and MP3, one a song, with titles, numbers and sleeve. / Fichiers : FLAC
+  (24 bits/48 kHz ou 16 bits/44,1 kHz) et MP3, un par morceau, avec titres, numéros et pochette.
+
 ## beta 0.9 — 2026-12-25
 
 - *Count-in*, next to *With the arrangement*: a bar of metronome to get ready, then the recording begins at the playhead, even

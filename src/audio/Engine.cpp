@@ -15,6 +15,7 @@
 #include <cstring>
 
 #include "audio/AlbumStudio.h"
+#include "audio/VinylStudio.h"
 #include "audio/AudioOutput.h"
 #include "audio/SfzCatalog.h"
 #include "audio/SfzLibrary.h"
@@ -48,13 +49,15 @@ QString bankIn(const QString& path) {
 
 } // namespace
 
-Engine::Engine(QObject* parent) : QObject(parent), m_album(new AlbumStudio(this)) {
-    connect(m_album, &AlbumStudio::aboutToPlay, this, [this] {   // alone
+Engine::Engine(QObject* parent) : QObject(parent), m_album(new AlbumStudio(this)), m_vinyl(new VinylStudio(this)) {
+    const auto alone = [this] {
         m_arrange.stop();
         m_preview.stop();
         m_audioLoop.stop();
         loopStop();
-    });
+    };
+    connect(m_album, &AlbumStudio::aboutToPlay, this, alone);
+    connect(m_vinyl, &VinylStudio::aboutToPlay, this, alone);
     m_scoreTimer.setTimerType(Qt::PreciseTimer);
     m_scoreTimer.setInterval(2);
     connect(&m_scoreTimer, &QTimer::timeout, this, &Engine::scoreTick);
@@ -116,6 +119,7 @@ Engine::Engine(QObject* parent) : QObject(parent), m_album(new AlbumStudio(this)
 
 Engine::~Engine() {
     stopRigRecording();
+    m_vinyl->stopRecording();
     m_renderCancel.store(true);
     if (m_renderer.joinable()) m_renderer.join();
     // The audio thread stops before the synthesizer it reads goes away.
@@ -189,6 +193,7 @@ double Engine::measuredPeriodMs() const { return m_output && m_output->isOpen() 
 
 void Engine::setOutputChoice(const AudioOutput::Choice& c) {
     if (rigRecording()) emit rigRecordingStopped(stopRigRecording() > 0 ? QString() : QStringLiteral("no sound"));
+    m_vinyl->interrupt(VinylStudio::Why::Input);
     m_choice = c;
     m_choice.input = m_inputChoice.on;       // chosen in the rig, not with the output
     m_choice.inputId = m_inputChoice.deviceId;
@@ -235,6 +240,7 @@ void Engine::openOutput() {
     // No stream runs here (first start, or after a failure that closed it): the audio thread will see no
     // synthesizer until the end, so the synthesizer can be made again safely.
     if (rigRecording()) emit rigRecordingStopped(stopRigRecording() > 0 ? QString() : QStringLiteral("no sound"));
+    m_vinyl->interrupt(VinylStudio::Why::Input);
     stopTake();   // a take is made on one output, at one rate
     if (m_output) m_output->close();
     m_live.store(nullptr, std::memory_order_release);
@@ -264,6 +270,7 @@ void Engine::openOutput() {
                 } else if (2 * frames <= m_tracks.size()) {
                     m_arrange.render(m_tracks.data(), frames);
                     m_album->render(m_tracks.data(), frames, m_aside.data());
+                    m_vinyl->render(m_tracks.data(), frames, m_aside.data());
                     if (m_preview.playing() || m_previewTail > 0) {
                         m_previewTail = m_preview.playing() ? 9600 : m_previewTail - static_cast<int>(frames);
                         m_preview.render(m_aside.data(), frames);
@@ -276,7 +283,7 @@ void Engine::openOutput() {
                         pace.playing = p.playing; pace.at = p.at; pace.length = p.length; pace.units = p.units; pace.started = p.started;
                     }
                     m_audioLoop.process(played ? m_wet.data() : nullptr, played ? m_dry.data() : nullptr, m_tracks.data(), frames, m_loopLate.load(std::memory_order_relaxed), pace);
-                    if (m_album->heard()) for (unsigned i = 0; i < 2 * frames; ++i) out[i] = std::clamp(out[i] + m_tracks[i], -1.0f, 1.0f);   // a master is heard as it is
+                    if (m_album->heard() || m_vinyl->heard()) for (unsigned i = 0; i < 2 * frames; ++i) out[i] = std::clamp(out[i] + m_tracks[i], -1.0f, 1.0f);   // a master is heard as it is
                     else for (unsigned i = 0; i < 2 * frames; ++i) {
                         const float x = out[i] + m_tracks[i], a = std::fabs(x);
                         out[i] = a <= .9f ? x : std::copysign(.9f + .1f * std::tanh((a - .9f) / .1f), x);

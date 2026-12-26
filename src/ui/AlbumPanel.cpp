@@ -4,7 +4,6 @@
 #include <QAction>
 #include <QAbstractItemView>
 #include <QBrush>
-#include <QBuffer>
 #include <QByteArray>
 #include <QCheckBox>
 #include <QColor>
@@ -64,6 +63,7 @@
 #include "AlbumView.h"
 #include "ArrangePanel.h"
 #include "Dialogs.h"
+#include "DiscFiles.h"
 #include "FxWindow.h"
 #include "MixHand.h"
 #include "VuMeter.h"
@@ -76,15 +76,7 @@ using rt::audio::Engine;
 
 namespace {
 
-QString minutes(double s) { const auto n = static_cast<long long>(std::max(0.0, s)); return QStringLiteral("%1:%2").arg(n / 60).arg(n % 60, 2, 10, QLatin1Char('0')); }
 QString one(double v) { return QString::number(v, 'f', 1); }
-
-QString safeName(QString name) {                           // for every system
-    for (QChar& c : name) if (QStringLiteral("<>:\"/\\|?*").contains(c) || c.unicode() < 32) c = QLatin1Char('_');
-    name = name.trimmed().left(100);
-    while (name.endsWith(QLatin1Char('.')) || name.endsWith(QLatin1Char(' '))) name.chop(1);
-    return name;
-}
 
 // Where a mastering can begin from. Each value: block, knob, value; what is not named goes back to its default.
 struct Set { const char *block, *knob; float value; };
@@ -897,22 +889,8 @@ void AlbumPanel::exportAlbum() {
     QString made = QDir(folder).filePath(name);
     for (int k = 2; QFileInfo::exists(made); ++k) made = QDir(folder).filePath(QStringLiteral("%1 (%2)").arg(name).arg(k));     // nothing is written over
     const QDir into(made);
-    // The cover for the files: as it is when it is small enough, else 1400 across.
-    std::vector<uint8_t> cover;
     std::string coverType;
-    if (const QString path = QString::fromStdString(m_album.cover); !path.isEmpty()) {
-        QFile f(path);
-        QByteArray b;
-        if (f.open(QIODevice::ReadOnly)) b = f.readAll();
-        coverType = b.startsWith("\x89PNG") ? "image/png" : "image/jpeg";
-        if (b.size() > 2'000'000) {
-            const QImage i = QImage::fromData(b);
-            QBuffer out;
-            out.open(QIODevice::WriteOnly);
-            if (!i.isNull() && i.scaled(1400, 1400, Qt::KeepAspectRatio, Qt::SmoothTransformation).save(&out, "JPEG", 92)) { b = out.data(); coverType = "image/jpeg"; }
-        }
-        cover.assign(b.begin(), b.end());
-    }
+    const std::vector<uint8_t> cover = coverFrom(m_album.cover, coverType);
     std::vector<Tags> tags;
     std::vector<QString> files;
     for (int i = 0; i < n; ++i) {

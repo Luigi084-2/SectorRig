@@ -393,6 +393,44 @@ Mesh record() {
     return b.out;
 }
 
+// A turntable seen from above: its plinth of wood, the record on the platter, the arm over it.
+Mesh turntable() {
+    Builder b;
+    b.box({0, 0, -.06f}, {1.5f, 1.16f, .13f}, rgb(0x7a4526), .8f, .02f);
+    b.box({0, 0, .008f}, {1.44f, 1.1f, .012f}, rgb(0x1b1d22), .7f, .004f);
+    for (const float x : {-.62f, .62f}) for (const float y : {-.45f, .45f}) b.box({x, y, -.15f}, {.14f, .14f, .05f}, kBlack, .3f, .01f);
+    const float cx = -.2f;
+    const auto disc = [&](float radius, float z, float height, const V& c, float gloss) { b.button(cx, 0, z, radius, height, c, gloss, 80); };
+    disc(.535f, .014f, .035f, kSteel, 1.7f);
+    disc(.51f, .049f, .01f, rgb(0x101114), .5f);
+    for (int i = 0; i < 9; ++i) disc(.49f - float(i) * .034f, .059f + .0014f * float(i), .0014f, rgb(i % 2 ? 0x1a1b20 : 0x0b0c0e), .55f);
+    disc(.165f, .073f, .002f, rgb(0x3fd0d8), .4f);
+    disc(.11f, .0752f, .0015f, rgb(0xf3efe4), .4f);
+    b.button(cx, 0, .076f, .014f, .035f, kSteel, 1.7f);
+    // The arm: its base, its counterweight, the tube bent towards the record, the head.
+    const V pivot(.54f, .33f, .13f), knee(.44f, -.2f, .125f), head(.2f, -.36f, .1f);
+    b.button(.54f, .33f, .014f, .105f, .05f, rgb(0x2a2d34), .8f, 40);
+    b.button(.54f, .33f, .06f, .055f, .09f, kSteel, 1.7f, 32);
+    b.rod(pivot, knee, .014f, kSteel, 1.8f, 16);
+    b.rod(knee, head, .014f, kSteel, 1.8f, 16);
+    const V back = pivot + (pivot - knee).normalized() * .15f;
+    b.rod(pivot, back, .013f, kSteel, 1.8f, 16);
+    b.rod(pivot + (pivot - knee).normalized() * .08f, back, .045f, rgb(0x2a2d34), .9f, 28);
+    {
+        const QMatrix4x4 before = b.at;
+        b.at.translate(head);
+        b.at.rotate(-56, 0, 0, 1);
+        b.box({0, -.035f, -.008f}, {.06f, .11f, .022f}, rgb(0x15161a), .8f, .004f);
+        b.box({0, -.05f, -.026f}, {.045f, .06f, .022f}, rgb(0xd8372b), .6f, .003f);
+        b.at = before;
+    }
+    // Start, speeds, the lamp.
+    b.button(-.62f, -.45f, .014f, .055f, .03f, kSteel, 1.6f, 32);
+    for (const float x : {.36f, .47f}) b.box({x, -.47f, .02f}, {.085f, .045f, .016f}, rgb(0x3a3e47), .6f, .004f);
+    b.button(.6f, -.47f, .014f, .012f, .012f, rgb(0xff5b4d), .5f, 16);
+    return b.out;
+}
+
 } // namespace
 
 Mesh instrument(Place p) {
@@ -402,6 +440,7 @@ Mesh instrument(Place p) {
     case Place::Voice: return voice();
     case Place::Keys: return keys();
     case Place::Arrange: return desk();
+    case Place::Vinyl: return turntable();
     default: return record();
     }
 }
@@ -414,6 +453,7 @@ QMatrix4x4 pose(Place p) {
     case Place::Voice: m.translate(-.03f, .27f, 0); m.rotate(-24, 0, 0, 1); m.rotate(14, 1, 0, 0); m.scale(.95f); break;
     case Place::Keys: m.translate(0, .2f, .26f); m.rotate(-38, 1, 0, 0); m.rotate(20, 0, 0, 1); m.scale(.94f); break;
     case Place::Album: m.translate(-.02f, .25f, .2f); m.rotate(-12, 1, 0, 0); m.rotate(-16, 0, 1, 0); m.rotate(5, 0, 0, 1); m.scale(.88f); break;
+    case Place::Vinyl: m.translate(0, .2f, .2f); m.rotate(-36, 1, 0, 0); m.rotate(-16, 0, 0, 1); m.scale(.9f); break;
     default: m.translate(0, .22f, .46f); m.rotate(-34, 1, 0, 0); m.rotate(-14, 0, 0, 1); m.scale(.9f); break;
     }
     return m;

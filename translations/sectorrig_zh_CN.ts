@@ -1703,6 +1703,10 @@ Loudness: %2 LUFS</source>
         <translation>编曲</translation>
     </message>
     <message>
+        <source>Vinyl</source>
+        <translation>黑胶唱片</translation>
+    </message>
+    <message>
         <source>Album</source>
         <translation>专辑</translation>
     </message>
@@ -1725,6 +1729,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>您录制的音轨、调音台和最终母带</translation>
+    </message>
+    <message>
+        <source>Your records turned into files: recorded, cut in songs, cleaned of their clicks</source>
+        <translation>把唱片变成文件：录音、分曲、去除爆音</translation>
     </message>
     <message>
         <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
@@ -5712,6 +5720,546 @@ SectorRig 现在将关闭：请将新的 SectorRig 拖到“应用程序”文�
     <message>
         <source>New version downloaded but it could not be started: %1</source>
         <translation>新版本已下载，但无法启动：%1</translation>
+    </message>
+</context>
+<context>
+    <name>VinylPanel</name>
+    <message>
+        <source>A song lasts a second at least: move the white line.</source>
+        <translation>一首歌至少一秒：请移动白线。</translation>
+    </message>
+    <message>
+        <source>New disc</source>
+        <translation>新唱片</translation>
+    </message>
+    <message>
+        <source>The disc open now is saved: %1</source>
+        <translation>当前唱片已保存：%1</translation>
+    </message>
+    <message>
+        <source>The disk is full, or the recording cannot be written.</source>
+        <translation>磁盘已满，或无法写入录音。</translation>
+    </message>
+    <message>
+        <source>The computer was too busy, and a little of the sound was missed.</source>
+        <translation>电脑太忙，丢失了一小段声音。</translation>
+    </message>
+    <message>
+        <source>The sound card or its settings changed.</source>
+        <translation>声卡或其设置已改变。</translation>
+    </message>
+    <message>
+        <source>The recording stopped</source>
+        <translation>录音已停止</translation>
+    </message>
+    <message>
+        <source>What came before is kept.</source>
+        <translation>之前的内容已保留。</translation>
+    </message>
+    <message>
+        <source>Take the side out of the disc</source>
+        <translation>从唱片中移除此面</translation>
+    </message>
+    <message>
+        <source>Its recording stays on your disk: %1</source>
+        <translation>录音仍保留在您的电脑上：%1</translation>
+    </message>
+    <message>
+        <source>Take it out</source>
+        <translation>移除</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>标题：</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>艺人：</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>年份：</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>流派：</translation>
+    </message>
+    <message>
+        <source>Clicks and crackles:</source>
+        <translation>爆音与噼啪声：</translation>
+    </message>
+    <message>
+        <source>A side is being recorded</source>
+        <translation>正在录制一面</translation>
+    </message>
+    <message>
+        <source>The recording stops here if you go on. What came before is kept.</source>
+        <translation>继续的话录音将在此停止。之前的内容会保留。</translation>
+    </message>
+    <message>
+        <source>Stop the recording</source>
+        <translation>停止录音</translation>
+    </message>
+    <message>
+        <source>&amp;Vinyl</source>
+        <translation>黑胶(&amp;V)</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ 开头</translation>
+    </message>
+    <message>
+        <source>Cleaned</source>
+        <translation>已清理</translation>
+    </message>
+    <message>
+        <source>As it will be written.</source>
+        <translation>即将写入的声音。</translation>
+    </message>
+    <message>
+        <source>As recorded</source>
+        <translation>原始录音</translation>
+    </message>
+    <message>
+        <source>What came from the turntable. The recording itself is never changed.</source>
+        <translation>唱机传来的声音。录音本身绝不会被改动。</translation>
+    </message>
+    <message>
+        <source>Make the files...</source>
+        <translation>生成文件...</translation>
+    </message>
+    <message>
+        <source>Once every side is cleaned.</source>
+        <translation>所有面清理完成后可用。</translation>
+    </message>
+    <message>
+        <source>+ Side from a file...</source>
+        <translation>+ 从文件添加一面...</translation>
+    </message>
+    <message>
+        <source>A side recorded elsewhere: WAV, FLAC...</source>
+        <translation>在别处录制的一面：WAV、FLAC...</translation>
+    </message>
+    <message>
+        <source>Paste the titles</source>
+        <translation>粘贴曲名</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs from a web page or a text, one a line, then press here. Numbers and lengths are taken out.</source>
+        <translation>从网页或文本复制曲目列表（每行一首），然后点击这里。编号和时长会被去掉。</translation>
+    </message>
+    <message>
+        <source>Cut here</source>
+        <translation>在此切开</translation>
+    </message>
+    <message>
+        <source>Two songs from one, at the white line (S).</source>
+        <translation>在白线处把一首分成两首 (S)。</translation>
+    </message>
+    <message>
+        <source>Join with the next</source>
+        <translation>与下一首合并</translation>
+    </message>
+    <message>
+        <source>Find the songs</source>
+        <translation>查找曲目</translation>
+    </message>
+    <message>
+        <source>Looks for the silences again.</source>
+        <translation>重新查找静音处。</translation>
+    </message>
+    <message>
+        <source>As heard</source>
+        <translation>自动判断</translation>
+    </message>
+    <message>
+        <source> songs</source>
+        <translation> 首</translation>
+    </message>
+    <message>
+        <source>How many songs the sleeve says there are on this side: the best places are then chosen, even for songs without a silence between them.</source>
+        <translation>封套上写明这一面有几首歌：将选择最合适的位置，即使歌曲之间没有静音。</translation>
+    </message>
+    <message>
+        <source>This side earlier in the disc</source>
+        <translation>将此面前移</translation>
+    </message>
+    <message>
+        <source>This side later in the disc</source>
+        <translation>将此面后移</translation>
+    </message>
+    <message>
+        <source>This is not a song: it is left out of the files</source>
+        <translation>这不是歌曲：不写入文件</translation>
+    </message>
+    <message>
+        <source>Click: listen from there. Drag the edge of a song to move it. Wheel: nearer or further, with Shift: along. Double-click: the whole side.</source>
+        <translation>单击：从该处播放。拖动歌曲边缘可移动它。滚轮：放大或缩小，按住 Shift：左右移动。双击：显示整面。</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>标题</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>开始</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>时长</translation>
+    </message>
+    <message>
+        <source>The disc</source>
+        <translation>唱片</translation>
+    </message>
+    <message>
+        <source>Record a side</source>
+        <translation>录制一面</translation>
+    </message>
+    <message>
+        <source>Cleaning</source>
+        <translation>清理</translation>
+    </message>
+    <message>
+        <source>The front of the sleeve: a photo or a scan, JPEG or PNG</source>
+        <translation>封套正面：照片或扫描件，JPEG 或 PNG</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>封面</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>输入</translation>
+    </message>
+    <message>
+        <source>A turntable needs a phono preamplifier, in it or between it and the sound card: without one, the sound is very soft and has no bass.</source>
+        <translation>唱机需要唱头放大器（内置，或接在唱机与声卡之间）：没有它，声音很小且没有低音。</translation>
+    </message>
+    <message>
+        <source>Hear the turntable through the computer</source>
+        <translation>通过电脑监听唱机</translation>
+    </message>
+    <message>
+        <source>Stop by itself at the end of the side</source>
+        <translation>在一面结束时自动停止</translation>
+    </message>
+    <message>
+        <source>After half a minute in the last groove.</source>
+        <translation>在最后一圈沟槽停留半分钟后。</translation>
+    </message>
+    <message>
+        <source>Take out the rumble of the motor (under 20 Hz)</source>
+        <translation>去除电机隆隆声（20 Hz 以下）</translation>
+    </message>
+    <message>
+        <source>Bring the disc to full level</source>
+        <translation>将唱片提升至满电平</translation>
+    </message>
+    <message>
+        <source>The whole disc louder by the same amount, until its highest peak is at -1 dB. The differences between the songs stay.</source>
+        <translation>整张唱片按相同幅度提升，直到最高峰值达到 -1 dB。歌曲之间的差异保持不变。</translation>
+    </message>
+    <message>
+        <source>Leave them</source>
+        <translation>保留</translation>
+    </message>
+    <message>
+        <source>Light: the clear clicks</source>
+        <translation>轻度：明显的爆音</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中度</translation>
+    </message>
+    <message>
+        <source>Strong: the small crackles too</source>
+        <translation>强力：细小噼啪声也去除</translation>
+    </message>
+    <message>
+        <source>Only the few samples under a click are drawn again, from the music around them. All the others stay as they were.</source>
+        <translation>只根据周围的音乐重绘爆音处的少量采样，其余全部保持原样。</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>回到开头(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>撤销(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Cut the song at the white line</source>
+        <translation>在白线处切开歌曲(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Paste the &amp;titles</source>
+        <translation>粘贴曲名(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Add a side from a &amp;file...</source>
+        <translation>从文件添加一面(&amp;F)...</translation>
+    </message>
+    <message>
+        <source>&amp;Make the files...</source>
+        <translation>生成文件(&amp;M)...</translation>
+    </message>
+    <message>
+        <source>&amp;New disc</source>
+        <translation>新唱片(&amp;N)</translation>
+    </message>
+    <message>
+        <source>&amp;Open a disc...</source>
+        <translation>打开唱片(&amp;O)...</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>系统默认输入</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in, and does the system let SectorRig use the microphone?</source>
+        <translation>输入无法打开。声卡是否已连接？系统是否允许 SectorRig 使用麦克风？</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>无法写入文件：%1</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in?</source>
+        <translation>输入无法打开。声卡是否已连接？</translation>
+    </message>
+    <message>
+        <source>Turn the input on, then play the loudest song of the side to set the level on the sound card.</source>
+        <translation>打开输入，然后播放这一面最响的歌曲，在声卡上调好电平。</translation>
+    </message>
+    <message>
+        <source>Nothing comes in. A turntable needs a phono preamplifier; then its two leads go in the two line inputs of the sound card.</source>
+        <translation>没有信号。唱机需要唱头放大器，其两根线再接到声卡的两个线路输入。</translation>
+    </message>
+    <message>
+        <source>Highest: %1 dB.</source>
+        <translation>最高：%1 dB。</translation>
+    </message>
+    <message>
+        <source>Too loud: it is cut off. Turn the input of the sound card down.</source>
+        <translation>太响：声音被削波。请调低声卡输入。</translation>
+    </message>
+    <message>
+        <source>A little too loud: turn the input down slightly.</source>
+        <translation>稍响：请略微调低输入。</translation>
+    </message>
+    <message>
+        <source>The level is right.</source>
+        <translation>电平合适。</translation>
+    </message>
+    <message>
+        <source>Quiet: turn the input up, until the loudest moments reach about -6 dB.</source>
+        <translation>偏小：请调高输入，直到最响处达到约 -6 dB。</translation>
+    </message>
+    <message>
+        <source>Side %1</source>
+        <translation>%1 面</translation>
+    </message>
+    <message>
+        <source>■ Stop the recording</source>
+        <translation>■ 停止录音</translation>
+    </message>
+    <message>
+        <source>● Record side %1</source>
+        <translation>● 录制 %1 面</translation>
+    </message>
+    <message>
+        <source>Stop the &amp;recording</source>
+        <translation>停止录音(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Record a side</source>
+        <translation>录制一面(&amp;R)</translation>
+    </message>
+    <message>
+        <source>There is no room on the disk for the cleaned copy: it is heard as recorded.</source>
+        <translation>磁盘空间不足以保存清理后的副本：播放原始录音。</translation>
+    </message>
+    <message>
+        <source>Clicks taken out of this side: %1</source>
+        <translation>此面已去除的爆音：%1</translation>
+    </message>
+    <message>
+        <source>Lower the needle.</source>
+        <translation>请放下唱针。</translation>
+    </message>
+    <message>
+        <source>Recording side %1...</source>
+        <translation>正在录制 %1 面...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 播放</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>停止(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>播放(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>正在读取...</translation>
+    </message>
+    <message>
+        <source>Looking for the songs...</source>
+        <translation>正在查找曲目...</translation>
+    </message>
+    <message>
+        <source>Cleaning: %1 %</source>
+        <translation>清理：%1 %</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>%1 首曲目，%2</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs first, from a web page or a text: one song a line.</source>
+        <translation>请先从网页或文本复制曲目列表：每行一首。</translation>
+    </message>
+    <message>
+        <source>The list has %1 titles, the disc has %2 songs. The titles are given in order, from the first song.</source>
+        <translation>列表有 %1 个曲名，唱片有 %2 首歌。曲名将从第一首起依次填入。</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>粘贴</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>图片 (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>无法读取此图片。</translation>
+    </message>
+    <message>
+        <source>Side from a file</source>
+        <translation>从文件添加一面</translation>
+    </message>
+    <message>
+        <source>This is not a sound that can be read:
+%1</source>
+        <translation>无法读取的声音文件：
+%1</translation>
+    </message>
+    <message>
+        <source>Sounds (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</source>
+        <translation>声音 (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</translation>
+    </message>
+    <message>
+        <source>Open a disc</source>
+        <translation>打开唱片</translation>
+    </message>
+    <message>
+        <source>SectorRig vinyl (*.srigvinyl)</source>
+        <translation>SectorRig 黑胶 (*.srigvinyl)</translation>
+    </message>
+    <message>
+        <source>This file is not a disc of SectorRig.</source>
+        <translation>此文件不是 SectorRig 唱片。</translation>
+    </message>
+    <message>
+        <source>Make the files</source>
+        <translation>生成文件</translation>
+    </message>
+    <message>
+        <source>A file for each song, with its title, its number and the cover:</source>
+        <translation>每首歌一个文件，含曲名、编号和封面：</translation>
+    </message>
+    <message>
+        <source>Nothing is lost: the format to keep.</source>
+        <translation>无损：适合长期保存。</translation>
+    </message>
+    <message>
+        <source>24 bits, 48 kHz (as recorded)</source>
+        <translation>24 位，48 kHz（与录音相同）</translation>
+    </message>
+    <message>
+        <source>16 bits, 44.1 kHz (as a CD, half the size)</source>
+        <translation>16 位，44.1 kHz（同 CD，大小减半）</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, for the car or the phone</source>
+        <translation>MP3 320 kbit/s，用于车载或手机</translation>
+    </message>
+    <message>
+        <source>Keep the silences between the songs, as on the disc</source>
+        <translation>保留歌曲之间的静音，与唱片一致</translation>
+    </message>
+    <message>
+        <source>The disc has no title or no artist.</source>
+        <translation>唱片没有标题或艺术家。</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>没有标题的曲目：%1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>没有封面。</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>未找到：%1</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>请注意：</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>选择文件夹...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <source>Disc</source>
+        <translation>唱片</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>曲目 %1</translation>
+    </message>
+    <message>
+        <source>Writing the songs...</source>
+        <translation>正在写入歌曲...</translation>
+    </message>
+    <message>
+        <source>%1 songs are in %2</source>
+        <translation>%1 首歌已保存到 %2</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>在文件夹中显示</translation>
+    </message>
+</context>
+<context>
+    <name>VinylView</name>
+    <message>
+        <source>No side yet. Put the record on, press Record, then lower the needle. At the end of the side, the songs are found by themselves.</source>
+        <translation>还没有录制任何一面。放上唱片，点击录制，然后放下唱针。一面结束后会自动找出各首歌曲。</translation>
+    </message>
+    <message>
+        <source>The recording of this side is not there any more: %1</source>
+        <translation>此面的录音已不存在：%1</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>正在读取...</translation>
     </message>
 </context>
 <context>

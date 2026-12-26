@@ -16,6 +16,7 @@
 #include <sndfile.h>
 
 #include "Engine.h"
+#include "VinylStudio.h"
 #include "rig/Dsp.h"
 
 namespace rt::audio {
@@ -55,6 +56,10 @@ void Engine::onInput(const float* in, unsigned frames) {
     float cur = m_inputPeak.load(std::memory_order_relaxed);
     while (peak > cur && !m_inputPeak.compare_exchange_weak(cur, peak, std::memory_order_relaxed)) {}
     if (m_probe.running()) return m_probe.hear(m_dry.data(), frames);
+    if (m_vinyl->listening()) {                // a record: both sides as they come
+        if (m_vinyl->hear(in, frames, m_wet.data())) m_wetFrames = frames;
+        return;
+    }
     m_tunerRing.write(m_dry.data(), frames);   // full when nobody reads it: these samples are dropped
     const int live = m_rigLive.load(std::memory_order_acquire);
     if (live < 0) return;

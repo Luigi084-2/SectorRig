@@ -212,6 +212,16 @@ un autre fil, avec le même son (`test_album` compare les deux). Les morceaux co
 CUE. `src/audio/AlbumStudio` : mesures en arrière-plan, lecture, disque de référence, fichier `.srigalbum` enregistré tout seul.
 `src/ui/AlbumPanel` et `AlbumView` : la page.
 
+## Les vinyles (SectorRig, bêta 0.10)
+
+`src/arrange/Vinyl` (C++ pur, `test_vinyl` sur un disque fabriqué) : `findTracks` compare le niveau (20 fois par seconde, entre
+120 Hz et 5 kHz) au bruit de fond du disque ; `cleanSide` prédit chaque échantillon d'après les 32 précédents : ce que la
+musique n'explique pas est un clic, et les quelques échantillons touchés sont redessinés (moindres carrés), les autres restent
+identiques ; `RunOut` reconnaît le dernier sillon. `src/audio/VinylStudio` (`test_vinylstudio`) : quand la page est affichée,
+`Engine::onInput` lui donne l'entrée stéréo telle quelle, sans ampli ; un fil écrit le WAV (en-tête mis à jour toutes les 5 s).
+Lecture, découpe et nettoyage en arrière-plan ; la copie nettoyée est dans le dossier de cache, l'original n'est jamais modifié.
+Fichier `.srigvinyl` à côté des faces, dans Musique/SectorRig/Vinyl. `src/ui/VinylPanel` et `VinylView` : la page.
+
 ## Les deux boucles ensemble (SectorRig, bêta 0.8)
 
 `audio/Looper` (messages du clavier) et `arrange/AudioLoop` (son des instruments) tournent dans le même appel de la sortie son.

@@ -93,11 +93,12 @@ private:
     std::array<class RigPanel*, 3> m_rigs{};
     class ArrangePanel* m_arrangePanel = nullptr;
     class AlbumPanel* m_albumPanel = nullptr;
+    class VinylPanel* m_vinylPanel = nullptr;
     void mixToAlbum();
     QPushButton *m_back = nullptr, *m_toArrange = nullptr, *m_toAlbum = nullptr, *m_loopToArrange = nullptr, *m_takeToArrange = nullptr, *m_stopLoop = nullptr, *m_playTracks = nullptr;
     QLabel *m_pageIcon = nullptr, *m_pageName = nullptr, *m_pageInfo = nullptr;
     QMenu* m_placesMenu = nullptr;
-    std::array<QAction*, 7> m_places{};
+    std::array<QAction*, 8> m_places{};
     QAction* m_importPiece = nullptr;
     QAction* m_importFolder = nullptr;
     QAction* m_exportMidi = nullptr;

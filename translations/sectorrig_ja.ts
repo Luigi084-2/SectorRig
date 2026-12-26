@@ -1703,6 +1703,10 @@ Loudness: %2 LUFS</source>
         <translation>アレンジ</translation>
     </message>
     <message>
+        <source>Vinyl</source>
+        <translation>レコード</translation>
+    </message>
+    <message>
         <source>Album</source>
         <translation>アルバム</translation>
     </message>
@@ -1725,6 +1729,10 @@ Loudness: %2 LUFS</source>
     <message>
         <source>The tracks you recorded, the mixing desk and the final master</source>
         <translation>録音したトラック、ミキサー、最終マスター</translation>
+    </message>
+    <message>
+        <source>Your records turned into files: recorded, cut in songs, cleaned of their clicks</source>
+        <translation>レコードをファイルに：録音し、曲に分け、プチノイズを取り除きます</translation>
     </message>
     <message>
         <source>Your finished songs in order, mastered together, for the platforms and the CD</source>
@@ -5712,6 +5720,546 @@ SectorRig を終了します。新しい SectorRig を「アプリケーショ�
     <message>
         <source>New version downloaded but it could not be started: %1</source>
         <translation>新しいバージョンをダウンロードしましたが、起動できませんでした: %1</translation>
+    </message>
+</context>
+<context>
+    <name>VinylPanel</name>
+    <message>
+        <source>A song lasts a second at least: move the white line.</source>
+        <translation>曲は 1 秒以上必要です。白い線を動かしてください。</translation>
+    </message>
+    <message>
+        <source>New disc</source>
+        <translation>新しいレコード</translation>
+    </message>
+    <message>
+        <source>The disc open now is saved: %1</source>
+        <translation>開いているレコードは保存されています：%1</translation>
+    </message>
+    <message>
+        <source>The disk is full, or the recording cannot be written.</source>
+        <translation>ディスクがいっぱいか、録音を書き込めません。</translation>
+    </message>
+    <message>
+        <source>The computer was too busy, and a little of the sound was missed.</source>
+        <translation>コンピューターの負荷が高く、音が少し抜けました。</translation>
+    </message>
+    <message>
+        <source>The sound card or its settings changed.</source>
+        <translation>サウンドカードまたはその設定が変わりました。</translation>
+    </message>
+    <message>
+        <source>The recording stopped</source>
+        <translation>録音が止まりました</translation>
+    </message>
+    <message>
+        <source>What came before is kept.</source>
+        <translation>それまでの分は残っています。</translation>
+    </message>
+    <message>
+        <source>Take the side out of the disc</source>
+        <translation>この面をレコードから外す</translation>
+    </message>
+    <message>
+        <source>Its recording stays on your disk: %1</source>
+        <translation>録音はコンピューターに残ります：%1</translation>
+    </message>
+    <message>
+        <source>Take it out</source>
+        <translation>外す</translation>
+    </message>
+    <message>
+        <source>Title:</source>
+        <translation>タイトル：</translation>
+    </message>
+    <message>
+        <source>Artist:</source>
+        <translation>アーティスト：</translation>
+    </message>
+    <message>
+        <source>Year:</source>
+        <translation>年：</translation>
+    </message>
+    <message>
+        <source>Genre:</source>
+        <translation>ジャンル：</translation>
+    </message>
+    <message>
+        <source>Clicks and crackles:</source>
+        <translation>プチノイズ：</translation>
+    </message>
+    <message>
+        <source>A side is being recorded</source>
+        <translation>面を録音中です</translation>
+    </message>
+    <message>
+        <source>The recording stops here if you go on. What came before is kept.</source>
+        <translation>続けると録音はここで止まります。それまでの分は残ります。</translation>
+    </message>
+    <message>
+        <source>Stop the recording</source>
+        <translation>録音を止める</translation>
+    </message>
+    <message>
+        <source>&amp;Vinyl</source>
+        <translation>レコード(&amp;V)</translation>
+    </message>
+    <message>
+        <source>|◀ Start</source>
+        <translation>|◀ 先頭</translation>
+    </message>
+    <message>
+        <source>Cleaned</source>
+        <translation>クリーニング後</translation>
+    </message>
+    <message>
+        <source>As it will be written.</source>
+        <translation>書き出される音です。</translation>
+    </message>
+    <message>
+        <source>As recorded</source>
+        <translation>録音のまま</translation>
+    </message>
+    <message>
+        <source>What came from the turntable. The recording itself is never changed.</source>
+        <translation>ターンテーブルから来た音です。録音そのものは決して変更されません。</translation>
+    </message>
+    <message>
+        <source>Make the files...</source>
+        <translation>ファイルを作る...</translation>
+    </message>
+    <message>
+        <source>Once every side is cleaned.</source>
+        <translation>すべての面のクリーニングが終わってから。</translation>
+    </message>
+    <message>
+        <source>+ Side from a file...</source>
+        <translation>+ ファイルから面を追加...</translation>
+    </message>
+    <message>
+        <source>A side recorded elsewhere: WAV, FLAC...</source>
+        <translation>別の場所で録音した面：WAV、FLAC...</translation>
+    </message>
+    <message>
+        <source>Paste the titles</source>
+        <translation>曲名を貼り付け</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs from a web page or a text, one a line, then press here. Numbers and lengths are taken out.</source>
+        <translation>ウェブページやテキストから曲のリスト（1 行に 1 曲）をコピーして、ここを押します。番号と長さは取り除かれます。</translation>
+    </message>
+    <message>
+        <source>Cut here</source>
+        <translation>ここで切る</translation>
+    </message>
+    <message>
+        <source>Two songs from one, at the white line (S).</source>
+        <translation>白い線の位置で 1 曲を 2 曲に分けます (S)。</translation>
+    </message>
+    <message>
+        <source>Join with the next</source>
+        <translation>次の曲とつなぐ</translation>
+    </message>
+    <message>
+        <source>Find the songs</source>
+        <translation>曲を探す</translation>
+    </message>
+    <message>
+        <source>Looks for the silences again.</source>
+        <translation>無音部分をもう一度探します。</translation>
+    </message>
+    <message>
+        <source>As heard</source>
+        <translation>自動判定</translation>
+    </message>
+    <message>
+        <source> songs</source>
+        <translation> 曲</translation>
+    </message>
+    <message>
+        <source>How many songs the sleeve says there are on this side: the best places are then chosen, even for songs without a silence between them.</source>
+        <translation>ジャケットに書かれたこの面の曲数です。曲間に無音がなくても、最適な位置が選ばれます。</translation>
+    </message>
+    <message>
+        <source>This side earlier in the disc</source>
+        <translation>この面を前へ</translation>
+    </message>
+    <message>
+        <source>This side later in the disc</source>
+        <translation>この面を後ろへ</translation>
+    </message>
+    <message>
+        <source>This is not a song: it is left out of the files</source>
+        <translation>これは曲ではありません：ファイルに含めません</translation>
+    </message>
+    <message>
+        <source>Click: listen from there. Drag the edge of a song to move it. Wheel: nearer or further, with Shift: along. Double-click: the whole side.</source>
+        <translation>クリック：そこから聴く。曲の端をドラッグして移動。ホイール：拡大・縮小、Shift で左右に移動。ダブルクリック：面全体。</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <translation>タイトル</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>開始</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>長さ</translation>
+    </message>
+    <message>
+        <source>The disc</source>
+        <translation>レコード</translation>
+    </message>
+    <message>
+        <source>Record a side</source>
+        <translation>面を録音する</translation>
+    </message>
+    <message>
+        <source>Cleaning</source>
+        <translation>クリーニング</translation>
+    </message>
+    <message>
+        <source>The front of the sleeve: a photo or a scan, JPEG or PNG</source>
+        <translation>ジャケットの表：写真またはスキャン、JPEG か PNG</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <translation>ジャケット</translation>
+    </message>
+    <message>
+        <source>Input</source>
+        <translation>入力</translation>
+    </message>
+    <message>
+        <source>A turntable needs a phono preamplifier, in it or between it and the sound card: without one, the sound is very soft and has no bass.</source>
+        <translation>ターンテーブルにはフォノイコライザー（内蔵、またはサウンドカードとの間に接続）が必要です。ないと音がとても小さく、低音が出ません。</translation>
+    </message>
+    <message>
+        <source>Hear the turntable through the computer</source>
+        <translation>ターンテーブルの音をコンピューターで聴く</translation>
+    </message>
+    <message>
+        <source>Stop by itself at the end of the side</source>
+        <translation>面の終わりで自動的に止める</translation>
+    </message>
+    <message>
+        <source>After half a minute in the last groove.</source>
+        <translation>最後の溝で 30 秒たつと止まります。</translation>
+    </message>
+    <message>
+        <source>Take out the rumble of the motor (under 20 Hz)</source>
+        <translation>モーターのゴロ音を取り除く（20 Hz 以下）</translation>
+    </message>
+    <message>
+        <source>Bring the disc to full level</source>
+        <translation>レコード全体を最大レベルまで上げる</translation>
+    </message>
+    <message>
+        <source>The whole disc louder by the same amount, until its highest peak is at -1 dB. The differences between the songs stay.</source>
+        <translation>最大ピークが -1 dB になるまで、レコード全体を同じ量だけ上げます。曲ごとの差は残ります。</translation>
+    </message>
+    <message>
+        <source>Leave them</source>
+        <translation>そのまま</translation>
+    </message>
+    <message>
+        <source>Light: the clear clicks</source>
+        <translation>弱：はっきりしたノイズ</translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>Strong: the small crackles too</source>
+        <translation>強：小さなパチパチ音も</translation>
+    </message>
+    <message>
+        <source>Only the few samples under a click are drawn again, from the music around them. All the others stay as they were.</source>
+        <translation>ノイズの下のわずかなサンプルだけを、周りの音楽から描き直します。ほかはすべて元のままです。</translation>
+    </message>
+    <message>
+        <source>Back to the &amp;start</source>
+        <translation>先頭に戻る(&amp;S)</translation>
+    </message>
+    <message>
+        <source>&amp;Undo</source>
+        <translation>元に戻す(&amp;U)</translation>
+    </message>
+    <message>
+        <source>&amp;Cut the song at the white line</source>
+        <translation>白い線で曲を切る(&amp;C)</translation>
+    </message>
+    <message>
+        <source>Paste the &amp;titles</source>
+        <translation>曲名を貼り付け(&amp;T)</translation>
+    </message>
+    <message>
+        <source>Add a side from a &amp;file...</source>
+        <translation>ファイルから面を追加(&amp;F)...</translation>
+    </message>
+    <message>
+        <source>&amp;Make the files...</source>
+        <translation>ファイルを作る(&amp;M)...</translation>
+    </message>
+    <message>
+        <source>&amp;New disc</source>
+        <translation>新しいレコード(&amp;N)</translation>
+    </message>
+    <message>
+        <source>&amp;Open a disc...</source>
+        <translation>レコードを開く(&amp;O)...</translation>
+    </message>
+    <message>
+        <source>Default input of the system</source>
+        <translation>システムの既定の入力</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in, and does the system let SectorRig use the microphone?</source>
+        <translation>入力が開きません。サウンドカードは接続されていますか？システムで SectorRig にマイクの使用が許可されていますか？</translation>
+    </message>
+    <message>
+        <source>The file could not be written: %1</source>
+        <translation>ファイルを書き込めませんでした：%1</translation>
+    </message>
+    <message>
+        <source>The input does not open. Is the sound card plugged in?</source>
+        <translation>入力が開きません。サウンドカードは接続されていますか？</translation>
+    </message>
+    <message>
+        <source>Turn the input on, then play the loudest song of the side to set the level on the sound card.</source>
+        <translation>入力をオンにし、この面でいちばん大きな曲をかけて、サウンドカードでレベルを合わせてください。</translation>
+    </message>
+    <message>
+        <source>Nothing comes in. A turntable needs a phono preamplifier; then its two leads go in the two line inputs of the sound card.</source>
+        <translation>何も入ってきません。ターンテーブルにはフォノイコライザーが必要です。その 2 本のケーブルをサウンドカードの 2 つのライン入力につなぎます。</translation>
+    </message>
+    <message>
+        <source>Highest: %1 dB.</source>
+        <translation>最大：%1 dB。</translation>
+    </message>
+    <message>
+        <source>Too loud: it is cut off. Turn the input of the sound card down.</source>
+        <translation>大きすぎます：音が割れています。サウンドカードの入力を下げてください。</translation>
+    </message>
+    <message>
+        <source>A little too loud: turn the input down slightly.</source>
+        <translation>少し大きめです：入力をわずかに下げてください。</translation>
+    </message>
+    <message>
+        <source>The level is right.</source>
+        <translation>ちょうどよいレベルです。</translation>
+    </message>
+    <message>
+        <source>Quiet: turn the input up, until the loudest moments reach about -6 dB.</source>
+        <translation>小さめです：いちばん大きなところが約 -6 dB になるまで入力を上げてください。</translation>
+    </message>
+    <message>
+        <source>Side %1</source>
+        <translation>%1 面</translation>
+    </message>
+    <message>
+        <source>■ Stop the recording</source>
+        <translation>■ 録音を止める</translation>
+    </message>
+    <message>
+        <source>● Record side %1</source>
+        <translation>● %1 面を録音</translation>
+    </message>
+    <message>
+        <source>Stop the &amp;recording</source>
+        <translation>録音を止める(&amp;R)</translation>
+    </message>
+    <message>
+        <source>&amp;Record a side</source>
+        <translation>面を録音する(&amp;R)</translation>
+    </message>
+    <message>
+        <source>There is no room on the disk for the cleaned copy: it is heard as recorded.</source>
+        <translation>クリーニング後のコピーを置く空きがありません。録音のままの音が聞こえます。</translation>
+    </message>
+    <message>
+        <source>Clicks taken out of this side: %1</source>
+        <translation>この面から取り除いたノイズ：%1</translation>
+    </message>
+    <message>
+        <source>Lower the needle.</source>
+        <translation>針を下ろしてください。</translation>
+    </message>
+    <message>
+        <source>Recording side %1...</source>
+        <translation>%1 面を録音中...</translation>
+    </message>
+    <message>
+        <source>■ Stop</source>
+        <translation>■ 停止</translation>
+    </message>
+    <message>
+        <source>▶ Play</source>
+        <translation>▶ 再生</translation>
+    </message>
+    <message>
+        <source>Sto&amp;p</source>
+        <translation>停止(&amp;P)</translation>
+    </message>
+    <message>
+        <source>&amp;Play</source>
+        <translation>再生(&amp;P)</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>面を読み込み中...</translation>
+    </message>
+    <message>
+        <source>Looking for the songs...</source>
+        <translation>曲を探しています...</translation>
+    </message>
+    <message>
+        <source>Cleaning: %1 %</source>
+        <translation>クリーニング：%1 %</translation>
+    </message>
+    <message>
+        <source>%1 songs, %2</source>
+        <translation>%1曲、%2</translation>
+    </message>
+    <message>
+        <source>Copy the list of the songs first, from a web page or a text: one song a line.</source>
+        <translation>まずウェブページやテキストから曲のリストをコピーしてください（1 行に 1 曲）。</translation>
+    </message>
+    <message>
+        <source>The list has %1 titles, the disc has %2 songs. The titles are given in order, from the first song.</source>
+        <translation>リストは %1 曲名、レコードは %2 曲です。曲名は最初の曲から順に付けられます。</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>貼り付け</translation>
+    </message>
+    <message>
+        <source>Pictures (*.jpg *.jpeg *.png)</source>
+        <translation>画像 (*.jpg *.jpeg *.png)</translation>
+    </message>
+    <message>
+        <source>This picture cannot be read.</source>
+        <translation>この画像は読み取れません。</translation>
+    </message>
+    <message>
+        <source>Side from a file</source>
+        <translation>ファイルから面を追加</translation>
+    </message>
+    <message>
+        <source>This is not a sound that can be read:
+%1</source>
+        <translation>読み込める音声ではありません：
+%1</translation>
+    </message>
+    <message>
+        <source>Sounds (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</source>
+        <translation>音声 (*.wav *.flac *.aif *.aiff *.ogg *.opus *.mp3)</translation>
+    </message>
+    <message>
+        <source>Open a disc</source>
+        <translation>レコードを開く</translation>
+    </message>
+    <message>
+        <source>SectorRig vinyl (*.srigvinyl)</source>
+        <translation>SectorRig レコード (*.srigvinyl)</translation>
+    </message>
+    <message>
+        <source>This file is not a disc of SectorRig.</source>
+        <translation>このファイルは SectorRig のレコードではありません。</translation>
+    </message>
+    <message>
+        <source>Make the files</source>
+        <translation>ファイルを作る</translation>
+    </message>
+    <message>
+        <source>A file for each song, with its title, its number and the cover:</source>
+        <translation>1 曲ごとに 1 ファイル、曲名・番号・ジャケット付き：</translation>
+    </message>
+    <message>
+        <source>Nothing is lost: the format to keep.</source>
+        <translation>何も失われません：保存用の形式です。</translation>
+    </message>
+    <message>
+        <source>24 bits, 48 kHz (as recorded)</source>
+        <translation>24 ビット、48 kHz（録音のまま）</translation>
+    </message>
+    <message>
+        <source>16 bits, 44.1 kHz (as a CD, half the size)</source>
+        <translation>16 ビット、44.1 kHz（CD と同じ、サイズは半分）</translation>
+    </message>
+    <message>
+        <source>MP3 at 320 kbit/s, for the car or the phone</source>
+        <translation>MP3 320 kbit/s、車やスマートフォン用</translation>
+    </message>
+    <message>
+        <source>Keep the silences between the songs, as on the disc</source>
+        <translation>曲間の無音をレコードのまま残す</translation>
+    </message>
+    <message>
+        <source>The disc has no title or no artist.</source>
+        <translation>レコードにタイトルかアーティストがありません。</translation>
+    </message>
+    <message>
+        <source>Songs without a title: %1</source>
+        <translation>タイトルのない曲：%1</translation>
+    </message>
+    <message>
+        <source>There is no cover.</source>
+        <translation>ジャケットがありません。</translation>
+    </message>
+    <message>
+        <source>Not found: %1</source>
+        <translation>見つかりません：%1</translation>
+    </message>
+    <message>
+        <source>To know:</source>
+        <translation>確認事項：</translation>
+    </message>
+    <message>
+        <source>Choose the folder...</source>
+        <translation>フォルダーを選択...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Disc</source>
+        <translation>レコード</translation>
+    </message>
+    <message>
+        <source>Song %1</source>
+        <translation>曲 %1</translation>
+    </message>
+    <message>
+        <source>Writing the songs...</source>
+        <translation>曲を書き出しています...</translation>
+    </message>
+    <message>
+        <source>%1 songs are in %2</source>
+        <translation>%1 曲が %2 にあります</translation>
+    </message>
+    <message>
+        <source>Show in folder</source>
+        <translation>フォルダーで表示</translation>
+    </message>
+</context>
+<context>
+    <name>VinylView</name>
+    <message>
+        <source>No side yet. Put the record on, press Record, then lower the needle. At the end of the side, the songs are found by themselves.</source>
+        <translation>まだ面がありません。レコードを置き、録音を押してから針を下ろしてください。面が終わると、曲は自動的に見つかります。</translation>
+    </message>
+    <message>
+        <source>The recording of this side is not there any more: %1</source>
+        <translation>この面の録音が見つかりません：%1</translation>
+    </message>
+    <message>
+        <source>Reading the side...</source>
+        <translation>面を読み込み中...</translation>
     </message>
 </context>
 <context>

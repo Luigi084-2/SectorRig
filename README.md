@@ -5,11 +5,11 @@
 **A free musical Swiss army knife: choose your instrument, choose its sound, record it, arrange it, mix it, master it.**
 By **Luigi LAPLACE**. *[Version française plus bas](#français).*
 
-## Download: beta 0.9
+## Download: beta 0.10
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.9.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.9-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.9-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done; an Intel one also runs on Apple Silicon (Rosetta 2) |
+| **[⬇ Installer (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.10.exe)**<br>[portable zip](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.10-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.10-x86_64.AppImage)**<br>2024 distributions and later | **[⬇ .dmg on the release page](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>added there once its build is done; an Intel one also runs on Apple Silicon (Rosetta 2) |
 
 [All versions and what changed](https://github.com/Luigi084-2/SectorRig/releases) · Linux: make the file executable, then run it · macOS: not notarised, so the first
 time open it from *System Settings > Privacy & Security > Open Anyway*, and allow the microphone
@@ -71,6 +71,13 @@ with titles and cover), an image of the CD with its CUE sheet, MP3 files, and a 
 
 ![The album and its mastering](docs/images/en-album.png)
 
+**Vinyl**: your records turned into files. Record a side; its songs are found by the silences between them, their edges can be
+dragged, and the list of titles is pasted from any page. Clicks are redrawn from the music around them, the rest of the sound
+stays as it came; the rumble under 20 Hz goes. The recording itself is never changed. Then a FLAC or MP3 file a song, with
+titles and sleeve. The turntable needs a phono preamplifier before the sound card.
+
+![A vinyl record](docs/images/en-vinyl.png)
+
 The amplifiers are simplified models inspired by families of amplifiers, under names of our own: they are not
 measurements of a given one. For that, load a NAM capture.
 
@@ -96,7 +103,8 @@ ASIO is a trademark and software of Steinberg Media Technologies GmbH.
 | beta 0.6 | Mixing: automation, precise equalizer, effects on the tracks, groups |
 | beta 0.7 | The album: order, one loudness, mastering, files for streaming and CD |
 | beta 0.8 | The keyboard's loop and the instruments' loop as one; a Mac image without waiting for both kinds of Mac |
-| **beta 0.9** | A count-in before recording; automation that moves with its clip |
+| beta 0.9 | A count-in before recording; automation that moves with its clip |
+| **beta 0.10** | Vinyl: a side recorded, cut in songs, cleaned, written with its titles |
 | Next | Towards 1.0: what you report, finishing touches |
 
 ## Build
@@ -119,11 +127,11 @@ MiniLab, KeyLab and Arturia are trademarks of Arturia; SectorRig is not affiliat
 
 **Un couteau suisse musical libre : choisissez votre instrument, son son, enregistrez, arrangez, mixez, masterisez.**
 
-### Télécharger la bêta 0.9
+### Télécharger la bêta 0.10
 
 | Windows 10 / 11 | Linux x86_64 | macOS 14.4+ |
 |:---:|:---:|:---:|
-| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.9.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.9-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.9-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie ; une version Intel marche aussi sur Apple Silicon (Rosetta 2) |
+| **[⬇ Installateur (.exe)](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-Setup-beta-0.10.exe)**<br>[zip portable](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.10-portable.zip) | **[⬇ AppImage](https://github.com/Luigi084-2/SectorRig/releases/latest/download/SectorRig-beta-0.10-x86_64.AppImage)**<br>distributions de 2024 et après | **[⬇ .dmg sur la page de la version](https://github.com/Luigi084-2/SectorRig/releases/latest)**<br>ajouté dès que sa compilation est finie ; une version Intel marche aussi sur Apple Silicon (Rosetta 2) |
 
 [Toutes les versions et leurs nouveautés](https://github.com/Luigi084-2/SectorRig/releases) · Linux : rendez le fichier exécutable, puis lancez-le · macOS : application
 non notariée, à ouvrir la première fois par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*
@@ -158,6 +166,13 @@ page, avec seulement le matériel fait pour lui.
   vôtre. Puis tout sort en une fois : un fichier par morceau pour les plateformes, l'image du CD et sa feuille CUE, des MP3,
   et un rapport du volume réellement mesuré.
 
+- **Vinyles** : vos disques mis en fichiers. On enregistre une face ; les morceaux sont trouvés grâce aux silences, leurs bords
+  se tirent à la souris, et la liste des titres se colle depuis n'importe quelle page. Les clics sont redessinés d'après la
+  musique autour, le reste du son n'est pas touché ; le grondement sous 20 Hz est retiré. L'enregistrement d'origine n'est
+  jamais modifié. Puis un fichier FLAC ou MP3 par morceau, avec titres et pochette. Il faut un préampli phono entre la platine
+  et la carte son.
+
+![Un vinyle](docs/images/fr-vinyl.png)
 ![L'album et son mastering](docs/images/fr-album.png)
 ![L'égaliseur précis](docs/images/fr-eq.png)
 ![Les prises](docs/images/fr-takes.png)
